@@ -14,8 +14,8 @@ export const STANDING = new Set([
   'salute', 'polearm', 'interact',
 ]);
 
-/** non-standing clips whose knees / feet / seat must still rest squarely on the terrain */
-export const GROUNDED_LOW = new Set(['kneel', 'tiredKneel', 'tired', 'pray', 'cry', 'crouch', 'sit', 'meditate']);
+/** non-standing clips whose knees / seat / torso must still rest squarely on the terrain or the stone */
+export const GROUNDED_LOW = new Set(['kneel', 'tiredKneel', 'tired', 'pray', 'cry', 'crouch', 'sit', 'meditate', 'sleep']);
 
 const TRACKED = [
   'spine_01', 'spine_02', 'spine_03', 'neck_01', 'Head',
@@ -321,25 +321,15 @@ export class BodyMotion {
     const step = THREE.MathUtils.clamp(dt, 0, 0.2);
     this.ik = fresh ? standing : this.ik + THREE.MathUtils.clamp(standing - this.ik, -step * 3.8, step * 3.8);
 
-    // Compute low-pose grounding drop whenever a non-standing grounded clip is active (kneel, tiredKneel, tired, pray, cry, crouch, sit)
+    // Low-pose grounding drop: the seated seat (pelvis underside) or the knees, whichever is lower,
+    // must end up on the floor — this is what puts kneeling soldiers and Arash's body on the stone.
     let lowSink = 0;
     const lowW = (1 - this.ik) * lowGround;
     if (lowW > 0.01) {
       const floor = ground(root.position.x, root.position.z);
-      let lowest = worldPos(bones.pelvis, _v0).y - 0.11 * s;
-      for (const n of ['ball_l', 'ball_r'] as const) {
-        const by = worldPos(bones[n], _v0).y - this.restBall * s;
-        if (by < lowest) lowest = by;
-      }
-      for (const n of ['foot_l', 'foot_r'] as const) {
-        const fy = worldPos(bones[n], _v0).y - 0.032 * s;
-        if (fy < lowest) lowest = fy;
-      }
-      for (const n of ['calf_l', 'calf_r'] as const) {
-        const ky = worldPos(bones[n], _v0).y - 0.055 * s;
-        if (ky < lowest) lowest = ky;
-      }
-      lowSink = THREE.MathUtils.clamp((floor - lowest) * lowW, -1.15 * s, 0.45 * s);
+      const seat = worldPos(bones.pelvis, _v0).y - 0.115 * s;
+      const knee = Math.min(worldPos(bones.calf_l, _v1).y, worldPos(bones.calf_r, _v2).y) - 0.055 * s;
+      lowSink = THREE.MathUtils.clamp((floor - Math.min(seat, knee)) * lowW, -1.3 * s, 0.45 * s);
     }
 
     if (this.ik < 0.02) {

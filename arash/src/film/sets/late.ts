@@ -297,7 +297,8 @@ export function summit(): Stage {
     const d = rim(a) + 0.62;
     const end: [number, number] = [Math.sin(a) * d, Math.cos(a) * d];
     const s0 = Math.sign(deg);
-    const pts: [number, number][] = [[s0 * (0.5 + (i % 3) * 0.5), (i === 2 || i === 8 ? -9.6 : -11.4) - (i % 5) * 0.7], [s0 * 1.6, -7.4]];
+    // begin on the flat plateau behind the stone (not down the cliff edge), then walk around it
+    const pts: [number, number][] = [[s0 * (0.5 + (i % 3) * 0.5), -8.15 - (i % 5) * 0.34], [s0 * 1.6, -6.9]];
     // go around the stone, never through it
     for (let q = 165; q > Math.abs(deg) + 14; q -= 28) {
       const b = THREE.MathUtils.degToRad(q * s0), e = rim(b) + 1.35;
@@ -510,8 +511,9 @@ export function summit(): Stage {
           m.update(time, blow);
         });
         view = shots(ctx, [
-          [0, move(V(7.5, 1.3, -13.5), V(5.6, 2.6, -8.5), V(0, -0.4, -7), V(0, 0.8, -2), 46)],
-          [b - 0.6, move(V(3.0, 4.4, 5.4), V(2.0, 2.9, 3.4), V(0, 1.0, 0.1), V(0, 1.0, 0.05), 40, 36)],
+          // open from a high three-quarter aerial of the whole plateau so the mourners' ascent up the slope always reads against visible ground (a low slope-side angle made them look like they floated)
+          [0, move(V(10.5, 12.5, -16), V(6.4, 7.2, -10.5), V(0, 0.2, -3.5), V(0, 0.7, -0.5), 46)],
+          [b - 0.6, move(V(5.2, 5.6, 8.5), V(2.0, 2.9, 3.4), V(0, 0.8, 0.3), V(0, 1.0, 0.05), 40, 36)],
           [c - 0.4, portrait(mourners[1], -0.45, 1.55, 0.05, 30, 0.3)],
           [c + 3.0, portrait(mourners[0], 0.4, 1.6, 0.0, 30, 0.3)],
           [d - 0.5, move(V(-3.6, 2.6, 4.8), V(-7.5, 8.5, 9.5), V(0, 1.1, -0.2), V(0, 0.6, -0.5), 42, 46)],
