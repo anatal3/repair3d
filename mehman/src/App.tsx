@@ -39,6 +39,7 @@ export default function App() {
   const [volume, setVolume] = useState(0.88);
   const [uiVisible, setUiVisible] = useState(true);
   const [scrub, setScrub] = useState<number | null>(null);
+  const [free, setFree] = useState(false);
 
   useEffect(() => {
     const engine = new FilmEngine(canvasRef.current!, audioRef.current!, quality, {
@@ -48,6 +49,7 @@ export default function App() {
       },
     });
     engineRef.current = engine;
+    setFree(false);
     if (resumeRef.current.time > 0) engine.seek(resumeRef.current.time);
     if (resumeRef.current.playing) engine.play();
     return () => {
@@ -85,6 +87,12 @@ export default function App() {
     else stageRef.current?.requestFullscreen?.();
   };
 
+  const toggleFree = () => {
+    const next = !free;
+    engineRef.current?.setFreeCamera(next);
+    setFree(next);
+  };
+
   const changeVolume = (v: number) => {
     setVolume(v);
     audioRef.current?.setVolume(v);
@@ -120,7 +128,10 @@ export default function App() {
       onTouchStart={wake}
       className="relative h-screen w-screen overflow-hidden bg-black text-white select-none"
     >
-      <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 block h-full w-full" />
+      <canvas
+        ref={canvasRef}
+        className={`absolute inset-0 block h-full w-full ${free ? 'cursor-grab touch-none active:cursor-grabbing' : 'pointer-events-none'}`}
+      />
       <div ref={fadeRef} className="pointer-events-none absolute inset-0 bg-black" style={{ opacity: 1 }} />
 
       {/* Scene title card at the start of each scene */}
@@ -142,6 +153,12 @@ export default function App() {
       {started && st.endCard && (
         <div className="end-card" dir="rtl" lang="fa">
           <p className="end-main">«فکر کردن، راه فهمیدن و یاد گرفتن است.»</p>
+        </div>
+      )}
+
+      {started && free && (
+        <div className="free-hint" dir="rtl">
+          دوربین آزاد: برای چرخش بکشید · چرخ ماوس برای نزدیک و دور شدن · کلیک راست برای جابه‌جایی
         </div>
       )}
 
@@ -227,6 +244,9 @@ export default function App() {
               {st.sceneTitle && <span className="chapter">{st.sceneTitle}</span>}
             </div>
             <div className="bar-group">
+              <button className={`btn ${free ? 'btn-on' : ''}`} onClick={toggleFree} title="چرخش آزاد دوربین با ماوس (OrbitControls)">
+                دوربین آزاد
+              </button>
               <button className={`btn ${subsOn ? 'btn-on' : ''}`} onClick={() => setSubsOn(!subsOn)} title="زیرنویس">
                 زیرنویس
               </button>

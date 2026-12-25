@@ -5,6 +5,7 @@ import { type Assets, type CharModel, type Textures, bakeParts, rng } from './as
 import type { QualityPreset } from './config';
 import type { World } from './world';
 import { Flock } from './sparrow';
+import { buildFace, animateFace, type FaceRig } from './faces';
 
 // ---------------------------------------------------------------------------
 // Culturally & occupationally authentic Iranian cast for Lesson 7 «مهمان شهر ما»:
@@ -48,7 +49,34 @@ const HERO_HOME_PAL: Palette = {
   Shirt: '#4f8ac0', Pants: '#273549', Shoes: '#3c4856', Sole: '#dcdad4',
 };
 
-const pick = <T,>(r: () => number, a: T[]) => a[Math.floor(r() * a.length)];
+const CLOTH = new Set(['Jacket', 'Shirt', 'Pants', 'Headscarf', 'Chador', 'Apron', 'Undershirt', 'Vest', 'Socks', 'Cap', 'Pocket']);
+
+/** Soft, readable materials: velvety sheen on fabric, warm "subsurface" skin, glossy hair. */
+function softMaterial(name: string, color: string): THREE.Material {
+  const base = new THREE.Color(color);
+  if (name === 'Skin') {
+    return new THREE.MeshPhysicalMaterial({
+      color, roughness: 0.55, name,
+      sheen: 0.6, sheenRoughness: 0.55, sheenColor: new THREE.Color('#ffb9a0'),
+      emissive: base.clone().multiplyScalar(0.07),
+    });
+  }
+  if (name === 'Hair' || name === 'Eyebrows') {
+    return new THREE.MeshPhysicalMaterial({ color, roughness: 0.4, name, sheen: 0.5, sheenRoughness: 0.35, sheenColor: base.clone().lerp(new THREE.Color('#ffffff'), 0.4) });
+  }
+  if (CLOTH.has(name)) {
+    return new THREE.MeshPhysicalMaterial({
+      color, roughness: 0.86, name,
+      sheen: 0.85, sheenRoughness: 0.5, sheenColor: base.clone().lerp(new THREE.Color('#ffffff'), 0.45),
+      emissive: base.clone().multiplyScalar(0.03),
+    });
+  }
+  if (name === 'Reflective') return new THREE.MeshStandardMaterial({ color, roughness: 0.35, emissive: color, emissiveIntensity: 0.22, name });
+  if (name === 'Eyes') return new THREE.MeshStandardMaterial({ color, roughness: 0.15, name });
+  return new THREE.MeshStandardMaterial({ color, roughness: name === 'Shoes' ? 0.5 : 0.72, name });
+}
+
+const pick =  <T,>(r: () => number, a: T[]) => a[Math.floor(r() * a.length)];
 
 function schoolBoyPalette(r: () => number, idx: number): Palette {
   const hair = pick(r, HAIR);
@@ -123,6 +151,7 @@ interface Actor {
   meshes: THREE.Mesh[];
   shadowOn: boolean;
   pinned?: boolean;
+  rig?: FaceRig;
 }
 
 const _lodP = new THREE.Vector3();
@@ -176,6 +205,8 @@ export class People {
   private metal = new THREE.MeshStandardMaterial({ color: '#d5d9dd', metalness: 0.8, roughness: 0.3 });
   private caneMat = new THREE.MeshStandardMaterial({ color: '#5c3a20', roughness: 0.55 });
   private allActors: Actor[] = [];
+  private detailed = true;
+  private clockT = 0;
 
   // Consistent protagonist instances across sets
   private heroCity!: Actor;
@@ -218,7 +249,9 @@ export class People {
     this.heroHome = this.spawn('Char_StudentHome', 1.36, HERO_HOME_PAL, world.sets.bedroom, true);
     this.buildGuest(world.sets.city);
     for (const h of [this.heroCity, this.heroClass, this.heroHome, this.guest]) h.pinned = true;
+    this.detailed = false; // crowd bodies are baked into instanced meshes: no extra face parts
     this.crowd = new Crowd(this, q, world.sets.city);
+    this.detailed = true;
     this.flock = new Flock(world.root, q.birdCount);
   }
 
@@ -281,16 +314,8 @@ export class People {
       if (!m.isMesh) return;
       meshes.push(m);
       const src = m.material as THREE.MeshStandardMaterial;
-      const isReflective = src.name === 'Reflective';
-      const isEyes = src.name === 'Eyes';
       const col = pal[src.name] ?? '#7a7a7a';
-      m.material = new THREE.MeshStandardMaterial({
-        color: col,
-        roughness: isEyes ? 0.15 : isReflective ? 0.35 : 0.78,
-        emissive: isReflective ? col : '#000000',
-        emissiveIntensity: isReflective ? 0.22 : 0,
-        name: src.name,
-      });
+      m.material = this.detailed ? softMaterial(src.name, col) : new THREE.MeshStandardMaterial({ color: col, roughness: 0.78, name: src.name });
       m.castShadow = true;
       m.receiveShadow = true;
       m.frustumCulled = false;
@@ -298,7 +323,7 @@ export class People {
 
     const scale = this.modelScale(model) * height;
     // Slight youthful width proportion for elementary students without giant bobbleheads
-    body.scale.set(scale * (child ? 1.03 : 1), scale, scale * (child ? 1.03 : 1));
+    body.scale.set(scale * (child ? 1.05 : 1), scale, scale * (child ? 1.05 : 1));
     const root = new THREE.Group();
     root.add(body);
     parent.add(root);
@@ -308,8 +333,35 @@ export class People {
     for (const c of this.sharedClips) actions[c.name] = mixer.clipAction(c);
     const bones = this.resolveBones(body);
     const actor: Actor = { root, body, mixer, actions, clip: '', height, child, elderly, bones, saved: [], phase: this.rand() * 20, backpack, meshes, shadowOn: true };
+    if (this.detailed) this.addFace(actor, pal, child);
     this.allActors.push(actor);
     return actor;
+  }
+
+  /** Rounded, expressive face (eyes, brows, nose, cheeks, smile) attached to the Head bone. */
+  private addFace(a: Actor, pal: Palette, child: boolean) {
+    const head = a.bones.Head;
+    if (!head) return;
+    const irisCols = ['#3b2415', '#2c1a0f', '#4b3220', '#35261a'];
+    const female = !!pal.Headscarf;
+    const hasBrows = a.meshes.some((m) => (m.material as THREE.Material).name === 'Eyebrows');
+    // measure the face in the same pose the clips start from (the raw node rest pose is not the bind pose)
+    a.mixer.stopAllAction();
+    a.actions.Idle.reset().play();
+    a.mixer.setTime(0);
+    a.clip = 'Idle';
+    const rig = buildFace(a.body, head, {
+      skin: pal.Skin ?? '#dca87e',
+      iris: irisCols[Math.floor(a.phase) % irisCols.length],
+      hair: pal.Eyebrows ?? pal.Hair ?? '#2a1c14',
+      female,
+      child,
+      hasBrows,
+    });
+    if (!rig) return;
+    a.rig = rig;
+    // the original flat eye blobs are replaced by the new rounded eyes
+    for (const m of a.meshes) if ((m.material as THREE.Material).name === 'Eyes') m.visible = false;
   }
 
   pose(a: Actor, clip: Clip, time: number, headYaw = 0, headPitch = 0) {
@@ -352,9 +404,24 @@ export class People {
       arm(a, 'L', [0.26, -0.72, 0.58], [-0.31 + open, 0.36, 0.86]);
     }
 
+    // Gentle living motion layered on top of the clips: breathing, tiny weight shift, soft head drift
+    if (a.rig) {
+      const tt = this.clockT * 1 + a.phase;
+      const still = baseClip !== 'Walk';
+      const breath = Math.sin(tt * 1.55);
+      if (a.bones.Chest) a.bones.Chest.rotateX(breath * (still ? 0.016 : 0.008));
+      if (a.bones.Torso) a.bones.Torso.rotateX(breath * 0.008);
+      if (still && a.bones.Hips && clip !== 'Sitting') a.bones.Hips.rotateZ(Math.sin(tt * 0.31) * 0.014);
+      if (a.bones.Head) {
+        a.bones.Head.rotateY(Math.sin(tt * 0.37) * 0.035);
+        a.bones.Head.rotateZ(Math.sin(tt * 0.27 + 1.3) * 0.022);
+      }
+      animateFace(a.rig, this.clockT, a.phase);
+    }
+
     const head = a.bones.Head;
     if (head) {
-      if (a.child) head.scale.multiplyScalar(1.06);
+      if (a.child) head.scale.multiplyScalar(1.2);
       head.rotateY(headYaw);
       head.rotateX(headPitch);
     }
@@ -745,6 +812,7 @@ export class People {
 
   // ---------- per-frame choreography across all 15 scenes ------------------
   update(t: number, sceneIdx: number, local: number, progress: number, starts: number[], cam: THREE.Vector3) {
+    this.clockT = t;
     const look = (a: Actor, k = 0.38) => Math.sin(t * 0.45 + a.phase) * k;
 
     // 1. Honored Guest (Scenes 11 & 12 only — idx 10 & 11 — strictly anonymous)

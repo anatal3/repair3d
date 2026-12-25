@@ -320,3 +320,19 @@ body,
     display: none;
   }
 }
+
+.free-hint {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: rgba(15, 18, 28, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  font-size: 0.8rem;
+  color: #f3e6c4;
+  pointer-events: none;
+  z-index: 5;
+}

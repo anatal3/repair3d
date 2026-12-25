@@ -21,3 +21,7 @@
 - three.js, meshoptimizer, React, Vite, Tailwind CSS (MIT)
 - Vazirmatn Persian font (SIL Open Font License 1.1)
 - Textbook lesson basis: Lesson 7, "مهمان شهر ما", Iranian Grade 4 Persian textbook.
+
+## Revision notes
+- Procedural face rig, soft PBR character materials, gentle idle layer, soft lighting grade and optional OrbitControls free camera were added on top of the original CC0 Quaternius rigs (no new third-party assets).
+- Reference docs consulted: three.js docs (GLTFLoader, SkinnedMesh, OrbitControls, MeshPhysicalMaterial sheen).

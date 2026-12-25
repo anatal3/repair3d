@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { LIGHTS, QUALITY, type LightName, type LightPreset, type QualityPreset, type SetName } from './config';
 import { Timeline, smooth, type Subtitle } from './timeline';
 import { loadAssets, buildTextures, type Assets, type SkyName, type Textures } from './assets';
@@ -78,6 +79,8 @@ export class FilmEngine {
   private disposed = false;
   private canvas: HTMLCanvasElement;
   private fx: PostFX;
+  private controls: OrbitControls;
+  private free = false;
   private lightTmp = { sunDir: new THREE.Vector3(), a: new THREE.Color() };
 
   constructor(canvas: HTMLCanvasElement, audio: AudioManager, quality: 'low' | 'medium' | 'high', cb: Callbacks) {
@@ -104,6 +107,7 @@ export class FilmEngine {
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(this.quality.shadowMap, this.quality.shadowMap);
     this.sun.shadow.bias = -0.0004;
+    this.sun.shadow.radius = 3;
     this.sun.shadow.normalBias = 0.03;
     this.sun.shadow.camera.near = 1;
     this.sun.shadow.camera.far = 600;
@@ -111,6 +115,17 @@ export class FilmEngine {
     this.scene.fog = new THREE.FogExp2('#e4e3d6', 0.0044);
 
     this.cam = new CameraManager(this.camera);
+    // Optional free-look camera (off by default: the film directs its own camera)
+    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls.enabled = false;
+    this.controls.enableDamping = true;
+    this.controls.dampingFactor = 0.06;
+    this.controls.rotateSpeed = 0.55;
+    this.controls.zoomSpeed = 0.7;
+    this.controls.minDistance = 1.2;
+    this.controls.maxDistance = 420;
+    this.controls.maxPolarAngle = Math.PI * 0.495;
+    this.controls.autoRotate = false;
     this.fx = new PostFX(this.renderer, this.scene, this.camera, this.quality.id);
 
     window.addEventListener('resize', this.onResize);
@@ -148,6 +163,19 @@ export class FilmEngine {
       this.loadProgress = -1;
       this.emit(true);
     }
+  }
+
+  // ---------- free camera (OrbitControls) ----------
+  setFreeCamera(on: boolean) {
+    if (on === this.free) return;
+    this.free = on;
+    if (on) this.controls.target.copy(this.cam.lookTarget);
+    this.controls.enabled = on;
+    this.controls.update();
+  }
+
+  get freeCamera() {
+    return this.free;
   }
 
   // ---------- transport ----------
@@ -230,7 +258,10 @@ export class FilmEngine {
     if (idx !== this.activeScene) this.applyScene(idx);
 
     // Automatic cinematic camera
-    this.cam.apply(def, p, t);
+    if (this.free) {
+      this.controls.update();
+      this.cam.lookTarget.copy(this.controls.target);
+    } else this.cam.apply(def, p, t);
 
     // Show only the physical set the camera currently frames
     const at = this.camera.position;
@@ -335,8 +366,8 @@ export class FilmEngine {
     const indoor = indoorSet && x > 250 && z < 400;
     const inClass = indoor && x < 400;
 
-    this.sun.intensity = lerp(A.sunI, B.sunI) * 1.1;
-    this.hemi.intensity = lerp(A.hemiI, B.hemiI) * (inClass ? 1.8 : indoor ? 0.78 : 0.45);
+    this.sun.intensity = lerp(A.sunI, B.sunI) * 0.84; // softer key light
+    this.hemi.intensity = lerp(A.hemiI, B.hemiI) * (inClass ? 1.9 : indoor ? 0.85 : 0.72); // generous sky fill = soft shadows
     this.renderer.toneMappingExposure = lerp(A.exposure, B.exposure) * (inClass ? 1.25 : 1);
 
     // Skyline outside the bedroom window: lit windows at night, warm plaster by day
@@ -416,6 +447,7 @@ export class FilmEngine {
     cancelAnimationFrame(this.raf);
     window.removeEventListener('resize', this.onResize);
     this.audio.stopNarration();
+    this.controls.dispose();
     this.fx.dispose();
     this.renderer.dispose();
   }

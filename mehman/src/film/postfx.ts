@@ -16,11 +16,12 @@ const Grade = {
     void main(){
       vec3 c = texture2D(tDiffuse, vUv).rgb;
       float l = dot(c, vec3(0.299, 0.587, 0.114));
-      c = mix(vec3(l), c, 1.1);
-      c = mix(c, c * c * (3.0 - 2.0 * c), 0.18);
+      c = mix(vec3(l), c, 1.03);
+      c = mix(c, c * c * (3.0 - 2.0 * c), 0.07);
+      c = c * 0.97 + 0.025; // lifted blacks for a gentle, airy look
       c *= mix(vec3(0.97, 0.99, 1.04), vec3(1.04, 1.0, 0.96), l);
       vec2 d = vUv - 0.5;
-      c *= 1.0 - smoothstep(0.2, 0.75, dot(d, d) * 1.6) * 0.35;
+      c *= 1.0 - smoothstep(0.2, 0.75, dot(d, d) * 1.6) * 0.24;
       gl_FragColor = vec4(c, 1.0);
     }`,
 };

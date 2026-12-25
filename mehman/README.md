@@ -10,7 +10,15 @@ npm run build
 ```
 `dist/index.html` is a self-contained single-file film player (all 3D GLB models, PBR WebP textures, HDRI skies, and Iranian Persian narrator MP3 audio clips are bundled locally).
 
-Playback is **100% automatic** from start to finish (no OrbitControls or interactive 3D controls). Player controls include only: Play, Pause, Restart, Progress bar, Volume, Subtitles on/off, and Full screen (with Low/Medium/High quality selection on the title screen plus automatic adaptive resolution).
+Playback is **100% automatic** from start to finish: the film directs its own camera. Player controls: Play, Pause, Restart, Progress bar, Volume, Subtitles on/off, Full screen, Low/Medium/High quality on the title screen, and an optional **«دوربین آزاد» (Free camera)** toggle that hands the camera to `OrbitControls` (drag to orbit, wheel to zoom, right-drag to pan) while the film keeps playing. Switch it off to return to the directed camera.
+
+## What's new in this revision
+
+- **Characters are no longer plain geometric dummies.** Every close-up actor gets a ray-cast, skin-fitted face rig (`src/film/faces.ts`): rounded eyes with sclera / iris / pupil / catch-lights and lash line, brows, nose, blush cheeks and a gentle smile, all attached to the Head bone so they follow the skeletal clips. Eyes blink naturally.
+- **Better proportions & materials:** children get larger heads and slightly broader bodies; fabric uses velvety PBR sheen, skin has warm soft-subsurface styling, hair has soft highlights.
+- **Gentle animation layer** on top of the rig clips: breathing in chest/torso, tiny weight shifts, soft head drift, blinking, breathing smile.
+- **Soft lighting:** gentler key light, stronger sky/hemisphere fill, lifted blacks, softer colour grade and vignette.
+- **OrbitControls** free-camera option.
 
 ## Storyboard (15 Scenes · 8 min 48 sec)
 1. **خبر آمدن مهمان (News of the Arrival)** — Early morning aerial over the Iranian city & student walking in the neighborhood.
