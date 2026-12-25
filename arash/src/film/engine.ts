@@ -15,6 +15,7 @@ import { Stage, V, View, Look } from './sets/common';
 import { battlefield, foothill, pavilion, terrace, village, vista } from './sets/early';
 import { ascent, flight, jeyhun, summit } from './sets/late';
 import { BodyMotion } from './motion';
+import { rim } from './character/shading';
 import { windUniforms } from './world/nature';
 import { Sky } from './world/sky';
 
@@ -72,12 +73,13 @@ export class FilmEngine {
   private dirty = true;
   private ready = false;
   private disposed = false;
+  private suspended = false;
 
   constructor(private container: HTMLElement, private onState: (s: FilmState) => void) {
     this.renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
     container.appendChild(this.renderer.domElement);
     this.sky = new Sky(this.renderer);
     this.scene.add(this.sky.mesh, this.sun, this.sun.target, this.hemi, this.fillLight, this.fillLight.target);
@@ -195,7 +197,15 @@ export class FilmEngine {
     const k = this.quality === 'high' ? 1 : this.quality === 'medium' ? 0.55 : 0.25;
     this.scene.traverse((o) => {
       if (o.userData.fullCount) (o as THREE.InstancedMesh).count = Math.floor(o.userData.fullCount * k);
+      if (o.userData.strands) o.visible = this.quality !== 'low';
     });
+  }
+
+  /** stop drawing while something else (the gallery) covers the film */
+  suspend(v: boolean) {
+    this.suspended = v;
+    this.dirty = true;
+    if (!v) BodyMotion.cut();
   }
 
   play() {
@@ -308,6 +318,9 @@ export class FilmEngine {
     const haze = this.sky.set(this.scene, l.sky[0], l.sky[1], l.sky[2], l.sunAz, new THREE.Color(l.tint), time);
     this.sky.mesh.position.copy(this.camera.position);
     this.fog.color.copy(l.fogColor ? new THREE.Color(l.fogColor) : haze);
+    // characters catch a little of the sky around their outline
+    rim.uRimColor.value.copy(haze).lerp(new THREE.Color(l.sunColor), 0.45);
+    rim.uRimK.value = 0.35 + l.sun * 0.1;
     this.fog.density = l.fog;
     this.renderer.toneMappingExposure = l.exposure;
     this.scene.environmentIntensity = l.env;
@@ -374,7 +387,7 @@ export class FilmEngine {
         this.emit(true);
       } else this.audio.update(this.time, sceneAt(this.time));
     }
-    if (this.playing || this.dirty || this.cameraMode === 'orbit') this.render(dt);
+    if (!this.suspended && (this.playing || this.dirty || this.cameraMode === 'orbit')) this.render(dt);
     this.emit();
   };
 

@@ -1,10 +1,18 @@
 import * as THREE from 'three';
 import { humanClip, models, tex } from './assets';
-import { BodyMotion, Ground, STANDING, Skirt, solveLimb, turnWorld, worldPos, worldQuat } from './motion';
-import { clothTexture } from './textures';
+import { BodyMotion, Ground, STANDING, Skirt, solveLimb, turnWorld, worldPos } from './motion';
+import { makeSash } from './character/attire';
+import { Drape } from './character/drape';
+import { Strand, StrandStyle, lashes, ribbons, rng, sprout } from './character/groom';
+import { Headgear, Radius, makeHeadgear } from './character/headgear';
+import { MORPH, addFaceMorphs } from './character/morphs';
+import { Profile } from './character/profile';
+import { boneBindMatrix, refined } from './character/refine';
+import { Face, clothMaterial, eyeMaterial, hairMaterial, skinMaterial, strandMaterial, withRim } from './character/shading';
+import { brocade } from './character/textiles';
 import { Bow, makeBow, makeQuiver, makeShield, makeSpear, makeStaff, mats } from './weapons';
 
-export type Headgear = 'none' | 'headband' | 'iranHelm' | 'turanHelm' | 'crown' | 'turban' | 'cap' | 'veil';
+export type { Headgear };
 export interface ActorSpec {
   female?: boolean;
   outfit: 'ranger' | 'peasant';
@@ -13,6 +21,7 @@ export interface ActorSpec {
   leather?: string;
   hair?: 'hair_long' | 'hair_parted' | 'hair_buns' | 'hair_buzzed' | null;
   beard?: boolean;
+  longBeard?: boolean;
   hairColor?: string;
   skin?: string;
   headgear?: Headgear;
@@ -31,6 +40,14 @@ export interface ActorSpec {
   /** long skinned garment over the outfit */
   robe?: 'dress' | 'long' | 'tunic';
   robeColor?: string;
+  /** 'hero' = densest mesh and grooming; 'bake' = lightest, for distant instanced ranks */
+  detail?: 'hero' | 'bake';
+  /** embroidered borders on the garment */
+  trim?: string;
+  /** coat of metal scales over chest and hips */
+  armor?: string;
+  /** shawl wound round the waist */
+  sash?: string;
 }
 
 /** clips that are a single movement; everything else loops */
@@ -40,255 +57,64 @@ export type Mood = 'calm' | 'worry' | 'resolve' | 'closed';
 const V = THREE.Vector3;
 const Q = THREE.Quaternion;
 
-/* ----------------------------------------------------------------------------------------------- recolouring */
-const hexHsl = (h: string) => {
-  const o = { h: 0, s: 0, l: 0 };
-  new THREE.Color(h).getHSL(o, THREE.SRGBColorSpace);
-  return new THREE.Vector3(o.h, o.s, o.l);
-};
-/**
- * Recolours the garment in the shader. Every character shares the same texture, so a crowd in
- * twenty colours costs no extra texture memory, and painted folds and stitching survive.
- */
-function dye(p: THREE.MeshPhysicalMaterial, cloth: string, leather: string | undefined, mode: 'ranger' | 'peasant'): void {
-  const uniforms = { uCloth: { value: hexHsl(cloth) }, uLeather: { value: hexHsl(leather ?? '#7a4a26') } };
-  p.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, uniforms);
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', `#include <common>
-        uniform vec3 uCloth, uLeather;
-        vec3 toHsl(vec3 c){ float mx=max(c.r,max(c.g,c.b)), mn=min(c.r,min(c.g,c.b)), l=(mx+mn)*0.5, d=mx-mn; if(d<1e-4) return vec3(0.0,0.0,l);
-          float s=l>0.5?d/(2.0-mx-mn):d/(mx+mn); float h=mx==c.r?(c.g-c.b)/d+(c.g<c.b?6.0:0.0):mx==c.g?(c.b-c.r)/d+2.0:(c.r-c.g)/d+4.0; return vec3(h/6.0,s,l); }
-        vec3 fromHsl(vec3 c){ vec3 k=clamp(abs(mod(c.x*6.0+vec3(0.0,4.0,2.0),6.0)-3.0)-1.0,0.0,1.0); return c.z+c.y*(k-0.5)*(1.0-abs(2.0*c.z-1.0)); }`)
-      .replace('#include <map_fragment>', `#include <map_fragment>
-        {
-          vec3 c = toHsl(pow(max(diffuseColor.rgb, 0.0), vec3(1.0/2.2)));
-          ${mode === 'ranger'
-            ? `float g = smoothstep(0.17,0.2,c.x)*(1.0-smoothstep(0.47,0.5,c.x))*smoothstep(0.1,0.2,c.y);
-               float b = (1.0-g)*smoothstep(0.01,0.03,c.x)*(1.0-smoothstep(0.11,0.13,c.x))*smoothstep(0.14,0.24,c.y);
-               vec3 a = vec3(uCloth.x, mix(c.y,uCloth.y,0.65), clamp(c.z*clamp(uCloth.z/0.24,0.7,1.7),0.0,0.92));
-               vec3 e = vec3(uLeather.x, mix(c.y,uLeather.y,0.5), clamp(c.z*clamp(uLeather.z/0.27,0.6,1.5),0.0,0.9));
-               vec3 r = mix(mix(fromHsl(c), fromHsl(e), b), fromHsl(a), g);`
-            : `float w = smoothstep(0.03,0.2,c.z);
-               vec3 a = vec3(uCloth.x, mix(c.y,uCloth.y,0.7), clamp(uCloth.z*(0.35+c.z*1.9),0.0,0.92));
-               vec3 r = mix(fromHsl(c), fromHsl(a), 0.8*w);`}
-          diffuseColor.rgb = pow(max(r, 0.0), vec3(2.2));
-        }`);
-  };
-  p.customProgramCacheKey = () => 'dye-' + mode;
-}
-
-const matCache = new Map<string, THREE.MeshStandardMaterial>();
-function variant(m: THREE.MeshStandardMaterial, key: string, fn: (c: THREE.MeshStandardMaterial) => void): THREE.MeshStandardMaterial {
-  const k = m.uuid + key;
-  let c = matCache.get(k);
-  if (!c) {
-    c = m.clone();
-    fn(c);
-    matCache.set(k, c);
+/* ----------------------------------------------------------------------------------------------- face */
+const faces = new Map<string, Face>();
+/** position of the eyes in the bind pose, read from the eye mesh */
+function measureFace(head: 'head_m' | 'head_f'): Face {
+  let face = faces.get(head);
+  if (face) return face;
+  const scene = models[head].scene;
+  scene.updateMatrixWorld(true);
+  let eyes: THREE.SkinnedMesh | undefined;
+  scene.traverse((o) => {
+    const sm = o as THREE.SkinnedMesh;
+    if (!eyes && sm.isSkinnedMesh && /Eyes/i.test((sm.material as THREE.Material).name)) eyes = sm;
+  });
+  const bind = refined(eyes!, 1).attributes.aBind;
+  let x = 0, y = 0, z = -1;
+  for (let i = 0; i < bind.count; i++) {
+    x += Math.abs(bind.getX(i));
+    y += bind.getY(i);
+    z = Math.max(z, bind.getZ(i));
   }
-  return c;
+  face = { eyeX: x / bind.count, eyeY: y / bind.count, eyeZ: z, female: head === 'head_f' };
+  faces.set(head, face);
+  return face;
 }
 
-/** Convert a standard material to a physical one, keeping every map. */
-function toPhysical(m: THREE.MeshStandardMaterial, opts: Partial<THREE.MeshPhysicalMaterialParameters> = {}): THREE.MeshPhysicalMaterial {
-  const p = new THREE.MeshPhysicalMaterial();
-  p.map = m.map;
-  p.normalMap = m.normalMap;
-  p.normalScale.copy(m.normalScale);
-  p.roughnessMap = m.roughnessMap;
-  p.metalnessMap = m.metalnessMap;
-  p.aoMap = m.aoMap;
-  p.emissive.copy(m.emissive);
-  p.emissiveMap = m.emissiveMap;
-  p.color.copy(m.color);
-  p.roughness = m.roughness;
-  p.metalness = m.metalness;
-  p.side = m.side;
-  p.transparent = m.transparent;
-  p.opacity = m.opacity;
-  p.alphaTest = m.alphaTest;
-  p.envMapIntensity = m.envMapIntensity;
-  Object.assign(p, opts);
-  return p;
-}
+/* ----------------------------------------------------------------------------------------------- grooming */
+const { smoothstep } = THREE.MathUtils;
+type Groom = 'beard' | 'beardLong' | 'hair' | 'short' | 'buzz' | 'brow' | 'lash';
 
-const physicalCache = new Map<string, THREE.MeshPhysicalMaterial>();
-function physicalVariant(m: THREE.MeshStandardMaterial, key: string, fn: (c: THREE.MeshPhysicalMaterial) => void): THREE.MeshPhysicalMaterial {
-  const k = m.uuid + key;
-  let c = physicalCache.get(k);
-  if (!c) {
-    c = toPhysical(m);
-    fn(c);
-    physicalCache.set(k, c);
+function groomStyle(kind: Groom, face: Face, hero: boolean, covered: boolean): StrandStyle {
+  const mouthY = face.eyeY - 0.072;
+  const notFace = (p: THREE.Vector3) => !(p.z > face.eyeZ - 0.04 && p.y < face.eyeY + 0.038 && Math.abs(p.x) < 0.056) && (!covered || p.y < face.eyeY + 0.035);
+  const scalp = (p: THREE.Vector3) => (p.y > face.eyeY + 0.062 ? new V(Math.sign(p.x || 1) * 0.85, -0.35, -0.55) : new V(p.x * 1.5, -1, -0.22));
+  const beardFlow = (p: THREE.Vector3) =>
+    p.y > mouthY - 0.003 && Math.abs(p.x) < 0.034 && p.z > face.eyeZ - 0.035 ? new V(Math.sign(p.x) || 1, -0.5, 0.05) : new V(p.x * 3.5, -1, 0.22);
+  const notLips = (p: THREE.Vector3) => !(Math.abs(p.x) < 0.02 && Math.abs(p.y - mouthY) < 0.007);
+  const chin = (p: THREE.Vector3) => 1 - smoothstep(p.y, face.eyeY - 0.13, face.eyeY - 0.09);
+  switch (kind) {
+    case 'beard':
+      return { count: hero ? 3600 : 1100, length: 0.0135, jitter: 0.5, segs: 3, lift: 0.42, droop: 0.45, wave: 0.0022, flow: beardFlow, keep: notLips, lengthAt: (p) => 1 + chin(p) * 0.7 };
+    case 'beardLong':
+      return { count: hero ? 2200 : 900, length: 0.05, jitter: 0.45, segs: 5, lift: 0.22, droop: 0.75, wave: 0.0045, flow: (p) => new V(p.x * 1.6, -1, 0.3), keep: (p) => p.y < mouthY - 0.02 && notLips(p), lengthAt: (p) => 0.45 + chin(p) * 0.9 };
+    case 'hair':
+      return { count: hero ? 5200 : 1600, length: 0.045, jitter: 0.45, segs: 4, lift: 0.07, droop: 0.32, wave: 0.0038, flow: scalp, keep: notFace };
+    case 'short':
+      return { count: hero ? 3600 : 1300, length: 0.026, jitter: 0.45, segs: 3, lift: 0.14, droop: 0.2, wave: 0.0022, flow: scalp, keep: notFace };
+    case 'buzz':
+      return { count: hero ? 2600 : 1100, length: 0.007, jitter: 0.4, segs: 1, lift: 0.7, droop: 0, wave: 0, flow: scalp, keep: notFace };
+    default:
+      return { count: hero ? 420 : 200, length: 0.0068, jitter: 0.4, segs: 2, lift: 0.22, droop: 0, wave: 0, flow: (p) => new V(Math.sign(p.x), 0.65 - Math.abs(p.x) * 17, 0.05) };
   }
-  return c;
 }
 
-/** Cheap subsurface look: wrap the diffuse term so light bleeds around the terminator. */
-function addSkinWrap(p: THREE.MeshPhysicalMaterial, amount: number): void {
-  p.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      'float dotNL = saturate( dot( geometryNormal, directLight.direction ) );',
-      `float dotNL = saturate( ( dot( geometryNormal, directLight.direction ) + ${amount.toFixed(2)} ) / ${(1 + amount).toFixed(2)} );`,
-    );
-  };
-  p.customProgramCacheKey = () => 'skin-wrap-' + amount.toFixed(2);
-}
-
-/* ----------------------------------------------------------------------------------------------- face morphs */
-const morphDone = new WeakSet<THREE.BufferGeometry>();
-/** Adds relative morph targets (worry, resolve, blink) computed in model space, converted to geometry space. */
-function addFaceMorphs(mesh: THREE.SkinnedMesh, kind: 'brow' | 'skin', eyeY: number, eyeZ: number) {
-  const geo = mesh.geometry;
-  if (morphDone.has(geo)) return;
-  morphDone.add(geo);
-  const headIndex = mesh.skeleton.bones.findIndex((b) => b.name === 'Head');
-  const D = new THREE.Matrix4().multiplyMatrices(mesh.skeleton.bones[headIndex].matrixWorld, mesh.skeleton.boneInverses[headIndex]).multiply(mesh.bindMatrix);
-  const inv = new THREE.Matrix3().setFromMatrix4(D).invert();
-  const src = geo.attributes.position;
-  const n = src.count;
-  const targets = [new Float32Array(n * 3), new Float32Array(n * 3), new Float32Array(n * 3)];
-  const p = new V(), d = new V();
-  const set = (t: number, i: number, x: number, y: number, z: number) => {
-    d.set(x, y, z).applyMatrix3(inv);
-    targets[t].set([d.x, d.y, d.z], i * 3);
-  };
-  for (let i = 0; i < n; i++) {
-    p.fromBufferAttribute(src, i).applyMatrix4(D);
-    const ax = Math.abs(p.x);
-    if (kind === 'brow') {
-      const inner = THREE.MathUtils.clamp(1 - (ax - 0.008) / 0.045, 0, 1);
-      set(0, i, 0, inner * 0.011 - (1 - inner) * 0.004, 0);
-      set(1, i, 0, -inner * 0.008 + (1 - inner) * 0.002, 0);
-      set(2, i, 0, -0.001, 0);
-    } else {
-      // mouth corners down (worry)
-      const mc = Math.hypot(ax - 0.024, p.y - (eyeY - 0.072));
-      if (p.z > eyeZ - 0.03 && mc < 0.022) set(0, i, 0, -0.007 * (1 - mc / 0.022), 0);
-      // blink: slide the upper lid down over the eye
-      const ex = (ax - 0.031) / 0.022, ey = p.y - eyeY;
-      if (p.z > eyeZ - 0.02 && Math.abs(ex) < 1 && ey > -0.002 && ey < 0.02) {
-        const f = (1 - ex * ex) * THREE.MathUtils.clamp(1 - (ey - 0.008) / 0.012, 0, 1);
-        set(2, i, 0, -(ey + 0.004) * f, 0.0035 * f);
-      }
-    }
-  }
-  geo.morphTargetsRelative = true;
-  geo.morphAttributes.position = targets.map((a) => new THREE.BufferAttribute(a, 3));
-}
-
-/* ----------------------------------------------------------------------------------------------- head gear */
-function lathe(pts: [number, number][], seg = 28) {
-  return new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg);
-}
-const mk = (g: THREE.BufferGeometry, m: THREE.Material, y = 0, z = 0) => {
-  const o = new THREE.Mesh(g, m);
-  o.position.set(0, y, z);
-  o.castShadow = true;
-  return o;
-};
-
-/** Head gear built around origin = centre of skull at brow height. */
-function headgear(kind: Headgear, color: string): THREE.Group {
-  const g = new THREE.Group();
-  const m = mats();
-  const cloth = new THREE.MeshStandardMaterial({ color, roughness: 0.92, map: tex.linen, side: THREE.DoubleSide });
-  if (kind === 'iranHelm' || kind === 'turanHelm' || kind === 'crown') {
-    const metal = kind === 'iranHelm' ? m.bronze : kind === 'crown' ? m.gold : m.iron;
-    const h = kind === 'turanHelm' ? 0.19 : 0.15;
-    g.add(mk(lathe([[0.112, 0], [0.11, 0.045], [0.092, h * 0.62], [0.058, h * 0.88], [0.012, h], [0.008, h + 0.04], [0, h + 0.045]]), metal, 0.018));
-    g.add(mk(new THREE.TorusGeometry(0.113, 0.011, 8, 32).rotateX(Math.PI / 2), m.gold, 0.02));
-    const nape = lathe([[0.112, 0.02], [0.125, -0.06], [0.135, -0.13]], 24);
-    const napeM = mk(nape, kind === 'turanHelm' ? m.fur : m.iron, 0.0, -0.01);
-    nape.dispose();
-    napeM.geometry = new THREE.CylinderGeometry(0.112, 0.138, 0.15, 24, 3, true, Math.PI * 0.45, Math.PI * 1.1);
-    napeM.position.y = -0.055;
-    (napeM.material as THREE.MeshStandardMaterial) = variant(napeM.material as THREE.MeshStandardMaterial, 'ds', (c) => (c.side = THREE.DoubleSide));
-    g.add(napeM);
-    if (kind === 'turanHelm') {
-      g.add(mk(new THREE.TorusGeometry(0.116, 0.025, 8, 24).rotateX(Math.PI / 2), m.fur, 0.012));
-      g.add(mk(new THREE.ConeGeometry(0.03, 0.14, 8).rotateX(-0.7), m.black, h + 0.1, -0.04));
-    } else {
-      g.add(mk(new THREE.SphereGeometry(0.018, 10, 8), m.gold, h + 0.07));
-      if (kind === 'crown') {
-        for (let i = 0; i < 9; i++) {
-          const a = ((i - 4) / 9) * Math.PI * 1.5;
-          const s = mk(new THREE.ConeGeometry(0.018, 0.075, 6), m.gold, 0.065);
-          s.position.x = Math.sin(a) * 0.112;
-          s.position.z = Math.cos(a) * 0.112;
-          g.add(s);
-        }
-        g.add(mk(new THREE.ConeGeometry(0.045, 0.2, 10).rotateX(-0.85), m.red, h + 0.11, -0.06));
-      }
-    }
-  } else if (kind === 'turban') {
-    g.add(mk(new THREE.SphereGeometry(0.11, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.55).scale(1, 0.95, 1.08), cloth, 0.016));
-    // many flat, crossing wraps of linen
-    for (let i = 0; i < 9; i++) {
-      const w = mk(new THREE.TorusGeometry(0.108 - Math.max(0, i - 4) * 0.009, 0.012, 6, 40).rotateX(Math.PI / 2).scale(1, 0.8, 1.08), cloth, 0.02 + i * 0.0105);
-      w.rotation.set((i % 2 ? 1 : -1) * (0.09 + (i % 3) * 0.035), 0, (i % 3 - 1) * 0.09);
-      g.add(w);
-    }
-  } else if (kind === 'cap') {
-    g.add(mk(lathe([[0.108, 0], [0.11, 0.05], [0.096, 0.11], [0.06, 0.145], [0, 0.15]]), cloth, 0.022));
-    g.add(mk(new THREE.TorusGeometry(0.11, 0.01, 8, 28).rotateX(Math.PI / 2), m.leather, 0.03));
-  } else if (kind === 'headband') {
-    const band = mk(new THREE.CylinderGeometry(0.103, 0.105, 0.032, 32, 1, true), cloth, 0.03);
-    band.scale.set(1, 1, 1.12);
-    g.add(band);
-    for (const s of [-1, 1]) {
-      const tail = mk(new THREE.PlaneGeometry(0.028, 0.24).translate(0, -0.12, 0), cloth, 0.03, -0.122);
-      tail.rotation.set(0.3, 0, s * 0.18);
-      tail.name = 'ribbon';
-      g.add(tail);
-    }
-    g.add(mk(new THREE.OctahedronGeometry(0.016).scale(1, 1.2, 0.5), m.gold, 0.03, 0.12));
-  } else if (kind === 'veil') {
-    // hood framing the face, falling over shoulders and back
-    const geo = new THREE.BufferGeometry();
-    const cols = 40, rows = 22;
-    const pos: number[] = [], uv: number[] = [], idx: number[] = [];
-    for (let r = 0; r <= rows; r++) {
-      const v = r / rows;
-      for (let c = 0; c <= cols; c++) {
-        const u = c / cols;
-        // opens around the face, then closes again under the chin like a tied headscarf
-        const open = THREE.MathUtils.smoothstep(v, 0.13, 0.3) * 0.25 * (1 - THREE.MathUtils.smoothstep(v, 0.7, 0.86));
-        const a = Math.PI * open + u * Math.PI * (2 - open * 2); // measured from +Z
-        let y: number, rx: number, rz: number, zc: number;
-        if (v < 0.5) {
-          const t = v / 0.5;
-          y = -0.04 + 0.19 * Math.cos(t * 1.5708);
-          const k = Math.sqrt(Math.max(0.001, 1 - (1 - t) * (1 - t)));
-          rx = 0.128 * k;
-          rz = 0.148 * k;
-          zc = -0.012;
-        } else {
-          const t = (v - 0.5) / 0.5;
-          const fold = Math.sin(u * 40) * 0.009 * t;
-          // short: only down to the collar, the shawl below is simulated cloth
-          y = -0.04 - t * 0.25;
-          const neck = Math.sin(THREE.MathUtils.clamp((t - 0.25) / 0.5, 0, 1) * Math.PI);
-          rx = 0.128 - neck * 0.018 + Math.pow(t, 3) * 0.075 + fold;
-          rz = 0.146 - neck * 0.012 + Math.pow(t, 3) * 0.02 + fold;
-          zc = -0.012 - t * 0.02;
-        }
-        pos.push(Math.sin(a) * rx, y, zc + Math.cos(a) * rz);
-        uv.push(u * 4, 1 - v);
-      }
-    }
-    for (let r = 0; r < rows; r++)
-      for (let c = 0; c < cols; c++) {
-        const a = r * (cols + 1) + c;
-        idx.push(a, a + cols + 1, a + 1, a + 1, a + cols + 1, a + cols + 2);
-      }
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    geo.setIndex(idx);
-    geo.computeVertexNormals();
-    g.add(mk(geo, new THREE.MeshStandardMaterial({ map: clothTexture(color, '#d3ab5c'), roughness: 0.85, side: THREE.DoubleSide })));
-  }
+const groomCache = new Map<string, THREE.BufferGeometry>();
+/** strand geometry is shared by everyone who wears the same hair */
+function groomGeometry(key: string, make: () => Strand[], D: THREE.Matrix4, morph?: { kind: 'brow' | 'skin'; face: Face }): THREE.BufferGeometry {
+  let g = groomCache.get(key);
+  if (!g) groomCache.set(key, (g = ribbons(make(), D.clone().invert(), true, morph)));
   return g;
 }
 
@@ -297,12 +123,12 @@ const robeMats = new Map<string, THREE.MeshStandardMaterial>();
 function robeMaterial(color: string): THREE.MeshStandardMaterial {
   let mat = robeMats.get(color);
   if (!mat) {
-    mat = new THREE.MeshPhysicalMaterial({
-      map: clothTexture(color, '#c99b4a'), roughness: 0.9, side: THREE.DoubleSide, normalMap: tex.linen_n, normalScale: new THREE.Vector2(0.35, 0.35),
-      sheen: 0.4, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.4), sheenRoughness: 0.65, envMapIntensity: 0.45,
+    mat = withRim(new THREE.MeshPhysicalMaterial({
+      map: brocade(color), roughness: 0.86, side: THREE.DoubleSide, normalMap: tex.linen_n, normalScale: new THREE.Vector2(0.7, 0.7),
+      sheen: 0.45, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.4), sheenRoughness: 0.6, envMapIntensity: 0.45,
       // wins against the garment underneath where they nearly touch
       polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -12,
-    });
+    }));
     robeMats.set(color, mat);
   }
   return mat;
@@ -318,17 +144,17 @@ class Cloak {
   private links: [number, number, number][] = [];
   private t = -1e9;
   private epoch = -1;
+  private drape: Drape;
   constructor(private actor: Actor, color: string, private length: number) {
     // short shawls need far fewer points than the hero's cloak
     this.cols = length < 0.9 ? 8 : 11;
     this.rows = length < 0.9 ? 8 : 13;
-    const geo = new THREE.PlaneGeometry(1, 1, this.cols - 1, this.rows - 1);
     for (let i = 0; i < this.cols * this.rows; i++) {
       this.pos.push(new V());
       this.prev.push(new V());
     }
-    const map = clothTexture(color, '#c99b4a');
-    this.mesh = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({ map, roughness: 0.85, side: THREE.DoubleSide, normalMap: tex.linen_n, normalScale: new THREE.Vector2(0.6, 0.6), sheen: 0.6, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.4), sheenRoughness: 0.6, envMapIntensity: 0.4 }));
+    this.drape = new Drape(this.cols, this.rows, false, 4, 3, 4, 0.022 * actor.scale, 1);
+    this.mesh = new THREE.Mesh(this.drape.geometry, withRim(new THREE.MeshPhysicalMaterial({ map: brocade(color), roughness: 0.82, side: THREE.DoubleSide, normalMap: tex.linen_n, normalScale: new THREE.Vector2(0.7, 0.7), sheen: 0.6, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.4), sheenRoughness: 0.55, envMapIntensity: 0.4 })));
     this.mesh.castShadow = true;
     this.mesh.receiveShadow = true;
     this.mesh.frustumCulled = false;
@@ -430,10 +256,8 @@ class Cloak {
         }
       }
     }
-    const attr = this.mesh.geometry.attributes.position;
-    this.pos.forEach((p, i) => attr.setXYZ(i, p.x, p.y, p.z));
-    attr.needsUpdate = true;
-    this.mesh.geometry.computeVertexNormals();
+    this.pos.forEach((p, i) => p.toArray(this.drape.sim, i * 3));
+    this.drape.update();
   }
 }
 
@@ -462,6 +286,8 @@ export class Actor {
   private spear?: THREE.Object3D;
   private staff?: THREE.Object3D;
   private face: THREE.SkinnedMesh[] = [];
+  /** per person width of nose and jaw */
+  private shape: [number, number] = [0, 0];
   private hipScale: number;
   private skirt?: Skirt;
   readonly motion: BodyMotion;
@@ -484,6 +310,8 @@ export class Actor {
   constructor(readonly spec: ActorSpec) {
     Actor.all.push(this);
     const female = !!spec.female;
+    const hero = spec.detail === 'hero';
+    const bake = spec.detail === 'bake';
     const outfitName = spec.outfit === 'ranger' ? 'outfit_ranger' : female && !spec.child ? 'outfit_peasant_f' : 'outfit_peasant_m'; // girls wear a plain child's shirt
     const outfit = models[outfitName].scene;
     const rootBone = outfit.getObjectByName('root')!.clone(true);
@@ -496,17 +324,25 @@ export class Actor {
     this.hipScale = this.bones.pelvis.position.length() / 0.95;
     const skinTint = spec.skin ?? '#e9d3c0';
     const hairColor = spec.hairColor ?? '#241a14';
+    const headModel = female ? 'head_f' : 'head_m';
+    const face = measureFace(headModel);
+    const seed = Math.floor(this.phase * 977) + 7;
+    const random = rng(seed);
+    if (!hero) this.shape = [random() * 2 - 1, random() * 2 - 1];
 
     const skeletons = new Map<string, THREE.Skeleton>();
-    const attach = (sceneName: string, filter: (n: string) => boolean, style: (m: THREE.MeshStandardMaterial) => THREE.Material) => {
+    type Part = { mesh: THREE.SkinnedMesh; source: THREE.SkinnedMesh };
+    const attach = (sceneName: string, filter: (n: string) => boolean, levels: (n: string) => number, style: (m: THREE.MeshStandardMaterial, name: string) => THREE.Material): Part[] => {
       const src = models[sceneName].scene;
       src.updateMatrixWorld(true);
+      const parts: Part[] = [];
       src.traverse((o) => {
         const sm = o as THREE.SkinnedMesh;
         if (!sm.isSkinnedMesh) return;
         const name = `${sm.name} ${sm.parent?.name ?? ''}`;
         if (!filter(name)) return;
-        const mesh = new THREE.SkinnedMesh(sm.geometry, style(sm.material as THREE.MeshStandardMaterial));
+        const geo = refined(sm, bake ? 0 : levels(name + (sm.material as THREE.Material).name));
+        const mesh = new THREE.SkinnedMesh(geo, style(sm.material as THREE.MeshStandardMaterial, name));
         mesh.name = sm.name;
         const bones = sm.skeleton.bones.map((b) => (this.bones[b.name] ?? this.bones.Head) as THREE.Bone);
         this.root.add(mesh);
@@ -519,79 +355,96 @@ export class Actor {
         mesh.castShadow = !/eye|beard|hair/i.test(name + (sm.material as THREE.Material).name);
         mesh.receiveShadow = true;
         mesh.boundingSphere = new THREE.Sphere(new V(0, 1.6, 0), 3.4); // also covers the pull-up, where the body leaves its root
-        const mn = (sm.material as THREE.Material).name;
-        if (/Superhero/i.test(mn)) this.face.push(mesh);
-        if (/eyebrow/i.test(name)) this.face.unshift(mesh);
+        parts.push({ mesh, source: sm });
       });
+      return parts;
+    };
+    /** individual hairs skinned like the part they grow from */
+    const grow = (part: Part, key: string, make: (D: THREE.Matrix4) => Strand[], color: string, width: number, morph?: 'brow' | 'skin') => {
+      const D = boneBindMatrix(part.source, part.source.skeleton.bones.findIndex((b) => b.name === 'Head'));
+      const geo = groomGeometry(key, () => make(D), D, morph && { kind: morph, face });
+      const mesh = new THREE.SkinnedMesh(geo, strandMaterial(color, width, morph ?? ''));
+      this.root.add(mesh);
+      mesh.updateMatrixWorld(true);
+      mesh.bind(part.mesh.skeleton, part.mesh.bindMatrix);
+      mesh.receiveShadow = true;
+      mesh.boundingSphere = part.mesh.boundingSphere;
+      mesh.userData.strands = true;
+      if (morph) this.face.push(mesh);
     };
 
-    // The face texture is already painted skin: multiplying it by a dark tint
-    // used to wash the features out. Keep it nearly white, add sheen + wrap light.
-    const skinStyle = (m: THREE.MeshStandardMaterial) => physicalVariant(m, 'skin:' + skinTint, (c) => {
-      c.color.copy(new THREE.Color(skinTint)).lerp(new THREE.Color('#ffffff'), 0.68);
-      c.roughness = 0.52;
-      c.metalness = 0;
-      c.sheen = 0.35;
-      c.sheenColor = new THREE.Color('#ffd9b8');
-      c.sheenRoughness = 0.55;
-      c.envMapIntensity = 0.5;
-      if (c.normalMap) c.normalScale.setScalar(0.85);
-      addSkinWrap(c, 0.5);
+    const covered = !!spec.headgear && ['iranHelm', 'turanHelm', 'crown', 'turban', 'cap'].includes(spec.headgear);
+    const stubble = female || spec.child ? 0 : spec.beard ? 0.55 : 0.32;
+    let skinPart: Part | undefined;
+    let browPart: Part | undefined;
+    const head = attach(headModel, () => true, (n) => (/Superhero/i.test(n) ? (hero ? 2 : 1) : /Eyes/i.test(n) ? 1 : hero ? 1 : 0), (m) => {
+      if (/Superhero/i.test(m.name)) return skinMaterial(m, skinTint, face, stubble, hairColor);
+      if (/Hair/i.test(m.name)) return hairMaterial(m, hairColor);
+      return eyeMaterial(m, face);
     });
-    const headModel = female ? 'head_f' : 'head_m';
-    attach(headModel, () => true, (m) => {
-      if (/Superhero/i.test(m.name)) return skinStyle(m);
-      if (/Hair/i.test(m.name)) return physicalVariant(m, 'hair:' + hairColor, (c) => {
-        // the strand texture is light by design: multiply it by the target colour
-        c.color.set(hairColor).multiplyScalar(1.25);
-        c.roughness = 0.55;
-        c.sheen = 0.15;
-        c.sheenColor = new THREE.Color(hairColor).lerp(new THREE.Color('#8a5a34'), 0.25);
-        c.sheenRoughness = 0.5;
-        c.envMapIntensity = 0.6;
-      });
-      return physicalVariant(m, 'eye', (c) => {
-        c.roughness = 0.1;
-        c.clearcoat = 0.7;
-        c.clearcoatRoughness = 0.15;
-        c.envMapIntensity = 1.4;
-      });
-    });
-    attach(
+    for (const part of head) {
+      const mn = (part.source.material as THREE.Material).name;
+      if (/Superhero/i.test(mn)) skinPart = part;
+      else if (/Hair/i.test(mn)) browPart = part;
+    }
+    for (const part of [skinPart!, browPart!]) {
+      const D = boneBindMatrix(part.source, part.source.skeleton.bones.findIndex((b) => b.name === 'Head'));
+      addFaceMorphs(part.mesh.geometry, part === skinPart ? 'skin' : 'brow', face, D);
+      part.mesh.updateMorphTargets();
+      this.face.push(part.mesh);
+    }
+
+    const handX = Math.abs(worldPos(this.bones.hand_l).x);
+    const trim = spec.trim ?? (spec.outfit === 'peasant' ? '#c59648' : null);
+    const garments = attach(
       outfitName,
       (n) => !/Hood/i.test(n) && (spec.pauldron || !/Pauldron/i.test(n)),
-      (m) => {
-        if (/Regular/i.test(m.name)) return skinStyle(m);
-        return physicalVariant(m, `${spec.cloth}${spec.leather}`, (c) => {
-          dye(c, spec.cloth, spec.leather, spec.outfit);
-          c.sheen = 0.28;
-          c.sheenColor = new THREE.Color(spec.cloth).lerp(new THREE.Color('#ffffff'), 0.5);
-          c.sheenRoughness = 0.7;
-          c.envMapIntensity = 0.4;
-          if (!c.metalnessMap) c.metalness = 0.02;
-          if (!c.roughnessMap) c.roughness = 0.84;
-        });
-      },
+      (n) => (/Feet|Bracer|Belt/i.test(n) ? 0 : 1),
+      (m, name) =>
+        /Regular/i.test(m.name)
+          ? skinMaterial(m, skinTint, face, 0, hairColor)
+          : clothMaterial(m, {
+              mode: spec.outfit,
+              cloth: spec.cloth,
+              leather: spec.leather,
+              trim,
+              armor: spec.armor ?? null,
+              cuff: spec.outfit === 'ranger' ? [0.3, 0.336] : female && !spec.child ? [handX - 0.05, handX - 0.012] : [0.486, 0.524],
+              collarY: female && !spec.child ? 1.43 : 1.49,
+              female,
+              cutY: spec.robe && /Body/i.test(name) && !/Belt/i.test(name) ? (female && !spec.child ? 1.06 : 1.11) : undefined,
+            }),
     );
-    const hairStyle = (col: string) => (m: THREE.MeshStandardMaterial) => physicalVariant(m, 'hair:' + col, (c) => {
-      // strand texture is light by design: multiply by the target colour
-      c.color.set(col).multiplyScalar(1.25);
-      c.roughness = 0.5;
-      c.sheen = 0.18;
-      c.sheenColor = new THREE.Color(col).lerp(new THREE.Color('#8a5a34'), 0.25);
-      c.sheenRoughness = 0.45;
-      c.envMapIntensity = 0.45;
-      c.side = THREE.DoubleSide;
-      if (!c.normalMap && c.map) {
-        c.bumpMap = c.map;
-        c.bumpScale = 0.5;
-      }
-    });
-    const covered = spec.headgear && ['iranHelm', 'turanHelm', 'crown', 'turban', 'cap'].includes(spec.headgear);
-    const hair = spec.headgear === 'veil' ? 'hair_parted' : spec.hair === undefined ? (female ? 'hair_buns' : 'hair_parted') : spec.hair;
-    if (hair && !(covered && hair !== 'hair_long')) attach(hair, () => true, hairStyle(hairColor));
-    if (spec.beard) attach('beard', () => true, hairStyle(hairColor));
 
+    const hair = spec.headgear === 'veil' ? 'hair_parted' : spec.hair === undefined ? (female ? 'hair_buns' : 'hair_parted') : spec.hair;
+    // under a cap or turban only the hair below the rim is visible
+    const clipY = covered && hair !== 'hair_long' ? face.eyeY + 0.042 : 9;
+    const hairPart: Part | undefined = hair ? attach(hair, () => true, () => 1, (m) => hairMaterial(m, hairColor, clipY))[0] : undefined;
+    const beardPart = spec.beard ? attach('beard', () => true, () => 1, (m) => hairMaterial(m, hairColor))[0] : undefined;
+    if (beardPart) {
+      const D = boneBindMatrix(beardPart.source, beardPart.source.skeleton.bones.findIndex((b) => b.name === 'Head'));
+      addFaceMorphs(beardPart.mesh.geometry, 'skin', face, D);
+      beardPart.mesh.updateMorphTargets();
+      this.face.push(beardPart.mesh);
+    }
+
+    if (!bake) {
+      const tag = `${headModel}:${hero}:${covered}`;
+      const sproutOn = (part: Part, kind: Groom, width: number, morph?: 'brow' | 'skin') =>
+        grow(part, `${part.mesh.geometry.uuid}:${kind}:${tag}`, (D) => sprout(part.mesh.geometry, D, groomStyle(kind, face, hero, covered), 17 + kind.length), hairColor, width, morph);
+      // hair tips catch more light than the roots, so grooming uses a slightly lifted colour
+      if (beardPart) {
+        sproutOn(beardPart, 'beard', 0.00075, 'skin');
+        if (spec.longBeard) sproutOn(beardPart, 'beardLong', 0.001, 'skin');
+      }
+      if (hairPart && spec.headgear !== 'veil') sproutOn(hairPart, hair === 'hair_buzzed' ? 'buzz' : hair === 'hair_long' ? 'hair' : 'short', hero ? 0.0008 : 0.0011);
+      sproutOn(browPart!, 'brow', female ? 0.00036 : 0.00048, 'brow');
+      if (!spec.child || female) grow(skinPart!, `${skinPart!.mesh.geometry.uuid}:lash:${tag}`, () => lashes(skinPart!.mesh.geometry, face, 5), '#140c09', female ? 0.00055 : 0.0004, 'skin');
+    }
+
+    const headPos = this.bones.Head.getWorldPosition(new V());
+    const skull = new V(0, face.eyeY + 0.035, headPos.z + 0.012);
+    const chest = garments.filter((g) => /Body/i.test(g.source.name + (g.source.parent?.name ?? '')));
     if (spec.robe) {
       this.root.updateMatrixWorld(true);
       const mat = robeMaterial(spec.robeColor ?? spec.cloth);
@@ -599,35 +452,34 @@ export class Actor {
       const [hem, flare] = spec.robe === 'dress' ? [ankle - 0.03, 0.36] : spec.robe === 'long' ? [ankle + 0.1, 0.31] : [knee + 0.06, 0.27];
       this.skirt = new Skirt(this.bones, this.root, mat, hem, flare, spec.scale ?? 1);
       this.extras.push(this.skirt.mesh);
-      const sash = new THREE.Mesh(new THREE.TorusGeometry(0.163, 0.02, 10, 40).rotateX(Math.PI / 2).scale(1, 1.5, 0.86), mats().leather);
-      const sp = worldPos(this.bones.spine_01);
-      sash.position.copy(this.bones.pelvis.worldToLocal(new V(0, sp.y - 0.02, sp.z + 0.004)));
-      sash.quaternion.copy(worldQuat(this.bones.pelvis).invert());
-      this.bones.pelvis.add(sash);
-    }
-
-    // face morphs
-    this.root.updateMatrixWorld(true);
-    const eyeY = female ? 1.625 : 1.71;
-    const eyeBox = this.measureEyes(eyeY);
-    for (const f of this.face) {
-      const brow = /eyebrow/i.test(f.name) || /Hair/i.test((f.material as THREE.Material).name);
-      addFaceMorphs(f, brow ? 'brow' : 'skin', eyeBox.y, eyeBox.z);
-      f.updateMorphTargets();
     }
 
     // sockets are declared in bind-pose model space
+    this.root.updateMatrixWorld(true);
     const socket = (bone: string, obj: THREE.Object3D, pos: THREE.Vector3, quat = new Q()) => {
       const b = this.bones[bone];
       const local = new THREE.Matrix4().copy(b.matrixWorld).invert().multiply(new THREE.Matrix4().compose(pos, quat, new V(1, 1, 1)));
       local.decompose(obj.position, obj.quaternion, obj.scale);
       b.add(obj);
     };
-    const headPos = this.bones.Head.getWorldPosition(new V());
-    const skull = new V(0, eyeBox.y + 0.035, headPos.z + 0.012);
+    const sashColor = spec.sash ?? (spec.robe ? '#6f2b22' : null);
+    if (sashColor && chest.length) {
+      const waistY = worldPos(this.bones.spine_01).y - 0.012;
+      const cz = worldPos(this.bones.pelvis).z + 0.012;
+      const waist = new Profile(chest.map((g) => g.mesh.geometry.attributes.aBind), cz, waistY - 0.07, waistY + 0.07, 0.2);
+      const sash = makeSash(sashColor, (th, y) => Math.min(waist.r(th, waistY + y), female ? 0.15 : 0.17), spec.robe ? (female ? 0.165 : 0.17) : 0, spec.detail === 'hero' || !!spec.sash);
+      socket('pelvis', sash, new V(0, waistY, cz));
+    }
     if (spec.headgear && spec.headgear !== 'none') {
-      const hg = headgear(spec.headgear, spec.headColor ?? '#8d231b');
-      if (female) hg.scale.setScalar(0.96);
+      const span: [number, number] = [skull.y - 0.07, skull.y + 0.09];
+      const skin = new Profile([skinPart!.mesh.geometry.attributes.aBind], skull.z, ...span);
+      const over = hairPart && clipY > 8 ? new Profile([hairPart.mesh.geometry.attributes.aBind], skull.z, ...span) : null;
+      const radius: Radius = (th, y) => {
+        const r = skin.r(th, skull.y + y);
+        return over ? Math.max(r, Math.min(over.r(th, skull.y + y), r + (spec.headgear === 'headband' ? 0.014 : 0.02))) : r;
+      };
+      const hg = makeHeadgear(spec.headgear, spec.headColor ?? '#8d231b', radius);
+      if (female && spec.headgear === 'veil') hg.scale.setScalar(0.96);
       socket('Head', hg, skull);
       hg.traverse((o) => o.name === 'ribbon' && this.ribbons.push(o));
     }
@@ -659,6 +511,7 @@ export class Actor {
     if (spec.child) {
       this.bones.Head.scale.setScalar(1.22);
     }
+    this.expression('calm', 1);
     this.motion = new BodyMotion(this.bones, this.root, this.phase);
     this.root.scale.setScalar(this.scale);
     this.mixer = new THREE.AnimationMixer(this.root);
@@ -669,24 +522,6 @@ export class Actor {
     }
     if (spec.spear || spec.staff) this.grip.r = 1;
     this.pose('idle', this.phase);
-  }
-
-  private measureEyes(fallback: number): THREE.Vector3 {
-    let box: THREE.Vector3 | null = null;
-    this.root.traverse((o) => {
-      const sm = o as THREE.SkinnedMesh;
-      if (box || !sm.isSkinnedMesh || !/Eyes/i.test((sm.material as THREE.Material).name)) return;
-      const b = new THREE.Box3();
-      const p = new V();
-      for (let i = 0; i < sm.geometry.attributes.position.count; i += 3) {
-        p.fromBufferAttribute(sm.geometry.attributes.position, i);
-        sm.applyBoneTransform(i, p);
-        b.expandByPoint(p);
-      }
-      const c = b.getCenter(new V());
-      box = new V(0, c.y, b.max.z);
-    });
-    return box ?? new V(0, fallback, 0.1);
   }
 
   private spearOut = true;
@@ -885,15 +720,19 @@ export class Actor {
     head.updateMatrixWorld(true);
   }
 
-  expression(mood: Mood, time: number): void {
+  /** `speak` opens the jaw (0..1) */
+  expression(mood: Mood, time: number, speak = 0): void {
     const cycle = (time + this.phase * 1.7) % (3.2 + (this.phase % 2));
     const blink = mood === 'closed' ? 1 : cycle < 0.16 ? Math.sin((cycle / 0.16) * Math.PI) : 0;
     for (const f of this.face) {
       const inf = f.morphTargetInfluences;
       if (!inf) continue;
-      inf[0] = mood === 'worry' ? 1 : mood === 'closed' ? 0.6 : 0;
-      inf[1] = mood === 'resolve' ? 1 : 0;
-      inf[2] = blink;
+      inf[MORPH.worry] = mood === 'worry' ? 1 : mood === 'closed' ? 0.6 : 0;
+      inf[MORPH.resolve] = mood === 'resolve' ? 1 : 0;
+      inf[MORPH.blink] = blink;
+      inf[MORPH.speak] = speak;
+      inf[MORPH.nose] = this.shape[0];
+      inf[MORPH.jaw] = this.shape[1];
     }
   }
 

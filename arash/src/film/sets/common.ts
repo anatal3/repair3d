@@ -126,10 +126,12 @@ const HAIR = ['#1d130d', '#2b1c12', '#140f0c', '#3a2616'];
 export const arashSpec: ActorSpec = {
   outfit: 'ranger', cloth: '#2c5a7d', leather: '#7a4522', hair: 'hair_long', beard: true, hairColor: '#24150c', skin: '#e8cbb0',
   headgear: 'headband', headColor: '#a3261d', cloak: '#94241c', cloakLength: 1.08, scale: 1.05, quiver: true, bow: true, phase: 0.3,
+  detail: 'hero', trim: '#d9a94e', sash: '#8c261d', robe: 'tunic', robeColor: '#2a5274',
 };
 export const afrasiabSpec: ActorSpec = {
   outfit: 'ranger', cloth: '#2f2a33', leather: '#3b2a22', hair: 'hair_long', beard: true, hairColor: '#100c0a', skin: '#d2ad91',
   headgear: 'crown', cloak: '#3c1d40', cloakLength: 1.15, scale: 1.08, pauldron: true, phase: 2.1,
+  detail: 'hero', longBeard: true, trim: '#b8862f', sash: '#4a1d3a', robe: 'long', robeColor: '#33202f',
 };
 export function soldierSpec(side: 'iran' | 'turan', i: number): ActorSpec {
   const r = rng(i * 37 + (side === 'iran' ? 1 : 500));
@@ -141,6 +143,7 @@ export function soldierSpec(side: 'iran' | 'turan', i: number): ActorSpec {
     hair: 'hair_parted', beard: r() > 0.35, hairColor: HAIR[i % 4], skin: SKINS[(i * 3) % 5],
     headgear: iran ? 'iranHelm' : 'turanHelm',
     scale: 0.96 + r() * 0.09, spear: true, shield: side, pauldron: i % 4 === 0, phase: r() * 9,
+    trim: iran ? '#cf9f48' : '#8b8478', armor: iran ? '#b0844a' : '#6d7078',
   };
 }
 export function villagerSpec(kind: 'elder' | 'mother' | 'child' | 'girl' | 'youth' | 'man', i: number): ActorSpec {
@@ -152,7 +155,7 @@ export function villagerSpec(kind: 'elder' | 'mother' | 'child' | 'girl' | 'yout
   if (kind === 'mother') return { female: true, outfit: 'peasant', robe: 'dress', cloth: womenCloth[i % 7], headgear: 'veil', headColor: veils[(i + 2) % 7], cloak: veils[(i + 2) % 7], cloakLength: 0.62 + r() * 0.18, hairColor: HAIR[i % 4], skin, scale: 0.97 + r() * 0.06, phase: r() * 9 };
   if (kind === 'girl') return { female: true, outfit: 'peasant', robe: 'dress', cloth: womenCloth[(i + 3) % 7], hair: 'hair_buns', hairColor: HAIR[i % 4], skin, scale: 0.66 + r() * 0.07, child: true, phase: r() * 9 };
   if (kind === 'child') return { outfit: 'peasant', robe: 'tunic', cloth: men[(i + 1) % 7], hair: 'hair_parted', hairColor: HAIR[i % 4], skin, scale: 0.64 + r() * 0.1, child: true, phase: r() * 9 };
-  if (kind === 'elder') return { outfit: 'peasant', robe: 'long', cloth: men[(i + 3) % 7], beard: true, hair: 'hair_long', hairColor: '#d8d2c8', skin, headgear: 'turban', headColor: ['#e9dfc8', '#c7b08a', '#8f9aa0'][i % 3], staff: true, scale: 0.94 + r() * 0.04, phase: r() * 9 };
+  if (kind === 'elder') return { outfit: 'peasant', robe: 'long', cloth: men[(i + 3) % 7], beard: true, longBeard: true, hair: 'hair_long', hairColor: '#d8d2c8', skin, headgear: 'turban', headColor: ['#e9dfc8', '#c7b08a', '#8f9aa0'][i % 3], staff: true, scale: 0.94 + r() * 0.04, phase: r() * 9 };
   return { outfit: 'peasant', robe: i % 3 === 0 ? 'long' : 'tunic', cloth: men[i % 7], beard: kind === 'man', hair: i % 3 === 0 ? 'hair_buzzed' : 'hair_parted', hairColor: HAIR[i % 4], skin, headgear: i % 2 ? 'cap' : 'none', headColor: veils[(i + 4) % 7], scale: 0.96 + r() * 0.08, phase: r() * 9 };
 }
 
@@ -161,7 +164,7 @@ export const actor = (spec: ActorSpec, parent: THREE.Object3D) => new Actor(spec
 /* ------------------------------------------------------------------------------------------------ distant ranks */
 /** Bakes one posed soldier into static geometry and instances it: cheap depth for the armies. */
 export function bakedRank(side: 'iran' | 'turan', positions: [number, number, number, number][]): THREE.Group {
-  const proto = new Actor(soldierSpec(side, 1));
+  const proto = new Actor({ ...soldierSpec(side, 1), detail: 'bake' });
   proto.pose('idle', 0.3);
   proto.root.position.set(0, 0, 0);
   proto.update(0, V());
@@ -169,7 +172,7 @@ export function bakedRank(side: 'iran' | 'turan', positions: [number, number, nu
   const parts: { g: THREE.BufferGeometry; m: THREE.Material; base: THREE.Matrix4 }[] = [];
   proto.root.traverse((o) => {
     const sm = o as THREE.SkinnedMesh;
-    if (!(o as THREE.Mesh).isMesh || /eye/i.test(sm.name)) return;
+    if (!(o as THREE.Mesh).isMesh || /eye/i.test(sm.name) || sm.userData.strands) return;
     const src = sm.geometry;
     const g = new THREE.BufferGeometry();
     const n = src.attributes.position.count;
@@ -181,9 +184,9 @@ export function bakedRank(side: 'iran' | 'turan', positions: [number, number, nu
       pos.set([v.x, v.y, v.z], i * 3);
     }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    if (src.attributes.uv) g.setAttribute('uv', src.attributes.uv);
+    for (const name of ['uv', 'aBind']) if (src.attributes[name]) g.setAttribute(name, src.attributes[name]);
     // distant figures need only a fraction of the triangles
-    const index = Uint32Array.from(src.index!.array as ArrayLike<number>);
+    const index = src.index ? Uint32Array.from(src.index.array as ArrayLike<number>) : Uint32Array.from({ length: n }, (_, i) => i);
     const target = Math.floor((index.length * 0.18) / 3) * 3;
     const [simple] = MeshoptSimplifier.simplify(index, pos, 3, target, 0.05);
     g.setIndex(new THREE.BufferAttribute(simple, 1));

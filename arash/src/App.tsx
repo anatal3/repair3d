@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Camera, Maximize, Minimize, Pause, Play, RotateCcw, Settings2, Subtitles, Volume2, VolumeX } from 'lucide-react';
+import { Camera, Maximize, Minimize, Pause, Play, RotateCcw, Settings2, Subtitles, Users, Volume2, VolumeX } from 'lucide-react';
+import Gallery from './components/Gallery';
 import { FilmEngine, FilmState, Quality } from './film/engine';
 import { Actor } from './film/actor';
 import { SCENES, TOTAL, cue, cueAt, mmss } from './film/data';
@@ -23,6 +24,16 @@ export default function App() {
   const [fullscreen, setFullscreen] = useState(false);
   const [controls, setControls] = useState(true);
   const [menu, setMenu] = useState(false);
+  const [gallery, setGallery] = useState(false);
+  const closeGallery = useCallback(() => {
+    setGallery(false);
+    engine.current?.suspend(false);
+  }, []);
+  const openGallery = () => {
+    engine.current?.pause();
+    engine.current?.suspend(true);
+    setGallery(true);
+  };
 
   useEffect(() => {
     const qa = window.location.hash.startsWith('#qa');
@@ -90,7 +101,7 @@ export default function App() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (!started) return;
+      if (!started || gallery) return;
       if (e.code === 'Space') {
         e.preventDefault();
         toggle();
@@ -166,6 +177,12 @@ export default function App() {
               </p>
             </div>
           )}
+          {ready && (
+            <button onClick={openGallery} className="mt-4 flex items-center gap-2 rounded-full border border-amber-300/40 bg-stone-950/60 px-5 py-2.5 text-sm text-amber-100 backdrop-blur-md transition hover:border-amber-300 hover:bg-stone-900/80 cursor-pointer">
+              <Users className="h-4 w-4" />
+              گالری شخصیت‌ها
+            </button>
+          )}
           <p className="mt-5 text-xs text-stone-400">{mmss(TOTAL)} دقیقه · یک راوی · زیرنویس فارسی</p>
         </div>
       )}
@@ -232,6 +249,10 @@ export default function App() {
                 </div>
               </div>
               <div className="relative flex items-center gap-1.5">
+                <button onClick={openGallery} title="گالری شخصیت‌ها" className={`${chip} ${off}`}>
+                  <Users className="h-4 w-4" />
+                  <span className="hidden md:inline">شخصیت‌ها</span>
+                </button>
                 <button onClick={() => setSubs((s) => !s)} title="زیرنویس" className={`${chip} ${subs ? 'border-amber-400/50 bg-amber-400/20 text-amber-200' : off}`}>
                   <Subtitles className="h-4 w-4" />
                   <span className="hidden sm:inline">زیرنویس</span>
@@ -268,6 +289,8 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {gallery && <Gallery onClose={closeGallery} />}
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { Drape } from './character/drape';
 
 const V = THREE.Vector3;
 const Q = THREE.Quaternion;
@@ -306,6 +307,7 @@ export class Skirt {
   private L: Float32Array;
   private t = -1e9;
   private epoch = -1;
+  private drape: Drape;
 
   /** bind pose must be active; `hem` is the bind-space height of the lower edge */
   constructor(private bones: Bones, private root: THREE.Object3D, mat: THREE.Material, hem: number, flare: number, private scale: number) {
@@ -339,20 +341,8 @@ export class Skirt {
         }
     this.A = Int32Array.from(pairs);
     this.L = Float32Array.from(lens);
-    const geo = new THREE.BufferGeometry();
-    const n = (cols + 1) * (rows + 1);
-    const uv: number[] = [], idx: number[] = [];
-    for (let r = 0; r <= rows; r++) for (let c = 0; c <= cols; c++) uv.push((c / cols) * 4, 1 - r / rows);
-    for (let r = 0; r < rows; r++)
-      for (let c = 0; c < cols; c++) {
-        const a = r * (cols + 1) + c, b = a + cols + 1;
-        idx.push(a, b, a + 1, a + 1, b, b + 1);
-      }
-    geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-    geo.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(n * 3), 3));
-    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    geo.setIndex(idx);
-    this.mesh = new THREE.Mesh(geo, mat);
+    this.drape = new Drape(cols, rows + 1, true, 3, 2, 13, 0.016 * scale, 4);
+    this.mesh = new THREE.Mesh(this.drape.geometry, mat);
     this.mesh.castShadow = this.mesh.receiveShadow = true;
     this.mesh.frustumCulled = false;
   }
@@ -433,20 +423,7 @@ export class Skirt {
         }
       }
     }
-    const pa = this.mesh.geometry.attributes.position as THREE.BufferAttribute, na = this.mesh.geometry.attributes.normal as THREE.BufferAttribute;
-    const op = pa.array as Float32Array, on = na.array as Float32Array;
-    const at = (r: number, c: number) => (r * cols + ((c + cols) % cols)) * 3;
-    for (let r = 0; r <= rows; r++)
-      for (let c = 0; c <= cols; c++) {
-        const k = at(r, c), o = (r * (cols + 1) + c) * 3;
-        op[o] = P[k]; op[o + 1] = P[k + 1]; op[o + 2] = P[k + 2];
-        // smooth normal from the neighbours; wraps around, so there is no seam
-        const l = at(r, c - 1), e = at(r, c + 1), t = at(Math.max(0, r - 1), c), b = at(Math.min(rows, r + 1), c);
-        const ax = P[e] - P[l], ay = P[e + 1] - P[l + 1], az = P[e + 2] - P[l + 2];
-        const bx = P[t] - P[b], by = P[t + 1] - P[b + 1], bz = P[t + 2] - P[b + 2];
-        const nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, m = Math.hypot(nx, ny, nz) || 1;
-        on[o] = nx / m; on[o + 1] = ny / m; on[o + 2] = nz / m;
-      }
-    pa.needsUpdate = na.needsUpdate = true;
+    this.drape.sim.set(P);
+    this.drape.update();
   }
 }

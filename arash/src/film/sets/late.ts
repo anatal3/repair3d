@@ -120,7 +120,7 @@ export function ascent(): Stage {
       const climbStart = t1 + 6.2, grab = climbStart + 2.7, climbEnd = grab + 3.46;
       const speed = arash.pace() * 0.97, zBase = -5.7, zTop = -7.75;
       // the pull-up clip really travels 2.16 m forward and rises 0.36 m
-      const RISE = 0.36, AHEAD = 2.16;
+      const RISE = 0.36;
       const yBase = G(pathX(zBase), zBase), yTop = G(pathX(zTop), zTop);
       const face = (y: number) => {
         let q = zBase;
@@ -146,7 +146,6 @@ export function ascent(): Stage {
         arash.pose('climb', (local - climbStart) * 1.05);
         ap.copy(arash.root.position);
       } else if (local < climbEnd) {
-        const u = (local - grab) / (climbEnd - grab);
         const from = face(yTop - RISE + 1.0) + 0.4;
         z = from;
         arash.place(pathX(z), yTop - RISE, z, Math.PI);
