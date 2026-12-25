@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { HUMANS, prepareHuman, simplifierReady, type HumanModel, type HumanName } from './humans';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
 // All models and textures are inlined into the single HTML file as data URLs,
@@ -15,19 +16,6 @@ const url = (file: string) => {
   return u;
 };
 
-export const CHAR_MODELS = [
-  'Char_StudentBoy',
-  'Char_StudentHome',
-  'Char_StudentGirl',
-  'Char_Worker',
-  'Char_Shopkeeper',
-  'Char_TeacherMale',
-  'Char_CitizenMale',
-  'Char_WomanModest',
-  'Char_WomanChador',
-] as const;
-export type CharModel = (typeof CHAR_MODELS)[number];
-
 const PROPS = [
   'Building1_Small', 'Building2_Large', 'Building2_Small', 'Building3_Big', 'Building3_Small', 'Building4',
   'Bush', 'Flower', 'Flower2', 'NormalCar1', 'SUV', 'Taxi',
@@ -39,6 +27,7 @@ export type SkyName = 'day' | 'dawn' | 'night' | 'sunset';
 
 export interface Assets {
   models: Record<string, GLTF>;
+  humans: Record<HumanName, HumanModel>;
   surf: Record<SurfaceName, { map: THREE.Texture; normal: THREE.Texture; rough: THREE.Texture }>;
   fabric: THREE.Texture;
   sky: Record<SkyName, THREE.Texture>;
@@ -48,7 +37,7 @@ export async function loadAssets(onProgress?: (p: number) => void): Promise<Asse
   const gl = new GLTFLoader();
   gl.setMeshoptDecoder(MeshoptDecoder);
   const tl = new THREE.TextureLoader();
-  const names = [...CHAR_MODELS, 'Char_Anims', ...PROPS];
+  const names = [...HUMANS.map((h) => `P_${h}`), 'P_Anims', 'P_Sparrow', ...PROPS];
   const surfaces: SurfaceName[] = ['plaza', 'asphalt', 'grass', 'ground', 'brick', 'plaster', 'wood'];
   const skies: SkyName[] = ['day', 'dawn', 'night', 'sunset'];
   const total = names.length + surfaces.length * 3 + skies.length + 1;
@@ -84,7 +73,13 @@ export async function loadAssets(onProgress?: (p: number) => void): Promise<Asse
     }),
     tex('fabric_n.webp', false).then((t) => (fabric = t)),
   ]);
-  return { models, surf, fabric, sky };
+  await simplifierReady();
+  const humans = {} as Assets['humans'];
+  for (const h of HUMANS) {
+    humans[h] = prepareHuman(h, models[`P_${h}`], models.P_Anims.animations);
+    await new Promise((r) => setTimeout(r)); // keep the loading screen responsive
+  }
+  return { models, humans, surf, fabric, sky };
 }
 
 /** PBR material from a Poly Haven surface set, repeated `rx` x `ry` times. */

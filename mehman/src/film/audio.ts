@@ -5,7 +5,7 @@ import type { NarrationClip } from './narrationData';
 //  - Exactly ONE Iranian Persian narrator (real fa-IR-FaridNeural MP3 clips
 //    inlined into the bundle and locked to the master timeline).
 //  - Warm cinematic instrumental underscore (with a gentle joyful melody in
-//    Scene 3) that ducks slightly whenever the narrator speaks.
+//    Scene 2) that ducks slightly whenever the narrator speaks.
 //  - Secondary environmental audio: morning breeze, sparrow chirps, distant
 //    unintelligible crowd ambience (which hushes at arrival), soft applause.
 // ---------------------------------------------------------------------------
@@ -43,7 +43,11 @@ export interface SceneAudioState {
   wind: number;
   murmur: number;
   birds: boolean;
-  applause?: boolean;
+  steps?: boolean;
+  water?: boolean;
+  /** 0 = lively crowd, 1 = silence before the guest speaks */
+  hush?: number;
+  clapping?: boolean;
 }
 
 export class AudioManager {
@@ -59,6 +63,8 @@ export class AudioManager {
   private chord = -1;
   private nextChirp = 0;
   private nextPluck = 0;
+  private nextStep = 0;
+  private noise!: AudioBuffer;
   private pluckIdx = 0;
   private volume = 0.88;
   private paused = true;
@@ -103,6 +109,8 @@ export class AudioManager {
       last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02;
       d[i] = last * 3.5;
     }
+
+    this.noise = noiseBuf;
 
     // Wind / gentle breeze
     const wind = ctx.createBufferSource();
@@ -228,16 +236,22 @@ export class AudioManager {
     ramp(this.musicGain.gain, 0.28 * scene.music * duck);
     ramp(this.windGain.gain, (0.012 + scene.wind * 0.035) * duck);
 
-    // In Scene 11 (Moment of Arrival), crowd murmur drops dramatically into hushed silence!
-    let murmur = scene.murmur;
-    if (scene.index === 10) {
-      murmur = scene.progress < 0.18 ? 0.85 * (1 - scene.progress / 0.18) : 0.03;
-    }
-    ramp(this.crowdGain.gain, murmur * 0.032 * duck, scene.index === 10 ? 0.3 : 0.6);
+    // the crowd falls silent as everyone notices the guest
+    const murmur = scene.murmur * (1 - 0.95 * (scene.hush ?? 0));
+    ramp(this.crowdGain.gain, murmur * 0.034 * duck, 0.5);
+    ramp(this.applauseGain.gain, scene.clapping ? 0.013 * duck : 0, 0.5);
 
-    // Soft respectful applause right as the guest arrives on stage (late Scene 11)
-    const appLevel = scene.applause && scene.progress > 0.72 && scene.progress < 0.96 ? 0.014 * duck : 0;
-    ramp(this.applauseGain.gain, appLevel, 0.45);
+    // footsteps of the walking children: soft, irregular, several feet at once
+    if (scene.steps && now >= this.nextStep) {
+      this.tap(now, 160 + Math.random() * 120, 0.03 * duck, 0.07);
+      if (Math.random() > 0.4) this.tap(now + 0.05 + Math.random() * 0.12, 240 + Math.random() * 160, 0.02 * duck, 0.05);
+      this.nextStep = now + 0.24 + Math.random() * 0.1;
+    }
+    // water splashing on the pavement
+    if (scene.water && now >= this.nextStep) {
+      this.tap(now, 1500 + Math.random() * 1800, 0.012 * duck, 0.16);
+      this.nextStep = now + 0.05 + Math.random() * 0.06;
+    }
 
     if (scene.index !== this.chord) {
       this.chord = scene.index;
@@ -247,7 +261,7 @@ export class AudioManager {
       });
     }
 
-    // Gentle joyful plucked instrumental motif in Scene 3 (Flags & Joyful Music)
+    // Gentle joyful plucked instrumental motif in Scene 3 
     if (scene.joyful && now >= this.nextPluck) {
       this.pluck(now, JOY_NOTES[this.pluckIdx % JOY_NOTES.length], 0.022 * duck);
       this.pluckIdx++;
@@ -259,6 +273,22 @@ export class AudioManager {
       this.chirp(now, duck);
       this.nextChirp = now + 0.7 + Math.random() * 1.9;
     }
+  }
+
+  /** One filtered noise burst (footstep, water drop). */
+  private tap(at: number, freq: number, gain: number, len: number) {
+    if (!this.ctx) return;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noise;
+    const f = this.ctx.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = freq;
+    f.Q.value = 1.1;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(gain * 6, at);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    src.connect(f).connect(g).connect(this.master);
+    src.start(at, Math.random() * 1.8, len + 0.02);
   }
 
   private pluck(now: number, freq: number, gainPeak: number) {

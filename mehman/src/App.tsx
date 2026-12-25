@@ -5,8 +5,8 @@ import { QUALITY } from './film/config';
 
 // ---------------------------------------------------------------------------
 // Fully automated cinematic film player shell.
-// Contains only basic film-player controls: Play, Pause, Restart, Progress,
-// Volume, Subtitle on/off, and Full screen. Zero interactive 3D controls.
+// The film directs its own camera. Controls: play, pause, restart, progress,
+// volume, subtitles, quality, full screen and an optional orbit camera.
 // ---------------------------------------------------------------------------
 
 type Quality = 'low' | 'medium' | 'high';
@@ -153,7 +153,7 @@ export default function App() {
       {/* Final educational message in the closing scene */}
       {started && st.endCard && (
         <div className="end-card" dir="rtl" lang="fa">
-          <p className="end-main">«فکر کردن، راه فهمیدن و یاد گرفتن است.»</p>
+          <p className="end-main">«فکر کردن، راهی برای بهتر فهمیدن جهان است.»</p>
         </div>
       )}
 
@@ -201,7 +201,7 @@ export default function App() {
         <div className="overlay" dir="rtl">
           <div className="overlay-card">
             <p className="overlay-kicker">پایان فیلم</p>
-            <h2 className="overlay-title small">«فکر کردن، راه فهمیدن و یاد گرفتن است.»</h2>
+            <h2 className="overlay-title small">«فکر کردن، راهی برای بهتر فهمیدن جهان است.»</h2>
             <div style={{ marginTop: '1.6rem' }}>
               <button onClick={restart} className="start-btn">پخش دوباره</button>
             </div>
@@ -245,6 +245,13 @@ export default function App() {
               {st.sceneTitle && <span className="chapter">{st.sceneTitle}</span>}
             </div>
             <div className="bar-group">
+              <button
+                className="btn"
+                onClick={() => setQuality(quality === 'low' ? 'medium' : quality === 'medium' ? 'high' : 'low')}
+                title="تغییر کیفیت تصویر"
+              >
+                کیفیت: {QUALITY[quality].label}
+              </button>
               <button className={`btn ${free ? 'btn-on' : ''}`} onClick={toggleFree} title="چرخش آزاد دوربین با ماوس (OrbitControls)">
                 دوربین آزاد
               </button>

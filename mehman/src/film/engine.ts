@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { LIGHTS, QUALITY, type LightName, type LightPreset, type QualityPreset, type SetName } from './config';
+import { LIGHTS, QUALITY, type LightName, type LightPreset, type QualityPreset } from './config';
 import { Timeline, smooth, type Subtitle } from './timeline';
 import { loadAssets, buildTextures, type Assets, type SkyName, type Textures } from './assets';
 import { buildWorld, updateWorld, type World } from './world';
@@ -26,7 +26,7 @@ const SKIES: Record<LightName, [SkyName, number, number]> = {
 // Film engine: fully automatic cinematic coordinator. Owns the renderer,
 // master timeline clock, set visibility, HDRI lighting transitions, automatic
 // camera paths, character/crowd/bird choreography, and synced narrator audio.
-// No OrbitControls or interactive 3D controls.
+// OrbitControls are available as an optional free camera and are off by default.
 // ---------------------------------------------------------------------------
 
 export interface PlayerState {
@@ -63,25 +63,17 @@ export class FilmEngine {
   private people?: People;
   private sun: THREE.DirectionalLight;
   private hemi: THREE.HemisphereLight;
-  private clock = new THREE.Clock();
+  private clock = new THREE.Timer();
   private raf = 0;
   private frame = 0;
+  private lastShot = -1;
   private frameAvg = 16;
   private lastAdapt = 0;
   private ratio = 1;
   private time = 0;
   private playing = false;
   private ready = false;
-  private lightBasis = new THREE.Matrix4();
-  private lightBasisInv = new THREE.Matrix4();
-  private snapTmp = new THREE.Vector3();
-  private zero = new THREE.Vector3();
-  private up = new THREE.Vector3(0, 1, 0);
-  private starts: number[] | null = null;
-  private frustum = new THREE.Frustum();
-  private projView = new THREE.Matrix4();
   private loadProgress = 0;
-  private activeScene = -1;
   private ended = false;
   private lastUi = 0;
   private disposed = false;
@@ -89,7 +81,7 @@ export class FilmEngine {
   private fx: PostFX;
   private controls: OrbitControls;
   private free = false;
-  private lightTmp = { sunDir: new THREE.Vector3(), a: new THREE.Color() };
+  private lightTmp = { sunDir: new THREE.Vector3(), follow: new THREE.Vector3(), a: new THREE.Color() };
 
   constructor(canvas: HTMLCanvasElement, audio: AudioManager, quality: 'low' | 'medium' | 'high', cb: Callbacks) {
     this.canvas = canvas;
@@ -101,12 +93,12 @@ export class FilmEngine {
     this.renderer.setPixelRatio(this.ratio);
     this.renderer.setSize(canvas.clientWidth || window.innerWidth, canvas.clientHeight || window.innerHeight, false);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMapping = THREE.NoToneMapping; // tone mapping happens in PostFX
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.autoUpdate = false;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.type = THREE.PCFShadowMap;
 
-    this.camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.12, 2400); // tighter depth range = better depth precision for DOF & less z-fighting
+    this.camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.25, 2600);
     this.camera.position.set(-118, 76, 118);
 
     this.hemi = new THREE.HemisphereLight('#bcd9f5', '#c8b08a', 1);
@@ -155,22 +147,42 @@ export class FilmEngine {
     try {
       this.assets = await loadAssets((p) => {
         this.loadProgress = p;
-        this.emit(true);
+        this.emit();
       });
       this.tex = buildTextures();
       await document.fonts?.load('bold 64px Vazirmatn', 'خوش').catch(() => undefined);
       this.world = buildWorld(this.assets, this.tex, this.quality);
       this.scene.add(this.world.root);
       this.people = new People(this.assets, this.tex, this.world, this.quality);
+      await this.prewarm();
       this.ready = true;
       this.loadProgress = 1;
-      this.applyScene(0);
-      this.emit(true);
+      this.emit();
     } catch (err) {
       console.error(err);
       this.loadProgress = -1;
-      this.emit(true);
+      this.emit();
     }
+  }
+
+  /** Compiles every shader and uploads every texture per location, so cuts never stall playback. */
+  private async prewarm() {
+    const sets = this.world!.sets;
+    const groups = [['city'], ['sunfield'], ['classroom'], ['bedroom', 'nightsky']];
+    const seen = new Set<THREE.Texture>();
+    this.scene.environment = this.scene.background = this.assets!.sky.day;
+    for (const g of groups) {
+      for (const [n, set] of Object.entries(sets)) set.visible = g.includes(n);
+      await this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined);
+    }
+    this.scene.traverse((o) => {
+      const mats = (o as THREE.Mesh).material;
+      for (const m of ([] as THREE.Material[]).concat(mats ?? []))
+        for (const v of Object.values(m)) if (v instanceof THREE.Texture && v.image && !seen.has(v)) {
+          seen.add(v);
+          this.renderer.initTexture(v);
+        }
+    });
   }
 
   // ---------- free camera (OrbitControls) ----------
@@ -194,19 +206,18 @@ export class FilmEngine {
     }
     this.playing = true;
     this.audio.setPlaying(true);
-    this.emit(true);
+    this.emit();
   }
 
   pause() {
     this.playing = false;
     this.audio.setPlaying(false);
-    this.emit(true);
+    this.emit();
   }
 
   restart() {
     this.time = 0;
     this.ended = false;
-    this.activeScene = -1;
     this.audio.stopNarration();
     this.play();
   }
@@ -214,9 +225,12 @@ export class FilmEngine {
   seek(t: number) {
     this.time = Math.min(Math.max(t, 0), this.timeline.total - 0.01);
     this.ended = false;
-    this.activeScene = -1;
     this.audio.stopNarration();
-    this.emit(true);
+    this.emit();
+  }
+
+  get stats() {
+    return this.fx.stats;
   }
 
   isPlaying() {
@@ -227,20 +241,11 @@ export class FilmEngine {
     return this.time;
   }
 
-  private applyScene(index: number) {
-    if (!this.world || !this.people) return;
-    const def = this.timeline.scenes[index].def;
-    this.activeScene = index;
-    for (const name of Object.keys(this.world.sets) as SetName[]) {
-      this.world.sets[name].visible = def.sets.includes(name);
-    }
-    this.people.flock.setRegion(def.birds ?? null);
-  }
-
   // ---------- frame loop ----------
   private loop = () => {
     if (this.disposed) return;
     this.raf = requestAnimationFrame(this.loop);
+    this.clock.update();
     const raw = this.clock.getDelta();
     const dt = Math.min(raw, 0.25);
     this.adapt(raw);
@@ -263,33 +268,50 @@ export class FilmEngine {
     const def = loc.scene.def;
     const p = loc.progress;
     const idx = loc.index;
-    if (idx !== this.activeScene) this.applyScene(idx);
 
-    // Automatic cinematic camera
+    // Automatic cinematic camera; every shot names the choreography it films
+    this.cam.apply(def, p, t, this.free);
+    if (this.cam.shot.follow && !this.free) {
+      // tracking shot: keyframes are offsets from the walking students
+      const sec = (this.cam.shot.walk ?? 0) + this.cam.u * (this.cam.to - this.cam.from) * loc.scene.dur;
+      const at = this.people.journeyPoint(sec, this.lightTmp.follow);
+      this.camera.position.add(at);
+      this.cam.lookTarget.add(at);
+      this.camera.lookAt(this.cam.lookTarget);
+    }
     if (this.free) {
       this.controls.update();
       this.cam.lookTarget.copy(this.controls.target);
-    } else this.cam.apply(def, p, t);
+    }
+    const shot = this.cam.shot;
+    const u = this.cam.u;
+    const stage = shot.st;
+    const [s0, s1] = shot.sp ?? [0, 1];
+    const sp = s0 + (s1 - s0) * u;
+    const shotLen = (this.cam.to - this.cam.from) * loc.scene.dur;
+    const shotTime = u * shotLen;
 
     // Show only the physical set the camera currently frames
     const at = this.camera.position;
-    const inField = at.z > 450;
-    const indoors = !inField && at.x > 250;
     const sets = this.world.sets;
-    sets.sunfield.visible = def.sets.includes('sunfield') && inField;
-    sets.city.visible = def.sets.includes('city') && !inField && !indoors;
+    sets.sunfield.visible = at.z > 450;
+    sets.bedroom.visible = sets.nightsky.visible = !sets.sunfield.visible && at.x > 400;
+    sets.classroom.visible = !sets.sunfield.visible && at.x > 250 && at.x <= 400;
+    sets.city.visible = !sets.sunfield.visible && at.x <= 250;
+    this.people.flock.setRegion(shot.birds ?? null);
 
-    this.applyLighting(def.lightFrom, def.lightTo, smooth(p), idx, p);
+    const light = shot.light ?? def.light;
+    this.applyLighting(light[0], light[1], smooth(shot.light ? u : p), stage, sp);
 
     // Scene-driven environmental & symbolic prop states
-    const sunflowerP = idx === 10 ? THREE.MathUtils.clamp((p - 0.25) / 0.22, 0, 1) : 0;
-    const sunRise = idx === 10 ? THREE.MathUtils.clamp((p - 0.24) / 0.24, 0, 1) : 0;
-    const waterOn = idx === 1 && p > 0.3 && p < 0.65 ? 1 : 0;
-    const wetness = idx === 1 ? THREE.MathUtils.clamp((p - 0.3) / 0.32, 0, 1) : idx > 1 ? 1 : 0;
-    const clockHours = idx === 4 ? 22.0 + p * 7.5 : idx === 3 ? 9.5 + p * 0.45 : idx === 12 ? 9.0 + p * 6.5 : 16.5;
-    const bookOpen = idx === 12 ? 1 : idx === 14 ? THREE.MathUtils.smoothstep(p, 0.04, 0.26) : 0;
-    const pageTurn = idx === 12 ? p * 3.0 : 0;
-    const treeGrowth = idx === 12 ? THREE.MathUtils.smoothstep(p, 0.28, 0.72) : idx > 12 ? 1 : 0.35;
+    const sunflowerP = stage === 10 ? THREE.MathUtils.clamp((sp - 0.27) / 0.19, 0, 1) : 0;
+    const sunRise = stage === 10 ? THREE.MathUtils.clamp((sp - 0.18) / 0.24, 0, 1) : 0;
+    const waterOn = stage === 1 && sp > 0.3 && sp < 0.65 ? 1 : 0;
+    const wetness = stage === 1 ? THREE.MathUtils.clamp((sp - 0.28) / 0.3, 0, 1) : 0;
+    const clockHours = stage === 4 ? 22.0 + sp * 7.5 : stage === 3 ? 9.5 + sp * 0.45 : stage === 12 ? 9.0 + sp * 6.5 : 16.5;
+    const bookOpen = stage === 12 ? 1 : stage === 14 ? THREE.MathUtils.smoothstep(sp, 0.02, 0.16) : 0;
+    const pageTurn = stage === 12 ? sp * 3.0 : 0;
+    const treeGrowth = stage === 12 ? THREE.MathUtils.smoothstep(sp, 0.34, 0.7) : stage > 12 ? 1 : 0.35;
 
     updateWorld(this.world, t, dt, {
       wind: def.wind,
@@ -303,18 +325,13 @@ export class FilmEngine {
       treeGrowth,
     });
 
-    const starts = this.starts ?? (this.starts = this.timeline.scenes.map((s) => s.start));
-    // view frustum for per-actor culling (skips skinning of off-screen people)
-    this.camera.updateMatrixWorld();
-    this.projView.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);
-    this.frustum.setFromProjectionMatrix(this.projView);
-    this.people.frustum = this.frustum;
-    this.people.update(t, idx, loc.local, p, starts, this.camera.position);
+    this.people.update(t, stage, shotTime + s0 * 30, sp, (shot.walk ?? 0) + shotTime, this.camera);
 
     this.frame++;
-    // shadows follow moving actors every frame (no half-rate shadow stutter); low quality updates at half rate
-    this.renderer.shadowMap.needsUpdate = !this.playing || this.quality.id !== 'low' || this.frame % 2 === 0;
-    this.fx.render(this.camera.position.distanceTo(this.cam.lookTarget));
+    this.renderer.shadowMap.needsUpdate = !this.playing || this.frame % (this.quality.id === 'low' ? 3 : 2) === 0 || this.quality.id === 'high';
+    const key = idx * 100 + this.cam.shotIndex;
+    this.fx.render(this.camera.position.distanceTo(this.cam.lookTarget), key !== this.lastShot, t, shot.mix && this.cam.shotIndex ? shotTime / shot.mix : 1);
+    this.lastShot = key;
 
     // Synchronize the single Iranian Persian narrator audio & balanced soundscape
     const clip = this.timeline.clipAt(t);
@@ -328,8 +345,11 @@ export class FilmEngine {
         joyful: def.joyfulMusic,
         wind: def.wind,
         murmur: def.murmur,
-        birds: !!def.birds,
-        applause: def.applause,
+        birds: !!shot.birds,
+        steps: !!def.steps,
+        water: waterOn > 0,
+        hush: stage === 10 ? THREE.MathUtils.smoothstep(sp, 0.2, 0.42) : 0,
+        clapping: stage === 10 && sp > 0.74 && idx === 8,
       },
       !!clip,
     );
@@ -341,9 +361,9 @@ export class FilmEngine {
     const fade = 1 - Math.min(inF, outF);
     this.cb.onFade(this.ended ? 1 : fade);
 
-    if (performance.now() - this.lastUi > 150) {
+    if (performance.now() - this.lastUi > 80) {
       this.lastUi = performance.now();
-      this.emit(false);
+      this.emit();
     }
   };
 
@@ -376,8 +396,7 @@ export class FilmEngine {
 
     const x = this.camera.position.x;
     const z = this.camera.position.z;
-    const indoorSet = this.timeline.scenes[idx].def.sets.includes('classroom') || this.timeline.scenes[idx].def.sets.includes('bedroom');
-    const indoor = indoorSet && x > 250 && z < 400;
+    const indoor = x > 250 && z < 400;
     const inClass = indoor && x < 400;
 
     this.sun.intensity = lerp(A.sunI, B.sunI) * 0.84; // softer key light
@@ -410,20 +429,11 @@ export class FilmEngine {
     fog.density = pathMist || (indoor ? 0 : lerp(A.fogD, B.fogD) * (height > 80 ? 0.16 : 0.34));
 
     const target = this.cam.lookTarget;
-    // quantized extent (rare, discrete changes) + texel-snapped centre in light space:
-    // stops the classic shadow "swimming/shimmer" while the camera dollies
-    const extent = Math.ceil(THREE.MathUtils.clamp(this.camera.position.distanceTo(target) * 0.9, 16, 130) / 6) * 6;
-    const texel = (2 * extent) / this.quality.shadowMap;
-    this.lightBasis.lookAt(this.lightTmp.sunDir, this.zero, this.up);
-    this.lightBasisInv.copy(this.lightBasis).transpose();
-    this.snapTmp.set(target.x, 0, target.z).applyMatrix4(this.lightBasisInv);
-    this.snapTmp.x = Math.round(this.snapTmp.x / texel) * texel;
-    this.snapTmp.y = Math.round(this.snapTmp.y / texel) * texel;
-    this.snapTmp.applyMatrix4(this.lightBasis);
-    this.sun.target.position.copy(this.snapTmp);
+    const extent = THREE.MathUtils.clamp(this.camera.position.distanceTo(target) * 0.9, 16, 130);
+    this.sun.target.position.set(target.x, 0, target.z);
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightTmp.sunDir, 220);
     const sc = this.sun.shadow.camera;
-    if (sc.right !== extent) {
+    if (Math.abs(sc.right - extent) > 1) {
       sc.left = sc.bottom = -extent;
       sc.right = sc.top = extent;
       sc.updateProjectionMatrix();
@@ -431,10 +441,10 @@ export class FilmEngine {
 
     // Bedroom & study lights: cool moonlight at night, shifting sunbeams in Scene 13, warm gold in Final Scene
     const night = from === 'night';
-    this.world.bedLamp.intensity = night ? 4.2 - k * 2.2 : 0.7;
+    this.world.bedLamp.intensity = night ? 6.5 - k * 3 : 0.7;
     for (const l of this.world.classLamps) l.intensity = 14;
     this.world.classSun.intensity = 60;
-    this.world.bedSun.intensity = night ? 18 : idx === 12 ? 35 + progress * 35 : idx === 14 ? 58 : 44;
+    this.world.bedSun.intensity = night ? 30 : idx === 5 ? 18 : idx === 12 ? 35 + progress * 35 : idx === 14 ? 58 : 44;
     this.world.bedSun.color.set(night ? '#8cb2f0' : idx === 14 ? '#ffd28e' : '#ffdfb0');
     // Shift daylight beam across the bedroom desk during Scene 13 to show the passage of time!
     const beamX = idx === 12 ? -1.4 + progress * 2.2 : idx === 14 ? -0.55 : -0.8;
@@ -445,8 +455,7 @@ export class FilmEngine {
     this.world.stageLight.intensity = idx === 10 || idx === 11 ? 85 : 0;
   }
 
-  private emit(force: boolean) {
-    if (!force && performance.now() - this.lastUi < 100) return;
+  private emit() {
     const loc = this.timeline.locate(this.time);
     const subtitle = this.timeline.subtitleAt(this.time);
     const def = loc.scene.def;
@@ -460,7 +469,7 @@ export class FilmEngine {
       sceneTitle: loc.scene.title,
       sceneTitleEn: loc.scene.titleEn,
       subtitle,
-      endCard: !!def.showEndCard && loc.progress > 0.22,
+      endCard: !!def.showEndCard && this.time >= this.timeline.clips[this.timeline.clips.length - 1].start,
       ended: this.ended,
     });
   }

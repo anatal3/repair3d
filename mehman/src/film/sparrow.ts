@@ -1,10 +1,12 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
+import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { rng } from './assets';
 
-// A house sparrow with painted plumage (chestnut cap, pale cheek, black bib,
-// streaked back), feathered wings, forked tail and legs. The flock's motion is
-// a pure function of time: perch, hop and chirp, take off, fly, land.
+// Rigged, photo-textured house sparrow (Microsoft Rocketbox, MIT). Layered
+// feather wings unfold for flight. The flock's motion is a pure function of
+// time: perch, hop and chirp, take off, fly, land.
 
 type Paint = (v: THREE.Vector3) => string;
 
@@ -23,9 +25,6 @@ function painted(g: THREE.BufferGeometry, paint: Paint) {
   return geo;
 }
 
-const ball = (r: number, sx: number, sy: number, sz: number, x: number, y: number, z: number) =>
-  new THREE.SphereGeometry(r, 28, 20).scale(sx, sy, sz).translate(x, y, z);
-
 function feather(len: number, width: number) {
   const s = new THREE.Shape();
   s.moveTo(0, width / 2);
@@ -34,36 +33,24 @@ function feather(len: number, width: number) {
   return new THREE.ShapeGeometry(s, 8).rotateX(-Math.PI / 2);
 }
 
-function makeSparrow(mat: THREE.Material) {
+function makeSparrow(mat: THREE.Material, gltf: GLTF) {
   // model units: body length about 1, facing +z
   const root = new THREE.Group();
   const bird = new THREE.Group();
   root.add(bird);
-  const streak = (v: THREE.Vector3) => (Math.sin(v.x * 38) + Math.sin(v.z * 17) > 0.75 ? '#3f2a1c' : '#8a6038');
-  const bodyGeo = painted(ball(0.27, 0.95, 0.93, 1.38, 0, 0.36, 0), (v) =>
-    v.y > 0.4 - v.z * 0.08 ? streak(v) : v.y > 0.32 ? '#a89078' : '#d9cdba');
-  const body = new THREE.Mesh(bodyGeo, mat);
-  body.rotation.x = -0.28;
-  bird.add(body);
-
-  const head = new THREE.Group();
-  head.position.set(0, 0.62, 0.25);
-  bird.add(head);
-  const headGeo = painted(ball(0.19, 1, 0.96, 1.05, 0, 0, 0), (v) => {
-    if (v.y > 0.1) return Math.abs(v.x) > 0.09 ? '#6e3d20' : '#77736d';
-    if (v.z > 0.06 && v.y < -0.06 && Math.abs(v.x) < 0.11) return '#1d1714';
-    if (Math.abs(v.x) > 0.1 && v.y < 0.03) return '#e6ddd0';
-    return v.y > 0.02 ? '#6e3d20' : '#b9a791';
-  });
-  head.add(new THREE.Mesh(headGeo, mat));
-  const upper = new THREE.Mesh(painted(new THREE.ConeGeometry(0.065, 0.17, 12).rotateX(Math.PI / 2).translate(0, 0, 0.255), () => '#4a3a30'), mat);
-  const lower = new THREE.Mesh(painted(new THREE.ConeGeometry(0.045, 0.12, 10).rotateX(Math.PI / 2).translate(0, -0.04, 0.225), () => '#b08f62'), mat);
-  head.add(upper, lower);
-  for (const s of [-1, 1]) {
-    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.038, 12, 10), new THREE.MeshStandardMaterial({ color: '#0b0807', roughness: 0.05, metalness: 0.3 }));
-    eye.position.set(s * 0.14, 0.025, 0.11);
-    head.add(eye);
-  }
+  const model = cloneSkinned(gltf.scene);
+  model.scale.setScalar(0.062);
+  model.position.z = 0.02;
+  model.traverse((o) => (o.frustumCulled = false));
+  bird.add(model);
+  const bone = (n: string) => {
+    const b = model.getObjectByName(n)!;
+    return { b, rest: b.quaternion.clone() };
+  };
+  const head = bone('sparrow_Head');
+  const neck = bone('sparrow_Neck');
+  const mouth = bone('sparrow_Mouth');
+  const thighs = [bone('sparrow_L_Thigh'), bone('sparrow_R_Thigh')];
 
   const wings = [-1, 1].map((side) => {
     const pivot = new THREE.Group();
@@ -88,29 +75,23 @@ function makeSparrow(mat: THREE.Material) {
     return pivot;
   });
 
-  const tailParts: THREE.BufferGeometry[] = [];
-  for (let i = -3; i <= 3; i++) {
-    const g = painted(feather(0.46 + Math.abs(i) * 0.015, 0.09), (v) => (v.x > 0.3 ? '#35261b' : '#6a4a30'));
-    g.rotateY(Math.PI / 2 + i * 0.07);
-    g.translate(0, -Math.abs(i) * 0.004, 0);
-    tailParts.push(g);
-  }
-  const tailGeo = mergeGeometries(tailParts)!;
-  tailGeo.computeVertexNormals();
-  const tail = new THREE.Mesh(tailGeo, mat);
-  tail.position.set(0, 0.34, -0.28);
-  tail.rotation.x = 0.25;
-  bird.add(tail);
-
-  const legs = new THREE.Group();
-  for (const s of [-1, 1]) {
-    const parts = [new THREE.CylinderGeometry(0.014, 0.014, 0.18, 6).translate(s * 0.09, 0.09, 0.02)];
-    for (const a of [-0.45, 0, 0.45, Math.PI]) parts.push(new THREE.CylinderGeometry(0.01, 0.007, 0.11, 5).translate(0, 0.055, 0).rotateX(Math.PI / 2).rotateY(a).translate(s * 0.09, 0.01, 0.02));
-    legs.add(new THREE.Mesh(painted(mergeGeometries(parts)!, () => '#b07a62'), mat));
-  }
-  bird.add(legs);
   root.traverse((o) => (o.castShadow = true));
-  return { root, bird, head, wings, tail, legs, beak: lower };
+  return { root, bird, model, head, neck, mouth, thighs, wings };
+}
+
+const _inv = new THREE.Matrix4();
+const _axis = new THREE.Vector3();
+const _rot = new THREE.Quaternion();
+const _pos = new THREE.Vector3();
+const _scl = new THREE.Vector3();
+const _par = new THREE.Quaternion();
+
+/** Turns a bone about an axis of the bird's own frame, starting from its rest pose. */
+function bend(bird: THREE.Object3D, j: { b: THREE.Object3D; rest: THREE.Quaternion }, x: number, y: number, z: number, angle: number) {
+  j.b.quaternion.copy(j.rest);
+  _inv.copy(bird.matrixWorld).invert().multiply(j.b.parent!.matrixWorld).decompose(_pos, _par, _scl);
+  _axis.set(x, y, z).applyQuaternion(_par.invert());
+  j.b.quaternion.premultiply(_rot.setFromAxisAngle(_axis, angle));
 }
 
 type Region = { c: [number, number, number]; r: number; n: number };
@@ -122,10 +103,10 @@ export class Flock {
   private birds: ReturnType<typeof makeSparrow>[] = [];
   private region: Region | null = null;
 
-  constructor(parent: THREE.Object3D, count: number) {
+  constructor(parent: THREE.Object3D, count: number, gltf: GLTF) {
     const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, side: THREE.DoubleSide });
     for (let i = 0; i < count; i++) {
-      const b = makeSparrow(mat);
+      const b = makeSparrow(mat, gltf);
       b.root.visible = false;
       parent.add(b.root);
       this.birds.push(b);
@@ -177,17 +158,21 @@ export class Flock {
       const flap = Math.sin(t * 38 + i) * (u > 0.8 ? 0.7 : 1);
       b.wings.forEach((w, k) => {
         const s = k ? 1 : -1;
-        if (flying) w.rotation.set(0, s * 0.15, s * flap);
-        else w.rotation.set(0.12, s * 1.42, s * -0.28);
-        w.scale.setScalar(flying ? 1.15 : 0.85);
+        w.visible = flying;
+        const open = Math.min(1, u * 9, (1 - u) * 7);
+        w.rotation.set(0, s * (0.15 + (1 - open) * 1.2), s * flap * open);
+        w.scale.setScalar(0.5 + 0.65 * open);
       });
-      b.legs.visible = !flying || u > 0.85;
-      // head turns in quick small saccades, beak opens while chirping
+      // quick saccades of the head, a dipping beak and pulsing throat while chirping
       const step = Math.floor(t * 1.7 + i * 3);
-      b.head.rotation.y = flying ? 0 : (rng(step + i * 50)() - 0.5) * 1.5;
-      b.head.rotation.z = flying ? 0 : (rng(step + i * 90)() - 0.5) * 0.4;
-      const chirp = !flying && Math.sin(t * 2.1 + i * 2) > 0.6;
-      b.beak.rotation.x = chirp ? Math.abs(Math.sin(t * 22)) * 0.3 : 0;
+      const near = Math.min(1, (t * 1.7 + i * 3 - step) * 6);
+      const gaze = (k: number) => (rng(k + i * 50)() - 0.5) * 1.5;
+      b.root.updateMatrixWorld(true);
+      const chirp = !flying && Math.sin(t * 2.1 + i * 2) > 0.45;
+      bend(b.bird, b.neck, 1, 0, 0, chirp ? -0.22 + Math.sin(t * 24) * 0.05 : 0);
+      bend(b.bird, b.head, 0, 1, 0, flying ? 0 : gaze(step - 1) + (gaze(step) - gaze(step - 1)) * near);
+      bend(b.bird, b.mouth, 1, 0, 0, chirp ? Math.abs(Math.sin(t * 22)) * 0.35 : 0);
+      for (const th of b.thighs) bend(b.bird, th, 1, 0, 0, flying ? Math.min(1, u * 6, (1 - u) * 5) * 1.1 : 0);
       if (!flying && !window && Math.sin(t * 0.9 + i) > 0.93) b.root.position.y += Math.abs(Math.sin(t * 14)) * 0.08;
     });
   }

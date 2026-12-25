@@ -336,3 +336,18 @@ body,
   pointer-events: none;
   z-index: 5;
 }
+
+/* compact caption that hugs its text and stays clear of faces */
+.subtitle {
+  width: fit-content;
+  max-width: min(86vw, 980px);
+  text-wrap: balance;
+  background: rgba(8, 10, 16, 0.5);
+}
+@media (max-height: 520px) {
+  .subtitle {
+    bottom: 84px;
+    font-size: 17px;
+    padding: 0.3rem 0.9rem;
+  }
+}

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { SET_CENTERS, type SetName, type QualityPreset } from './config';
 import { type Assets, type Textures, type Part, bakeParts, boxUV, canvasTexture, label, pbr, rng } from './assets';
@@ -44,6 +44,7 @@ export interface World {
   deskBook: { group: THREE.Group; rightCover: THREE.Group; turnPage: THREE.Group };
   growTree: THREE.Group;
   wetPatch: THREE.Mesh;
+  ground: THREE.Mesh;
   water: THREE.Points;
   waterData: { pos: Float32Array; vel: Float32Array; life: Float32Array };
 }
@@ -134,6 +135,17 @@ function instance(parent: THREE.Object3D, parts: Part[], list: Placement[], cast
   }
 }
 
+/** Splits a large scatter into spatial cells so that camera and shadow culling can skip most of it. */
+function instanceCells(parent: THREE.Object3D, parts: Part[], list: Placement[], cast = true, size = 75) {
+  const cells = new Map<string, Placement[]>();
+  for (const p of list) {
+    const k = `${Math.floor(p.x / size)}|${Math.floor(p.z / size)}`;
+    if (!cells.has(k)) cells.set(k, []);
+    cells.get(k)!.push(p);
+  }
+  for (const c of cells.values()) instance(parent, parts, c, cast);
+}
+
 /** Gives untextured Quaternius plants natural trunk / leaf / petal colours. */
 function paintPlant(parts: Part[], trunkTop: number, trunkRadius: number, leaf: string, leaf2: string, wind: World) {
   const a = new THREE.Color(leaf);
@@ -189,22 +201,30 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   const world = { root, sets, flags: [] as FlagSim[], wind: { value: 0.5 }, time: { value: 0 }, curtains: [] as World['curtains'] } as World;
   const model = (n: string) => bakeParts(assets.models[n].scene.clone(true));
 
-  const ground = mesh(new THREE.PlaneGeometry(2600, 2600), pbr(assets, 'ground', 420, 420, '#e8d9bd'), false);
+  const ground = mesh(new THREE.PlaneGeometry(2600, 2600, 52, 52), pbr(assets, 'ground', 420, 420, '#e8d9bd'), false);
   ground.rotation.x = -Math.PI / 2;
-  add(root, ground, 0, -0.04, 0);
+  add(root, ground, 0, -0.06, 0);
+  world.ground = ground;
 
   // ===================================================================== CITY
   const city = sets.city;
   const flat = (w: number, d: number, m: THREE.Material, x: number, y: number, z: number, parent: THREE.Object3D = city) => {
-    const p = mesh(new THREE.PlaneGeometry(w, d), m, false);
+    const p = mesh(new THREE.PlaneGeometry(w, d, Math.ceil(w / 24), Math.ceil(d / 24)), m, false);
     p.rotation.x = -Math.PI / 2;
     return add(parent, p, x, y, z);
   };
-  const plazaMat = pbr(assets, 'plaza', 24, 19);
-  plazaMat.color.setRGB(2.7, 2.35, 2.0);
+  // pale paved ground across the whole inner city, so streets read as streets
+  const paving = pbr(assets, 'plaza', 110, 104, '#ffffff');
+  paving.color.setRGB(2.5, 2.35, 2.15);
+  paving.normalScale.setScalar(0.45);
+  flat(330, 310, paving, 0, -0.012, 0);
+  const plazaMat = pbr(assets, 'plaza', 40, 32);
+  plazaMat.normalScale.setScalar(0.55);
+  plazaMat.color.setRGB(3.3, 3.0, 2.65);
   flat(116, 92, plazaMat, 0, 0.012, 5);
-  const front = pbr(assets, 'plaza', 10, 6);
-  front.color.setRGB(2.3, 2.0, 1.7);
+  const front = pbr(assets, 'plaza', 16, 10);
+  front.color.setRGB(3.0, 2.7, 2.35);
+  front.normalScale.setScalar(0.55);
   flat(46, 30, front, -83, 0.02, 44);
   const curb = std({ color: '#cfc4b0', roughness: 0.8 });
   for (const [x, z, horiz] of [[0, -63, 1], [0, 66, 1], [-108, 0, 0], [100, 0, 0]] as const) {
@@ -216,8 +236,9 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   }
   // garden beds and schoolyard paving
   for (const x of [-52, 52]) flat(8, 74, pbr(assets, 'grass', 2, 16, '#a9c67a'), x, 0.025, 8);
-  const yardMat = pbr(assets, 'plaza', 8, 6);
-  yardMat.color.setRGB(2.5, 2.1, 1.7);
+  const yardMat = pbr(assets, 'plaza', 14, 10);
+  yardMat.normalScale.setScalar(0.55);
+  yardMat.color.setRGB(3.2, 2.85, 2.45);
   flat(40, 30, yardMat, -84, 0.022, 14);
 
   // --- buildings -----------------------------------------------------------
@@ -274,7 +295,7 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
     !taken.some((t) => x1 > t[0] && x0 < t[2] && z1 > t[1] && z0 < t[3]) &&
     !(z0 < -56 && z1 > -70) && !(z0 < 73 && z1 > 59) && !(x0 < -101 && x1 > -115) && !(x0 < 107 && x1 > 93);
   const perStyle = new Map<string, Placement[]>();
-  const target = q.id === 'low' ? 90 : 150;
+  const target = q.id === 'low' ? 130 : 210;
   let count = 0;
   for (let i = 0; i < 9000 && count < target; i++) {
     // two thirds of attempts hug the plaza so the streets feel enclosed
@@ -297,7 +318,10 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   }
   for (const [key, list] of perStyle) {
     const [name, si] = key.split('|');
-    instance(city, styled(name, Number(si)), list);
+    const parts = styled(name, Number(si));
+    const inner = (l: Placement) => Math.max(Math.abs(l.x), Math.abs(l.z)) < 112;
+    instance(city, parts, list.filter(inner));
+    instance(city, parts, list.filter((l) => !inner(l)), false); // too far for their shadows to be seen
   }
 
   // --- mosque with Persian dome and minarets (behind the stage) -------------
@@ -419,11 +443,10 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   const flowerB = paintPlant(model('Flower2'), 0.55, 1, '#3f7d34', '#f4c23a', world);
   const fa: Placement[] = [];
   const fb: Placement[] = [];
-  for (let x = -11.5; x <= 11.5; x += 0.8) if (Math.abs(x) > 4) (fa.length > fb.length ? fb : fa).push({ x, z: -28.4, yaw: r() * 6, sx: 0.8, sy: 0.8, sz: 0.8 });
-  // Floral cluster along the front of the ceremonial stage & podium
-  for (let x = -2.4; x <= 2.4; x += 0.48) {
-    (fa.length > fb.length ? fb : fa).push({ x, y: 0.8, z: -29.45, yaw: r() * 6, sx: 0.58, sy: 0.62, sz: 0.58 });
-  }
+  // clipped flowering hedge along the front of the stage
+  const hedge: Placement[] = [];
+  for (let x = -11.5; x <= 11.5; x += 0.55) if (Math.abs(x) > 3.4) hedge.push({ x, z: -28.3 + (r() - 0.5) * 0.15, yaw: r() * 6, sx: 0.75, sy: 0.6 + r() * 0.12, sz: 0.75 });
+  instance(city, paintPlant(model('Bush'), 0, 0, '#3f7434', '#d9707f', world), hedge);
   for (let i = 0; i < 260; i++) {
     const s = 0.35 + r() * 0.3;
     (i % 2 ? fa : fb).push({ x: (i % 4 < 2 ? -52 : 52) + (r() - 0.5) * 6, z: -27 + r() * 70, yaw: r() * 6, sx: s, sy: s, sz: s });
@@ -461,6 +484,7 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
     makeTree(assets, world, 23, '#3f6f34'),
     makeTree(assets, world, 37, '#6d8a2c'),
   ];
+  const farTree = makeTree(assets, world, 23, '#3f6f34', true);
   const lists: Placement[][] = [[], [], []];
   const tree = (x: number, z: number, h: number) => lists[Math.floor(r() * 3)].push({ x, z, yaw: r() * 6, sx: h, sy: h, sz: h });
   for (let z = -48; z <= 24; z += 9) for (const x of [-54, 54]) tree(x + (r() - 0.5) * 2, z, 5 + r() * 2);
@@ -477,38 +501,13 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
     const z = (r() - 0.5) * 390;
     if (free(x - 2, z - 2, x + 2, z + 2)) tree(x, z, 4 + r() * 4);
   }
-  trees.forEach((t, i) => instance(city, t, lists[i]));
+  trees.forEach((t, i) => instanceCells(city, t, lists[i]));
   const bushes: Placement[] = [];
   for (let z = -28; z < 46; z += 2.6) for (const x of [-48.5, 48.5]) {
     const s = 0.8 + r() * 0.4;
     bushes.push({ x, z, yaw: r() * 6, sx: s, sy: s, sz: s });
   }
-  // The packed Bush asset is malformed, so hedges use a procedural leafy cluster:
-  // several noise-displaced icospheres merged into one soft, rounded shrub.
-  const bushGeo = (() => {
-    const blobs: THREE.BufferGeometry[] = [];
-    const br = rng(99);
-    const lobes: [number, number, number, number][] = [[0, 0.46, 0, 0.5], [0.36, 0.36, 0.1, 0.36], [-0.34, 0.34, -0.06, 0.38], [0.08, 0.34, 0.33, 0.34], [-0.1, 0.38, -0.32, 0.34], [0.05, 0.72, 0.02, 0.3]];
-    for (const [x, y, z, rad] of lobes) {
-      const ico = new THREE.IcosahedronGeometry(rad, 3);
-      ico.deleteAttribute('uv');
-      ico.deleteAttribute('normal');
-      const g = mergeVertices(ico);
-      const pp = g.attributes.position;
-      const ph = br() * 10;
-      for (let i = 0; i < pp.count; i++) {
-        const vx = pp.getX(i), vy = pp.getY(i), vz = pp.getZ(i);
-        const n = 1 + Math.sin(vx * 13 + ph) * Math.sin(vy * 11 + ph * 2) * Math.sin(vz * 12) * 0.22 + Math.sin(vx * 29 + vz * 31) * 0.05;
-        pp.setXYZ(i, vx * n + x, Math.max(vy * n * 0.9 + y, 0), vz * n + z);
-      }
-      blobs.push(g);
-    }
-    for (const b of blobs) b.computeVertexNormals();
-    // smooth-shaded lobes, then non-indexed for per-face leaf colouring
-    return mergeGeometries(blobs.map((b) => b.toNonIndexed()))!;
-  })();
-  const bushPart: Part = { geometry: bushGeo, material: new THREE.MeshStandardMaterial(), name: 'Bush' };
-  instance(city, paintPlant([bushPart], 0, 0, '#35622a', '#86ad45', world), bushes);
+  instance(city, paintPlant(model('Bush'), 0, 0, '#3d6b2a', '#7ca23c', world), bushes);
   const lamps: Placement[] = [];
   for (let x = -96; x <= 90; x += 19) lamps.push({ x, z: -57, yaw: 0, sx: 5, sy: 5, sz: 5 }, { x, z: 60, yaw: Math.PI, sx: 5, sy: 5, sz: 5 });
   instance(city, model('Streetlight_Single'), lamps);
@@ -578,7 +577,7 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
     for (let i = 0; i < p.count; i++) {
       const a = Math.atan2(p.getZ(i), p.getX(i));
       const v = p.getY(i) + 0.5; // 0 base .. 1 crest
-      const h = height * (0.65 + nz(a)) * v + Math.sin(a * 90 + v * 14) * 2.5 * v;
+      const h = height * (0.65 + nz(a)) * v + Math.sin(a * 23 + v * 9) * 1.6 * v;
       p.setY(i, h - 2);
     }
     g.computeVertexNormals();
@@ -604,14 +603,14 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
     }
   const fieldGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2);
   crops.forEach((m, i) => instance(city, [{ name: 'field', geometry: fieldGeo, material: m }], fields[i], false));
-  instance(city, trees[1], orchard, false);
+  instanceCells(city, farTree, orchard, false, 220);
 
   // water spray for washing the street
   const N = 600;
   world.waterData = { pos: new Float32Array(N * 3).fill(-100), vel: new Float32Array(N * 3), life: new Float32Array(N) };
   const wg = new THREE.BufferGeometry();
   wg.setAttribute('position', new THREE.BufferAttribute(world.waterData.pos, 3));
-  world.water = add(city, new THREE.Points(wg, new THREE.PointsMaterial({ color: '#dff3ff', size: 0.07, map: tex.soft, transparent: true, depthWrite: false })));
+  world.water = add(city, new THREE.Points(wg, new THREE.PointsMaterial({ color: '#dff3ff', size: 0.12, map: tex.soft, transparent: true, opacity: 0.75, depthWrite: false })));
   world.water.frustumCulled = false;
   world.wetPatch = mesh(new THREE.CircleGeometry(3, 40), std({ color: '#40352c', roughness: 0.08, metalness: 0.3, transparent: true, opacity: 0, depthWrite: false }), false);
   world.wetPatch.rotation.x = -Math.PI / 2;
@@ -625,7 +624,7 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
     const s = 5 + r() * 5;
     sfTrees.push({ x: -150 + i * 4.4, z: -75 - r() * 25, yaw: r() * 6, sx: s, sy: s, sz: s });
   }
-  instance(sets.sunfield, trees[1], sfTrees, false);
+  instance(sets.sunfield, farTree, sfTrees, false);
   flat(120, 120, pbr(assets, 'grass', 30, 30, '#8fae55'), 0, 0.01, 0, sets.sunfield);
 
   // ====================================================== CLASSROOM & BEDROOM
@@ -651,9 +650,12 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   const floor = std({ map: planks, roughness: 0.48 });
   const furniture = (parent: THREE.Object3D, name: string, h: number, x: number, z: number, yaw = 0, color?: string) => {
     const g = new THREE.Group();
+    let partIndex = 0;
     for (const p of model(name)) {
       const m = std({ color: color ?? '#b98352', roughness: 0.5 });
       boxUV(p.geometry, new THREE.Vector3(h, h, h), 1.2);
+      if (name === 'BookCaseLargeBooks' && partIndex > 0) m.color.set(['#8c4a3a', '#3f6472', '#c9a45c', '#5a7350', '#d8cfbb', '#70455a'][partIndex % 6]);
+      partIndex++;
       if (name === 'Plant') {
         m.color.set('#4c8a3c');
       }
@@ -758,82 +760,30 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   };
 
   picture(cl, board, 6.4, 2.4, 0.4, 2.3, -5.8);
+  // friendly classroom: painted wainscot, children's drawings, a row of little flags
+  const wains = std({ color: '#7fa79f', roughness: 0.8 });
+  block(cl, 13.7, 0.95, 0.05, wains, 0, 0.475, 5.83);
+  block(cl, 0.05, 0.95, 11.7, wains, -6.83, 0.475, 0);
+  block(cl, 13.7, 0.06, 0.08, trimDark, 0, 0.97, 5.82);
+  block(cl, 0.08, 0.06, 11.7, trimDark, -6.82, 0.97, 0);
+  [11, 23, 31, 47, 53].forEach((k, i) => picture(cl, art(k), 1.25, 0.88, -5.2 + i * 2.6, 2.05 + (i % 2) * 0.18, 5.82, Math.PI));
+  picture(cl, art(61), 1.5, 1.05, -6.82, 2.4, -2.4, Math.PI / 2);
+  const festoon: Placement[] = [];
+  const fc = ['#239f40', '#f8f8f4', '#da0000'].map((c) => new THREE.Color(c));
+  for (let i = 0; i < 40; i++) festoon.push({ x: -6.4 + i * 0.33, y: 3.5 - Math.abs(Math.sin((i / 40) * Math.PI * 4)) * 0.3, z: 5.78, yaw: Math.PI, sx: 0.55, sy: 0.55, sz: 1, color: fc[i % 3] });
+  instance(cl, [{ name: 'pennant', geometry: pennant, material: std({ side: THREE.DoubleSide, roughness: 0.8 }) }], festoon, false);
   world.classClock = makeClock(cl, -5.8, 2.85, -5.82, 0.34);
   picture(cl, art(1), 1.5, 1.05, -5.4, 1.75, -5.82);
   picture(cl, art(5), 1.5, 1.05, -6.82, 2.4, 0, Math.PI / 2);
   picture(cl, art(9), 1.5, 1.05, -6.82, 2.4, 2.4, Math.PI / 2);
-  // Back wall: wainscot band, children's drawings and a paper bunting garland
-  // prepared for the welcome (the room no longer shows a bare wall in reverse shots)
-  block(cl, 14, 0.9, 0.06, std({ color: '#6f9c97', roughness: 0.8 }), 0, 0.45, 5.82);
-  block(cl, 14, 0.05, 0.08, trim, 0, 0.92, 5.8);
-  const pinboard = canvasTexture(1024, 512, (ctx, w, h) => {
-    ctx.fillStyle = '#b98a5a';
-    ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 2600; i++) {
-      ctx.fillStyle = `rgba(${90 + Math.random() * 60},${60 + Math.random() * 40},30,0.18)`;
-      ctx.fillRect(Math.random() * w, Math.random() * h, 3, 3);
-    }
-    const papers = ['#fff8e6', '#e8f4ff', '#fff0f0', '#effbe9', '#fdf6d8', '#f3ecff'];
-    for (let i = 0; i < 8; i++) {
-      const x = 40 + (i % 4) * 245;
-      const y = 40 + Math.floor(i / 4) * 235;
-      ctx.save();
-      ctx.translate(x + 95, y + 95);
-      ctx.rotate((Math.random() - 0.5) * 0.12);
-      ctx.fillStyle = papers[i % papers.length];
-      ctx.fillRect(-95, -95, 190, 190);
-      // simple child drawings: sun, house, flower, flag
-      ctx.lineWidth = 6;
-      if (i % 4 === 0) {
-        ctx.fillStyle = '#f5b400';
-        ctx.beginPath(); ctx.arc(0, -10, 38, 0, 7); ctx.fill();
-        ctx.fillStyle = '#5aa04a'; ctx.fillRect(-90, 50, 180, 30);
-      } else if (i % 4 === 1) {
-        ctx.fillStyle = '#c4553d'; ctx.fillRect(-45, -5, 90, 70);
-        ctx.fillStyle = '#7a3b2a'; ctx.beginPath(); ctx.moveTo(-60, -5); ctx.lineTo(0, -60); ctx.lineTo(60, -5); ctx.fill();
-      } else if (i % 4 === 2) {
-        ctx.strokeStyle = '#3f8a3a'; ctx.beginPath(); ctx.moveTo(0, 80); ctx.lineTo(0, -10); ctx.stroke();
-        ctx.fillStyle = '#f2c230';
-        for (let k = 0; k < 10; k++) { ctx.beginPath(); ctx.ellipse(Math.cos(k * 0.628) * 30, -20 + Math.sin(k * 0.628) * 30, 16, 8, k * 0.628, 0, 7); ctx.fill(); }
-        ctx.fillStyle = '#6b3d1e'; ctx.beginPath(); ctx.arc(0, -20, 18, 0, 7); ctx.fill();
-      } else {
-        ['#239f40', '#ffffff', '#da0000'].forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect(-60, -50 + k * 30, 120, 30); });
-        ctx.strokeStyle = '#555'; ctx.strokeRect(-60, -50, 120, 90);
-      }
-      ctx.fillStyle = '#d33';
-      ctx.beginPath(); ctx.arc(0, -88, 7, 0, 7); ctx.fill();
-      ctx.restore();
-    }
-  });
-  picture(cl, pinboard, 4.2, 2.1, 1.2, 2.3, 5.82, Math.PI);
-  picture(cl, art(2), 1.4, 1.0, -3.6, 2.4, 5.82, Math.PI);
-  picture(cl, art(7), 1.4, 1.0, 5.0, 2.4, 5.82, Math.PI);
-  {
-    const cols = ['#239f40', '#f4f1e8', '#da0000', '#f2c230', '#3d7cc9'];
-    const tris: THREE.BufferGeometry[] = [];
-    for (let i = 0; i < 34; i++) {
-      const x = -6.6 + i * 0.4;
-      const sag = Math.sin((i / 33) * Math.PI) * 0.28;
-      const g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute([x - 0.15, 0, 0, x + 0.15, 0, 0, x, -0.3, 0], 3));
-      const c = new THREE.Color(cols[i % cols.length]);
-      g.setAttribute('color', new THREE.Float32BufferAttribute([c.r, c.g, c.b, c.r, c.g, c.b, c.r, c.g, c.b], 3));
-      g.translate(0, 3.85 - sag, 0);
-      tris.push(g);
-    }
-    const garland = mergeGeometries(tris)!;
-    garland.computeVertexNormals();
-    const gm = mesh(garland, std({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }), false);
-    add(cl, gm, 0, 0, 5.7);
-  }
   for (let row = 0; row < 3; row++)
     for (let col = 0; col < 4; col++) {
       const x = -4.5 + col * 3;
       const z = -1.8 + row * 2.2;
-      furniture(cl, 'Table', 0.66, x, z - 0.45);
-      furniture(cl, 'Chair', 0.95, x, z + 0.28, Math.PI);
-      const book = mesh(new THREE.BoxGeometry(0.42, 0.025, 0.28), std({ map: tex.page }), false);
-      add(cl, book, x, 0.685, z - 0.4);
+      furniture(cl, 'Table', 0.62, x, z - 0.45).scale.set(0.42, 0.62, 0.46);
+      furniture(cl, 'Chair', 0.8, x, z + 0.24, Math.PI);
+      const book = mesh(new THREE.BoxGeometry(0.3, 0.016, 0.21), std({ map: tex.page }), false);
+      add(cl, book, x, 0.632, z - 0.4);
     }
   furniture(cl, 'Table', 0.8, -3.6, -4.3);
   furniture(cl, 'BookCaseLargeBooks', 2.3, -6.4, -3.8, Math.PI / 2);
@@ -874,12 +824,28 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   }
   add(bd, mesh(new THREE.CylinderGeometry(0.03, 0.03, 4.8, 8), metal), 0, 3.45, -4.72).rotation.z = Math.PI / 2;
   furniture(bd, 'Bed', 0.9, 4.6, -1.4, 0);
-  block(bd, 1.5, 0.3, 2.4, std({ color: '#5f93ad', roughness: 0.95, normalMap: assets.fabric }), 4.6, 0.62, -1.1, 0, 0.14);
-  block(bd, 1, 0.22, 0.55, std({ color: '#f7f3ea', roughness: 0.9 }), 4.6, 0.72, -2.75, 0, 0.1);
+  // quilt draped over the sleeping child, with soft folds
+  const quilt = new THREE.PlaneGeometry(1.62, 2.35, 60, 80).rotateX(-Math.PI / 2);
+  const qp = quilt.attributes.position;
+  for (let i = 0; i < qp.count; i++) {
+    const x = qp.getX(i);
+    const z = qp.getZ(i);
+    const along = THREE.MathUtils.smoothstep(z, -1.18, -0.95);
+    const body = (0.2 + 0.2 * Math.exp(-(((z + 0.22) / 0.17) ** 2)) * Math.exp(-((x / 0.17) ** 4))) * Math.exp(-((x / 0.33) ** 4)) * (1 - THREE.MathUtils.smoothstep(z, -0.08, 0.2) * 0.95);
+    const side = THREE.MathUtils.smoothstep(Math.abs(x), 0.66, 0.81);
+    const fold = Math.sin(x * 9 + z * 5) * 0.008 + Math.sin(x * 4 - z * 11 + 1) * 0.007 + Math.sin(z * 21 + x * 13) * 0.003;
+    qp.setY(i, 0.755 + body * (0.75 + 0.25 * along) + fold - side * 0.42);
+    qp.setX(i, x * (1 - side * 0.06));
+  }
+  quilt.computeVertexNormals();
+  const quiltMesh = add(bd, mesh(quilt, std({ color: '#8db4c6', roughness: 0.95, side: THREE.DoubleSide })), 4.6, 0, -1.06);
+  quiltMesh.castShadow = false; // thin cloth over a body: self-shadowing only gives banding
+  block(bd, 1.36, 0.24, 2.5, std({ color: '#f1ede4', roughness: 0.95 }), 4.6, 0.6, -1.3, 0, 0.1);
+  block(bd, 1, 0.22, 0.55, std({ color: '#f7f3ea', roughness: 0.9 }), 4.6, 0.7, -2.72, 0, 0.1);
   furniture(bd, 'Closet', 2.4, -5.8, -3.8, Math.PI / 2);
   furniture(bd, 'BookCaseLargeBooks', 2.1, -3.6, -4.5);
   furniture(bd, 'Table', 0.66, -0.1, -3.5);
-  furniture(bd, 'Chair', 0.95, -1.4, -3.48, -Math.PI / 2 + 1.04);
+  furniture(bd, 'Chair', 0.95, -1.32, -3.48, -Math.PI / 2 + 0.55);
   furniture(bd, 'Table', 0.6, 2.7, -4.2);
   furniture(bd, 'Plant', 0.9, 1.9, -4.5);
   world.bedClock = makeClock(bd, 3.7, 2.55, -4.82, 0.36);
@@ -1012,7 +978,7 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
 }
 
 /** A natural tree: trunk, forking limbs and clusters of individual leaves. Height 1. */
-function makeTree(assets: Assets, wind: World, seed: number, hue: string): Part[] {
+function makeTree(assets: Assets, wind: World, seed: number, hue: string, lite = false): Part[] {
   const r = rng(seed);
   const wood: THREE.BufferGeometry[] = [];
   const limb = (a: THREE.Vector3, b: THREE.Vector3, r0: number, r1: number) => {
@@ -1049,13 +1015,13 @@ function makeTree(assets: Assets, wind: World, seed: number, hue: string): Part[
   const base = new THREE.Color(hue);
   const d = new THREE.Object3D();
   for (const c of clusters)
-    for (let i = 0; i < 34; i++) {
+    for (let i = 0; i < (lite ? 6 : 25); i++) {
       const dir = new THREE.Vector3(r() - 0.5, r() - 0.5, r() - 0.5).normalize();
       d.position.copy(c).addScaledVector(dir, 0.08 + r() * 0.09);
       d.position.y = Math.min(d.position.y, 0.98);
       d.lookAt(d.position.clone().add(dir).add(new THREE.Vector3(0, 0.9, 0)));
       d.rotateZ(r() * 6);
-      d.scale.setScalar(0.058 + r() * 0.028);
+      d.scale.setScalar((0.058 + r() * 0.028) * (lite ? 2.3 : 1.17));
       d.updateMatrix();
       const g = card.clone().applyMatrix4(d.matrix);
       // normals point out of the crown for soft, volumetric shading
@@ -1137,7 +1103,7 @@ function buildSunflowers(world: World, assets: Assets, tex: Textures, q: Quality
   const sf = world.sets.sunfield;
   const r = rng(99);
   const petal = (len: number, angle: number, z: number) => {
-    const g = new THREE.PlaneGeometry(1, 1, 4, 8);
+    const g = new THREE.PlaneGeometry(1, 1, 2, 4);
     const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) {
       const u = p.getY(i) + 0.5;
@@ -1164,7 +1130,7 @@ function buildSunflowers(world: World, assets: Assets, tex: Textures, q: Quality
       ctx.fill();
     }
   });
-  const disc = new THREE.SphereGeometry(0.19, 32, 12);
+  const disc = new THREE.SphereGeometry(0.19, 22, 8);
   const dp = disc.attributes.position;
   const uv = disc.attributes.uv;
   for (let i = 0; i < dp.count; i++) {
@@ -1243,6 +1209,8 @@ export interface WorldAnimState {
 export function updateWorld(w: World, t: number, dt: number, st: WorldAnimState) {
   const { wind, sunflowerP, waterOn, wetness, sunRise } = st;
   w.time.value = t;
+  w.ground.visible = !w.sets.classroom.visible;
+  w.wetPatch.visible = wetness > 0;
   w.wind.value = wind;
   // Animate analog wall clocks
   for (const clk of [w.bedClock, w.classClock]) {
