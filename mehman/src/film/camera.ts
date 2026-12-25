@@ -22,6 +22,11 @@ export class CameraManager {
   readonly lookTarget = new Vector3();
   /** Index of the shot that is currently on screen (for cuts / transitions). */
   shotIndex = 0;
+  private tmpP = new Vector3();
+  private tmpL = new Vector3();
+  private smoothLook = new Vector3();
+  private lastNow = performance.now();
+  private lastScene = '';
 
   constructor(camera: THREE.PerspectiveCamera) {
     this.camera = camera;
@@ -57,14 +62,23 @@ export class CameraManager {
     const u = Math.min(Math.max((progress - sh.start) / Math.max(sh.end - sh.start, 1e-4), 0), 1);
     // gentle ease: slightly slower at the start and end of each shot
     const e = 0.55 * u + 0.45 * u * u * (3 - 2 * u);
-    const p = sh.pos.getPoint(e);
-    const l = sh.look.getPoint(e);
+    // arc-length sampling => constant dolly speed between unevenly spaced keys (no surges)
+    sh.pos.getPointAt(e, this.tmpP);
+    sh.look.getPointAt(e, this.tmpL);
     // handheld-like breathing, extremely subtle
-    p.x += Math.sin(t * 0.63) * 0.035;
-    p.y += Math.sin(t * 0.91 + 1.3) * 0.025;
-    this.camera.position.copy(p);
-    this.lookTarget.copy(l);
-    this.camera.lookAt(l);
+    this.tmpP.x += Math.sin(t * 0.63) * 0.035;
+    this.tmpP.y += Math.sin(t * 0.91 + 1.3) * 0.025;
+    // critically-damped look target inside a shot removes micro-jitter; cuts & seeks snap instantly
+    const now = performance.now();
+    const dt = Math.min((now - this.lastNow) / 1000, 0.1);
+    this.lastNow = now;
+    const cut = idx !== this.shotIndex || scene.id !== this.lastScene || this.smoothLook.distanceToSquared(this.tmpL) > 9;
+    if (cut) this.smoothLook.copy(this.tmpL);
+    else this.smoothLook.lerp(this.tmpL, 1 - Math.exp(-dt * 14));
+    this.lastScene = scene.id;
+    this.camera.position.copy(this.tmpP);
+    this.lookTarget.copy(this.smoothLook);
+    this.camera.lookAt(this.smoothLook);
     if (Math.abs(this.camera.fov - sh.fov) > 0.01) {
       this.camera.fov = sh.fov;
       this.camera.updateProjectionMatrix();

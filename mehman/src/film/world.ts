@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { mergeGeometries, mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { SET_CENTERS, type SetName, type QualityPreset } from './config';
 import { type Assets, type Textures, type Part, bakeParts, boxUV, canvasTexture, label, pbr, rng } from './assets';
@@ -483,7 +483,32 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
     const s = 0.8 + r() * 0.4;
     bushes.push({ x, z, yaw: r() * 6, sx: s, sy: s, sz: s });
   }
-  instance(city, paintPlant(model('Bush'), 0, 0, '#3d6b2a', '#7ca23c', world), bushes);
+  // The packed Bush asset is malformed, so hedges use a procedural leafy cluster:
+  // several noise-displaced icospheres merged into one soft, rounded shrub.
+  const bushGeo = (() => {
+    const blobs: THREE.BufferGeometry[] = [];
+    const br = rng(99);
+    const lobes: [number, number, number, number][] = [[0, 0.46, 0, 0.5], [0.36, 0.36, 0.1, 0.36], [-0.34, 0.34, -0.06, 0.38], [0.08, 0.34, 0.33, 0.34], [-0.1, 0.38, -0.32, 0.34], [0.05, 0.72, 0.02, 0.3]];
+    for (const [x, y, z, rad] of lobes) {
+      const ico = new THREE.IcosahedronGeometry(rad, 3);
+      ico.deleteAttribute('uv');
+      ico.deleteAttribute('normal');
+      const g = mergeVertices(ico);
+      const pp = g.attributes.position;
+      const ph = br() * 10;
+      for (let i = 0; i < pp.count; i++) {
+        const vx = pp.getX(i), vy = pp.getY(i), vz = pp.getZ(i);
+        const n = 1 + Math.sin(vx * 13 + ph) * Math.sin(vy * 11 + ph * 2) * Math.sin(vz * 12) * 0.22 + Math.sin(vx * 29 + vz * 31) * 0.05;
+        pp.setXYZ(i, vx * n + x, Math.max(vy * n * 0.9 + y, 0), vz * n + z);
+      }
+      blobs.push(g);
+    }
+    for (const b of blobs) b.computeVertexNormals();
+    // smooth-shaded lobes, then non-indexed for per-face leaf colouring
+    return mergeGeometries(blobs.map((b) => b.toNonIndexed()))!;
+  })();
+  const bushPart: Part = { geometry: bushGeo, material: new THREE.MeshStandardMaterial(), name: 'Bush' };
+  instance(city, paintPlant([bushPart], 0, 0, '#35622a', '#86ad45', world), bushes);
   const lamps: Placement[] = [];
   for (let x = -96; x <= 90; x += 19) lamps.push({ x, z: -57, yaw: 0, sx: 5, sy: 5, sz: 5 }, { x, z: 60, yaw: Math.PI, sx: 5, sy: 5, sz: 5 });
   instance(city, model('Streetlight_Single'), lamps);
@@ -737,6 +762,70 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   picture(cl, art(1), 1.5, 1.05, -5.4, 1.75, -5.82);
   picture(cl, art(5), 1.5, 1.05, -6.82, 2.4, 0, Math.PI / 2);
   picture(cl, art(9), 1.5, 1.05, -6.82, 2.4, 2.4, Math.PI / 2);
+  // Back wall: wainscot band, children's drawings and a paper bunting garland
+  // prepared for the welcome (the room no longer shows a bare wall in reverse shots)
+  block(cl, 14, 0.9, 0.06, std({ color: '#6f9c97', roughness: 0.8 }), 0, 0.45, 5.82);
+  block(cl, 14, 0.05, 0.08, trim, 0, 0.92, 5.8);
+  const pinboard = canvasTexture(1024, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#b98a5a';
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2600; i++) {
+      ctx.fillStyle = `rgba(${90 + Math.random() * 60},${60 + Math.random() * 40},30,0.18)`;
+      ctx.fillRect(Math.random() * w, Math.random() * h, 3, 3);
+    }
+    const papers = ['#fff8e6', '#e8f4ff', '#fff0f0', '#effbe9', '#fdf6d8', '#f3ecff'];
+    for (let i = 0; i < 8; i++) {
+      const x = 40 + (i % 4) * 245;
+      const y = 40 + Math.floor(i / 4) * 235;
+      ctx.save();
+      ctx.translate(x + 95, y + 95);
+      ctx.rotate((Math.random() - 0.5) * 0.12);
+      ctx.fillStyle = papers[i % papers.length];
+      ctx.fillRect(-95, -95, 190, 190);
+      // simple child drawings: sun, house, flower, flag
+      ctx.lineWidth = 6;
+      if (i % 4 === 0) {
+        ctx.fillStyle = '#f5b400';
+        ctx.beginPath(); ctx.arc(0, -10, 38, 0, 7); ctx.fill();
+        ctx.fillStyle = '#5aa04a'; ctx.fillRect(-90, 50, 180, 30);
+      } else if (i % 4 === 1) {
+        ctx.fillStyle = '#c4553d'; ctx.fillRect(-45, -5, 90, 70);
+        ctx.fillStyle = '#7a3b2a'; ctx.beginPath(); ctx.moveTo(-60, -5); ctx.lineTo(0, -60); ctx.lineTo(60, -5); ctx.fill();
+      } else if (i % 4 === 2) {
+        ctx.strokeStyle = '#3f8a3a'; ctx.beginPath(); ctx.moveTo(0, 80); ctx.lineTo(0, -10); ctx.stroke();
+        ctx.fillStyle = '#f2c230';
+        for (let k = 0; k < 10; k++) { ctx.beginPath(); ctx.ellipse(Math.cos(k * 0.628) * 30, -20 + Math.sin(k * 0.628) * 30, 16, 8, k * 0.628, 0, 7); ctx.fill(); }
+        ctx.fillStyle = '#6b3d1e'; ctx.beginPath(); ctx.arc(0, -20, 18, 0, 7); ctx.fill();
+      } else {
+        ['#239f40', '#ffffff', '#da0000'].forEach((c, k) => { ctx.fillStyle = c; ctx.fillRect(-60, -50 + k * 30, 120, 30); });
+        ctx.strokeStyle = '#555'; ctx.strokeRect(-60, -50, 120, 90);
+      }
+      ctx.fillStyle = '#d33';
+      ctx.beginPath(); ctx.arc(0, -88, 7, 0, 7); ctx.fill();
+      ctx.restore();
+    }
+  });
+  picture(cl, pinboard, 4.2, 2.1, 1.2, 2.3, 5.82, Math.PI);
+  picture(cl, art(2), 1.4, 1.0, -3.6, 2.4, 5.82, Math.PI);
+  picture(cl, art(7), 1.4, 1.0, 5.0, 2.4, 5.82, Math.PI);
+  {
+    const cols = ['#239f40', '#f4f1e8', '#da0000', '#f2c230', '#3d7cc9'];
+    const tris: THREE.BufferGeometry[] = [];
+    for (let i = 0; i < 34; i++) {
+      const x = -6.6 + i * 0.4;
+      const sag = Math.sin((i / 33) * Math.PI) * 0.28;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute([x - 0.15, 0, 0, x + 0.15, 0, 0, x, -0.3, 0], 3));
+      const c = new THREE.Color(cols[i % cols.length]);
+      g.setAttribute('color', new THREE.Float32BufferAttribute([c.r, c.g, c.b, c.r, c.g, c.b, c.r, c.g, c.b], 3));
+      g.translate(0, 3.85 - sag, 0);
+      tris.push(g);
+    }
+    const garland = mergeGeometries(tris)!;
+    garland.computeVertexNormals();
+    const gm = mesh(garland, std({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }), false);
+    add(cl, gm, 0, 0, 5.7);
+  }
   for (let row = 0; row < 3; row++)
     for (let col = 0; col < 4; col++) {
       const x = -4.5 + col * 3;
@@ -790,7 +879,7 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   furniture(bd, 'Closet', 2.4, -5.8, -3.8, Math.PI / 2);
   furniture(bd, 'BookCaseLargeBooks', 2.1, -3.6, -4.5);
   furniture(bd, 'Table', 0.66, -0.1, -3.5);
-  furniture(bd, 'Chair', 0.95, -1.32, -3.48, -Math.PI / 2 + 0.55);
+  furniture(bd, 'Chair', 0.95, -1.4, -3.48, -Math.PI / 2 + 1.04);
   furniture(bd, 'Table', 0.6, 2.7, -4.2);
   furniture(bd, 'Plant', 0.9, 1.9, -4.5);
   world.bedClock = makeClock(bd, 3.7, 2.55, -4.82, 0.36);

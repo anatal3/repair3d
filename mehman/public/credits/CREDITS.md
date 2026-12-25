@@ -5,7 +5,8 @@
   - Custom-assembled and crease-smoothed into 9 culturally and occupationally authentic Iranian roles (`Char_StudentBoy`, `Char_StudentHome`, `Char_StudentGirl`, `Char_Worker`, `Char_Shopkeeper`, `Char_TeacherMale`, `Char_CitizenMale`, `Char_WomanModest`, `Char_WomanChador`) plus shared animation library (`Char_Anims`: `Idle`, `Idle_Neutral`, `Walk`, `Run`, `Interact`, `Wave`), with custom-skinned modest school/adult manteaus, headscarves (`مقنعه / روسری`), and traditional Iranian chador (`چادر`).
 
 ## Urban Environment & Props (CC0 1.0)
-- **Buildings, Vehicles, Furniture, Bushes, Flowers, Streetlights:** Quaternius (https://quaternius.com), CC0 1.0 Universal, via Hugging Face mirror (`codepawl/quaternius-glb`), re-textured with PBR surfaces and optimized with glTF-Transform & meshoptimizer.
+- **Hedge shrubs:** procedural (noise-displaced icosphere clusters generated in `src/film/world.ts`; the packed Bush GLB is still bundled but no longer rendered).
+- **Buildings, Vehicles, Furniture, Flowers, Streetlights:** Quaternius (https://quaternius.com), CC0 1.0 Universal, via Hugging Face mirror (`codepawl/quaternius-glb`), re-textured with PBR surfaces and optimized with glTF-Transform & meshoptimizer.
 - **Custom 3D Architecture & Occupational Props:** Iranian elementary school («دبستان دانش»), turquoise-domed mosque with minarets, ceremonial stage with walnut podium, gooseneck microphone and floral display, municipal sanitation cart, A-frame technician ladder, small-flag vendor table, wooden walking canes, animated wall clocks, turning-page study book, growing courtyard tree, sunflowers, house sparrows, and Iranian flags.
 
 ## PBR Textures & HDRI Sky Panoramas (CC0)

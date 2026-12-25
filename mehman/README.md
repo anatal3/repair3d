@@ -12,7 +12,33 @@ npm run build
 
 Playback is **100% automatic** from start to finish: the film directs its own camera. Player controls: Play, Pause, Restart, Progress bar, Volume, Subtitles on/off, Full screen, Low/Medium/High quality on the title screen, and an optional **«دوربین آزاد» (Free camera)** toggle that hands the camera to `OrbitControls` (drag to orbit, wheel to zoom, right-drag to pan) while the film keeps playing. Switch it off to return to the directed camera.
 
-## What's new in this revision
+## What's new in this revision (characters · motion · rendering)
+
+**Characters — no longer simple & geometric**
+- `src/film/meshRefine.ts`: every close-up actor body is refined once per model at load time with a **skin-aware midpoint subdivision** (skin weights of edge endpoints merged, top-4 influences kept), **Taubin λ/μ smoothing** (rounds cylinder/box limbs without shrinking) and **welded smooth normals**. Part borders (sleeve/hand, collar/neck) are pinned so no cracks appear. Refined geometry is cached and shared by all clones.
+- Natural child proportions (head scale 1.2 → 1.07, no bobble-heads).
+- Soft cinematic **fresnel rim light** on all actor materials (skin, fabric, hair).
+- Reading pose fixed: the student sits square to the desk with forearms resting and hands on the open book.
+
+**Crowd — no robotic synchronized loops**
+- New **GPU vertex-animated crowd**: 6 baked skeletal frames per archetype live in vertex attributes and are interpolated smoothly on the GPU (previously every person of an archetype snapped through the same frame at ~3.8 fps).
+- Per-person **animation phase & tempo**, **clothing colours** (jacket/manteau/shirt + headscarf/trousers via a material mask), **skin tone**, height, width, lean, sway and turning delay — one draw call per archetype tier.
+- Crowd and individual actors are **frustum-culled** (off-screen people skip skinning and draw calls); instance buffers upload only the used range.
+
+**Motion & camera**
+- Camera paths sampled by **arc length** (constant dolly speed, no surges between unevenly spaced keys) with a critically-damped look target; cuts and seeks still snap instantly. No per-frame allocations.
+- `pose()` no longer allocates ~20 vectors/quaternions per actor per frame (removes GC hitches).
+- Shadows update every frame on Medium/High (no half-rate shadow stutter) and the shadow camera is **texel-snapped in light space** with quantized extent (no shadow shimmer while the camera moves).
+
+**Rendering**
+- `BokehPass` (which re-rendered the whole scene a second time with a depth override) replaced by a **single-pass depth-of-field** that reuses the main pass depth texture, with foreground-friendly circle of confusion.
+- Tighter camera depth range (0.12–2400) for better depth precision.
+
+**Environment**
+- The malformed hedge asset (rendered as sideways cactus shapes) replaced by procedural, smooth, wind-swayed leafy shrubs.
+- Classroom back wall: wainscot, a pin-board of children's drawings (sun, house, sunflower, flag) and a paper bunting garland prepared for the welcome.
+
+## Previous revision
 
 - **Characters are no longer plain geometric dummies.** Every close-up actor gets a ray-cast, skin-fitted face rig (`src/film/faces.ts`): rounded eyes with sclera / iris / pupil / catch-lights and lash line, brows, nose, blush cheeks and a gentle smile, all attached to the Head bone so they follow the skeletal clips. Eyes blink naturally.
 - **Better proportions & materials:** children get larger heads and slightly broader bodies; fabric uses velvety PBR sheen, skin has warm soft-subsurface styling, hair has soft highlights.

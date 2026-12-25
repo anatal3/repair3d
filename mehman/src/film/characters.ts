@@ -6,6 +6,7 @@ import type { QualityPreset } from './config';
 import type { World } from './world';
 import { Flock } from './sparrow';
 import { buildFace, animateFace, type FaceRig } from './faces';
+import { refineCharacterGeometry } from './meshRefine';
 
 // ---------------------------------------------------------------------------
 // Culturally & occupationally authentic Iranian cast for Lesson 7 «مهمان شهر ما»:
@@ -51,8 +52,29 @@ const HERO_HOME_PAL: Palette = {
 
 const CLOTH = new Set(['Jacket', 'Shirt', 'Pants', 'Headscarf', 'Chador', 'Apron', 'Undershirt', 'Vest', 'Socks', 'Cap', 'Pocket']);
 
+/** Soft cinematic rim light (fresnel back-light) shared by every close-up actor material. */
+function withRim<T extends THREE.Material>(m: T, strength: number): T {
+  m.onBeforeCompile = (sh) => {
+    sh.fragmentShader = sh.fragmentShader.replace(
+      '#include <aomap_fragment>',
+      `#include <aomap_fragment>
+      {
+        float rimF = pow(1.0 - clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0), 3.0);
+        totalEmissiveRadiance += (diffuseColor.rgb * 0.55 + vec3(0.42, 0.40, 0.36)) * rimF * ${strength.toFixed(3)};
+      }`,
+    );
+  };
+  m.customProgramCacheKey = () => `rim${strength.toFixed(3)}`;
+  return m;
+}
+
 /** Soft, readable materials: velvety sheen on fabric, warm "subsurface" skin, glossy hair. */
 function softMaterial(name: string, color: string): THREE.Material {
+  const m = softMaterialBase(name, color);
+  return name === 'Reflective' ? m : withRim(m, name === 'Skin' ? 0.16 : 0.12);
+}
+
+function softMaterialBase(name: string, color: string): THREE.Material {
   const base = new THREE.Color(color);
   if (name === 'Skin') {
     return new THREE.MeshPhysicalMaterial({
@@ -144,6 +166,7 @@ interface Actor {
   elderly?: boolean;
   bones: Record<string, THREE.Object3D | undefined>;
   saved: SavedTransform[];
+  savedValid: boolean;
   phase: number;
   flag?: THREE.Object3D;
   backpack?: THREE.Object3D;
@@ -155,6 +178,7 @@ interface Actor {
 }
 
 const _lodP = new THREE.Vector3();
+const _lodS = new THREE.Sphere();
 
 const _a = new THREE.Vector3();
 const _b = new THREE.Vector3();
@@ -206,6 +230,8 @@ export class People {
   private caneMat = new THREE.MeshStandardMaterial({ color: '#5c3a20', roughness: 0.55 });
   private allActors: Actor[] = [];
   private detailed = true;
+  /** camera frustum provided by the engine every frame (for actor culling) */
+  frustum: THREE.Frustum | null = null;
   private clockT = 0;
 
   // Consistent protagonist instances across sets
@@ -315,6 +341,8 @@ export class People {
       meshes.push(m);
       const src = m.material as THREE.MeshStandardMaterial;
       const col = pal[src.name] ?? '#7a7a7a';
+      // hero / close-up actors get rounded, subdivided & smoothed bodies (shared per model)
+      if (this.detailed && (m as THREE.SkinnedMesh).isSkinnedMesh) m.geometry = refineCharacterGeometry(m.geometry, src.name);
       m.material = this.detailed ? softMaterial(src.name, col) : new THREE.MeshStandardMaterial({ color: col, roughness: 0.78, name: src.name });
       m.castShadow = true;
       m.receiveShadow = true;
@@ -332,7 +360,11 @@ export class People {
     const actions: Record<string, THREE.AnimationAction> = {};
     for (const c of this.sharedClips) actions[c.name] = mixer.clipAction(c);
     const bones = this.resolveBones(body);
-    const actor: Actor = { root, body, mixer, actions, clip: '', height, child, elderly, bones, saved: [], phase: this.rand() * 20, backpack, meshes, shadowOn: true };
+    // pre-allocated rest-transform slots (no per-frame allocations in pose())
+    const saved: SavedTransform[] = Object.values(bones)
+      .filter((b): b is THREE.Object3D => !!b)
+      .map((bone) => ({ bone, p: new THREE.Vector3(), q: new THREE.Quaternion(), s: new THREE.Vector3(1, 1, 1) }));
+    const actor: Actor = { root, body, mixer, actions, clip: '', height, child, elderly, bones, saved, savedValid: false, phase: this.rand() * 20, backpack, meshes, shadowOn: true };
     if (this.detailed) this.addFace(actor, pal, child);
     this.allActors.push(actor);
     return actor;
@@ -367,11 +399,12 @@ export class People {
   pose(a: Actor, clip: Clip, time: number, headYaw = 0, headPitch = 0) {
     // distance LOD: far-away bodies are hidden, so skip their skinning work entirely
     if (!a.body.visible) return;
-    for (const s of a.saved) {
-      s.bone.position.copy(s.p);
-      s.bone.quaternion.copy(s.q);
-      s.bone.scale.copy(s.s);
-    }
+    if (a.savedValid)
+      for (const s of a.saved) {
+        s.bone.position.copy(s.p);
+        s.bone.quaternion.copy(s.q);
+        s.bone.scale.copy(s.s);
+      }
     const baseClip = clip === 'Sitting' || clip === 'Clapping' ? 'Idle' : clip;
     if (a.clip !== baseClip) {
       a.mixer.stopAllAction();
@@ -380,9 +413,12 @@ export class People {
     }
     a.mixer.setTime(Math.max(0, time));
 
-    a.saved = Object.values(a.bones)
-      .filter((b): b is THREE.Object3D => !!b)
-      .map((bone) => ({ bone, p: bone.position.clone(), q: bone.quaternion.clone(), s: bone.scale.clone() }));
+    for (const s of a.saved) {
+      s.p.copy(s.bone.position);
+      s.q.copy(s.bone.quaternion);
+      s.s.copy(s.bone.scale);
+    }
+    a.savedValid = true;
 
     // Gentle elderly stoop
     if (a.elderly && a.bones.Torso && clip !== 'Sitting') {
@@ -421,7 +457,7 @@ export class People {
 
     const head = a.bones.Head;
     if (head) {
-      if (a.child) head.scale.multiplyScalar(1.2);
+      if (a.child) head.scale.multiplyScalar(1.07); // natural child proportions (no bobble-heads)
       head.rotateY(headYaw);
       head.rotateX(headPitch);
     }
@@ -783,7 +819,11 @@ export class People {
       }
       a.root.getWorldPosition(_lodP);
       const d = _lodP.distanceTo(cam);
-      a.body.visible = d < 135;
+      // distance + view-frustum culling: off-screen actors skip skinning and draw calls
+      _lodS.center.copy(_lodP);
+      _lodS.center.y += a.height * 0.5;
+      _lodS.radius = a.height * 1.1 + 0.6;
+      a.body.visible = d < 135 && (!this.frustum || this.frustum.intersectsSphere(_lodS));
       const shadow = d < 46;
       if (shadow !== a.shadowOn) {
         a.shadowOn = shadow;
@@ -1061,29 +1101,33 @@ export class People {
           this.pose(c, 'Idle', t * 0.7, Math.sin(t * 0.5) * 0.38, -0.28);
         }
       } else {
-        c.root.position.set(-1.12, 0, -3.42);
-        c.root.rotation.y = 0.88;
+        c.root.position.set(-1.2, 0, -3.46);
+        c.root.rotation.y = 1.37; // square to the desk, facing the open book
         const lookUp = sceneIdx === 12
           ? THREE.MathUtils.smoothstep(progress, 0.68, 0.82)
           : THREE.MathUtils.smoothstep(progress, 0.72, 0.88);
         this.pose(c, 'Sitting', t * 0.5, lookUp * 0.72, 0.32 - lookUp * 0.4);
-        arm(c, 'R', [-0.15, -0.82, 0.45], [0.18, -0.22, 0.95]);
-        arm(c, 'L', [0.15, -0.82, 0.45], [-0.18, -0.22, 0.95]);
+        // forearms resting on the desk, hands on the pages (one hand drifts as if following the lines)
+        const follow = Math.sin(t * 0.6) * 0.06;
+        arm(c, 'R', [-0.12, -0.62, 0.62], [0.2 + follow, -0.12, 0.97]);
+        arm(c, 'L', [0.12, -0.62, 0.62], [-0.2, -0.12, 0.97]);
       }
     }
 
     this.applyLOD(cam);
-    this.crowd.update(t, sceneIdx, progress, focus, cam);
+    this.crowd.update(t, sceneIdx, progress, focus, cam, this.frustum);
     this.flock.update(t);
   }
 }
 
-/** Vertex-clustering LOD for distant crowd figures. */
+/** Vertex-clustering LOD for distant crowd figures (carries colour + tint mask). */
 function decimate(g: THREE.BufferGeometry, cx = 0.045, cy = 0.075) {
   const p = g.attributes.position;
   const c = g.attributes.color;
+  const mk = g.attributes.mask;
   const pos: number[] = [];
   const col: number[] = [];
+  const msk: number[] = [];
   const seen = new Set<string>();
   const snap = (i: number) => [Math.round(p.getX(i) / cx) * cx, Math.round(p.getY(i) / cy) * cy, Math.round(p.getZ(i) / cx) * cx];
   for (let i = 0; i < p.count; i += 3) {
@@ -1096,70 +1140,188 @@ function decimate(g: THREE.BufferGeometry, cx = 0.045, cy = 0.075) {
     for (let j = 0; j < 3; j++) {
       pos.push(...v[j]);
       col.push(c.getX(i + j), c.getY(i + j), c.getZ(i + j));
+      msk.push(mk ? mk.getX(i + j) : 0);
     }
   }
   const out = new THREE.BufferGeometry();
   out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   out.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  out.setAttribute('mask', new THREE.Float32BufferAttribute(msk, 1));
   out.computeVertexNormals();
   return out;
 }
 
 // ---------------------------------------------------------------------------
+// GPU crowd material.
+//  - 6 baked skeletal frames live in vertex attributes (position, p1..p5) and
+//    are interpolated on the GPU, so every person animates smoothly with an
+//    individual phase & tempo (no synchronized "robot" loops, no frame steps).
+//  - per-instance iData = (packed clothing tint A, packed tint B, phase, skin
+//    shade). mask attribute: 1 = tint A (jacket / manteau / shirt),
+//    2 = tint B (headscarf / trousers), 3 = skin (shade variation).
+// ---------------------------------------------------------------------------
+const CROWD_FRAMES = 6;
+
+function crowdMaterial(animated: boolean, uniforms: { uTime: { value: number }; uRate: { value: number } }) {
+  const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uTime = uniforms.uTime;
+    sh.uniforms.uRate = uniforms.uRate;
+    sh.vertexShader =
+      (animated ? '#define CROWD_ANIM\nattribute vec3 p1;\nattribute vec3 p2;\nattribute vec3 p3;\nattribute vec3 p4;\nattribute vec3 p5;\n' : '') +
+      `attribute float mask;
+attribute vec4 iData;
+uniform float uTime;
+uniform float uRate;
+vec3 crowdUnpack(float f) {
+  float r = floor(f / 65536.0);
+  float g = floor((f - r * 65536.0) / 256.0);
+  float b = f - r * 65536.0 - g * 256.0;
+  return vec3(r, g, b) / 255.0;
+}
+` +
+      sh.vertexShader
+        .replace(
+          '#include <color_vertex>',
+          `#include <color_vertex>
+  if (mask > 0.5 && mask < 1.5) vColor.rgb = crowdUnpack(iData.x);
+  else if (mask > 1.5 && mask < 2.5) vColor.rgb = crowdUnpack(iData.y);
+  else if (mask > 2.5) vColor.rgb *= iData.w;`,
+        )
+        .replace(
+          '#include <begin_vertex>',
+          `vec3 transformed = vec3(position);
+#ifdef CROWD_ANIM
+  float tempo = 0.82 + 0.36 * fract(iData.z * 7.13);
+  float fr = mod(uTime * uRate * tempo + iData.z * 3.7, ${CROWD_FRAMES}.0);
+  float fi = floor(fr);
+  float ff = fr - fi;
+  ff = ff * ff * (3.0 - 2.0 * ff);
+  vec3 fa = position; vec3 fb = p1;
+  if (fi < 0.5) { fa = position; fb = p1; }
+  else if (fi < 1.5) { fa = p1; fb = p2; }
+  else if (fi < 2.5) { fa = p2; fb = p3; }
+  else if (fi < 3.5) { fa = p3; fb = p4; }
+  else if (fi < 4.5) { fa = p4; fb = p5; }
+  else { fa = p5; fb = position; }
+  transformed = mix(fa, fb, ff);
+#endif`,
+        );
+  };
+  m.customProgramCacheKey = () => (animated ? 'crowd-anim' : 'crowd-static');
+  return m;
+}
+
+const packColor = (c: THREE.Color) =>
+  Math.round(THREE.MathUtils.clamp(c.r, 0, 1) * 255) * 65536 + Math.round(THREE.MathUtils.clamp(c.g, 0, 1) * 255) * 256 + Math.round(THREE.MathUtils.clamp(c.b, 0, 1) * 255);
+
+/** Which baked material regions take per-person clothing tints. */
+function maskFor(model: CharModel, name: string): number {
+  if (name === 'Skin') return 3;
+  if (model === 'Char_StudentBoy' || model === 'Char_StudentGirl') return 0; // school uniforms stay uniform
+  if (model === 'Char_WomanChador') return 0;
+  if (name === 'Jacket') return 1;
+  if (name === 'Headscarf' && model === 'Char_WomanModest') return 2;
+  if (name === 'Pants' && (model === 'Char_CitizenMale' || model === 'Char_TeacherMale')) return 2;
+  if (name === 'Shirt' && model === 'Char_Shopkeeper') return 1;
+  return 0;
+}
+
+function tintLists(model: CharModel, elderly: boolean): [string[], string[]] {
+  switch (model) {
+    case 'Char_CitizenMale':
+    case 'Char_TeacherMale':
+      return [elderly ? ['#594c3f', '#4a4e54', '#3d4652', '#5a5248', '#3f3a36'] : MEN_JACKETS, PANTS_DARK];
+    case 'Char_WomanModest':
+      return [MANTEAU_COLORS, SCARF_COLORS];
+    case 'Char_Shopkeeper':
+      return [['#466885', '#6e523c', '#3f6952', '#784942', '#5a5f6e'], PANTS_DARK];
+    default:
+      return [['#888888'], ['#888888']];
+  }
+}
+
+// ---------------------------------------------------------------------------
 // The Great Crowd: 14 culturally authentic Iranian citizen archetypes
 // (men in blazers & jackets, modest women in manteau+rusari, chadori women,
-// bearded shopkeepers, elderly citizens, uniformed boys & girls with flags).
+// bearded shopkeepers, elderly citizens, uniformed boys & girls with flags),
+// each person with individual clothing colours, skin tone, height, tempo,
+// sway and turning delay.
 // ---------------------------------------------------------------------------
+interface CrowdPerson {
+  x: number;
+  z: number;
+  own: number;
+  delay: number;
+  s: number;
+  phase: number;
+  tintA: number;
+  tintB: number;
+  skin: number;
+  lean: number;
+}
+
 class Crowd {
   private variants: {
     mesh: THREE.InstancedMesh;
     far: THREE.InstancedMesh;
-    idle: THREE.BufferGeometry[];
-    clap: THREE.BufferGeometry[];
-    people: { x: number; z: number; own: number; delay: number; s: number; phase: number }[];
+    idle: THREE.BufferGeometry;
+    clap: THREE.BufferGeometry;
+    nearData: THREE.InstancedBufferAttribute;
+    farData: THREE.InstancedBufferAttribute;
+    rate: { value: number };
+    people: CrowdPerson[];
     order: number;
   }[] = [];
   private d = new THREE.Object3D();
+  private time = { value: 0 };
+  private near2: number;
 
   constructor(people: People, q: QualityPreset, parent: THREE.Object3D) {
     const r = rng(4242);
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, side: THREE.DoubleSide });
     const holder = new THREE.Group();
+    const near = q.id === 'high' ? 34 : q.id === 'medium' ? 26 : 18;
+    this.near2 = near * near;
 
-    const flagTint = (g: THREE.BufferGeometry, color: string) => {
+    const tint = (g: THREE.BufferGeometry, color: string, mask = 0) => {
       const n = g.index ? g.toNonIndexed() : g;
       n.deleteAttribute('uv');
+      n.deleteAttribute('skinIndex');
+      n.deleteAttribute('skinWeight');
       const c = new THREE.Color(color);
-      const col = new Float32Array(n.attributes.position.count * 3);
-      for (let i = 0; i < n.attributes.position.count; i++) col.set([c.r, c.g, c.b], i * 3);
+      const cnt = n.attributes.position.count;
+      const col = new Float32Array(cnt * 3);
+      for (let i = 0; i < cnt; i++) col.set([c.r, c.g, c.b], i * 3);
       n.setAttribute('color', new THREE.BufferAttribute(col, 3));
+      n.setAttribute('mask', new THREE.BufferAttribute(new Float32Array(cnt).fill(mask), 1));
       return n;
     };
 
     const specs: { model: CharModel; pal: Palette; child?: boolean; elderly?: boolean; scaleRange: [number, number] }[] = [
-      { model: 'Char_CitizenMale', pal: citizenMalePalette(r), scaleRange: [1.66, 1.80] },
-      { model: 'Char_WomanModest', pal: womanModestPalette(r, '#273b54', '#eae4d7'), scaleRange: [1.58, 1.68] },
-      { model: 'Char_WomanChador', pal: womanChadorPalette(r, '#ebe7df'), scaleRange: [1.57, 1.67] },
-      { model: 'Char_TeacherMale', pal: citizenMalePalette(r, true), elderly: true, scaleRange: [1.62, 1.72] },
-      { model: 'Char_WomanModest', pal: womanModestPalette(r, '#5c2c36', '#dfd5c5'), scaleRange: [1.58, 1.68] },
-      { model: 'Char_Shopkeeper', pal: { ...citizenMalePalette(r), Apron: '#e8e0cf', Undershirt: '#f0ede6', Shirt: '#496352' }, scaleRange: [1.66, 1.78] },
-      { model: 'Char_StudentBoy', pal: schoolBoyPalette(r, 1), child: true, scaleRange: [1.30, 1.38] },
-      { model: 'Char_WomanModest', pal: womanModestPalette(r, '#3d5245', '#c8d1cc'), scaleRange: [1.58, 1.68] },
-      { model: 'Char_TeacherMale', pal: citizenMalePalette(r), scaleRange: [1.68, 1.82] },
-      { model: 'Char_WomanChador', pal: womanChadorPalette(r, '#35404f'), elderly: true, scaleRange: [1.55, 1.65] },
-      { model: 'Char_StudentGirl', pal: schoolGirlPalette(r, 2), child: true, scaleRange: [1.29, 1.37] },
-      { model: 'Char_CitizenMale', pal: citizenMalePalette(r), scaleRange: [1.66, 1.80] },
-      { model: 'Char_WomanModest', pal: womanModestPalette(r, '#285259', '#d4c3b0'), scaleRange: [1.58, 1.68] },
-      { model: 'Char_CitizenMale', pal: citizenMalePalette(r, true), elderly: true, scaleRange: [1.62, 1.72] },
+      { model: 'Char_CitizenMale', pal: citizenMalePalette(r), scaleRange: [1.64, 1.84] },
+      { model: 'Char_WomanModest', pal: womanModestPalette(r, '#273b54', '#eae4d7'), scaleRange: [1.55, 1.70] },
+      { model: 'Char_WomanChador', pal: womanChadorPalette(r, '#ebe7df'), scaleRange: [1.55, 1.69] },
+      { model: 'Char_TeacherMale', pal: citizenMalePalette(r, true), elderly: true, scaleRange: [1.60, 1.74] },
+      { model: 'Char_WomanModest', pal: womanModestPalette(r, '#5c2c36', '#dfd5c5'), scaleRange: [1.55, 1.70] },
+      { model: 'Char_Shopkeeper', pal: { ...citizenMalePalette(r), Apron: '#e8e0cf', Undershirt: '#f0ede6', Shirt: '#496352' }, scaleRange: [1.64, 1.80] },
+      { model: 'Char_StudentBoy', pal: schoolBoyPalette(r, 1), child: true, scaleRange: [1.24, 1.42] },
+      { model: 'Char_WomanModest', pal: womanModestPalette(r, '#3d5245', '#c8d1cc'), scaleRange: [1.55, 1.70] },
+      { model: 'Char_TeacherMale', pal: citizenMalePalette(r), scaleRange: [1.66, 1.86] },
+      { model: 'Char_WomanChador', pal: womanChadorPalette(r, '#35404f'), elderly: true, scaleRange: [1.52, 1.66] },
+      { model: 'Char_StudentGirl', pal: schoolGirlPalette(r, 2), child: true, scaleRange: [1.24, 1.40] },
+      { model: 'Char_CitizenMale', pal: citizenMalePalette(r), scaleRange: [1.64, 1.84] },
+      { model: 'Char_WomanModest', pal: womanModestPalette(r, '#285259', '#d4c3b0'), scaleRange: [1.55, 1.70] },
+      { model: 'Char_CitizenMale', pal: citizenMalePalette(r, true), elderly: true, scaleRange: [1.60, 1.74] },
     ];
 
     const count = specs.length;
     const spots = this.spots(q.farCrowd * 3, r);
+    const tmpC = new THREE.Color();
     for (let v = 0; v < count; v++) {
       const sp = specs[v];
       const actor = people.spawn(sp.model, 1, sp.pal, holder, !!sp.child, !!sp.elderly);
       if (actor.backpack) actor.backpack.visible = false;
-      const flagged = v % 3 === 0 || sp.child;
+      const flagged = v % 3 === 0 || !!sp.child;
 
       const bake = (clip: Clip, time: number) => {
         people.pose(actor, clip, time);
@@ -1167,28 +1329,45 @@ class Crowd {
         if (flagged) {
           arm(actor, 'R', [-0.5, -0.5, 0.5], [0.15, 0.92, 0.3]);
           const h = handLocal(actor, 'R');
-          extra.push(flagTint(new THREE.CylinderGeometry(0.006, 0.006, 0.42, 5).translate(h.x, h.y + 0.12, h.z), '#c9ced2'));
+          extra.push(tint(new THREE.CylinderGeometry(0.006, 0.006, 0.42, 5).translate(h.x, h.y + 0.12, h.z), '#c9ced2'));
           ['#239f40', '#f7f7f2', '#da0000'].forEach((c, i) =>
-            extra.push(flagTint(new THREE.PlaneGeometry(0.21, 0.042).translate(h.x + 0.105, h.y + 0.33 - i * 0.042, h.z), c)),
+            extra.push(tint(new THREE.PlaneGeometry(0.21, 0.042, 3, 1).translate(h.x + 0.105, h.y + 0.33 - i * 0.042, h.z), c)),
           );
         }
         holder.updateMatrixWorld(true);
-        const parts = bakeParts(actor.root, false).map((p) => flagTint(p.geometry, `#${p.material.color.getHexString()}`));
+        const parts = bakeParts(actor.root, false).map((p) => tint(p.geometry, `#${p.material.color.getHexString()}`, maskFor(sp.model, p.name)));
         return mergeGeometries([...parts, ...extra])!;
       };
 
-      const frames = (clip: Clip) => {
+      /** 6 frames of a clip packed into one geometry (position = frame 0, p1..p5). */
+      const packed = (clip: Clip) => {
         const dur = clip === 'Clapping' ? 0.68 : actor.actions.Idle.getClip().duration;
-        return Array.from({ length: 8 }, (_, i) => bake(clip, (i / 8) * dur));
+        const frames = Array.from({ length: CROWD_FRAMES }, (_, i) => bake(clip, (i / CROWD_FRAMES) * dur));
+        const g = frames[0];
+        for (let k = 1; k < CROWD_FRAMES; k++) g.setAttribute(`p${k}`, frames[k].attributes.position);
+        g.computeBoundingSphere();
+        return g;
       };
-      const idle = frames('Idle');
-      const clap = flagged ? idle : frames('Clapping');
+      const idle = packed('Idle');
+      const clap = flagged ? idle : packed('Clapping');
+      const farGeo = decimate(idle);
       holder.remove(actor.root);
       people.unregister(actor);
 
       const list = spots.filter((_, i) => i % count === v);
-      const mesh = new THREE.InstancedMesh(idle[0], mat, list.length);
-      const far = new THREE.InstancedMesh(decimate(idle[0]), mat, list.length);
+      const nearData = new THREE.InstancedBufferAttribute(new Float32Array(list.length * 4), 4);
+      const farData = new THREE.InstancedBufferAttribute(new Float32Array(list.length * 4), 4);
+      nearData.setUsage(THREE.DynamicDrawUsage);
+      farData.setUsage(THREE.DynamicDrawUsage);
+      idle.setAttribute('iData', nearData);
+      clap.setAttribute('iData', nearData);
+      farGeo.setAttribute('iData', farData);
+
+      const rate = { value: 1 };
+      const mesh = new THREE.InstancedMesh(idle, crowdMaterial(true, { uTime: this.time, uRate: rate }), list.length);
+      const far = new THREE.InstancedMesh(farGeo, crowdMaterial(false, { uTime: this.time, uRate: rate }), list.length);
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      far.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
       mesh.castShadow = q.id === 'high';
       mesh.receiveShadow = true;
       mesh.frustumCulled = false;
@@ -1197,14 +1376,20 @@ class Crowd {
       parent.add(mesh, far);
 
       const [sMin, sMax] = sp.scaleRange;
+      const [listA, listB] = tintLists(sp.model, !!sp.elderly);
+      const shade = (hex: string) => packColor(tmpC.set(hex).multiplyScalar(0.85 + r() * 0.3));
       this.variants.push({
-        mesh, far, idle, clap, order: v,
+        mesh, far, idle, clap, nearData, farData, rate, order: v,
         people: list.map(([x, z]) => ({
           x, z,
           own: Math.atan2(-x, -31 - z) + (r() - 0.5) * 4.4,
-          delay: r() * 0.16,
+          delay: r() * 0.18,
           s: sMin + r() * (sMax - sMin),
           phase: r() * 10,
+          tintA: shade(listA[Math.floor(r() * listA.length)]),
+          tintB: shade(listB[Math.floor(r() * listB.length)]),
+          skin: 0.82 + r() * 0.3,
+          lean: (r() - 0.5) * 0.05,
         })),
       });
     }
@@ -1214,8 +1399,8 @@ class Crowd {
     const all: [number, number][] = [];
     for (let z = -26.5; z < 52; z += 1.3)
       for (let x = -46; x <= 46; x += 1.3) {
-        const px = x + (r() - 0.5) * 0.7;
-        const pz = z + (r() - 0.5) * 0.7;
+        const px = x + (r() - 0.5) * 0.8;
+        const pz = z + (r() - 0.5) * 0.8;
         if (px > -15 && px < 9.5 && pz > -10 && pz < 4) continue;
         all.push([px, pz]);
       }
@@ -1225,11 +1410,11 @@ class Crowd {
 
   /**
    * Distance-tiered crowd:
-   *  - within 26 m of the camera: full-detail baked figures (with shadows);
-   *  - 26 m to 260 m: decimated silhouettes (no shadows, a fraction of the triangles);
-   *  - beyond 260 m: not drawn at all.
+   *  - near the camera: full-detail GPU-animated figures;
+   *  - up to 260 m: decimated, tinted silhouettes (a fraction of the triangles);
+   *  - beyond 260 m or behind the camera: not drawn at all.
    */
-  update(t: number, sceneIdx: number, progress: number, focus: THREE.Vector3 | null, cam: THREE.Vector3) {
+  update(t: number, sceneIdx: number, progress: number, focus: THREE.Vector3 | null, cam: THREE.Vector3, frustum: THREE.Frustum | null) {
     const fillByScene = [
       0.04, 0.06, 0.10, 0.00, 0.00, 0.00,
       0.08, 0.14, 0.32 + progress * 0.36,
@@ -1237,8 +1422,9 @@ class Crowd {
       0.00, 0.24 * (1 - progress * 0.6), 0.00,
     ];
     const fill = fillByScene[sceneIdx] ?? 0;
-    const NEAR2 = 26 * 26;
     const CULL2 = 260 * 260;
+    this.time.value = t;
+    const sphere = _crowdS;
 
     for (const v of this.variants) {
       const total = Math.floor(v.people.length * fill);
@@ -1248,10 +1434,13 @@ class Crowd {
         continue;
       }
       const clapping = sceneIdx === 10 && progress > 0.72 && v.order % 3 !== 0;
-      const set = clapping ? v.clap : v.idle;
-      const rate = clapping ? 8 : sceneIdx === 11 ? 2.2 : 3.8;
-      v.mesh.geometry = set[Math.floor(t * rate + v.order * 3) % set.length];
+      const geo = clapping ? v.clap : v.idle;
+      if (v.mesh.geometry !== geo) v.mesh.geometry = geo;
+      // frames per second through the 6-frame loop (calm listening during the speech)
+      v.rate.value = clapping ? 8.5 : sceneIdx === 11 ? 1.6 : 2.6;
 
+      const nd = v.nearData.array as Float32Array;
+      const fd = v.farData.array as Float32Array;
       let nNear = 0;
       let nFar = 0;
       for (let i = 0; i < total; i++) {
@@ -1260,6 +1449,11 @@ class Crowd {
         const dz = p.z - cam.z;
         const d2 = dx * dx + dz * dz;
         if (d2 > CULL2) continue;
+        if (frustum) {
+          sphere.center.set(p.x, p.s * 0.55, p.z);
+          sphere.radius = p.s * 0.75;
+          if (!frustum.intersectsSphere(sphere)) continue;
+        }
 
         let yaw = p.own;
         if (focus && (sceneIdx === 10 || sceneIdx === 11)) {
@@ -1267,18 +1461,47 @@ class Crowd {
           const k = sceneIdx === 10 ? THREE.MathUtils.smoothstep(progress, 0.4 + p.delay, 0.6 + p.delay) : 1;
           yaw += Math.atan2(Math.sin(target - yaw), Math.cos(target - yaw)) * k;
         }
-        const swayAmp = sceneIdx === 11 ? 0.04 : 0.11;
+        const swayAmp = sceneIdx === 11 ? 0.035 : 0.1;
         this.d.position.set(p.x, 0, p.z);
-        this.d.rotation.set(0, yaw + Math.sin(t * 0.55 + p.phase) * swayAmp, Math.sin(t * 0.85 + p.phase) * 0.014);
-        this.d.scale.setScalar(p.s);
+        this.d.rotation.set(p.lean * 0.5, yaw + Math.sin(t * 0.43 + p.phase) * swayAmp, p.lean + Math.sin(t * 0.71 + p.phase) * 0.012);
+        this.d.scale.set(p.s * (0.96 + (p.phase % 1) * 0.08), p.s, p.s);
         this.d.updateMatrix();
-        if (d2 < NEAR2) v.mesh.setMatrixAt(nNear++, this.d.matrix);
-        else v.far.setMatrixAt(nFar++, this.d.matrix);
+        if (d2 < this.near2) {
+          v.mesh.setMatrixAt(nNear, this.d.matrix);
+          nd[nNear * 4] = p.tintA;
+          nd[nNear * 4 + 1] = p.tintB;
+          nd[nNear * 4 + 2] = p.phase;
+          nd[nNear * 4 + 3] = p.skin;
+          nNear++;
+        } else {
+          v.far.setMatrixAt(nFar, this.d.matrix);
+          fd[nFar * 4] = p.tintA;
+          fd[nFar * 4 + 1] = p.tintB;
+          fd[nFar * 4 + 2] = p.phase;
+          fd[nFar * 4 + 3] = p.skin;
+          nFar++;
+        }
       }
       v.mesh.count = nNear;
       v.far.count = nFar;
-      v.mesh.instanceMatrix.needsUpdate = true;
-      v.far.instanceMatrix.needsUpdate = true;
+      if (nNear) {
+        v.mesh.instanceMatrix.clearUpdateRanges();
+        v.mesh.instanceMatrix.addUpdateRange(0, nNear * 16);
+        v.mesh.instanceMatrix.needsUpdate = true;
+        v.nearData.clearUpdateRanges();
+        v.nearData.addUpdateRange(0, nNear * 4);
+        v.nearData.needsUpdate = true;
+      }
+      if (nFar) {
+        v.far.instanceMatrix.clearUpdateRanges();
+        v.far.instanceMatrix.addUpdateRange(0, nFar * 16);
+        v.far.instanceMatrix.needsUpdate = true;
+        v.farData.clearUpdateRanges();
+        v.farData.addUpdateRange(0, nFar * 4);
+        v.farData.needsUpdate = true;
+      }
     }
   }
 }
+
+const _crowdS = new THREE.Sphere();

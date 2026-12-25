@@ -72,6 +72,14 @@ export class FilmEngine {
   private time = 0;
   private playing = false;
   private ready = false;
+  private lightBasis = new THREE.Matrix4();
+  private lightBasisInv = new THREE.Matrix4();
+  private snapTmp = new THREE.Vector3();
+  private zero = new THREE.Vector3();
+  private up = new THREE.Vector3(0, 1, 0);
+  private starts: number[] | null = null;
+  private frustum = new THREE.Frustum();
+  private projView = new THREE.Matrix4();
   private loadProgress = 0;
   private activeScene = -1;
   private ended = false;
@@ -98,7 +106,7 @@ export class FilmEngine {
     this.renderer.shadowMap.autoUpdate = false;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
-    this.camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.1, 4000);
+    this.camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.12, 2400); // tighter depth range = better depth precision for DOF & less z-fighting
     this.camera.position.set(-118, 76, 118);
 
     this.hemi = new THREE.HemisphereLight('#bcd9f5', '#c8b08a', 1);
@@ -295,11 +303,17 @@ export class FilmEngine {
       treeGrowth,
     });
 
-    const starts = this.timeline.scenes.map((s) => s.start);
+    const starts = this.starts ?? (this.starts = this.timeline.scenes.map((s) => s.start));
+    // view frustum for per-actor culling (skips skinning of off-screen people)
+    this.camera.updateMatrixWorld();
+    this.projView.multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse);
+    this.frustum.setFromProjectionMatrix(this.projView);
+    this.people.frustum = this.frustum;
     this.people.update(t, idx, loc.local, p, starts, this.camera.position);
 
     this.frame++;
-    this.renderer.shadowMap.needsUpdate = !this.playing || this.frame % 2 === 0 || this.quality.id === 'high';
+    // shadows follow moving actors every frame (no half-rate shadow stutter); low quality updates at half rate
+    this.renderer.shadowMap.needsUpdate = !this.playing || this.quality.id !== 'low' || this.frame % 2 === 0;
     this.fx.render(this.camera.position.distanceTo(this.cam.lookTarget));
 
     // Synchronize the single Iranian Persian narrator audio & balanced soundscape
@@ -396,11 +410,20 @@ export class FilmEngine {
     fog.density = pathMist || (indoor ? 0 : lerp(A.fogD, B.fogD) * (height > 80 ? 0.16 : 0.34));
 
     const target = this.cam.lookTarget;
-    const extent = THREE.MathUtils.clamp(this.camera.position.distanceTo(target) * 0.9, 16, 130);
-    this.sun.target.position.set(target.x, 0, target.z);
+    // quantized extent (rare, discrete changes) + texel-snapped centre in light space:
+    // stops the classic shadow "swimming/shimmer" while the camera dollies
+    const extent = Math.ceil(THREE.MathUtils.clamp(this.camera.position.distanceTo(target) * 0.9, 16, 130) / 6) * 6;
+    const texel = (2 * extent) / this.quality.shadowMap;
+    this.lightBasis.lookAt(this.lightTmp.sunDir, this.zero, this.up);
+    this.lightBasisInv.copy(this.lightBasis).transpose();
+    this.snapTmp.set(target.x, 0, target.z).applyMatrix4(this.lightBasisInv);
+    this.snapTmp.x = Math.round(this.snapTmp.x / texel) * texel;
+    this.snapTmp.y = Math.round(this.snapTmp.y / texel) * texel;
+    this.snapTmp.applyMatrix4(this.lightBasis);
+    this.sun.target.position.copy(this.snapTmp);
     this.sun.position.copy(this.sun.target.position).addScaledVector(this.lightTmp.sunDir, 220);
     const sc = this.sun.shadow.camera;
-    if (Math.abs(sc.right - extent) > 1) {
+    if (sc.right !== extent) {
       sc.left = sc.bottom = -extent;
       sc.right = sc.top = extent;
       sc.updateProjectionMatrix();

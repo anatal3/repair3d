@@ -49,6 +49,7 @@ export default function App() {
       },
     });
     engineRef.current = engine;
+    (window as unknown as { __film?: FilmEngine }).__film = engine;
     setFree(false);
     if (resumeRef.current.time > 0) engine.seek(resumeRef.current.time);
     if (resumeRef.current.playing) engine.play();
