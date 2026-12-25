@@ -3,11 +3,11 @@ import { Actor } from '../actor';
 import { tex } from '../assets';
 import { arch, block, carpet, fortress, house, pavilionInterior, tent } from '../world/buildings';
 import { fbm, ridged, rng, smooth } from '../world/noise';
-import { cypress, instanceTrees, makeFire, makeFlowers, makeGrass, makeMotes, makeTree, makeWater, prop, rocks, smallTreeGeo } from '../world/nature';
+import { cypress, instanceTrees, makeFire, makeFlowers, makeGrass, makeMotes, makeTree, makeWater, prop, riverRibbonGeo, rocks, smallTreeGeo } from '../world/nature';
 import { autoWeights, makeDamavand, makeTerrain } from '../world/terrain';
 import { makeArrow, makeBanner, makeShield, makeSpear, mats } from '../weapons';
 import { Banner } from '../weapons';
-import { groundOf, travel } from './common';
+import { freezeStatic, groundOf, travel } from './common';
 import { Ctx, Horse, Stage, V, actor, afrasiabSpec, arashSpec, at, bakedRank, ease, look, move, portrait, shots, soldierSpec, villagerSpec } from './common';
 
 const Y = Math.PI / 2;
@@ -34,22 +34,23 @@ export function battlefield(): Stage {
       },
     }),
   );
-  const water = makeWater(new THREE.PlaneGeometry(620, 30), '#1d4f55', false);
-  water.position.set(0, -0.75, -52);
-  group.add(water);
+  const G: (x: number, z: number) => number = groundOf(group);
+  const water = makeWater(riverRibbonGeo('x', -310, 310, riverZ, 26, 120), '#1d4f55', false);
+  water.position.set(0, -0.75, 0);
+  group.add(freezeStatic(water));
   const peak = makeDamavand(150, 118);
   peak.position.set(-105, -6, -300);
-  group.add(peak);
+  group.add(freezeStatic(peak));
 
   const fort = fortress(30);
-  fort.position.set(-66, H(-66, -20), -20);
+  fort.position.set(-66, G(-66, -20), -20);
   fort.rotation.y = 1.15;
-  group.add(fort);
+  group.add(freezeStatic(fort));
   [[-80, -8, 0.9], [-83, -24, 1.4], [-74, -36, 0.5], [-62, -38, 0.2], [-88, 4, 1.2], [-76, 10, 2.0]].forEach(([x, z, ry], i) => {
     const h = house(i + 2, 6 + (i % 3), 5.5, 3.6 + (i % 2));
-    h.position.set(x, H(x, z), z);
+    h.position.set(x, G(x, z), z);
     h.rotation.y = ry;
-    group.add(h);
+    group.add(freezeStatic(h));
   });
 
   const t1 = smallTreeGeo(3), t2 = smallTreeGeo(8);
@@ -67,41 +68,41 @@ export function battlefield(): Stage {
     return [x, H(x, z), z, 0.3 + r() * (i % 9 === 0 ? 2 : 0.7), r() * 6] as [number, number, number, number, number];
   })));
 
-  // camps
-  const fires = [makeFire(-33, H(-33, 9), 9), makeFire(-31, H(-31, -13), -13), makeFire(33, H(33, -8), -8), makeFire(35, H(35, 12), 12)];
+  // camps (placed on exact triangulated ground G so nothing hovers on slopes)
+  const fires = [makeFire(-33, G(-33, 9), 9), makeFire(-31, G(-31, -13), -13), makeFire(33, G(33, -8), -8), makeFire(35, G(35, 12), 12)];
   fires.forEach((f) => group.add(f.group));
   [[-42, -16], [-45, -2], [-41, 14], [-50, 8]].forEach(([x, z], i) => {
     const t = tent(3.2 + (i % 2) * 0.6, '#d9c7a0', '#8c2b20');
-    t.position.set(x, H(x, z), z);
+    t.position.set(x, G(x, z) - 0.04, z);
     t.rotation.y = Y + (i - 1.5) * 0.15;
-    group.add(t);
+    group.add(freezeStatic(t));
   });
   [[42, -15], [46, 0], [41, 16], [52, 9]].forEach(([x, z], i) => {
     const t = tent(3.2 + (i % 2) * 0.6, '#57503f', '#2b3138');
-    t.position.set(x, H(x, z), z);
+    t.position.set(x, G(x, z) - 0.04, z);
     t.rotation.y = -Y + (i - 1.5) * 0.15;
-    group.add(t);
+    group.add(freezeStatic(t));
   });
 
   // remnants of the long war (no gore): damaged shields and spears
   for (let i = 0; i < 16; i++) {
     const s = makeShield(i % 2 ? 'iran' : 'turan', true);
     const x = -14 + r() * 28, z = -14 + r() * 30;
-    s.position.set(x, H(x, z) + 0.09, z);
+    s.position.set(x, G(x, z) + 0.06, z);
     s.rotation.set(-Y + (r() - 0.5) * 0.5, (r() - 0.5) * 0.4, r() * 6);
-    group.add(s);
+    group.add(freezeStatic(s));
     if (i % 2 === 0) {
       const sp = makeSpear();
-      sp.position.set(x + 1.2, H(x + 1.2, z) - 0.3, z + 0.5);
+      sp.position.set(x + 1.2, G(x + 1.2, z) - 0.3, z + 0.5);
       sp.rotation.set((r() - 0.5) * 1.1, 0, (r() - 0.5) * 1.1);
-      group.add(sp);
+      group.add(freezeStatic(sp));
     }
   }
 
   const banners: Banner[] = [];
   ([[-19, -9, 'iran'], [-22, 3, 'iran'], [-20, 13, 'iran'], [-30, -5, 'iran'], [19, -10, 'turan'], [22, 2, 'turan'], [20, 12, 'turan'], [30, -4, 'turan']] as const).forEach(([x, z, side], i) => {
     const b = makeBanner(side, 4.8, i * 1.3);
-    b.group.position.set(x, H(x, z), z);
+    b.group.position.set(x, G(x, z) - 0.04, z);
     group.add(b.group);
     banners.push(b);
   });
@@ -114,7 +115,8 @@ export function battlefield(): Stage {
     for (let row = 0; row < 4; row++)
       for (let c = 0; c < 9; c++) {
         const x = s * (23.5 + row * 1.8 + r() * 0.4), z = -12 + c * 2.7 + r() * 0.6;
-        list.push([x, H(x, z), z, -s * Y + (r() - 0.5) * 0.3]);
+        // exact rendered triangle height G(x, z) so distant soldiers stand solidly on the terrain!
+        list.push([x, G(x, z), z, -s * Y + (r() - 0.5) * 0.3]);
       }
     return bakedRank(side, list);
   };
@@ -122,7 +124,7 @@ export function battlefield(): Stage {
 
   const horses = [new Horse('#8a5a34', '#8c2b20', 0), new Horse('#3c2a20', '#8c2b20', 2), new Horse('#b59873', '#2b3b52', 4), new Horse('#5a3a28', '#3a3f46', 1)];
   [[-14, -13, 0.7], [-27, 18, 2.2], [15, 15, -2.4], [27, -16, -0.8]].forEach(([x, z, ry], i) => {
-    horses[i].root.position.set(x, groundOf(group)(x, z), z);
+    horses[i].root.position.set(x, G(x, z) - 0.02, z);
     horses[i].root.rotation.y = ry;
     group.add(horses[i].root);
   });
@@ -131,7 +133,6 @@ export function battlefield(): Stage {
   group.add(dust);
   const shieldsFor = [...iran, ...turan];
 
-  const G: (x: number, z: number) => number = groundOf(group);
   return {
     group,
     ground: G,
@@ -146,18 +147,28 @@ export function battlefield(): Stage {
         const s = a ? 1 : -1;
         army.forEach((m, i) => {
           const row = Math.floor(i / 5), c = i % 5;
-          let x = s * (17 + row * 2.6), z = -9 + c * 4.6 + row * 1.7, ry = -s * Y + Math.sin(i * 7) * 0.2;
-          let clip = ['idle', 'subtle', 'listen', 'polearm'][(i + a) % 4];
+          let x = s * (17 + row * 2.6), z = -9 + c * 4.6 + row * 1.7, ry = -s * Y + Math.sin(i * 7) * 0.18;
+          let clip = ['polearm', 'idle', 'subtle', 'listen'][(i + a) % 4];
           if (weary) {
-            const poses = ['sit', 'tiredKneel', 'hurt', 'cry', 'subtle', 'kneel', 'sit', 'hurt'];
+            // 100% grounded battle-weary poses (removed mid-air chair 'sit' pose!)
+            const poses = ['tiredKneel', 'hurt', 'crouch', 'kneel', 'tired', 'subtle', 'cry', 'hurt'];
             clip = poses[(i + a * 3) % poses.length];
             x = s * (10 + row * 4 + (c % 2) * 1.6);
             z = -8 + c * 4.2 + row * 1.3;
-            ry += Math.sin(i * 3.1) * 0.8;
+            ry += Math.sin(i * 3.1) * 0.72;
           }
+          const isLow = clip === 'kneel' || clip === 'tiredKneel' || clip === 'tired' || clip === 'crouch' || clip === 'cry';
+          m.carrySpear(!isLow);
+          m.shieldMode = isLow ? 'hip' : 'auto';
           m.place(x, G(x, z), z, ry);
-          m.pose(clip, clip === 'kneel' ? 99 : time * 0.8 + m.phase);
-          if (weary) m.nodHead(0.12);
+          m.pose(clip, clip === 'kneel' ? 99 : time * 0.78 + m.phase);
+          if (weary) {
+            m.nodHead(0.14 + Math.sin(time * 0.7 + m.phase) * 0.04);
+            if (!isLow) m.bend(0.08);
+          } else {
+            // subtle alert gaze scanning toward the opposing army
+            m.lookAt(V(-s * 16, 1.8, z + Math.sin(time * 0.45 + m.phase) * 4.5), 0.35, 0.55);
+          }
           m.expression(weary ? 'worry' : 'resolve', time);
         });
       });
@@ -340,7 +351,7 @@ export function village(): Stage {
   group.add(makeGrass({ count: 5000, x: [-40, 40], z: [-40, 40], heightAt: H, keep: (x, z) => Math.max(Math.abs(x), Math.abs(z)) > 15.5, color: '#6f8a3a' }));
   const peak = makeDamavand(130, 105);
   peak.position.set(215, -8, -95);
-  group.add(peak);
+  group.add(freezeStatic(peak));
   const motes = makeMotes(160, V(30, 7, 30), 0.12, '#fff0cf', V(0.25, 0.02, 0.1), 0.5);
   group.add(motes);
 
@@ -425,12 +436,13 @@ export function vista(): Stage {
     return y * (1 - ledge) + (19 + fbm(x * 0.2, z * 0.2) * 0.5) * ledge;
   };
   group.add(makeTerrain({ width: 760, depth: 860, segX: 340, segZ: 380, cz: -300, height: H, weights: (x, y, z, s) => autoWeights(x, y, z, s, 44) }));
-  const water = makeWater(new THREE.PlaneGeometry(90, 800), '#1c5466', false);
-  water.position.set(0, -0.9, -320);
-  group.add(water);
+  // Curved river ribbon following riverX(z) so water stays cleanly inside the valley channel (no square lake artifacts!)
+  const water = makeWater(riverRibbonGeo('z', -720, 75, riverX, 24, 180), '#1c5466', false);
+  water.position.set(0, -0.9, 0);
+  group.add(freezeStatic(water));
   const peak = makeDamavand(170, 140);
   peak.position.set(-190, -6, -390);
-  group.add(peak);
+  group.add(freezeStatic(peak));
   const r = rng(31);
   const groups: [number, number, number, number][][] = [[], []];
   for (let i = 0; i < 700; i++) {
@@ -553,7 +565,7 @@ export function terrace(): Stage {
   group.add(makeFlowers(350, [-22, 22], [-22, -9], H));
   const peak = makeDamavand(150, 125);
   peak.position.set(-85, -30, -265);
-  group.add(peak);
+  group.add(freezeStatic(peak));
   const motes = makeMotes(120, V(16, 5, 16), 0.07, '#ffe6b8', V(0.3, 0.04, 0.1), 0.6);
   group.add(motes);
 
@@ -606,7 +618,7 @@ export function foothill(): Stage {
   group.add(makeTerrain({ width: 560, depth: 560, segX: 280, segZ: 280, cz: -80, height: H, weights: (x, y, z, s) => autoWeights(x, y, z, s, 34) }));
   const peak = makeDamavand(165, 150);
   peak.position.set(0, 0, -250);
-  group.add(peak);
+  group.add(freezeStatic(peak));
   group.add(makeGrass({ count: 26000, x: [-36, 36], z: [-48, 30], heightAt: H, color: '#6f8c38', dry: '#aeab55', size: 0.36 }));
   group.add(makeFlowers(1800, [-30, 30], [-40, 24], H));
   const r = rng(17);

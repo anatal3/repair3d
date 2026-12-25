@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Camera, Maximize, Minimize, Pause, Play, RotateCcw, Settings2, Subtitles, Users, Volume2, VolumeX } from 'lucide-react';
+import { Activity, Camera, ListVideo, Maximize, Minimize, Pause, Play, RotateCcw, Settings2, Subtitles, Users, Volume2, VolumeX } from 'lucide-react';
 import Gallery from './components/Gallery';
 import { FilmEngine, FilmState, Quality } from './film/engine';
 import { Actor } from './film/actor';
@@ -24,6 +24,8 @@ export default function App() {
   const [fullscreen, setFullscreen] = useState(false);
   const [controls, setControls] = useState(true);
   const [menu, setMenu] = useState(false);
+  const [scenesOpen, setScenesOpen] = useState(false);
+  const [showStats, setShowStats] = useState(false);
   const [gallery, setGallery] = useState(false);
   const closeGallery = useCallback(() => {
     setGallery(false);
@@ -69,6 +71,7 @@ export default function App() {
     hideTimer.current = window.setTimeout(() => {
       setControls(false);
       setMenu(false);
+      setScenesOpen(false);
     }, 3200);
   }, []);
   useEffect(() => {
@@ -134,6 +137,16 @@ export default function App() {
           <span className="text-xs sm:text-sm text-amber-100">
             پرده‌ی {film.scene.id.toLocaleString('fa-IR')} از {SCENES.length.toLocaleString('fa-IR')} · {film.scene.title}
           </span>
+        </div>
+      )}
+
+      {started && showStats && film.stats && (
+        <div dir="ltr" className="pointer-events-none absolute top-4 left-5 flex items-center gap-3 rounded-full border border-emerald-400/25 bg-stone-950/75 px-3.5 py-1.5 font-mono text-[11px] text-emerald-200 backdrop-blur-md">
+          <span>{film.stats.fps} FPS</span>
+          <span className="text-stone-500">|</span>
+          <span>{film.stats.calls} calls</span>
+          <span className="text-stone-500">|</span>
+          <span>{(film.stats.triangles / 1000).toFixed(0)}k tris</span>
         </div>
       )}
 
@@ -249,6 +262,36 @@ export default function App() {
                 </div>
               </div>
               <div className="relative flex items-center gap-1.5">
+                <button
+                  onClick={() => {
+                    setScenesOpen((s) => !s);
+                    setMenu(false);
+                  }}
+                  title="انتخاب پرده"
+                  className={`${chip} ${scenesOpen ? 'border-amber-400/50 bg-amber-400/20 text-amber-200' : off}`}
+                >
+                  <ListVideo className="h-4 w-4" />
+                  <span className="hidden md:inline">پرده‌ها</span>
+                </button>
+                {scenesOpen && (
+                  <div className="absolute bottom-11 right-0 z-40 max-h-72 w-56 overflow-y-auto rounded-xl border border-amber-200/20 bg-stone-950/95 p-1.5 shadow-2xl">
+                    {SCENES.map((sc) => (
+                      <button
+                        key={sc.id}
+                        onClick={() => {
+                          engine.current?.seekScene(sc.id);
+                          setScenesOpen(false);
+                        }}
+                        className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-right text-xs cursor-pointer ${film.scene.id === sc.id ? 'bg-amber-400/25 text-amber-200 font-semibold' : 'text-stone-300 hover:bg-stone-800'}`}
+                      >
+                        <span>
+                          {sc.id.toLocaleString('fa-IR')}. {sc.title}
+                        </span>
+                        <span className="font-mono text-[10px] text-stone-400">{mmss(sc.start)}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
                 <button onClick={openGallery} title="گالری شخصیت‌ها" className={`${chip} ${off}`}>
                   <Users className="h-4 w-4" />
                   <span className="hidden md:inline">شخصیت‌ها</span>
@@ -261,12 +304,19 @@ export default function App() {
                   <Camera className="h-4 w-4" />
                   <span className="hidden md:inline">{film.cameraMode === 'auto' ? 'دوربین فیلم' : 'چرخش آزاد'}</span>
                 </button>
-                <button onClick={() => setMenu((m) => !m)} title="کیفیت گرافیک" className={`${chip} ${off}`}>
+                <button
+                  onClick={() => {
+                    setMenu((m) => !m);
+                    setScenesOpen(false);
+                  }}
+                  title="کیفیت گرافیک و آمار رندر"
+                  className={`${chip} ${off}`}
+                >
                   <Settings2 className="h-4 w-4" />
                   <span className="hidden sm:inline">{QUALITY_LABEL[film.quality]}</span>
                 </button>
                 {menu && (
-                  <div className="absolute bottom-11 left-0 z-40 flex min-w-[120px] flex-col gap-1 rounded-xl border border-amber-200/20 bg-stone-950/95 p-1.5">
+                  <div className="absolute bottom-11 left-0 z-40 flex min-w-[148px] flex-col gap-1 rounded-xl border border-amber-200/20 bg-stone-950/95 p-1.5 shadow-2xl">
                     {(['high', 'medium', 'low'] as Quality[]).map((q) => (
                       <button
                         key={q}
@@ -279,6 +329,17 @@ export default function App() {
                         {QUALITY_LABEL[q]}
                       </button>
                     ))}
+                    <div className="my-1 h-px bg-stone-800" />
+                    <button
+                      onClick={() => {
+                        setShowStats((s) => !s);
+                        setMenu(false);
+                      }}
+                      className={`flex items-center justify-between rounded-lg px-3 py-1.5 text-right text-xs cursor-pointer ${showStats ? 'bg-emerald-500/20 text-emerald-200' : 'text-stone-300 hover:bg-stone-800'}`}
+                    >
+                      <span>آمار رندرینگ</span>
+                      <Activity className="h-3.5 w-3.5" />
+                    </button>
                   </div>
                 )}
                 <button onClick={toggleFullscreen} title="تمام‌صفحه" className={`${chip} ${off} !px-2.5`}>

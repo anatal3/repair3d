@@ -17,8 +17,8 @@ export const CAST: Subject[] = [
   { id: 'iran', name: 'سرباز ایرانی', about: 'کلاه‌خود قلم‌زده با پرِ سرخ، زره حلقه‌ای گردن و زره فلسی برنزی', spec: soldierSpec('iran', 4) },
   { id: 'turan', name: 'سرباز تورانی', about: 'کلاه آهنی نوک‌تیز با حاشیه‌ی خز و زره فلسی آهنی', spec: soldierSpec('turan', 3) },
   { id: 'elder', name: 'پیرمرد', about: 'دستار پیچیده، ریش سپید بلند و عصا', spec: villagerSpec('elder', 1) },
-  { id: 'mother', name: 'مادر', about: 'روسری بلند با سکه‌های پیشانی، پیراهن چین‌دار و شال کمر', spec: villagerSpec('mother', 3) },
-  { id: 'girl', name: 'دختر', about: 'موهای بسته و پیراهن بته‌جقه', spec: villagerSpec('girl', 4) },
+  { id: 'mother', name: 'بانوی ایرانی', about: 'سربند زرین و مرواریددوزی هخامنشی، شال حریر روان، طوق زرین و پیراهن ابریشمی چین‌دار ایران باستان', spec: villagerSpec('mother', 0) },
+  { id: 'girl', name: 'دختر ایرانی', about: 'سربند گل‌دوزی با نگین فیروزه، گیسوان بسته و پیراهن ابریشمی ساسانی', spec: villagerSpec('girl', 1) },
   { id: 'boy', name: 'پسر', about: 'قبای کوتاه با حاشیه‌ی زردوزی', spec: villagerSpec('child', 6) },
   { id: 'man', name: 'مرد روستایی', about: 'کلاه نمدی، ریش کوتاه و قبای ساده', spec: villagerSpec('man', 9) },
 ];
@@ -160,6 +160,7 @@ export class Studio {
     a.expression(this.pose === 'bow' ? 'resolve' : 'calm', t, speak);
     a.grip.r = this.pose === 'bow' && a.bow ? 0.8 : a.spec.spear || a.spec.staff ? 1 : 0;
     a.shieldMode = 'auto';
+    Actor.cameraPos.copy(this.camera.position);
     a.update(t, new THREE.Vector3(-0.5, 0.05, -0.8), 0);
     if (a.bow) {
       if (this.pose === 'bow') {

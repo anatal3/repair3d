@@ -85,6 +85,8 @@ export function makeTerrain(o: TerrainOpts): THREE.Mesh {
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   const mesh = new THREE.Mesh(geo, terrainMaterial());
   mesh.receiveShadow = true;
+  mesh.matrixAutoUpdate = false;
+  mesh.updateMatrix();
   // exact height of the rendered triangles, so feet stand on what is actually drawn
   const x0 = (o.cx ?? 0) - o.width / 2, z0 = (o.cz ?? 0) - o.depth / 2, sx = o.width / o.segX, sz = o.depth / o.segZ, row = o.segX + 1;
   mesh.userData.ground = (x: number, z: number) => {

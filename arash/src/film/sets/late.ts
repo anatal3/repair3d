@@ -6,7 +6,7 @@ import { autoWeights, makeDamavand, makeTerrain, terrainMaterial } from '../worl
 import { Banner, makeArrow, makeBanner, makeBow, makeQuiver, makeSpear } from '../weapons';
 import { puffTexture } from '../textures';
 import { Actor } from '../actor';
-import { Route, groundOf, stroll, travel, turnTo } from './common';
+import { Route, freezeStatic, groundOf, stroll, travel, turnTo } from './common';
 import { Stage, V, actor, arashSpec, at, ease, look, move, portrait, shots, soldierSpec, villagerSpec, View } from './common';
 
 const Y = Math.PI / 2;
@@ -90,7 +90,7 @@ export function ascent(): Stage {
   group.add(far);
   const peak = makeDamavand(105, 96);
   peak.position.set(-22, -8, -168);
-  group.add(peak);
+  group.add(freezeStatic(peak));
   const r = rng(61);
   const list = (n: number, min: number, max: number, sMin: number, sMax: number) =>
     Array.from({ length: n }, () => {
@@ -589,7 +589,7 @@ export function flight(): Stage {
   })));
   const peak = makeDamavand(190, 165);
   peak.position.set(-150, -10, -260);
-  group.add(peak);
+  group.add(freezeStatic(peak));
   group.add(cloudBank(34, 15, [-140, 140], [68, 92], [-20, 760], 24, 0.24));
   group.add(cloudBank(14, 16, [-90, -20], [16, 26], [10, 130], 12, 0.2));
   const banner: Banner[] = [];
@@ -724,10 +724,10 @@ export function jeyhun(): Stage {
   })));
   const peak = makeDamavand(120, 105);
   peak.position.set(-300, -8, -40);
-  group.add(peak);
+  group.add(freezeStatic(peak));
   const peak2 = makeDamavand(75, 40);
   peak2.position.set(250, -8, 90);
-  group.add(peak2);
+  group.add(freezeStatic(peak2));
   group.add(cloudBank(18, 41, [-220, 220], [42, 70], [-220, 220], 30, 0.18));
   const petals = makeMotes(200, V(26, 9, 26), 0.09, '#ffe9a8', V(0.45, -0.12, 0.25), 0.75);
   group.add(petals);

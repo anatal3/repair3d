@@ -94,6 +94,8 @@ export function makeGrass(o: GrassOpts): THREE.Group {
     mesh.userData.fullCount = cell.length;
     mesh.receiveShadow = true;
     mesh.computeBoundingSphere();
+    mesh.matrixAutoUpdate = false;
+    mesh.updateMatrix();
     group.add(mesh);
   }
   return group;
@@ -113,7 +115,10 @@ export function makeFlowers(count: number, x: [number, number], z: [number, numb
     mesh.setMatrixAt(i, m);
     mesh.setColorAt(i, cols[Math.floor((fbm(cx * 0.08, cz * 0.08, 2) + 0.5) * 7 + r()) % cols.length] ?? cols[0]);
   }
-  mesh.frustumCulled = false;
+  mesh.userData.fullCount = count;
+  mesh.computeBoundingSphere();
+  mesh.matrixAutoUpdate = false;
+  mesh.updateMatrix();
   return mesh;
 }
 
@@ -256,6 +261,8 @@ export function instanceTrees(g: TreeGeo, leafColor: string, list: [number, numb
       cell.forEach(([x, y, z, s], i) => m.setMatrixAt(i, mx.compose(new THREE.Vector3(x, y, z), q.setFromAxisAngle(up, (x + z) * 2.4), new THREE.Vector3(s, s, s))));
       m.castShadow = true;
       m.computeBoundingSphere();
+      m.matrixAutoUpdate = false;
+      m.updateMatrix();
       t.add(m);
     }
   return t;
@@ -360,6 +367,8 @@ export function rocks(name: string, list: [number, number, number, number, numbe
     });
     im.castShadow = im.receiveShadow = true;
     im.computeBoundingSphere();
+    im.matrixAutoUpdate = false;
+    im.updateMatrix();
     g.add(im);
     }
   });
@@ -368,6 +377,50 @@ export function rocks(name: string, list: [number, number, number, number, numbe
 
 /* ------------------------------------------------------------------------------------------------ water */
 let ripple: THREE.Texture | null = null;
+
+/** Curved ribbon geometry following a river centerline so water never leaks into adjacent low terrain */
+export function riverRibbonGeo(
+  axis: 'x' | 'z',
+  from: number,
+  to: number,
+  center: (t: number) => number,
+  width: number,
+  segs = 140,
+): THREE.BufferGeometry {
+  const pos: number[] = [];
+  const uv: number[] = [];
+  const idx: number[] = [];
+  const hw = width * 0.5;
+  for (let i = 0; i <= segs; i++) {
+    const f = i / segs;
+    const t = from + (to - from) * f;
+    const c = center(t);
+    const dt = (to - from) / segs;
+    const dc = center(t + dt * 0.5) - center(t - dt * 0.5);
+    const len = Math.hypot(dt, dc) || 1;
+    // normal perpendicular to centerline in XZ plane
+    const nx = axis === 'z' ? dt / len : -dc / len;
+    const nz = axis === 'z' ? -dc / len : dt / len;
+    const x0 = (axis === 'z' ? c : t) - nx * hw;
+    const z0 = (axis === 'z' ? t : c) - nz * hw;
+    const x1 = (axis === 'z' ? c : t) + nx * hw;
+    const z1 = (axis === 'z' ? t : c) + nz * hw;
+    // PlaneGeometry is rotated -PI/2 around X by makeWater, so lay ribbon in XY plane (x, -z, 0)
+    pos.push(x0, -z0, 0, x1, -z1, 0);
+    uv.push(0, f * 24, 1, f * 24);
+    if (i < segs) {
+      const a = i * 2;
+      idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx);
+  geo.computeVertexNormals();
+  return geo;
+}
+
 export function makeWater(geo: THREE.BufferGeometry, color = '#1d4a50', reflective = true): THREE.Mesh {
   if (!reflective) {
     ripple ??= tex.waternormals.clone();

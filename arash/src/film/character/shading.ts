@@ -268,13 +268,14 @@ export interface ClothStyle {
  */
 export function clothMaterial(src: THREE.MeshStandardMaterial, s: ClothStyle): THREE.MeshPhysicalMaterial {
   return cached(`cloth|${src.uuid}|${JSON.stringify(s)}`, () => {
+    const persianWoman = s.female && s.mode === 'peasant';
     const p = toPhysical(src);
-    p.sheen = 0.3;
-    p.sheenColor = new THREE.Color(s.cloth).lerp(new THREE.Color('#ffffff'), 0.45);
-    p.sheenRoughness = 0.6;
-    p.envMapIntensity = s.armor ? 0.9 : 0.45;
+    p.sheen = persianWoman ? 0.65 : 0.3;
+    p.sheenColor = new THREE.Color(s.cloth).lerp(new THREE.Color(persianWoman ? '#fff2cf' : '#ffffff'), 0.48);
+    p.sheenRoughness = persianWoman ? 0.48 : 0.6;
+    p.envMapIntensity = s.armor ? 0.9 : persianWoman ? 0.55 : 0.45;
     if (!p.metalnessMap) p.metalness = 0.02;
-    if (!p.roughnessMap) p.roughness = 0.84;
+    if (!p.roughnessMap) p.roughness = persianWoman ? 0.72 : 0.84;
     const uniforms = {
       uCloth: { value: hexHsl(s.cloth) },
       uLeather: { value: hexHsl(s.leather ?? '#7a4a26') },
@@ -295,10 +296,18 @@ export function clothMaterial(src: THREE.MeshStandardMaterial, s: ClothStyle): T
            vec3 e = vec3(uLeather.x, mix(c.y,uLeather.y,0.5), clamp(c.z*clamp(uLeather.z/0.27,0.6,1.5),0.0,0.9));
            vec3 r = mix(mix(fromHsl(c), fromHsl(e), bb), fromHsl(a), g);
            float isCloth = g;`
-        : `float w = smoothstep(0.03,0.2,c.z);
-           vec3 a = vec3(uCloth.x, mix(c.y,uCloth.y,0.7), clamp(uCloth.z*(0.35+c.z*1.9),0.0,0.92));
-           vec3 r = mix(fromHsl(c), fromHsl(a), 0.8*w);
-           float isCloth = w;`;
+        : persianWoman
+          ? `// Unify the entire female bodice into a seamless pleated Ancient Iranian silk gown (no medieval dark corset!)
+             float pleat = 0.94 + 0.08 * sin(vBind.x * 165.0 + vBind.z * 60.0);
+             float sleeveTint = smoothstep(0.16, 0.24, abs(vBind.x));
+             float targetL = clamp(uCloth.z * (0.86 + clamp(c.z, 0.12, 0.65) * 0.45) * pleat * mix(1.0, 1.08, sleeveTint), 0.12, 0.86);
+             vec3 a = vec3(uCloth.x, clamp(uCloth.y * mix(1.02, 0.92, sleeveTint), 0.12, 0.85), targetL);
+             vec3 r = fromHsl(a);
+             float isCloth = 1.0;`
+          : `float w = smoothstep(0.03,0.2,c.z);
+             vec3 a = vec3(uCloth.x, mix(c.y,uCloth.y,0.7), clamp(uCloth.z*(0.35+c.z*1.9),0.0,0.92));
+             vec3 r = mix(fromHsl(c), fromHsl(a), 0.8*w);
+             float isCloth = w;`;
     p.onBeforeCompile = (sh) =>
       patch(sh, uniforms, {
         pars: `uniform vec3 uCloth, uLeather, uTrim, uArmor; uniform float uTrimK, uArmorK, uCollarY, uCutY; uniform vec2 uCuff; uniform sampler2D uWeave;
@@ -306,7 +315,7 @@ export function clothMaterial(src: THREE.MeshStandardMaterial, s: ClothStyle): T
           vec3 toHsl(vec3 c){ float mx=max(c.r,max(c.g,c.b)), mn=min(c.r,min(c.g,c.b)), l=(mx+mn)*0.5, d=mx-mn; if(d<1e-4) return vec3(0.0,0.0,l);
             float s=l>0.5?d/(2.0-mx-mn):d/(mx+mn); float h=mx==c.r?(c.g-c.b)/d+(c.g<c.b?6.0:0.0):mx==c.g?(c.b-c.r)/d+2.0:(c.r-c.g)/d+4.0; return vec3(h/6.0,s,l); }
           vec3 fromHsl(vec3 c){ vec3 k=clamp(abs(mod(c.x*6.0+vec3(0.0,4.0,2.0),6.0)-3.0)-1.0,0.0,1.0); return c.z+c.y*(k-0.5)*(1.0-abs(2.0*c.z-1.0)); }`,
-        map: `if (vBind.y < uCutY && abs(vBind.x) < 0.3) discard;
+        map: `if (vBind.y < uCutY && abs(vBind.x) < 0.38) discard;
         {
           vec3 c = toHsl(pow(max(diffuseColor.rgb, 0.0), vec3(1.0/2.2)));
           ${recolour}
@@ -314,22 +323,23 @@ export function clothMaterial(src: THREE.MeshStandardMaterial, s: ClothStyle): T
           vec3 b = vBind; float ax = abs(b.x);
           // woven fibre, projected from the front and the side
           float weave = mix(texture2D(uWeave, b.zy * 7.0).g, texture2D(uWeave, b.xy * 7.0).g, smoothstep(0.02, 0.12, abs(b.z + 0.02)));
-          diffuseColor.rgb *= mix(1.0, 0.45 + weave * 1.25, 0.55 * isCloth);
+          diffuseColor.rgb *= mix(1.0, 0.45 + weave * 1.25, ${persianWoman ? '0.32' : '0.55'} * isCloth);
           // slow dye variation and wear toward the ground
-          diffuseColor.rgb *= 0.9 + 0.2 * gNoise(b * 26.0);
-          diffuseColor.rgb *= 0.8 + 0.2 * smoothstep(0.05, 0.6, b.y);
+          diffuseColor.rgb *= 0.92 + 0.16 * gNoise(b * 26.0);
+          diffuseColor.rgb *= 0.84 + 0.16 * smoothstep(0.05, 0.6, b.y);
           if (uTrimK > 0.0) {
-            float arm = step(1.25, b.y);
-            float cuff = gBand(ax, uCuff.x, uCuff.y, 0.0015) * arm;
+            float arm = step(1.22, b.y);
+            float cuff = gBand(ax, uCuff.x, uCuff.y, 0.002) * arm;
             float neck = length(vec2(b.x, (b.z + 0.035) * 1.15));
-            float collar = gBand(neck, 0.066, 0.088, 0.0015) * smoothstep(uCollarY - 0.005, uCollarY + 0.005, b.y) * (1.0 - step(0.12, ax));
-            float placket = (1.0 - smoothstep(0.0095, 0.012, ax)) * step(-0.01, b.z) * gBand(b.y, 1.14, uCollarY - 0.01, 0.003);
-            float t = max(cuff, max(collar, placket));
-            // woven diamonds between two dark threads
-            vec2 q = vec2((b.x + b.z) * 95.0, (b.y + ax) * 95.0);
-            float motif = step(abs(fract(q.x) - 0.5) + abs(fract(q.y) - 0.5), 0.42);
+            float collar = gBand(neck, 0.062, ${persianWoman ? '0.098' : '0.088'}, 0.002) * smoothstep(uCollarY - 0.015, uCollarY + 0.005, b.y) * (1.0 - step(0.14, ax));
+            float placket = (1.0 - smoothstep(${persianWoman ? '0.016, 0.020' : '0.0095, 0.012'}, ax)) * step(-0.01, b.z) * gBand(b.y, 1.06, uCollarY - 0.005, 0.003);
+            float shoulderBand = ${persianWoman ? 'gBand(ax, 0.16, 0.185, 0.002) * step(1.32, b.y)' : '0.0'};
+            float t = max(max(cuff, collar), max(placket, shoulderBand));
+            // woven Persian diamonds & pearl dots between dark gold borders
+            vec2 q = vec2((b.x + b.z) * 105.0, (b.y + ax) * 105.0);
+            float motif = step(abs(fract(q.x) - 0.5) + abs(fract(q.y) - 0.5), 0.44);
             gTrim = t * uTrimK * isCloth;
-            diffuseColor.rgb = mix(diffuseColor.rgb, mix(uTrim * 0.32, uTrim, motif), gTrim);
+            diffuseColor.rgb = mix(diffuseColor.rgb, mix(uTrim * 0.34, uTrim, motif), gTrim);
           }
           if (uArmorK > 0.0) {
             float chest = gBand(b.y, 1.245, uCollarY - 0.03, 0.004) * (1.0 - smoothstep(0.175, 0.185, ax));
@@ -356,7 +366,7 @@ export function clothMaterial(src: THREE.MeshStandardMaterial, s: ClothStyle): T
           metalnessFactor = mix(mix(metalnessFactor, 0.6, gTrim), 0.82, gArmor);`,
         normal: bumpFrom('(gNoise(vBind * vec3(34.0, 60.0, 34.0)) * 0.004 + gNoise(vBind * 130.0) * 0.0007) * (1.0 - gArmor)'),
       });
-    p.customProgramCacheKey = () => 'arash-cloth-' + s.mode;
+    p.customProgramCacheKey = () => 'arash-cloth-' + s.mode + (persianWoman ? '-f' : '');
     return p;
   });
 }

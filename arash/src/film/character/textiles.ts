@@ -188,6 +188,160 @@ export function engraving(base: string, dark: string): THREE.CanvasTexture {
   });
 }
 
+/** twelve-petaled Persepolis rosette / lotus blossom (گل دوازده‌پر تخت‌جمشید) */
+function rosette(g: G, x: number, y: number, r: number, petal: string, core: string, ring?: string) {
+  g.save();
+  g.translate(x, y);
+  for (let i = 0; i < 12; i++) {
+    g.save();
+    g.rotate((i / 12) * Math.PI * 2);
+    g.fillStyle = petal;
+    g.beginPath();
+    g.ellipse(0, -r * 0.62, r * 0.22, r * 0.38, 0, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+  }
+  if (ring) {
+    g.strokeStyle = ring;
+    g.lineWidth = Math.max(1.2, r * 0.08);
+    g.beginPath();
+    g.arc(0, 0, r * 1.16, 0, Math.PI * 2);
+    g.stroke();
+    // Sasanian pearl roundel beads around the rosette
+    g.fillStyle = ring;
+    const beads = 18;
+    for (let i = 0; i < beads; i++) {
+      const a = (i / beads) * Math.PI * 2;
+      g.beginPath();
+      g.arc(Math.cos(a) * r * 1.32, Math.sin(a) * r * 1.32, Math.max(1.6, r * 0.095), 0, Math.PI * 2);
+      g.fill();
+    }
+  }
+  g.fillStyle = core;
+  g.beginPath();
+  g.arc(0, 0, r * 0.34, 0, Math.PI * 2);
+  g.fill();
+  g.restore();
+}
+
+/** Achaemenid stepped-merlon & lotus border (حاشیه کنگره‌ای و نیلوفر هخامنشی) */
+function achaemenidBorder(g: G, w: number, y: number, h: number, gold: string, dark: string, accent: string) {
+  g.fillStyle = dark;
+  g.fillRect(0, y, w, h);
+  g.fillStyle = gold;
+  g.fillRect(0, y, w, h * 0.08);
+  g.fillRect(0, y + h * 0.92, w, h * 0.08);
+  g.fillStyle = accent;
+  g.fillRect(0, y + h * 0.14, w, h * 0.045);
+  g.fillRect(0, y + h * 0.815, w, h * 0.045);
+  const step = 64;
+  for (let x = 0; x < w; x += step) {
+    rosette(g, x + step * 0.25, y + h * 0.5, h * 0.23, gold, accent);
+    // stylized lotus bud between rosettes
+    const lx = x + step * 0.75;
+    g.fillStyle = gold;
+    g.beginPath();
+    g.moveTo(lx, y + h * 0.24);
+    g.quadraticCurveTo(lx + h * 0.16, y + h * 0.48, lx, y + h * 0.76);
+    g.quadraticCurveTo(lx - h * 0.16, y + h * 0.48, lx, y + h * 0.24);
+    g.fill();
+    g.fillStyle = accent;
+    g.beginPath();
+    g.arc(lx, y + h * 0.5, h * 0.07, 0, Math.PI * 2);
+    g.fill();
+  }
+}
+
+/** Ancient Iranian (Achaemenid / Sasanian) royal silk brocade for women's gowns */
+export function persianSilk(base: string, gold = '#e0b762'): THREE.CanvasTexture {
+  return make(`persianSilk:${base}:${gold}`, 512, 512, (g) => {
+    g.fillStyle = base;
+    g.fillRect(0, 0, 512, 512);
+    // fine vertical pleated silk shimmer
+    for (let x = 0; x < 512; x += 4) {
+      const k = Math.sin((x / 512) * Math.PI * 32) * 0.5 + 0.5;
+      g.fillStyle = `rgba(255,245,220,${(0.02 + k * 0.045).toFixed(3)})`;
+      g.fillRect(x, 0, 2, 512);
+    }
+    weave(g, 512, 512);
+    const light = '#' + new THREE.Color(base).lerp(new THREE.Color('#f6e2b3'), 0.34).getHexString();
+    const dark = '#' + new THREE.Color(base).multiplyScalar(0.45).getHexString();
+    const accent = '#207a7a'; // Persian turquoise inlay
+    // Sasanian pearl-roundel lattice with Persepolis 12-petaled rosettes
+    for (let row = 0; row < 3; row++) {
+      for (let col = 0; col <= 3; col++) {
+        const x = col * (512 / 3) + (row % 2 ? 0 : 256 / 3);
+        const y = 70 + row * 132;
+        g.globalAlpha = 0.52;
+        rosette(g, x, y, 27, light, gold, gold);
+        // tiny golden star diamonds at intersections
+        g.globalAlpha = 0.38;
+        star(g, x + 256 / 3, y + 66, 8, gold, dark);
+      }
+    }
+    g.globalAlpha = 1;
+    // rich Achaemenid golden lotus & pearl border at the hem
+    achaemenidBorder(g, 512, 412, 82, gold, dark, accent);
+    // delicate gold fringe teeth at bottom edge
+    g.fillStyle = gold;
+    for (let x = 0; x < 512; x += 12) {
+      g.beginPath();
+      g.moveTo(x, 496);
+      g.lineTo(x + 6, 510);
+      g.lineTo(x + 12, 496);
+      g.fill();
+    }
+  });
+}
+
+/** Soft Ancient Iranian silk shawl/veil texture with delicate golden lotus border along the edges & hem */
+export function persianVeilSilk(base: string, gold = '#e5be6b'): THREE.CanvasTexture {
+  return make(`persianVeil:${base}:${gold}`, 512, 512, (g) => {
+    g.fillStyle = base;
+    g.fillRect(0, 0, 512, 512);
+    // luminous gossamer silk cross-weave
+    for (let y = 0; y < 512; y += 2) {
+      g.fillStyle = y % 4 === 0 ? 'rgba(255,250,238,0.06)' : 'rgba(40,20,10,0.03)';
+      g.fillRect(0, y, 512, 1);
+    }
+    for (let x = 0; x < 512; x += 3) {
+      g.fillStyle = 'rgba(255,245,220,0.04)';
+      g.fillRect(x, 0, 1, 512);
+    }
+    const softGold = '#' + new THREE.Color(base).lerp(new THREE.Color(gold), 0.55).getHexString();
+    const dark = '#' + new THREE.Color(base).multiplyScalar(0.55).getHexString();
+    // subtle scattered tiny Persepolis stars across the silk field
+    g.globalAlpha = 0.34;
+    for (let row = 0; row < 5; row++) {
+      for (let col = 0; col < 5; col++) {
+        const x = (col + (row % 2 ? 0.5 : 0)) * 102 + 24;
+        const y = row * 82 + 44;
+        rosette(g, x, y, 11, softGold, gold);
+      }
+    }
+    g.globalAlpha = 1;
+    // fine golden embroidered side borders (left & right edges of the shawl)
+    g.fillStyle = dark;
+    g.fillRect(0, 0, 18, 512);
+    g.fillRect(494, 0, 18, 512);
+    g.fillStyle = gold;
+    g.fillRect(4, 0, 3, 512);
+    g.fillRect(14, 0, 2, 512);
+    g.fillRect(496, 0, 2, 512);
+    g.fillRect(505, 0, 3, 512);
+    for (let y = 16; y < 440; y += 28) {
+      star(g, 9, y, 4.2, gold);
+      star(g, 502, y, 4.2, gold);
+    }
+    // ornate gold & turquoise lotus hem at the bottom of the veil
+    achaemenidBorder(g, 512, 434, 62, gold, dark, '#218380');
+    g.fillStyle = gold;
+    for (let x = 0; x < 512; x += 10) {
+      g.fillRect(x + 3, 498, 3, 14);
+    }
+  });
+}
+
 /** interlinked rings; alpha cuts the holes */
 export function chainmail(): THREE.CanvasTexture {
   return make('chainmail', 256, 256, (g) => {

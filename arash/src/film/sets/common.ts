@@ -149,27 +149,63 @@ export function soldierSpec(side: 'iran' | 'turan', i: number): ActorSpec {
 export function villagerSpec(kind: 'elder' | 'mother' | 'child' | 'girl' | 'youth' | 'man', i: number): ActorSpec {
   const r = rng(i * 91 + 7);
   const skin = SKINS[(i * 7) % 5];
-  const womenCloth = ['#9a3b2e', '#2f6f73', '#b9822f', '#5d4a7c', '#3f6b45', '#8a2f4e', '#2f4f7d'];
-  const veils = ['#93402f', '#2d5d63', '#e7dcc3', '#7a2f45', '#54476b', '#5f7040', '#2f5a86'];
+  // Authentic Ancient Iranian (Achaemenid & Sasanian) silk gown + veil + sash harmonies
+  const persianWomen: [cloth: string, veil: string, sash: string][] = [
+    ['#234b7a', '#f0e2c0', '#942c34'], // Lapis Lazuli gown, Ivory-Gold silk veil, Pomegranate sash
+    ['#8f2934', '#f3e7cf', '#244b78'], // Pomegranate Crimson gown, Champagne silk veil, Lapis sash
+    ['#226b72', '#f1dfd0', '#b8822e'], // Nishapur Turquoise gown, Rose-Cream veil, Saffron sash
+    ['#b57e2b', '#822835', '#275945'], // Saffron Gold gown, Burgundy silk veil, Emerald sash
+    ['#5c3562', '#efe0be', '#912b34'], // Susa Amethyst gown, Warm Gold silk veil, Crimson sash
+    ['#295e47', '#f0e4cc', '#9a3e2c'], // Cypress Emerald gown, Ivory silk veil, Terracotta sash
+    ['#983d2d', '#e4ebe5', '#28456b'], // Royal Terracotta gown, Soft Pearl-Jade veil, Indigo sash
+  ];
   const men = ['#a9784a', '#5f7a80', '#8a4a36', '#7b7a55', '#4d5d78', '#b09a72', '#6b4a63'];
-  if (kind === 'mother') return { female: true, outfit: 'peasant', robe: 'dress', cloth: womenCloth[i % 7], headgear: 'veil', headColor: veils[(i + 2) % 7], cloak: veils[(i + 2) % 7], cloakLength: 0.62 + r() * 0.18, hairColor: HAIR[i % 4], skin, scale: 0.97 + r() * 0.06, phase: r() * 9 };
-  if (kind === 'girl') return { female: true, outfit: 'peasant', robe: 'dress', cloth: womenCloth[(i + 3) % 7], hair: 'hair_buns', hairColor: HAIR[i % 4], skin, scale: 0.66 + r() * 0.07, child: true, phase: r() * 9 };
+  const caps = ['#93402f', '#2d5d63', '#c7b494', '#7a2f45', '#54476b', '#5f7040', '#2f5a86'];
+  if (kind === 'mother') {
+    const [cloth, veilColor, sash] = persianWomen[i % persianWomen.length];
+    return {
+      female: true, outfit: 'peasant', robe: 'dress', cloth, robeColor: cloth,
+      headgear: 'veil', headColor: veilColor, cloakLength: 0.72 + r() * 0.16,
+      sash, trim: '#e2b960', hair: i % 3 === 0 ? 'hair_buns' : 'hair_long',
+      hairColor: HAIR[i % 4], skin, scale: 0.97 + r() * 0.06, phase: r() * 9,
+    };
+  }
+  if (kind === 'girl') {
+    const [cloth, , sash] = persianWomen[(i + 2) % persianWomen.length];
+    return {
+      female: true, outfit: 'peasant', robe: 'dress', cloth, robeColor: cloth,
+      headgear: 'fillet', headColor: sash, sash, trim: '#e2b960',
+      hair: 'hair_buns', hairColor: HAIR[i % 4], skin, scale: 0.67 + r() * 0.06, child: true, phase: r() * 9,
+    };
+  }
   if (kind === 'child') return { outfit: 'peasant', robe: 'tunic', cloth: men[(i + 1) % 7], hair: 'hair_parted', hairColor: HAIR[i % 4], skin, scale: 0.64 + r() * 0.1, child: true, phase: r() * 9 };
   if (kind === 'elder') return { outfit: 'peasant', robe: 'long', cloth: men[(i + 3) % 7], beard: true, longBeard: true, hair: 'hair_long', hairColor: '#d8d2c8', skin, headgear: 'turban', headColor: ['#e9dfc8', '#c7b08a', '#8f9aa0'][i % 3], staff: true, scale: 0.94 + r() * 0.04, phase: r() * 9 };
-  return { outfit: 'peasant', robe: i % 3 === 0 ? 'long' : 'tunic', cloth: men[i % 7], beard: kind === 'man', hair: i % 3 === 0 ? 'hair_buzzed' : 'hair_parted', hairColor: HAIR[i % 4], skin, headgear: i % 2 ? 'cap' : 'none', headColor: veils[(i + 4) % 7], scale: 0.96 + r() * 0.08, phase: r() * 9 };
+  return { outfit: 'peasant', robe: i % 3 === 0 ? 'long' : 'tunic', cloth: men[i % 7], beard: kind === 'man', hair: i % 3 === 0 ? 'hair_buzzed' : 'hair_parted', hairColor: HAIR[i % 4], skin, headgear: i % 2 ? 'cap' : 'none', headColor: caps[(i + 4) % 7], scale: 0.96 + r() * 0.08, phase: r() * 9 };
 }
 
 export const actor = (spec: ActorSpec, parent: THREE.Object3D) => new Actor(spec).addTo(parent);
 
+/** Freeze static scenery transforms so Three.js skips redundant per-frame matrix recomputation */
+export function freezeStatic(obj: THREE.Object3D): THREE.Object3D {
+  obj.updateMatrixWorld(true);
+  obj.traverse((o) => {
+    o.updateMatrix();
+    o.matrixAutoUpdate = false;
+  });
+  return obj;
+}
+
 /* ------------------------------------------------------------------------------------------------ distant ranks */
-/** Bakes one posed soldier into static geometry and instances it: cheap depth for the armies. */
+/** Bakes one posed soldier into static geometry and instances it: grounded soles at y=0, cheap depth for armies. */
 export function bakedRank(side: 'iran' | 'turan', positions: [number, number, number, number][]): THREE.Group {
   const proto = new Actor({ ...soldierSpec(side, 1), detail: 'bake' });
-  proto.pose('idle', 0.3);
+  proto.ground = () => 0;
+  proto.pose('polearm', 0.35);
   proto.root.position.set(0, 0, 0);
-  proto.update(0, V());
+  proto.update(0, V(), 0);
   const group = new THREE.Group();
-  const parts: { g: THREE.BufferGeometry; m: THREE.Material; base: THREE.Matrix4 }[] = [];
+  const parts: { g: THREE.BufferGeometry; m: THREE.Material; base: THREE.Matrix4; baked?: boolean }[] = [];
+  let minY = Infinity;
   proto.root.traverse((o) => {
     const sm = o as THREE.SkinnedMesh;
     if (!(o as THREE.Mesh).isMesh || /eye/i.test(sm.name) || sm.userData.strands) return;
@@ -181,27 +217,31 @@ export function bakedRank(side: 'iran' | 'turan', positions: [number, number, nu
     for (let i = 0; i < n; i++) {
       sm.getVertexPosition(i, v);
       v.applyMatrix4(sm.matrixWorld);
+      if (v.y < minY) minY = v.y;
       pos.set([v.x, v.y, v.z], i * 3);
     }
     g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     for (const name of ['uv', 'aBind']) if (src.attributes[name]) g.setAttribute(name, src.attributes[name]);
-    // distant figures need only a fraction of the triangles
     const index = src.index ? Uint32Array.from(src.index.array as ArrayLike<number>) : Uint32Array.from({ length: n }, (_, i) => i);
     const target = Math.floor((index.length * 0.18) / 3) * 3;
     const [simple] = MeshoptSimplifier.simplify(index, pos, 3, target, 0.05);
     g.setIndex(new THREE.BufferAttribute(simple, 1));
     g.computeVertexNormals();
-    parts.push({ g, m: sm.material as THREE.Material, base: new THREE.Matrix4() });
+    parts.push({ g, m: sm.material as THREE.Material, base: new THREE.Matrix4(), baked: true });
   });
+  const groundOffset = Number.isFinite(minY) ? -minY - 0.025 : -0.025;
+  const shift = new THREE.Matrix4().makeTranslation(0, groundOffset, 0);
+  for (const p of parts) p.base.premultiply(shift);
   for (const gear of proto.carried()) {
     gear.updateMatrixWorld(true);
     gear.traverse((o) => {
       const m = o as THREE.Mesh;
-      if (m.isMesh) parts.push({ g: m.geometry, m: m.material as THREE.Material, base: m.matrixWorld.clone() });
+      if (m.isMesh) parts.push({ g: m.geometry, m: m.material as THREE.Material, base: shift.clone().multiply(m.matrixWorld) });
     });
   }
   const spear = makeSpear();
-  spear.position.set(-0.42, 0, 0.08);
+  spear.position.set(-0.38, -0.02, 0.18);
+  spear.rotation.z = 0.06;
   spear.updateMatrixWorld(true);
   spear.traverse((o) => {
     const m = o as THREE.Mesh;
@@ -215,6 +255,8 @@ export function bakedRank(side: 'iran' | 'turan', positions: [number, number, nu
       im.setMatrixAt(i, mx);
     });
     im.computeBoundingSphere();
+    im.matrixAutoUpdate = false;
+    im.updateMatrix();
     group.add(im);
   }
   return group;

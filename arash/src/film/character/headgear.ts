@@ -3,9 +3,9 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { tex } from '../assets';
 import { Strand, ribbons, rng, sprout } from './groom';
 import { strandMaterial } from './shading';
-import { brocade, chainmail, engraving, stripedCloth, trimStrip } from './textiles';
+import { brocade, chainmail, engraving, persianVeilSilk, stripedCloth, trimStrip } from './textiles';
 
-export type Headgear = 'none' | 'headband' | 'iranHelm' | 'turanHelm' | 'crown' | 'turban' | 'cap' | 'veil';
+export type Headgear = 'none' | 'headband' | 'iranHelm' | 'turanHelm' | 'crown' | 'turban' | 'cap' | 'veil' | 'fillet';
 /** radius of the head at angle θ (0 = face) and height y above the brow origin */
 export type Radius = (theta: number, y: number) => number;
 
@@ -340,65 +340,142 @@ function headband(R: Radius, color: string): THREE.Group {
   return g;
 }
 
-/** a headscarf: hood around the face, tied under the chin, with gilded edge and forehead coins */
-function veil(color: string): THREE.Group {
+const silkMat = (key: string, color: string) =>
+  mat(`silk:${key}:${color}`, () =>
+    new THREE.MeshPhysicalMaterial({
+      map: persianVeilSilk(color),
+      roughness: 0.72,
+      normalMap: tex.linen_n,
+      normalScale: new THREE.Vector2(0.55, 0.55),
+      sheen: 0.75,
+      sheenColor: new THREE.Color(color).lerp(new THREE.Color('#fff4d6'), 0.55),
+      sheenRoughness: 0.45,
+      side: THREE.DoubleSide,
+      envMapIntensity: 0.5,
+    }),
+  );
+
+/**
+ * Ancient Iranian (Achaemenid / Sasanian) noblewoman's diadem & soft-fitted silk crown drape.
+ * Hugs the skull closely (zero floating gap) and seamlessly anchors the physically simulated flowing SilkVeil!
+ */
+function veil(R: Radius, color: string): THREE.Group {
   const g = new THREE.Group();
-  const cols = 72, rows = 40;
-  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
-  const edgeL: THREE.Vector3[] = [], edgeR: THREE.Vector3[] = [];
-  for (let r = 0; r <= rows; r++) {
-    const v = r / rows;
-    for (let c = 0; c <= cols; c++) {
-      const u = c / cols;
-      const open = THREE.MathUtils.smoothstep(v, 0.13, 0.3) * 0.25 * (1 - THREE.MathUtils.smoothstep(v, 0.7, 0.86));
-      const a = PI * open + u * PI * (2 - open * 2);
-      let y: number, rx: number, rz: number, zc: number;
-      if (v < 0.5) {
-        const t = v / 0.5;
-        y = -0.04 + 0.188 * Math.cos(t * 1.5708);
-        const k = Math.sqrt(Math.max(0.001, 1 - (1 - t) * (1 - t)));
-        rx = 0.121 * k;
-        rz = 0.143 * k;
-        zc = -0.014;
-      } else {
-        const t = (v - 0.5) / 0.5;
-        y = -0.04 - t * 0.26;
-        const neck = Math.sin(THREE.MathUtils.clamp((t - 0.25) / 0.5, 0, 1) * PI);
-        rx = 0.121 - neck * 0.018 + t ** 3 * 0.08;
-        rz = 0.141 - neck * 0.012 + t ** 3 * 0.024;
-        zc = -0.014 - t * 0.02;
-      }
-      // soft vertical folds that deepen as the cloth falls
-      const behind = 0.5 - 0.5 * Math.cos(a);
-      const fold = (Math.sin(u * 61 + v * 4) * 0.0055 + Math.sin(u * 137 - v * 9) * 0.0018) * THREE.MathUtils.smoothstep(v, 0.15, 0.8) * (0.35 + behind);
-      const p = new V(Math.sin(a) * (rx + fold), y, zc + Math.cos(a) * (rz + fold));
-      pos.push(p.x, p.y, p.z);
-      uv.push(u * 3, 1 - v);
-      if (v >= 0.1 && v <= 0.82) {
-        if (c === 0) edgeR.push(p.clone());
-        if (c === cols) edgeL.push(p.clone());
-      }
-    }
+  const silk = silkMat('crown-cap', color);
+  const goldMat = gold();
+  const pearlMat = pearl();
+
+  // 1. Sculpted Achaemenid golden diadem / sarband (سربند و نیم‌تاج زرین هخامنشی) hugging the brow & temples
+  const diadem = wound(
+    72,
+    8,
+    -PI,
+    PI,
+    (th, v) => {
+      // rises gently into a graceful Persian arch over the forehead, tapers neatly at the nape
+      const front = Math.pow(Math.max(0, Math.cos(th)), 1.6);
+      const y0 = 0.004 + front * 0.008;
+      const h = 0.015 + front * 0.013;
+      const y = y0 + h * v;
+      const edge = v === 0 || v === 1 ? -0.0022 : 0;
+      return [R(th, y) + 0.005 + 0.002 * Math.sin(PI * v) + edge, y];
+    },
+    4,
+  );
+  g.add(mesh(diadem, goldMat));
+
+  // 2. Sasanian pearl rows along top & bottom edges of the golden diadem
+  g.add(beads(R, 0.009, 0.0072, 34, 0.0026, pearlMat, -PI * 0.65, PI * 0.65));
+  g.add(beads(R, 0.025, 0.0072, 26, 0.0024, pearlMat, -PI * 0.45, PI * 0.45));
+
+  // 3. Central Persepolis lotus rosette medallion + Persian turquoise / carnelian cabochon gem
+  const frontR = R(0, 0.022) + 0.009;
+  const gemColor = color.toLowerCase().startsWith('#2') ? '#b8252a' : '#1b948e';
+  g.add(mesh(new THREE.CylinderGeometry(0.014, 0.015, 0.004, 12).rotateX(PI / 2), goldMat, 0, 0.022, frontR));
+  g.add(mesh(new THREE.TorusGeometry(0.014, 0.0022, 6, 20), goldMat, 0, 0.022, frontR + 0.0018));
+  g.add(mesh(new THREE.SphereGeometry(0.0078, 12, 10).scale(1, 1.15, 0.52), gem(gemColor), 0, 0.022, frontR + 0.0028));
+
+  // Flanking delicate lotus finials along the golden diadem crest
+  const petalShape = new THREE.Shape([
+    new THREE.Vector2(0, 0),
+    new THREE.Vector2(0.0055, 0.006),
+    new THREE.Vector2(0.003, 0.014),
+    new THREE.Vector2(0, 0.018),
+    new THREE.Vector2(-0.003, 0.014),
+    new THREE.Vector2(-0.0055, 0.006),
+  ]);
+  const petalGeo = new THREE.ExtrudeGeometry(petalShape, { depth: 0.0018, bevelEnabled: true, bevelSize: 0.0006, bevelThickness: 0.0006, bevelSegments: 1 });
+  for (const th of [-0.48, -0.25, 0.25, 0.48]) {
+    const ry = 0.026 + Math.cos(th) * 0.005;
+    const r = R(th, ry) + 0.0062;
+    const p = mesh(petalGeo, goldMat, Math.sin(th) * r, ry - 0.002, Math.cos(th) * r, false);
+    p.rotation.y = th;
+    p.rotation.x = -0.18;
+    g.add(p);
   }
-  for (let r = 0; r < rows; r++)
-    for (let c = 0; c < cols; c++) {
-      const a = r * (cols + 1) + c;
-      idx.push(a, a + cols + 1, a + 1, a + 1, a + cols + 1, a + cols + 2);
-    }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  geo.setIndex(idx);
-  geo.computeVertexNormals();
-  g.add(mesh(geo, fabric('veil:' + color, () => brocade(color))));
-  for (const e of [edgeL, edgeR]) g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(e), 70, 0.0042, 6), fabric('veil-edge', () => trimStrip('#8a6428', '#f0cd7c'))));
-  const coin = new THREE.CylinderGeometry(0.006, 0.006, 0.0014, 12).rotateX(PI / 2);
-  const coins: THREE.BufferGeometry[] = [];
-  for (let i = -5; i <= 5; i++) {
-    const a = i * 0.105;
-    coins.push(coin.clone().translate(Math.sin(a) * 0.104, 0.052 - (i * i) * 0.0011 + (i % 2 ? -0.003 : 0), -0.008 + Math.cos(a) * 0.119));
+
+  // 4. Soft, skull-hugging Ancient Iranian silk crown drape (تاج‌پوش حریر نرمِ پشت سربند)
+  // Sits cleanly behind the golden diadem over the upper/back crown with zero stiff gap;
+  // the physically simulated SilkVeil attaches seamlessly along its back & side rim!
+  const crownCurve = new THREE.SplineCurve([
+    new THREE.Vector2(1.0, 0.0),
+    new THREE.Vector2(0.97, 0.28),
+    new THREE.Vector2(0.84, 0.62),
+    new THREE.Vector2(0.56, 0.87),
+    new THREE.Vector2(0.24, 0.98),
+    new THREE.Vector2(0.0, 1.02),
+  ]);
+  const round = (R(PI * 0.5, 0.018) + R(PI, 0.018) + R(-PI * 0.5, 0.018)) / 3 + 0.0055;
+  const softCap = wound(
+    56,
+    22,
+    PI * 0.22,
+    PI * 1.78,
+    (th, v) => {
+      const pt = crownCurve.getPoint(v);
+      const yBase = 0.014 + Math.max(0, Math.cos(th)) * 0.008;
+      const y = yBase + 0.088 * pt.y;
+      const rHead = R(th, yBase) + 0.0055;
+      const ripple = Math.sin(th * 9 + v * 4) * 0.0014 * (1 - v);
+      const r = THREE.MathUtils.lerp(rHead, round, Math.min(1, pt.y * 1.45)) * pt.x + ripple;
+      return [Math.max(0.0004, r), y];
+    },
+    1.2,
+    0.7,
+  );
+  g.add(mesh(softCap, silk));
+
+  // 5. Delicate Ancient Iranian golden lotus ear-pendants (گوشواره نیلوفری)
+  for (const s of [-1, 1]) {
+    const th = s * PI * 0.52;
+    const earR = R(th, -0.024) + 0.005;
+    const ex = Math.sin(th) * earR;
+    const ez = Math.cos(th) * earR - 0.004;
+    g.add(mesh(new THREE.TorusGeometry(0.0055, 0.0014, 6, 16), goldMat, ex, -0.028, ez, false));
+    g.add(mesh(new THREE.SphereGeometry(0.0038, 8, 6).scale(0.85, 1.35, 0.85), pearlMat, ex, -0.037, ez, false));
   }
-  g.add(mesh(mergeGeometries(coins), gold(), 0, 0, 0, false));
+
+  return g;
+}
+
+/** Ancient Iranian girl's embroidered silk & gold floral fillet (سربند گل‌دوزی دخترانه ایران باستان) */
+function fillet(R: Radius, color: string): THREE.Group {
+  const g = new THREE.Group();
+  const woven = fabric('fillet:' + color, () => trimStrip(color, '#e8c26a'));
+  const goldMat = gold();
+  const pearlMat = pearl();
+  g.add(mesh(band(R, 0.004, 0.017, 0.004, 0.002, 3), woven));
+  g.add(beads(R, 0.0125, 0.0068, 7, 0.0028, pearlMat, -0.65, 0.65));
+  const frontR = R(0, 0.0125) + 0.0075;
+  g.add(mesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.003, 10).rotateX(PI / 2), goldMat, 0, 0.0125, frontR, false));
+  g.add(mesh(new THREE.SphereGeometry(0.0045, 10, 8).scale(1, 1, 0.6), gem('#1c948f'), 0, 0.0125, frontR + 0.002, false));
+  const back = R(PI, 0.01) + 0.009;
+  for (const s of [-1, 1]) {
+    const t = tail(0.18, 0.014, 0.026, woven, s * 2.3);
+    t.position.set(s * 0.007, 0.008, -back - 0.003);
+    t.rotation.set(0.28, 0, s * 0.22);
+    g.add(t);
+  }
   return g;
 }
 
@@ -411,7 +488,8 @@ export function makeHeadgear(kind: Headgear, color: string, R: Radius): THREE.Gr
     case 'turban': return turban(R, color);
     case 'cap': return cap(R, color);
     case 'headband': return headband(R, color);
-    case 'veil': return veil(color);
+    case 'veil': return veil(R, color);
+    case 'fillet': return fillet(R, color);
     default: return new THREE.Group();
   }
 }

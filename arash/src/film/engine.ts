@@ -11,7 +11,7 @@ import { Actor } from './actor';
 import { loadAssets } from './assets';
 import { FilmAudio } from './audio';
 import { SCENES, Scene, SetId, TOTAL, sceneAt } from './data';
-import { Stage, V, View, Look } from './sets/common';
+import { Stage, View, Look } from './sets/common';
 import { battlefield, foothill, pavilion, terrace, village, vista } from './sets/early';
 import { ascent, flight, jeyhun, summit } from './sets/late';
 import { BodyMotion } from './motion';
@@ -21,7 +21,8 @@ import { Sky } from './world/sky';
 
 export type Quality = 'low' | 'medium' | 'high';
 export type CameraMode = 'auto' | 'orbit';
-export interface FilmState { time: number; playing: boolean; scene: Scene; fade: number; cameraMode: CameraMode; quality: Quality }
+export interface RenderStats { fps: number; calls: number; triangles: number }
+export interface FilmState { time: number; playing: boolean; scene: Scene; fade: number; cameraMode: CameraMode; quality: Quality; stats?: RenderStats }
 
 const BUILDERS: Record<SetId, () => Stage> = { battlefield, tent: pavilion, village, vista, terrace, foot: foothill, ascent, summit, flight, jeyhun };
 const WIND: number[] = [0, 0.35, 0.55, 0.05, 0.2, 0.55, 0.3, 0.45, 0.8, 1, 0.75, 1.1, 1.15, 0.5, 0.35, 0.45, 0.3, 0.3];
@@ -58,6 +59,7 @@ export class FilmEngine {
   private fog = new THREE.FogExp2('#ccbbaa', 0.003);
   private sky: Sky;
   private stages = new Map<SetId, Stage>();
+  private stageWaters = new Map<SetId, THREE.ShaderMaterial[]>();
   private active: SetId | null = null;
   readonly audio = new FilmAudio();
   private time = 0;
@@ -74,6 +76,17 @@ export class FilmEngine {
   private ready = false;
   private disposed = false;
   private suspended = false;
+  // reusable scratch math objects for zero-allocation per-frame lighting updates
+  private _focus = new THREE.Vector3();
+  private _dir = new THREE.Vector3();
+  private _wind = new THREE.Vector3();
+  private _tmpCol = new THREE.Color();
+  private _sunCol = new THREE.Color();
+  private _lastShadowHalf = -1;
+  // rolling FPS & draw-call telemetry
+  private frameCount = 0;
+  private fpsWindowStart = performance.now();
+  private stats: RenderStats = { fps: 60, calls: 0, triangles: 0 };
 
   constructor(private container: HTMLElement, private onState: (s: FilmState) => void) {
     this.renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
@@ -110,17 +123,22 @@ export class FilmEngine {
       }
     this.ready = true;
     if (!lazy) {
-      // one tiny frame per set compiles its shaders and uploads its textures now instead of mid-film
+      // Async shader compilation + tiny warmup frame per set eliminates mid-film compile stalls (Three.js r188 best practice)
       this.renderer.setSize(96, 54, false);
       this.composer.setSize(96, 54);
       const seen = new Set<SetId>();
       for (const s of SCENES) {
         if (seen.has(s.set)) continue;
         seen.add(s.set);
-        onProgress(0.9 + seen.size / 110, 'آماده‌سازی تصویر');
-        await new Promise((r) => setTimeout(r, 20));
+        onProgress(0.9 + seen.size / 110, 'آماده‌سازی تصویر و شیدرها');
+        await new Promise((r) => setTimeout(r, 12));
         if (this.disposed) return;
         this.time = s.start + s.duration * 0.4;
+        const stage = this.stage(s.set);
+        this.stages.forEach((st, id) => (st.group.visible = id === s.set));
+        stage.group.visible = true;
+        this.active = s.set;
+        await this.renderer.compileAsync(this.scene, this.camera).catch(() => undefined);
         this.render(0);
       }
       this.time = 0;
@@ -132,6 +150,7 @@ export class FilmEngine {
     this.render(0);
     this.emit(true);
     this.last = performance.now();
+    this.fpsWindowStart = this.last;
     this.raf = requestAnimationFrame(this.loop);
   }
 
@@ -140,6 +159,13 @@ export class FilmEngine {
     if (!s) {
       s = BUILDERS[id]();
       for (const a of Actor.all) if (a.root.parent === s.group) a.ground ??= s.ground;
+      // Cache animated Water ShaderMaterials once per stage (eliminates per-frame scene.traverse!)
+      const waters: THREE.ShaderMaterial[] = [];
+      s.group.traverse((o) => {
+        const u = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined;
+        if (u?.uniforms?.distortionScale) waters.push(u);
+      });
+      this.stageWaters.set(id, waters);
       this.scene.add(s.group);
       this.stages.set(id, s);
       this.applyDensity();
@@ -148,7 +174,9 @@ export class FilmEngine {
   }
 
   private buildComposer() {
-    const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 });
+    this.composer?.dispose();
+    const samples = this.quality === 'high' ? 4 : this.quality === 'medium' ? 2 : 0;
+    const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples });
     this.composer = new EffectComposer(this.renderer, rt);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
     this.bokeh = new BokehPass(this.scene, this.camera, { focus: 3, aperture: 0.002, maxblur: 0.008 });
@@ -164,11 +192,13 @@ export class FilmEngine {
     const w = this.container.clientWidth || window.innerWidth;
     const h = this.container.clientHeight || window.innerHeight;
     const dpr = window.devicePixelRatio || 1;
-    const ratio = this.quality === 'high' ? Math.min(dpr, 1.75) : this.quality === 'medium' ? Math.min(dpr, 1) : 0.7;
+    const ratio = this.quality === 'high' ? Math.min(dpr, 1.5) : this.quality === 'medium' ? Math.min(dpr, 1) : 0.72;
     this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h);
     this.composer?.setPixelRatio(ratio);
     this.composer?.setSize(w, h);
+    // keep bloom at half-res for high fill-rate efficiency
+    this.bloom?.setSize(Math.max(128, w >> 1), Math.max(72, h >> 1));
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
     this.dirty = true;
@@ -184,6 +214,7 @@ export class FilmEngine {
     this.sun.shadow.map?.dispose();
     this.sun.shadow.map = null;
     this.renderer.shadowMap.enabled = q !== 'low';
+    this.buildComposer();
     this.applyDensity();
     this.scene.traverse((o) => {
       const m = (o as THREE.Mesh).material;
@@ -230,6 +261,12 @@ export class FilmEngine {
     this.dirty = true;
     this.emit(true);
   }
+  seekScene(id: number) {
+    const sc = SCENES.find((s) => s.id === id);
+    if (!sc) return;
+    BodyMotion.cut();
+    this.seek(sc.start + 0.05);
+  }
   setCameraMode(m: CameraMode) {
     this.cameraMode = m;
     this.controls.enabled = m === 'orbit';
@@ -267,13 +304,14 @@ export class FilmEngine {
     const local = time - sc.start;
     const strength = WIND[sc.id];
     const gust = 1 + Math.sin(time * 0.9) * 0.25 + Math.sin(time * 2.3) * 0.12;
-    const wind = V(-2.2, 0.3, -3.2).multiplyScalar(strength * gust);
+    const wind = this._wind.set(-2.2, 0.3, -3.2).multiplyScalar(strength * gust);
     windUniforms.uTime.value = time;
     windUniforms.uWind.value = strength * 0.6;
-    this.scene.traverse((o) => {
-      const u = (o as THREE.Mesh).material as THREE.ShaderMaterial | undefined;
-      if (u?.uniforms?.distortionScale && o.visible) u.uniforms.time.value = time * 0.55;
-    });
+    // O(1) water uniform update on the active stage (no per-frame scene.traverse!)
+    const waters = this.stageWaters.get(sc.set);
+    if (waters) for (let i = 0; i < waters.length; i++) waters[i].uniforms.time.value = time * 0.55;
+    // Feed camera position to Actor so distant crowd cloth uses fast LOD
+    Actor.cameraPos.copy(this.camera.position);
     const { view, look } = stage.frame({ scene: sc, local, p: local / sc.duration, time, wind });
     if (switched && this.cameraMode === 'orbit') {
       // free-look starts from the director's shot in every new set
@@ -292,6 +330,18 @@ export class FilmEngine {
     }
     this.bloom.enabled = this.quality !== 'low';
     this.composer.render();
+    this.frameCount++;
+    const now = performance.now();
+    const elapsed = now - this.fpsWindowStart;
+    if (elapsed >= 500) {
+      this.stats = {
+        fps: Math.round((this.frameCount * 1000) / elapsed),
+        calls: this.renderer.info.render.calls,
+        triangles: this.renderer.info.render.triangles,
+      };
+      this.frameCount = 0;
+      this.fpsWindowStart = now;
+    }
     this.dirty = false;
   }
 
@@ -315,11 +365,14 @@ export class FilmEngine {
   }
 
   private applyLook(l: Look, view: View, time: number) {
-    const haze = this.sky.set(this.scene, l.sky[0], l.sky[1], l.sky[2], l.sunAz, new THREE.Color(l.tint), time);
+    this._tmpCol.set(l.tint);
+    const haze = this.sky.set(this.scene, l.sky[0], l.sky[1], l.sky[2], l.sunAz, this._tmpCol, time);
     this.sky.mesh.position.copy(this.camera.position);
-    this.fog.color.copy(l.fogColor ? new THREE.Color(l.fogColor) : haze);
+    if (l.fogColor) this.fog.color.set(l.fogColor);
+    else this.fog.color.copy(haze);
     // characters catch a little of the sky around their outline
-    rim.uRimColor.value.copy(haze).lerp(new THREE.Color(l.sunColor), 0.45);
+    this._sunCol.set(l.sunColor);
+    rim.uRimColor.value.copy(haze).lerp(this._sunCol, 0.45);
     rim.uRimK.value = 0.35 + l.sun * 0.1;
     this.fog.density = l.fog;
     this.renderer.toneMappingExposure = l.exposure;
@@ -327,26 +380,28 @@ export class FilmEngine {
     this.grade.uniforms.uSat.value = l.sat;
     this.grade.uniforms.uWarm.value = l.warm;
 
-    // shadow frustum follows the subject
+    // shadow frustum follows the subject (zero-allocation)
     const dist = view.p.distanceTo(view.t);
     const half = THREE.MathUtils.clamp(dist * 1.1, 5, 60);
-    const focus = view.p.clone().lerp(view.t, dist > 30 ? 0.75 : 1);
+    const focus = this._focus.copy(view.p).lerp(view.t, dist > 30 ? 0.75 : 1);
     const texel = (half * 2) / this.sun.shadow.mapSize.x;
     focus.set(Math.round(focus.x / texel) * texel, Math.round(focus.y / texel) * texel, Math.round(focus.z / texel) * texel);
-    const dir = V(Math.cos(l.sunEl) * Math.cos(l.sunAz), Math.sin(l.sunEl), Math.cos(l.sunEl) * Math.sin(l.sunAz));
+    const cosEl = Math.cos(l.sunEl);
+    const dir = this._dir.set(cosEl * Math.cos(l.sunAz), Math.sin(l.sunEl), cosEl * Math.sin(l.sunAz));
     this.sun.position.copy(focus).addScaledVector(dir, 90);
     this.sun.target.position.copy(focus);
-    this.sun.color.set(l.sunColor);
+    this.sun.color.copy(this._sunCol);
     this.sun.intensity = l.sun;
     const c = this.sun.shadow.camera;
-    if (Math.abs(c.right - half) > 0.05) {
+    if (Math.abs(this._lastShadowHalf - half) > 0.25) {
+      this._lastShadowHalf = half;
       c.left = c.bottom = -half;
       c.right = c.top = half;
       c.near = 1;
       c.far = 220;
       c.updateProjectionMatrix();
     }
-    this.fillLight.position.copy(view.p).add(V(0, 1.5, 0));
+    this.fillLight.position.set(view.p.x, view.p.y + 1.5, view.p.z);
     this.fillLight.target.position.copy(view.t);
     this.fillLight.intensity = l.fill;
     this.hemi.intensity = 0.35 + l.fill * 0.3;
@@ -366,7 +421,7 @@ export class FilmEngine {
     const now = performance.now();
     if (!force && now - this.lastEmit < 90) return;
     this.lastEmit = now;
-    this.onState({ time: this.time, playing: this.playing, scene: sceneAt(Math.min(this.time, TOTAL - 0.001)), fade: this.fadeAt(this.time), cameraMode: this.cameraMode, quality: this.quality });
+    this.onState({ time: this.time, playing: this.playing, scene: sceneAt(Math.min(this.time, TOTAL - 0.001)), fade: this.fadeAt(this.time), cameraMode: this.cameraMode, quality: this.quality, stats: this.stats });
   }
 
   private loop = (now: number) => {

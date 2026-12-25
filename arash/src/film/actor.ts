@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { humanClip, models, tex } from './assets';
-import { BodyMotion, Ground, STANDING, Skirt, solveLimb, turnWorld, worldPos } from './motion';
-import { makeSash } from './character/attire';
+import { BodyMotion, GROUNDED_LOW, Ground, STANDING, SilkVeil, Skirt, solveLimb, turnWorld, worldPos } from './motion';
+import { makePersianTorque, makeSash } from './character/attire';
 import { Drape } from './character/drape';
 import { Strand, StrandStyle, lashes, ribbons, rng, sprout } from './character/groom';
 import { Headgear, Radius, makeHeadgear } from './character/headgear';
@@ -9,7 +9,7 @@ import { MORPH, addFaceMorphs } from './character/morphs';
 import { Profile } from './character/profile';
 import { boneBindMatrix, refined } from './character/refine';
 import { Face, clothMaterial, eyeMaterial, hairMaterial, skinMaterial, strandMaterial, withRim } from './character/shading';
-import { brocade } from './character/textiles';
+import { brocade, persianSilk, persianVeilSilk } from './character/textiles';
 import { Bow, makeBow, makeQuiver, makeShield, makeSpear, makeStaff, mats } from './weapons';
 
 export type { Headgear };
@@ -118,23 +118,64 @@ function groomGeometry(key: string, make: () => Strand[], D: THREE.Matrix4, morp
   return g;
 }
 
-/* ----------------------------------------------------------------------------------------------- skinned robe */
+/* ----------------------------------------------------------------------------------------------- skinned robe & silk veil */
 const robeMats = new Map<string, THREE.MeshStandardMaterial>();
-function robeMaterial(color: string): THREE.MeshStandardMaterial {
-  let mat = robeMats.get(color);
+function robeMaterial(color: string, persianWoman = false): THREE.MeshStandardMaterial {
+  const key = `${color}:${persianWoman ? 'pw' : 'std'}`;
+  let mat = robeMats.get(key);
   if (!mat) {
     mat = withRim(new THREE.MeshPhysicalMaterial({
-      map: brocade(color), roughness: 0.86, side: THREE.DoubleSide, normalMap: tex.linen_n, normalScale: new THREE.Vector2(0.7, 0.7),
-      sheen: 0.45, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.4), sheenRoughness: 0.6, envMapIntensity: 0.45,
+      map: persianWoman ? persianSilk(color) : brocade(color),
+      roughness: persianWoman ? 0.72 : 0.86,
+      side: THREE.DoubleSide,
+      normalMap: tex.linen_n,
+      normalScale: new THREE.Vector2(persianWoman ? 0.55 : 0.7, persianWoman ? 0.55 : 0.7),
+      sheen: persianWoman ? 0.68 : 0.45,
+      sheenColor: new THREE.Color(color).lerp(new THREE.Color(persianWoman ? '#fff2d0' : '#ffffff'), 0.45),
+      sheenRoughness: persianWoman ? 0.48 : 0.6,
+      envMapIntensity: persianWoman ? 0.52 : 0.45,
       // wins against the garment underneath where they nearly touch
       polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -12,
     }));
-    robeMats.set(color, mat);
+    robeMats.set(key, mat);
+  }
+  return mat;
+}
+
+const veilMats = new Map<string, THREE.MeshPhysicalMaterial>();
+function silkVeilMaterial(color: string): THREE.MeshPhysicalMaterial {
+  let mat = veilMats.get(color);
+  if (!mat) {
+    mat = withRim(new THREE.MeshPhysicalMaterial({
+      map: persianVeilSilk(color),
+      roughness: 0.66,
+      side: THREE.DoubleSide,
+      normalMap: tex.linen_n,
+      normalScale: new THREE.Vector2(0.45, 0.45),
+      sheen: 0.82,
+      sheenColor: new THREE.Color(color).lerp(new THREE.Color('#fff5dc'), 0.55),
+      sheenRoughness: 0.42,
+      envMapIntensity: 0.55,
+    }));
+    veilMats.set(color, mat);
   }
   return mat;
 }
 
 /* ----------------------------------------------------------------------------------------------- cloth cloak */
+const cloakMats = new Map<string, THREE.MeshPhysicalMaterial>();
+function cloakMaterial(color: string): THREE.MeshPhysicalMaterial {
+  let mat = cloakMats.get(color);
+  if (!mat) {
+    mat = withRim(new THREE.MeshPhysicalMaterial({
+      map: brocade(color), roughness: 0.82, side: THREE.DoubleSide, normalMap: tex.linen_n, normalScale: new THREE.Vector2(0.7, 0.7),
+      sheen: 0.6, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.4), sheenRoughness: 0.55, envMapIntensity: 0.4,
+    }));
+    cloakMats.set(color, mat);
+  }
+  return mat;
+}
+
 class Cloak {
   readonly mesh: THREE.Mesh;
   private cols: number;
@@ -146,15 +187,15 @@ class Cloak {
   private epoch = -1;
   private drape: Drape;
   constructor(private actor: Actor, color: string, private length: number) {
-    // short shawls need far fewer points than the hero's cloak
-    this.cols = length < 0.9 ? 8 : 11;
-    this.rows = length < 0.9 ? 8 : 13;
+    const hero = actor.spec.detail === 'hero';
+    this.cols = hero ? (length < 0.9 ? 8 : 11) : 7;
+    this.rows = hero ? (length < 0.9 ? 8 : 13) : 8;
     for (let i = 0; i < this.cols * this.rows; i++) {
       this.pos.push(new V());
       this.prev.push(new V());
     }
-    this.drape = new Drape(this.cols, this.rows, false, 4, 3, 4, 0.022 * actor.scale, 1);
-    this.mesh = new THREE.Mesh(this.drape.geometry, withRim(new THREE.MeshPhysicalMaterial({ map: brocade(color), roughness: 0.82, side: THREE.DoubleSide, normalMap: tex.linen_n, normalScale: new THREE.Vector2(0.7, 0.7), sheen: 0.6, sheenColor: new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.4), sheenRoughness: 0.55, envMapIntensity: 0.4 })));
+    this.drape = new Drape(this.cols, this.rows, false, hero ? 4 : 2, hero ? 3 : 2, 4, 0.022 * actor.scale, 1);
+    this.mesh = new THREE.Mesh(this.drape.geometry, cloakMaterial(color));
     this.mesh.castShadow = true;
     this.mesh.receiveShadow = true;
     this.mesh.frustumCulled = false;
@@ -163,7 +204,7 @@ class Cloak {
     out.copy(R).lerp(L, u);
     const arc = Math.sin(u * Math.PI);
     out.addScaledVector(back, (0.085 + arc * 0.075) * this.actor.scale);
-    out.y += (0.055 - arc * 0.012 + (this.actor.spec.headgear === 'veil' ? arc * 0.05 : 0)) * this.actor.scale;
+    out.y += (0.055 - arc * 0.012) * this.actor.scale;
   }
   private rest(c1: number, r1: number, c2: number, r2: number) {
     const w = (r: number) => (0.42 + (r / (this.rows - 1)) * 0.5) * this.actor.scale;
@@ -182,7 +223,7 @@ class Cloak {
         }
       }
   }
-  update(time: number, wind: THREE.Vector3) {
+  update(time: number, wind: THREE.Vector3, lod = 1) {
     const a = this.actor;
     const L = a.boneWorld('upperarm_l', new V());
     const R = a.boneWorld('upperarm_r', new V());
@@ -191,11 +232,10 @@ class Cloak {
     if (lying) fwd.set(0, 1, 0);
     const back = fwd.normalize().clone().negate();
     let dt = time - this.t;
-    let steps = Math.min(8, Math.max(1, Math.round(dt * 60)));
+    let steps = Math.min(lod > 0.5 ? 6 : 2, Math.max(1, Math.round(dt * 60)));
     if (!this.links.length) this.buildLinks();
     if (dt === 0) return;
     if (dt < 0 || dt > 1.2 || this.epoch !== BodyMotion.epoch) {
-      // (re)initialise hanging straight down, then settle
       for (let r = 0; r < this.rows; r++)
         for (let c = 0; c < this.cols; c++) {
           const p = this.pos[r * this.cols + c];
@@ -206,7 +246,7 @@ class Cloak {
           p.addScaledVector(back, lying ? 0 : v * 0.3).addScaledVector(wind, v * v * 0.04);
           this.prev[r * this.cols + c].copy(p);
         }
-      steps = 40;
+      steps = 30;
       dt = 1 / 60;
     }
     this.epoch = BodyMotion.epoch;
@@ -218,6 +258,7 @@ class Cloak {
     const caps: [THREE.Vector3, THREE.Vector3, number][] = [[chestA, chestB, 0.165], ...legs.map((l) => [l[0], l[1], 0.095] as [THREE.Vector3, THREE.Vector3, number])];
     const floor = a.root.position.y + 0.03;
     const tmp = new V(), seg = new V();
+    const iters = lod > 0.5 ? 3 : 2;
     for (let s = 0; s < steps; s++) {
       const tt = time - (steps - s) * h;
       for (let i = this.cols; i < this.pos.length; i++) {
@@ -230,7 +271,7 @@ class Cloak {
         p.addScaledVector(wind, gust * h * h);
       }
       for (let c = 0; c < this.cols; c++) this.anchor(c / (this.cols - 1), L, R, back, this.pos[c]);
-      for (let it = 0; it < 3; it++) {
+      for (let it = 0; it < iters; it++) {
         for (const [i, j, len] of this.links) {
           const p1 = this.pos[i], p2 = this.pos[j];
           tmp.subVectors(p2, p1);
@@ -265,6 +306,8 @@ class Cloak {
 export class Actor {
   /** every performer, used by the motion checks in scripts/motion-probe.mjs */
   static readonly all: Actor[] = [];
+  /** updated each frame by the engine so distant crowd cloth automatically runs at lighter LOD */
+  static readonly cameraPos = new THREE.Vector3();
   readonly root = new THREE.Group();
   readonly bones: Record<string, THREE.Object3D> = {};
   /** objects living in world space that must be added next to the actor */
@@ -283,6 +326,7 @@ export class Actor {
   private mixer: THREE.AnimationMixer;
   private active: THREE.AnimationAction[] = [];
   private cloak?: Cloak;
+  private silkVeil?: SilkVeil;
   private spear?: THREE.Object3D;
   private staff?: THREE.Object3D;
   private face: THREE.SkinnedMesh[] = [];
@@ -299,6 +343,9 @@ export class Actor {
   private clipBase: THREE.Vector3 | null = null;
   private clipBaseName = '';
   private standing = 1;
+  private lowGround = 0;
+  private smoothLook: THREE.Vector3 | null = null;
+  private lookEpoch = -1;
   private fists: Record<'l' | 'r', [THREE.Object3D, THREE.Quaternion][]> = { l: [], r: [] };
   /** 0..1 how firmly each hand is closed */
   grip = { l: 0, r: 0 };
@@ -312,7 +359,8 @@ export class Actor {
     const female = !!spec.female;
     const hero = spec.detail === 'hero';
     const bake = spec.detail === 'bake';
-    const outfitName = spec.outfit === 'ranger' ? 'outfit_ranger' : female && !spec.child ? 'outfit_peasant_f' : 'outfit_peasant_m'; // girls wear a plain child's shirt
+    // Ancient Iranian women AND girls both wear the seamless pleated Persian silk gown
+    const outfitName = spec.outfit === 'ranger' ? 'outfit_ranger' : female ? 'outfit_peasant_f' : 'outfit_peasant_m';
     const outfit = models[outfitName].scene;
     const rootBone = outfit.getObjectByName('root')!.clone(true);
     this.root.add(rootBone);
@@ -395,7 +443,7 @@ export class Actor {
     }
 
     const handX = Math.abs(worldPos(this.bones.hand_l).x);
-    const trim = spec.trim ?? (spec.outfit === 'peasant' ? '#c59648' : null);
+    const trim = spec.trim ?? (spec.outfit === 'peasant' ? (female ? '#dfb65c' : '#c59648') : null);
     const garments = attach(
       outfitName,
       (n) => !/Hood/i.test(n) && (spec.pauldron || !/Pauldron/i.test(n)),
@@ -409,14 +457,16 @@ export class Actor {
               leather: spec.leather,
               trim,
               armor: spec.armor ?? null,
-              cuff: spec.outfit === 'ranger' ? [0.3, 0.336] : female && !spec.child ? [handX - 0.05, handX - 0.012] : [0.486, 0.524],
-              collarY: female && !spec.child ? 1.43 : 1.49,
+              cuff: spec.outfit === 'ranger' ? [0.3, 0.336] : female ? [handX - 0.055, handX - 0.012] : [0.486, 0.524],
+              collarY: female ? 1.43 : 1.49,
               female,
-              cutY: spec.robe && /Body/i.test(name) && !/Belt/i.test(name) ? (female && !spec.child ? 1.06 : 1.11) : undefined,
+              // also clip dangling leather belt straps when wearing a simulated robe/tunic (fixes Arash's skirt clipping)
+              cutY: spec.robe && (/Body/i.test(name) || /Belt/i.test(name)) ? (female ? 1.05 : 1.08) : undefined,
             }),
     );
 
-    const hair = spec.headgear === 'veil' ? 'hair_parted' : spec.hair === undefined ? (female ? 'hair_buns' : 'hair_parted') : spec.hair;
+    // Ancient Iranian women keep lush dark hair visible under their golden diadem & flowing back-draped silk veil!
+    const hair = spec.hair === undefined ? (female ? (spec.headgear === 'veil' ? 'hair_long' : 'hair_buns') : 'hair_parted') : spec.hair;
     // under a cap or turban only the hair below the rim is visible
     const clipY = covered && hair !== 'hair_long' ? face.eyeY + 0.042 : 9;
     const hairPart: Part | undefined = hair ? attach(hair, () => true, () => 1, (m) => hairMaterial(m, hairColor, clipY))[0] : undefined;
@@ -432,12 +482,12 @@ export class Actor {
       const tag = `${headModel}:${hero}:${covered}`;
       const sproutOn = (part: Part, kind: Groom, width: number, morph?: 'brow' | 'skin') =>
         grow(part, `${part.mesh.geometry.uuid}:${kind}:${tag}`, (D) => sprout(part.mesh.geometry, D, groomStyle(kind, face, hero, covered), 17 + kind.length), hairColor, width, morph);
-      // hair tips catch more light than the roots, so grooming uses a slightly lifted colour
       if (beardPart) {
         sproutOn(beardPart, 'beard', 0.00075, 'skin');
         if (spec.longBeard) sproutOn(beardPart, 'beardLong', 0.001, 'skin');
       }
-      if (hairPart && spec.headgear !== 'veil') sproutOn(hairPart, hair === 'hair_buzzed' ? 'buzz' : hair === 'hair_long' ? 'hair' : 'short', hero ? 0.0008 : 0.0011);
+      // Show silky hair strands cleanly in front of/under the Ancient Iranian diadem too!
+      if (hairPart) sproutOn(hairPart, hair === 'hair_buzzed' ? 'buzz' : hair === 'hair_long' ? 'hair' : 'short', hero ? 0.0008 : 0.0011);
       sproutOn(browPart!, 'brow', female ? 0.00036 : 0.00048, 'brow');
       if (!spec.child || female) grow(skinPart!, `${skinPart!.mesh.geometry.uuid}:lash:${tag}`, () => lashes(skinPart!.mesh.geometry, face, 5), '#140c09', female ? 0.00055 : 0.0004, 'skin');
     }
@@ -447,10 +497,10 @@ export class Actor {
     const chest = garments.filter((g) => /Body/i.test(g.source.name + (g.source.parent?.name ?? '')));
     if (spec.robe) {
       this.root.updateMatrixWorld(true);
-      const mat = robeMaterial(spec.robeColor ?? spec.cloth);
+      const mat = robeMaterial(spec.robeColor ?? spec.cloth, female);
       const knee = worldPos(this.bones.calf_l).y, ankle = worldPos(this.bones.foot_l).y;
-      const [hem, flare] = spec.robe === 'dress' ? [ankle - 0.03, 0.36] : spec.robe === 'long' ? [ankle + 0.1, 0.31] : [knee + 0.06, 0.27];
-      this.skirt = new Skirt(this.bones, this.root, mat, hem, flare, spec.scale ?? 1);
+      const [hem, flare] = spec.robe === 'dress' ? [ankle - 0.025, 0.37] : spec.robe === 'long' ? [ankle + 0.1, 0.31] : [knee + 0.06, 0.27];
+      this.skirt = new Skirt(this.bones, this.root, mat, hem, flare, spec.scale ?? 1, hero, female);
       this.extras.push(this.skirt.mesh);
     }
 
@@ -462,13 +512,24 @@ export class Actor {
       local.decompose(obj.position, obj.quaternion, obj.scale);
       b.add(obj);
     };
-    const sashColor = spec.sash ?? (spec.robe ? '#6f2b22' : null);
+    const sashColor = spec.sash ?? (spec.robe ? (female ? '#8f2930' : '#6f2b22') : null);
     if (sashColor && chest.length) {
       const waistY = worldPos(this.bones.spine_01).y - 0.012;
       const cz = worldPos(this.bones.pelvis).z + 0.012;
       const waist = new Profile(chest.map((g) => g.mesh.geometry.attributes.aBind), cz, waistY - 0.07, waistY + 0.07, 0.2);
-      const sash = makeSash(sashColor, (th, y) => Math.min(waist.r(th, waistY + y), female ? 0.15 : 0.17), spec.robe ? (female ? 0.165 : 0.17) : 0, spec.detail === 'hero' || !!spec.sash);
+      const sash = makeSash(
+        sashColor,
+        (th, y) => Math.min(waist.r(th, waistY + y), female ? 0.15 : 0.17),
+        spec.robe ? (female ? 0.165 : 0.17) : 0,
+        spec.detail === 'hero' || !!spec.sash,
+        female && !spec.child,
+      );
       socket('pelvis', sash, new V(0, waistY, cz));
+    }
+    // Authentic Ancient Iranian golden torque collar necklace for women
+    if (female && !spec.child && !bake) {
+      const neckP = worldPos(this.bones.neck_01);
+      socket('spine_03', makePersianTorque(), new V(0, neckP.y - 0.04, neckP.z + 0.008));
     }
     if (spec.headgear && spec.headgear !== 'none') {
       const span: [number, number] = [skull.y - 0.07, skull.y + 0.09];
@@ -476,12 +537,26 @@ export class Actor {
       const over = hairPart && clipY > 8 ? new Profile([hairPart.mesh.geometry.attributes.aBind], skull.z, ...span) : null;
       const radius: Radius = (th, y) => {
         const r = skin.r(th, skull.y + y);
-        return over ? Math.max(r, Math.min(over.r(th, skull.y + y), r + (spec.headgear === 'headband' ? 0.014 : 0.02))) : r;
+        return over ? Math.max(r, Math.min(over.r(th, skull.y + y), r + (spec.headgear === 'headband' || spec.headgear === 'fillet' ? 0.014 : 0.018))) : r;
       };
-      const hg = makeHeadgear(spec.headgear, spec.headColor ?? '#8d231b', radius);
-      if (female && spec.headgear === 'veil') hg.scale.setScalar(0.96);
+      const veilColor = spec.headColor ?? '#e9dcc2';
+      const hg = makeHeadgear(spec.headgear, veilColor, radius);
       socket('Head', hg, skull);
       hg.traverse((o) => o.name === 'ribbon' && this.ribbons.push(o));
+      // Physically simulated flowing silk veil anchored behind the Ancient Iranian golden diadem!
+      if (spec.headgear === 'veil' && !bake) {
+        this.silkVeil = new SilkVeil(
+          this.bones,
+          this.root,
+          skull,
+          radius,
+          silkVeilMaterial(veilColor),
+          spec.cloakLength ?? 0.78,
+          this.scale,
+          hero,
+        );
+        this.extras.push(this.silkVeil.mesh);
+      }
     }
     if (spec.quiver) {
       const q = makeQuiver();
@@ -504,7 +579,7 @@ export class Actor {
       this.bow = makeBow();
       this.extras.push(this.bow.group);
     }
-    if (spec.cloak) {
+    if (spec.cloak && spec.headgear !== 'veil') {
       this.cloak = new Cloak(this, spec.cloak, spec.cloakLength ?? 1.05);
       this.extras.push(this.cloak.mesh);
     }
@@ -563,6 +638,7 @@ export class Actor {
       this.clipBase = null;
     }
     this.standing = (STANDING.has(a) ? 1 - w : 0) + (b && STANDING.has(b) ? w : 0);
+    this.lowGround = (GROUNDED_LOW.has(a) ? 1 - w : 0) + (b && GROUNDED_LOW.has(b) ? w : 0);
     // The mixer only writes a bone when its clip value changed since the last frame, so anything we
     // rotate afterwards would pile up frame after frame. Put the clean clip pose back first.
     for (const [bone, q, pos] of this.clean) {
@@ -675,15 +751,26 @@ export class Actor {
     return out.add(new V(0, 0.09, 0.04).multiplyScalar(this.scale).applyQuaternion(q));
   }
 
-  /** turn head and neck toward a world point */
+  /** Smoothly turn upper spine, neck and head toward a world point with organic damping */
   lookAt(target: THREE.Vector3, weight = 1, limit = 1.05): void {
-    for (const [name, share] of [['neck_01', 0.45], ['Head', 1]] as const) {
+    const faceP = this.faceWorld(new V());
+    const wanted = target.clone().sub(faceP);
+    if (wanted.lengthSq() < 1e-6) return;
+    wanted.normalize();
+    if (!this.smoothLook || this.lookEpoch !== BodyMotion.epoch) {
+      this.smoothLook = wanted.clone();
+      this.lookEpoch = BodyMotion.epoch;
+    } else {
+      this.smoothLook.lerp(wanted, 0.22).normalize();
+    }
+    const dir = this.smoothLook;
+    for (const [name, share] of [['spine_03', 0.14], ['neck_01', 0.36], ['Head', 1]] as const) {
       const bone = this.bones[name];
       const cur = this.headForward(new V());
-      const dir = target.clone().sub(this.faceWorld(new V())).normalize();
       const delta = new Q().setFromUnitVectors(cur, dir);
       const angle = 2 * Math.acos(Math.min(1, Math.abs(delta.w)));
       const k = weight * share * Math.min(1, limit / Math.max(angle, 1e-4));
+      if (k < 1e-4) continue;
       const partial = new Q().slerp(delta, k);
       const world = partial.multiply(bone.getWorldQuaternion(new Q()));
       bone.quaternion.copy(bone.parent!.getWorldQuaternion(new Q()).invert().multiply(world));
@@ -691,15 +778,25 @@ export class Actor {
     }
   }
 
-  /** Brings a hand to a world target; the elbow hangs down and slightly outward like a real arm. */
+  /** Brings a hand to a world target with anatomical clavicle lift; the elbow hangs naturally. */
   reach(side: 'l' | 'r', target: THREE.Vector3, weight: number): void {
     if (weight <= 0.001) return;
+    const k = THREE.MathUtils.clamp(weight, 0, 1);
+    const clav = this.bones[`clavicle_${side}`];
     const upper = this.bones[`upperarm_${side}`], lower = this.bones[`lowerarm_${side}`], hand = this.bones[`hand_${side}`];
+    // slight anatomical shoulder lift when raising the arm toward/above chest height
+    if (clav) {
+      const shY = worldPos(upper).y;
+      const rise = THREE.MathUtils.clamp((target.y - shY + 0.12 * this.scale) / (0.45 * this.scale), 0, 1);
+      if (rise > 0.02) {
+        const fwd = new V(0, 0, 1).applyQuaternion(this.root.quaternion);
+        turnWorld(clav, fwd, (side === 'l' ? 1 : -1) * rise * 0.11 * k);
+      }
+    }
     const u0 = upper.quaternion.clone(), l0 = lower.quaternion.clone();
     const palm = worldPos(this.bones[`middle_01_${side}`]).sub(worldPos(hand));
-    const out = new V(side === 'l' ? 0.55 : -0.55, -1, -0.35).applyQuaternion(this.root.quaternion);
+    const out = new V(side === 'l' ? 0.58 : -0.58, -1, -0.32).applyQuaternion(this.root.quaternion);
     solveLimb(upper, lower, hand, target.clone().addScaledVector(palm, -0.8), out);
-    const k = THREE.MathUtils.clamp(weight, 0, 1);
     upper.quaternion.copy(u0.slerp(upper.quaternion, k));
     lower.quaternion.copy(l0.slerp(lower.quaternion, k));
     upper.updateMatrixWorld(true);
@@ -741,25 +838,36 @@ export class Actor {
     if (!this.root.visible) return;
     const floor = this.ground ?? (() => ground ?? this.root.position.y);
     if (this.staff) this.reach('r', this.local(-0.27, -0.1 + this.walking * Math.sin(time * 3.4) * 0.02, 0.27), 0.92 * this.standing);
-    if (this.spear && this.spearOut) this.reach('r', this.local(-0.3, -0.03, 0.2), 0.94 * this.standing);
-    this.motion.finish(time, this.standing, this.walking, floor);
+    if (this.spear && this.spearOut) {
+      // proud, grounded martial spear stance: hand grips cleanly beside the right shoulder/chest
+      const sway = Math.sin(time * 1.3 + this.phase) * 0.012;
+      this.reach('r', this.local(-0.34, 0.06 + sway, 0.24), 0.92 * this.standing);
+    }
+    this.motion.finish(time, this.standing, this.walking, floor, this.lowGround);
     for (const n of ['l', 'r'] as const) {
       const g = this.grip[n];
       if (g > 0) for (const [b, q] of this.fists[n]) b.quaternion.slerp(q, g);
     }
     this.root.updateMatrixWorld(true);
     const side = new V(1, 0, 0).applyQuaternion(this.root.quaternion);
+    const fwd = new V(0, 0, 1).applyQuaternion(this.root.quaternion);
     if (this.spear) this.spear.visible = this.spearOut && this.standing > 0.5;
     if (this.spear?.visible) {
       const h = this.boneWorld('middle_01_r', new V());
-      const x = h.x - side.x * 0.02, z = h.z - side.z * 0.02;
-      this.spear.position.set(x, floor(x, z), z);
+      // butt planted cleanly beside the right boot, shaft angled gently outward through the gripping hand
+      const x = h.x - side.x * 0.06 + fwd.x * 0.04;
+      const z = h.z - side.z * 0.06 + fwd.z * 0.04;
+      this.spear.position.set(x, floor(x, z) - 0.02, z);
       const top = h.clone().sub(this.spear.position).normalize();
-      this.spear.quaternion.setFromUnitVectors(new V(0, 1, 0), new V(0, 1, 0).lerp(top, 0.25).normalize());
+      this.spear.quaternion.setFromUnitVectors(new V(0, 1, 0), new V(0, 1, 0).lerp(top, 0.55).normalize());
     }
     if (this.staff) this.plantStaff(time, floor);
-    this.skirt?.update(time, wind, floor);
-    this.cloak?.update(time, wind);
+    // distance-adaptive cloth LOD for smooth frame rates in large crowds
+    const camDist = this.spec.detail === 'hero' ? 0 : this.root.position.distanceTo(Actor.cameraPos);
+    const lod = camDist < 14 ? 1 : 0.35;
+    this.skirt?.update(time, wind, floor, lod);
+    this.silkVeil?.update(time, wind, floor, lod);
+    this.cloak?.update(time, wind, lod);
     const flap = Math.min(1.2, wind.length() * 0.12);
     this.ribbons.forEach((r, i) => (r.rotation.x = 0.25 + flap + Math.sin(time * 7 + i * 2 + this.phase) * 0.22 * flap));
     this.fitShield();
