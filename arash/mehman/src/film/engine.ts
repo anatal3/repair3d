@@ -145,16 +145,21 @@ export class FilmEngine {
 
   private async init() {
     try {
-      this.assets = await loadAssets((p) => {
+      const assets = await loadAssets((p) => {
+        if (this.disposed) return;
         this.loadProgress = p;
         this.emit();
       });
+      if (this.disposed) return;
+      this.assets = assets;
       this.tex = buildTextures();
       await document.fonts?.load('bold 64px Vazirmatn', 'خوش').catch(() => undefined);
+      if (this.disposed) return;
       this.world = buildWorld(this.assets, this.tex, this.quality);
       this.scene.add(this.world.root);
       this.people = new People(this.assets, this.tex, this.world, this.quality);
       await this.prewarm();
+      if (this.disposed) return;
       this.ready = true;
       this.loadProgress = 1;
       this.emit();
@@ -304,8 +309,8 @@ export class FilmEngine {
     this.applyLighting(light[0], light[1], smooth(shot.light ? u : p), stage, sp);
 
     // Scene-driven environmental & symbolic prop states
-    const sunflowerP = stage === 10 ? THREE.MathUtils.clamp((sp - 0.27) / 0.19, 0, 1) : 0;
-    const sunRise = stage === 10 ? THREE.MathUtils.clamp((sp - 0.18) / 0.24, 0, 1) : 0;
+    const sunflowerP = stage === 10 ? THREE.MathUtils.clamp((sp - 0.18) / 0.3, 0, 1) : 0;
+    const sunRise = stage === 10 ? THREE.MathUtils.clamp((sp - 0.08) / 0.38, 0, 1) : 0;
     const waterOn = stage === 1 && sp > 0.3 && sp < 0.65 ? 1 : 0;
     const wetness = stage === 1 ? THREE.MathUtils.clamp((sp - 0.28) / 0.3, 0, 1) : 0;
     const clockHours = stage === 4 ? 22.0 + sp * 7.5 : stage === 3 ? 9.5 + sp * 0.45 : stage === 12 ? 9.0 + sp * 6.5 : 16.5;
@@ -446,9 +451,9 @@ export class FilmEngine {
     this.world.classSun.intensity = 60;
     this.world.bedSun.intensity = night ? 30 : idx === 5 ? 18 : idx === 12 ? 35 + progress * 35 : idx === 14 ? 58 : 44;
     this.world.bedSun.color.set(night ? '#8cb2f0' : idx === 14 ? '#ffd28e' : '#ffdfb0');
-    // Shift daylight beam across the bedroom desk during Scene 13 to show the passage of time!
-    const beamX = idx === 12 ? -1.4 + progress * 2.2 : idx === 14 ? -0.55 : -0.8;
-    this.world.bedSun.target.position.set(beamX, 0.5, -3.4);
+    // Warm daylight beam falls directly across the study desk & open textbook at (-0.55, 0.6, -3.48)!
+    const beamX = idx === 12 ? -1.1 + progress * 1.1 : -0.55;
+    this.world.bedSun.target.position.set(beamX, 0.58, -3.48);
     this.world.gardenLight.intensity = night ? 0 : from === 'predawn' ? 8 + k * 18 : idx === 12 ? 18 + progress * 20 : 16;
 
     // Soft warm stage backlight during Arrival & Speech (Scenes 11 & 12) for dignified silhouette

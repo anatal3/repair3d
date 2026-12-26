@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { SET_CENTERS, type SetName, type QualityPreset } from './config';
 import { type Assets, type Textures, type Part, bakeParts, boxUV, canvasTexture, label, pbr, rng } from './assets';
+import { CITY_LIMB_PTS, CITY_TREE_TRUNK, WINDOW_LIMB_PTS } from './sparrow';
 
 // ---------------------------------------------------------------------------
 // The sets. City buildings, trees, cars and furniture are Quaternius CC0
@@ -146,45 +147,188 @@ function instanceCells(parent: THREE.Object3D, parts: Part[], list: Placement[],
   for (const c of cells.values()) instance(parent, parts, c, cast);
 }
 
-/** Gives untextured Quaternius plants natural trunk / leaf / petal colours. */
-function paintPlant(parts: Part[], trunkTop: number, trunkRadius: number, leaf: string, leaf2: string, wind: World) {
-  const a = new THREE.Color(leaf);
-  const b = new THREE.Color(leaf2);
-  const trunk = new THREE.Color('#6b4a33');
-  const c = new THREE.Color();
-  for (const p of parts) {
-    const pos = p.geometry.attributes.position;
-    const col = new Float32Array(pos.count * 3);
-    for (let i = 0; i < pos.count; i += 3) {
-      const cx = (pos.getX(i) + pos.getX(i + 1) + pos.getX(i + 2)) / 3;
-      const cy = (pos.getY(i) + pos.getY(i + 1) + pos.getY(i + 2)) / 3;
-      const cz = (pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2)) / 3;
-      if (cy < trunkTop && Math.hypot(cx, cz) < trunkRadius) c.copy(trunk);
-      else c.copy(a).lerp(b, Math.min(1, Math.max(0, cy + Math.sin(cx * 17 + cz * 23) * 0.25)));
-      for (let k = 0; k < 3; k++) col.set([c.r, c.g, c.b], (i + k) * 3);
-    }
-    p.geometry.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const m = std({ vertexColors: true, roughness: 0.82, side: THREE.DoubleSide });
-    // breeze: sway grows with height inside the model
-    m.onBeforeCompile = (sh) => {
-      sh.uniforms.uTime = wind.time;
-      sh.uniforms.uWind = wind.wind;
-      sh.vertexShader = 'uniform float uTime; uniform float uWind;\n' + sh.vertexShader.replace(
-        '#include <begin_vertex>',
-        `#include <begin_vertex>
-         #ifdef USE_INSTANCING
-           float ph = instanceMatrix[3].x * 0.7 + instanceMatrix[3].z * 0.4;
-         #else
-           float ph = 0.0;
-         #endif
-         float k = position.y * position.y * (0.008 + 0.022 * uWind);
-         transformed.x += sin(uTime * 1.3 + ph + position.y * 2.0) * k;
-         transformed.z += cos(uTime * 1.1 + ph + position.x * 6.0) * k * 0.6;`,
-      );
-    };
-    p.material = m;
+/** Lush rounded flowering garden shrub with soft dome normals & multi-petal cupped blossoms. */
+function makeGardenShrub(wind: World, seed: number, leafDark: string, leafLight: string, bloomHex: string): Part[] {
+  const r = rng(seed);
+  const dark = new THREE.Color(leafDark);
+  const light = new THREE.Color(leafLight);
+  const bloom = new THREE.Color(bloomHex);
+  const centerCol = new THREE.Color('#f2c84b');
+
+  // 5-leaf botanical spray card
+  const spray: number[] = [];
+  for (let k = 0; k < 5; k++) {
+    const a = (k / 5) * Math.PI * 2 + 0.25;
+    const cs = Math.cos(a);
+    const sn = Math.sin(a);
+    const pt = (u: number, v: number, z = 0) => spray.push(u * cs - v * sn, u * sn + v * cs, z);
+    pt(0, 0, 0); pt(0.52, -0.26, 0.04); pt(0.96, 0, 0.02);
+    pt(0, 0, 0); pt(0.96, 0, 0.02); pt(0.52, 0.26, 0.04);
   }
-  return parts;
+  const leafCard = new THREE.BufferGeometry();
+  leafCard.setAttribute('position', new THREE.Float32BufferAttribute(spray, 3));
+
+  // Cupped 6-petal blossom + warm stamen center
+  const bloomVerts: number[] = [];
+  const bloomIsCenter: boolean[] = [];
+  for (let k = 0; k < 6; k++) {
+    const a = (k / 6) * Math.PI * 2;
+    const cs = Math.cos(a);
+    const sn = Math.sin(a);
+    const pt = (u: number, v: number, cup: number) => bloomVerts.push(u * cs - v * sn, cup, u * sn + v * cs);
+    pt(0.02, 0, 0.0); pt(0.58, -0.34, 0.16); pt(1.0, 0, 0.24);
+    pt(0.02, 0, 0.0); pt(1.0, 0, 0.24); pt(0.58, 0.34, 0.16);
+    bloomIsCenter.push(false, false, false, false, false, false);
+  }
+  for (let k = 0; k < 5; k++) {
+    const a0 = (k / 5) * Math.PI * 2;
+    const a1 = ((k + 1) / 5) * Math.PI * 2;
+    bloomVerts.push(0, 0.12, 0, Math.cos(a0) * 0.28, 0.09, Math.sin(a0) * 0.28, Math.cos(a1) * 0.28, 0.09, Math.sin(a1) * 0.28);
+    bloomIsCenter.push(true, true, true);
+  }
+  const bloomCard = new THREE.BufferGeometry();
+  bloomCard.setAttribute('position', new THREE.Float32BufferAttribute(bloomVerts, 3));
+
+  const geos: THREE.BufferGeometry[] = [];
+  const d = new THREE.Object3D();
+  const c = new THREE.Color();
+
+  const stamp = (src: THREE.BufferGeometry, nrm: THREE.Vector3, colFn: (vi: number) => THREE.Color) => {
+    const g = src.clone().applyMatrix4(d.matrix);
+    const n = g.attributes.position.count;
+    const nn = new Float32Array(n * 3);
+    const cc = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) {
+      nn.set([nrm.x, nrm.y, nrm.z], i * 3);
+      const kv = colFn(i);
+      cc.set([kv.r, kv.g, kv.b], i * 3);
+    }
+    g.setAttribute('normal', new THREE.BufferAttribute(nn, 3));
+    g.setAttribute('color', new THREE.BufferAttribute(cc, 3));
+    geos.push(g);
+  };
+
+  // Soft hemispherical cushion of foliage (inner shadow -> sunlit outer leaves)
+  for (let i = 0; i < 42; i++) {
+    const th = r() * Math.PI * 2;
+    const ph = Math.acos(1 - r() * 0.88);
+    const rad = 0.24 + r() * 0.26;
+    const dir = new THREE.Vector3(Math.sin(ph) * Math.cos(th), Math.cos(ph) * 0.82 + 0.18, Math.sin(ph) * Math.sin(th)).normalize();
+    d.position.set(dir.x * rad, 0.08 + dir.y * rad * 0.88, dir.z * rad);
+    d.lookAt(d.position.clone().add(dir));
+    d.rotateZ(r() * 6.28);
+    d.scale.setScalar(0.14 + r() * 0.06);
+    d.updateMatrix();
+    const shade = THREE.MathUtils.clamp((d.position.y - 0.08) / 0.45 + (r() - 0.5) * 0.2, 0, 1);
+    const leafCol = c.copy(dark).lerp(light, shade).clone();
+    const nrm = dir.clone().add(new THREE.Vector3(0, 0.55, 0)).normalize();
+    stamp(leafCard, nrm, () => leafCol);
+  }
+
+  // Sculpted blossoms nestled across the top & sides of the shrub
+  for (let i = 0; i < 13; i++) {
+    const th = (i * 2.39996 + r() * 0.4) % (Math.PI * 2);
+    const ph = 0.2 + r() * 0.92;
+    const dir = new THREE.Vector3(Math.sin(ph) * Math.cos(th), Math.cos(ph) * 0.78 + 0.28, Math.sin(ph) * Math.sin(th)).normalize();
+    d.position.set(dir.x * 0.46, 0.11 + dir.y * 0.42, dir.z * 0.46);
+    d.quaternion.setFromUnitVectors(UP, dir);
+    d.rotateY(r() * 6.28);
+    d.scale.setScalar(0.068 + r() * 0.028);
+    d.updateMatrix();
+    const petalVar = bloom.clone().offsetHSL((r() - 0.5) * 0.03, 0, (r() - 0.5) * 0.08);
+    const nrm = dir.clone().add(new THREE.Vector3(0, 0.45, 0)).normalize();
+    stamp(bloomCard, nrm, (vi) => (bloomIsCenter[vi] ? centerCol : petalVar));
+  }
+
+  const merged = mergeGeometries(geos)!;
+  const m = std({ vertexColors: true, roughness: 0.74, side: THREE.DoubleSide });
+  m.onBeforeCompile = (sh) => {
+    sh.uniforms.uTime = wind.time;
+    sh.uniforms.uWind = wind.wind;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal *= faceDirection;');
+    sh.vertexShader = 'uniform float uTime; uniform float uWind;\n' + sh.vertexShader.replace(
+      '#include <begin_vertex>',
+      `#include <begin_vertex>
+       #ifdef USE_INSTANCING
+         float ph = instanceMatrix[3].x * 0.9 + instanceMatrix[3].z * 0.6;
+       #else
+         float ph = 0.0;
+       #endif
+       float k = position.y * position.y * (0.012 + 0.028 * uWind);
+       transformed.x += sin(uTime * 1.6 + ph) * k;
+       transformed.z += cos(uTime * 1.3 + ph) * k * 0.7;`,
+    );
+  };
+  return [{ name: 'shrub', geometry: merged, material: m }];
+}
+
+/** Natural potted indoor plant (terracotta clay pot + dark soil + stems + veined leaves + geranium blooms). */
+function addPottedPlant(parent: THREE.Object3D, x: number, y: number, z: number, scale = 1, seed = 41) {
+  const r = rng(seed);
+  const g = new THREE.Group();
+  const clay = std({ color: '#b86443', roughness: 0.72 });
+  const soil = std({ color: '#342318', roughness: 0.98 });
+  const stemMat = std({ color: '#3f6d2d', roughness: 0.78 });
+
+  // Saucer & wheel-turned terracotta pot
+  add(g, mesh(new THREE.CylinderGeometry(0.145, 0.125, 0.024, 20), clay), 0, 0.012, 0);
+  const profile = [
+    [0.001, 0.02], [0.095, 0.02], [0.132, 0.22], [0.142, 0.225], [0.142, 0.258], [0.124, 0.258], [0.118, 0.22],
+  ].map(([px, py]) => new THREE.Vector2(px, py));
+  add(g, mesh(new THREE.LatheGeometry(profile, 22), clay), 0, 0, 0);
+  add(g, mesh(new THREE.CircleGeometry(0.122, 18).rotateX(-Math.PI / 2), soil, false), 0, 0.232, 0);
+
+  // Heart/geranium leaf geometry
+  const ls = new THREE.Shape();
+  ls.moveTo(0, 0);
+  ls.bezierCurveTo(0.06, -0.015, 0.095, 0.04, 0.075, 0.095);
+  ls.bezierCurveTo(0.055, 0.135, 0.02, 0.155, 0, 0.16);
+  ls.bezierCurveTo(-0.02, 0.155, -0.055, 0.135, -0.075, 0.095);
+  ls.bezierCurveTo(-0.095, 0.04, -0.06, -0.015, 0, 0);
+  const leafGeo = new THREE.ShapeGeometry(ls, 7).rotateX(-Math.PI / 2 + 0.35);
+  const leafMats = ['#386b2c', '#4a7f37', '#5b9142'].map((color) => std({ color, roughness: 0.68, side: THREE.DoubleSide }));
+
+  for (let i = 0; i < 16; i++) {
+    const ang = (i / 16) * Math.PI * 2 + (r() - 0.5) * 0.25;
+    const tier = i % 3;
+    const reach = 0.06 + tier * 0.055 + r() * 0.03;
+    const ly = 0.28 + (2 - tier) * 0.065 + r() * 0.04;
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(Math.cos(ang) * 0.02, 0.23, Math.sin(ang) * 0.02),
+      new THREE.Vector3(Math.cos(ang) * reach * 0.6, ly + 0.02, Math.sin(ang) * reach * 0.6),
+      new THREE.Vector3(Math.cos(ang) * reach, ly, Math.sin(ang) * reach),
+    ]);
+    add(g, mesh(new THREE.TubeGeometry(curve, 6, 0.0045, 5, false), stemMat));
+    const lf = mesh(leafGeo, leafMats[i % 3]);
+    lf.position.set(Math.cos(ang) * reach, ly, Math.sin(ang) * reach);
+    lf.rotation.set(0.18 + tier * 0.14, -ang + Math.PI / 2, (r() - 0.5) * 0.2);
+    lf.scale.setScalar(0.68 + r() * 0.32);
+    g.add(lf);
+  }
+
+  // Delicate coral-pink geranium blossom umbels rising above the foliage
+  const petalMat = std({ color: '#de5464', roughness: 0.62 });
+  const budMat = std({ color: '#f5ccd1', roughness: 0.65 });
+  for (let b = 0; b < 3; b++) {
+    const ang = b * 2.1 + 0.4;
+    const bx = Math.cos(ang) * 0.055;
+    const bz = Math.sin(ang) * 0.055;
+    const by = 0.44 + (b % 2) * 0.045;
+    const sc = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 0.23, 0),
+      new THREE.Vector3(bx * 0.6, 0.35, bz * 0.6),
+      new THREE.Vector3(bx, by, bz),
+    ]);
+    add(g, mesh(new THREE.TubeGeometry(sc, 6, 0.004, 5, false), stemMat));
+    for (let f = 0; f < 9; f++) {
+      const fa = f * 2.4;
+      const fr = Math.sqrt(f / 9) * 0.036;
+      add(g, mesh(new THREE.SphereGeometry(0.011, 7, 6), f % 4 === 0 ? budMat : petalMat), bx + Math.cos(fa) * fr, by + 0.01 + (1 - f / 9) * 0.016, bz + Math.sin(fa) * fr);
+    }
+  }
+
+  g.scale.setScalar(scale);
+  return add(parent, g, x, y, z);
 }
 
 export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): World {
@@ -234,8 +378,23 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
     for (let i = -155; i < 155; i += 7) dashes.push({ x: horiz ? i : x, z: horiz ? z : i, y: 0.03, yaw: horiz ? Math.PI / 2 : 0, sx: 0.2, sy: 0.01, sz: 3 });
     instance(city, [{ name: 'dash', geometry: new THREE.BoxGeometry(1, 1, 1), material: std({ color: '#e9e4d4' }) }], dashes, false);
   }
-  // garden beds and schoolyard paving
-  for (const x of [-52, 52]) flat(8, 74, pbr(assets, 'grass', 2, 16, '#a9c67a'), x, 0.025, 8);
+  // Dedicated pedestrian sidewalks along north & south avenues (clear walking promenade away from road curbs)
+  const walkMat = pbr(assets, 'plaza', 64, 1.6);
+  walkMat.color.setRGB(2.95, 2.7, 2.4);
+  walkMat.normalScale.setScalar(0.45);
+  flat(260, 4.4, walkMat, 0, 0.024, 58.1);
+  flat(260, 4.4, walkMat, 0, 0.024, -55.5);
+
+  // Stone-curbed Persian garden parterres along east & west sides of the square (z = -27..+24),
+  // leaving z = +25..+54 completely open paved stone for the marching students!
+  const parterreGrass = pbr(assets, 'grass', 2, 11, '#7ea856');
+  const kerbMat = std({ color: '#dfd5c2', roughness: 0.75, map: assets.surf.plaster.map });
+  for (const x of [-52, 52]) {
+    flat(6.2, 51, parterreGrass, x, 0.05, -1.5);
+    block(city, 6.6, 0.22, 0.28, kerbMat, x, 0.11, -27.1, 0, 0.03);
+    block(city, 6.6, 0.22, 0.28, kerbMat, x, 0.11, 24.1, 0, 0.03);
+    for (const dx of [-3.2, 3.2]) block(city, 0.28, 0.22, 51.4, kerbMat, x + dx, 0.11, -1.5, 0, 0.03);
+  }
   const yardMat = pbr(assets, 'plaza', 14, 10);
   yardMat.normalScale.setScalar(0.55);
   yardMat.color.setRGB(3.2, 2.85, 2.45);
@@ -417,8 +576,8 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   block(city, 0.8, 0.05, 0.56, goldTrim, 0, 1.55, -30.15, 0, 0.01);
   const lecternTop = block(city, 0.9, 0.07, 0.64, walnut, 0, 1.94, -30.15, 0, 0.015);
   lecternTop.rotation.x = 0.22;
-  // Paper note resting on lectern
-  const notes = mesh(new THREE.BoxGeometry(0.32, 0.012, 0.24), std({ map: tex.page, roughness: 0.95 }), false);
+  // Paper note resting on lectern (slightly toned down so stage spotlight doesn't blow out the lines)
+  const notes = mesh(new THREE.BoxGeometry(0.32, 0.012, 0.24), std({ map: tex.page, color: '#cfc6b4', roughness: 0.98 }), false);
   notes.rotation.x = 0.22;
   add(city, notes, 0, 1.99, -30.15);
   // Gooseneck microphone rising from front-left of podium
@@ -438,21 +597,43 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   world.stageLight.target.position.set(0, 1.6, -29.5);
   city.add(world.stageLight.target);
 
-  // flower pots around the stage, in front of the podium, and along the garden beds
-  const flowerA = paintPlant(model('Flower'), 0.55, 1, '#3f7d34', '#e8506a', world);
-  const flowerB = paintPlant(model('Flower2'), 0.55, 1, '#3f7d34', '#f4c23a', world);
+  // Lush botanical garden shrubs & rose/marigold beds inside stone planters & parterres (never on walkways!)
+  const roseShrub = makeGardenShrub(world, 101, '#2f6328', '#5c913b', '#d94862');
+  const marigoldShrub = makeGardenShrub(world, 202, '#356b2c', '#699c41', '#f0a824');
+  const jasmineHedge = makeGardenShrub(world, 303, '#2b5c29', '#4f8239', '#f7f2e4');
+
+  // Stone planter troughs along the front of the ceremonial stage
+  for (const sx of [-1, 1]) {
+    block(city, 7.6, 0.34, 0.68, stone, sx * 7.6, 0.17, -28.32, 0, 0.03);
+  }
+  const stageHedge: Placement[] = [];
+  for (let x = -11.1; x <= 11.1; x += 0.62) {
+    if (Math.abs(x) > 3.9) stageHedge.push({ x, y: 0.3, z: -28.32 + (r() - 0.5) * 0.08, yaw: r() * 6, sx: 0.68, sy: 0.52 + r() * 0.08, sz: 0.62 });
+  }
+  instance(city, jasmineHedge, stageHedge);
+
+  // Floral clusters along the podium front edge (helping keep stage views low & respectful)
+  const podiumFlora: Placement[] = [];
+  for (let x = -2.2; x <= 2.2; x += 0.44) {
+    podiumFlora.push({ x, y: 0.8, z: -29.38, yaw: r() * 6, sx: 0.48, sy: 0.4, sz: 0.44 });
+  }
+  instance(city, roseShrub, podiumFlora);
+
+  // Neat rows of rose & marigold bushes strictly inside the stone-curbed parterres (x = ±52, z ∈ [-25.8, +22.8])
   const fa: Placement[] = [];
   const fb: Placement[] = [];
-  // clipped flowering hedge along the front of the stage
-  const hedge: Placement[] = [];
-  for (let x = -11.5; x <= 11.5; x += 0.55) if (Math.abs(x) > 3.4) hedge.push({ x, z: -28.3 + (r() - 0.5) * 0.15, yaw: r() * 6, sx: 0.75, sy: 0.6 + r() * 0.12, sz: 0.75 });
-  instance(city, paintPlant(model('Bush'), 0, 0, '#3f7434', '#d9707f', world), hedge);
-  for (let i = 0; i < 260; i++) {
-    const s = 0.35 + r() * 0.3;
-    (i % 2 ? fa : fb).push({ x: (i % 4 < 2 ? -52 : 52) + (r() - 0.5) * 6, z: -27 + r() * 70, yaw: r() * 6, sx: s, sy: s, sz: s });
+  for (const sideX of [-52, 52]) {
+    for (let z = -25.6; z <= 22.8; z += 1.45) {
+      for (const dx of [-1.85, 0, 1.85]) {
+        if (Math.abs(dx) < 0.2 && Math.abs(((z + 25) % 9.4) - 0) < 1.3) continue; // leave space around tree trunks
+        const s = 0.52 + r() * 0.22;
+        const p: Placement = { x: sideX + dx + (r() - 0.5) * 0.32, y: 0.05, z: z + (r() - 0.5) * 0.35, yaw: r() * 6, sx: s, sy: s * 0.88, sz: s };
+        ((Math.round(z) + (dx > 0 ? 1 : 0)) % 2 === 0 ? fa : fb).push(p);
+      }
+    }
   }
-  instance(city, flowerA, fa);
-  instance(city, flowerB, fb);
+  instance(city, roseShrub, fa);
+  instance(city, marigoldShrub, fb);
 
   // bunting
   const pennant = new THREE.BufferGeometry();
@@ -487,11 +668,12 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   const farTree = makeTree(assets, world, 23, '#3f6f34', true);
   const lists: Placement[][] = [[], [], []];
   const tree = (x: number, z: number, h: number) => lists[Math.floor(r() * 3)].push({ x, z, yaw: r() * 6, sx: h, sy: h, sz: h });
-  for (let z = -48; z <= 24; z += 9) for (const x of [-54, 54]) tree(x + (r() - 0.5) * 2, z, 5 + r() * 2);
-  for (let x = -150; x <= 150; x += 9) {
+  // Trees inside the stone-curbed parterres (z = -25..+22) and along outer edges of avenues (clear of sidewalks!)
+  for (let z = -25; z <= 22; z += 9.4) for (const x of [-52, 52]) tree(x + (r() - 0.5) * 0.8, z, 5.2 + r() * 1.8);
+  for (let x = -150; x <= 150; x += 10) {
     if (Math.abs(x + 108) > 8 && Math.abs(x - 100) > 8) {
-      tree(x, -55.5, 4.5 + r() * 2);
-      tree(x + 4, 58, 4.5 + r() * 2);
+      tree(x, -52.8, 4.5 + r() * 1.8);
+      if (Math.abs(x + 71) > 6) tree(x + 4, 55.2, 4.5 + r() * 1.8); // keep z=58.2 sidewalk 100% clear!
     }
   }
   for (const [x, z] of [[-97, 4], [-97, 20], [-99, -26], [-66, -26]]) tree(x, z, 6);
@@ -499,17 +681,33 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   while (tries++ < 3000 && lists[0].length + lists[1].length + lists[2].length < q.treeCount + 100) {
     const x = (r() - 0.5) * 390;
     const z = (r() - 0.5) * 390;
-    if (free(x - 2, z - 2, x + 2, z + 2)) tree(x, z, 4 + r() * 4);
+    if (free(x - 2.5, z - 2.5, x + 2.5, z + 2.5) && !(z > 54 && z < 62)) tree(x, z, 4 + r() * 4);
   }
   trees.forEach((t, i) => instanceCells(city, t, lists[i]));
-  const bushes: Placement[] = [];
-  for (let z = -28; z < 46; z += 2.6) for (const x of [-48.5, 48.5]) {
-    const s = 0.8 + r() * 0.4;
-    bushes.push({ x, z, yaw: r() * 6, sx: s, sy: s, sz: s });
+
+  // Sculpted hero plane tree at (-54, 0, 49) with real 3D branches where city sparrows perch & hop in Scene 6 (03:28)
+  const cityBark = std({ color: '#73533b', roughness: 0.95, map: assets.surf.wood.map, normalMap: assets.surf.wood.normal });
+  add(city, mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(CITY_TREE_TRUNK.map((p) => new THREE.Vector3(...p))), 18, 0.24, 10, false), cityBark));
+  for (const l of CITY_LIMB_PTS) {
+    add(city, mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(l.pts.map((p) => new THREE.Vector3(...p))), 18, l.r, 8, false), cityBark));
   }
-  instance(city, paintPlant(model('Bush'), 0, 0, '#3d6b2a', '#7ca23c', world), bushes);
+  // Sunlit foliage clusters around the outer crown of the hero tree (keeping the perching boughs clearly visible)
+  const heroCrown: Placement[] = [
+    { x: -54.1, y: 4.3, z: 48.8, yaw: 0.4, sx: 2.2, sy: 1.5, sz: 2.2 },
+    { x: -49.6, y: 3.7, z: 50.2, yaw: 1.7, sx: 1.4, sy: 1.1, sz: 1.4 },
+    { x: -58.1, y: 3.9, z: 50.2, yaw: 2.8, sx: 1.5, sy: 1.1, sz: 1.5 },
+    { x: -50.8, y: 4.2, z: 48.2, yaw: 4.1, sx: 1.3, sy: 1.0, sz: 1.3 },
+  ];
+  instance(city, [trees[0][1]], heroCrown);
+
+  const bushes: Placement[] = [];
+  for (let z = -26; z <= 23; z += 2.8) for (const x of [-49.3, 49.3]) {
+    const s = 0.62 + r() * 0.22;
+    bushes.push({ x, y: 0.05, z, yaw: r() * 6, sx: s, sy: s * 0.85, sz: s });
+  }
+  instance(city, jasmineHedge, bushes);
   const lamps: Placement[] = [];
-  for (let x = -96; x <= 90; x += 19) lamps.push({ x, z: -57, yaw: 0, sx: 5, sy: 5, sz: 5 }, { x, z: 60, yaw: Math.PI, sx: 5, sy: 5, sz: 5 });
+  for (let x = -96; x <= 90; x += 19) lamps.push({ x, z: -57.4, yaw: 0, sx: 5, sy: 5, sz: 5 }, { x, z: 60.15, yaw: Math.PI, sx: 5, sy: 5, sz: 5 });
   instance(city, model('Streetlight_Single'), lamps);
   (['NormalCar1', 'SUV', 'Taxi'] as const).forEach((n, k) => {
     const list: Placement[] = [];
@@ -543,12 +741,12 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   const muniGreen = std({ color: '#1f6b45', roughness: 0.55 });
   const hiVisMat = std({ color: '#f26a1b', roughness: 0.5 });
   const tireMat = std({ color: '#222426', roughness: 0.85 });
-  block(city, 0.58, 0.88, 0.54, muniGreen, -22.9, 0.5, 24.3, 0, 0.04);
-  block(city, 0.62, 0.07, 0.58, muniGreen, -22.9, 0.96, 24.3, 0, 0.02);
-  block(city, 0.6, 0.1, 0.56, hiVisMat, -22.9, 0.62, 24.3, 0, 0.01);
+  block(city, 0.58, 0.88, 0.54, muniGreen, -23.6, 0.5, 24.8, 0, 0.04);
+  block(city, 0.62, 0.07, 0.58, muniGreen, -23.6, 0.96, 24.8, 0, 0.02);
+  block(city, 0.6, 0.1, 0.56, hiVisMat, -23.6, 0.62, 24.8, 0, 0.01);
   for (const dx of [-0.31, 0.31]) {
     const wheel = mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.05, 16).rotateZ(Math.PI / 2), tireMat);
-    add(city, wheel, -22.9 + dx, 0.14, 24.12);
+    add(city, wheel, -23.6 + dx, 0.14, 24.62);
   }
   // A-frame ladder next to the decoration installer (-21.0, 0, 17.5)
   const ladderWood = std({ color: '#b5844e', roughness: 0.65 });
@@ -776,18 +974,56 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   picture(cl, art(1), 1.5, 1.05, -5.4, 1.75, -5.82);
   picture(cl, art(5), 1.5, 1.05, -6.82, 2.4, 0, Math.PI / 2);
   picture(cl, art(9), 1.5, 1.05, -6.82, 2.4, 2.4, Math.PI / 2);
+  // Authentic Iranian elementary school desks & chairs (ergonomically matched to seated child height!)
+  const deskFrameMat = std({ color: '#3d515e', metalness: 0.45, roughness: 0.5 });
+  const beechMat = std({ color: '#cfa06e', roughness: 0.46, map: assets.surf.wood.map });
+  const caseColors = ['#c44b4b', '#3a729e', '#47875a', '#cc9333', '#7a528a'];
   for (let row = 0; row < 3; row++)
     for (let col = 0; col < 4; col++) {
-      const x = -4.5 + col * 3;
-      const z = -1.8 + row * 2.2;
-      furniture(cl, 'Table', 0.62, x, z - 0.45).scale.set(0.42, 0.62, 0.46);
-      furniture(cl, 'Chair', 0.8, x, z + 0.24, Math.PI);
-      const book = mesh(new THREE.BoxGeometry(0.3, 0.016, 0.21), std({ map: tex.page }), false);
-      add(cl, book, x, 0.632, z - 0.4);
+      const idx = row * 4 + col;
+      const x = -4.5 + col * 3.0;
+      const zSeat = -1.6 + row * 2.15;
+
+      // School Chair (seat top at y = 0.372m, backrest at zSeat + 0.145m)
+      block(cl, 0.38, 0.022, 0.35, beechMat, x, 0.361, zSeat - 0.01, 0, 0.008);
+      block(cl, 0.38, 0.14, 0.02, beechMat, x, 0.575, zSeat + 0.145, 0, 0.008);
+      for (const sx of [-0.165, 0.165]) {
+        add(cl, mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.36, 8), deskFrameMat), x + sx, 0.18, zSeat - 0.15);
+        add(cl, mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.64, 8), deskFrameMat), x + sx, 0.32, zSeat + 0.14);
+        block(cl, 0.02, 0.02, 0.29, deskFrameMat, x + sx, 0.34, zSeat - 0.005);
+      }
+
+      // School Desk (top surface at y = 0.595m, centered at zSeat - 0.38m so hands rest right on top!)
+      const zDesk = zSeat - 0.38;
+      block(cl, 0.72, 0.024, 0.44, beechMat, x, 0.583, zDesk, 0, 0.008);
+      block(cl, 0.64, 0.016, 0.3, beechMat, x, 0.465, zDesk - 0.03, 0, 0.004); // under-desk book shelf
+      block(cl, 0.66, 0.14, 0.016, beechMat, x, 0.5, zDesk - 0.19, 0, 0.004); // front modesty panel
+      for (const sx of [-0.32, 0.32]) {
+        for (const dz of [-0.18, 0.18]) {
+          add(cl, mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.575, 8), deskFrameMat), x + sx, 0.287, zDesk + dz);
+        }
+        block(cl, 0.022, 0.022, 0.38, deskFrameMat, x + sx, 0.12, zDesk);
+      }
+
+      // Open Persian textbook + varied pencil case + occasional small ceremony flag on desk
+      const book = mesh(new THREE.BoxGeometry(0.27, 0.014, 0.19), std({ map: tex.page, roughness: 0.9 }), false);
+      book.rotation.y = ((idx * 37) % 7 - 3) * 0.035;
+      add(cl, book, x + ((idx % 3) - 1) * 0.02, 0.602, zDesk + 0.02);
+      const pcase = block(cl, 0.17, 0.026, 0.055, std({ color: caseColors[idx % caseColors.length], roughness: 0.6 }), x + (idx % 2 ? 0.22 : -0.22), 0.608, zDesk - 0.1, 0, 0.01);
+      pcase.rotation.y = (idx % 2 ? -0.18 : 0.22);
+      if (idx % 3 === 1) {
+        add(cl, mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.26, 6), metal), x - 0.24, 0.72, zDesk - 0.12);
+        add(cl, mesh(new THREE.PlaneGeometry(0.14, 0.08), flagMat), x - 0.17, 0.8, zDesk - 0.12);
+      }
     }
-  furniture(cl, 'Table', 0.8, -3.6, -4.3);
-  furniture(cl, 'BookCaseLargeBooks', 2.3, -6.4, -3.8, Math.PI / 2);
-  furniture(cl, 'Plant', 1.1, 6.2, -5.2);
+  // Teacher's desk & chair + classroom bookshelf + terracotta potted plant by the window
+  block(cl, 1.15, 0.035, 0.62, beechMat, -3.5, 0.74, -4.25, 0, 0.01);
+  block(cl, 1.05, 0.42, 0.02, beechMat, -3.5, 0.52, -3.96, 0, 0.005);
+  for (const [dx, dz] of [[-0.52, -0.26], [0.52, -0.26], [-0.52, 0.26], [0.52, 0.26]] as const) {
+    add(cl, mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.73, 8), deskFrameMat), -3.5 + dx, 0.365, -4.25 + dz);
+  }
+  furniture(cl, 'BookCaseLargeBooks', 2.2, -6.4, -3.8, Math.PI / 2);
+  addPottedPlant(cl, 6.15, 0, -5.1, 1.18, 55);
   world.classLamps = [-3, 3].map((x) => add(cl, new THREE.PointLight('#ffe2b8', 7, 14, 1.6), x, 3.8, 0));
   world.classSun = add(cl, new THREE.SpotLight('#ffedc4', 60, 20, 0.55, 0.7, 1.4), 10, 4.6, -1.5);
   world.classSun.target.position.set(0, 0, 1);
@@ -803,85 +1039,208 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   block(bd, 5.4, 4.4, 0.3, paint, -4.3, 2.2, -5, 3);
   block(bd, 5.4, 4.4, 0.3, paint, 4.3, 2.2, -5, 3);
   block(bd, 3.2, 1.4, 0.3, paint, 0, 3.7, -5, 3);
-  block(bd, 3.2, 0.95, 0.3, paint, 0, 0.475, -5, 3);
-  block(bd, 3.5, 0.1, 0.55, trim, 0, 0.98, -4.9);
-  for (const x of [-1.6, 0, 1.6]) block(bd, 0.08, 2.05, 0.1, trim, x, 2, -5);
-  block(bd, 3.3, 0.08, 0.1, trim, 0, 3, -5);
-  const curtainTex = canvasTexture(128, 256, (ctx, w, h) => {
-    ctx.fillStyle = '#e9b9a0';
-    ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = '#f6dfc8';
-    for (let y = 10; y < h; y += 26) for (let x = (y % 52) / 2; x < w; x += 26) ctx.fillRect(x, y, 6, 6);
-  });
-  const curtainMat = std({ map: curtainTex, roughness: 0.95, side: THREE.DoubleSide, normalMap: assets.fabric });
-  for (const sx of [-1, 1]) {
-    const g = new THREE.PlaneGeometry(0.85, 2.7, 40, 30);
-    const p = g.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 38) * 0.06);
-    g.computeVertexNormals();
-    const m = add(bd, mesh(g, curtainMat), sx * 1.85, 2.05, -4.72);
-    world.curtains.push({ mesh: m, base: Float32Array.from(p.array as Float32Array) });
-  }
-  add(bd, mesh(new THREE.CylinderGeometry(0.03, 0.03, 4.8, 8), metal), 0, 3.45, -4.72).rotation.z = Math.PI / 2;
-  furniture(bd, 'Bed', 0.9, 4.6, -1.4, 0);
-  // quilt draped over the sleeping child, with soft folds
-  const quilt = new THREE.PlaneGeometry(1.62, 2.35, 60, 80).rotateX(-Math.PI / 2);
-  const qp = quilt.attributes.position;
-  for (let i = 0; i < qp.count; i++) {
-    const x = qp.getX(i);
-    const z = qp.getZ(i);
-    const along = THREE.MathUtils.smoothstep(z, -1.18, -0.95);
-    const body = (0.2 + 0.2 * Math.exp(-(((z + 0.22) / 0.17) ** 2)) * Math.exp(-((x / 0.17) ** 4))) * Math.exp(-((x / 0.33) ** 4)) * (1 - THREE.MathUtils.smoothstep(z, -0.08, 0.2) * 0.95);
-    const side = THREE.MathUtils.smoothstep(Math.abs(x), 0.66, 0.81);
-    const fold = Math.sin(x * 9 + z * 5) * 0.008 + Math.sin(x * 4 - z * 11 + 1) * 0.007 + Math.sin(z * 21 + x * 13) * 0.003;
-    qp.setY(i, 0.755 + body * (0.75 + 0.25 * along) + fold - side * 0.42);
-    qp.setX(i, x * (1 - side * 0.06));
-  }
-  quilt.computeVertexNormals();
-  const quiltMesh = add(bd, mesh(quilt, std({ color: '#8db4c6', roughness: 0.95, side: THREE.DoubleSide })), 4.6, 0, -1.06);
-  quiltMesh.castShadow = false; // thin cloth over a body: self-shadowing only gives banding
-  block(bd, 1.36, 0.24, 2.5, std({ color: '#f1ede4', roughness: 0.95 }), 4.6, 0.6, -1.3, 0, 0.1);
-  block(bd, 1, 0.22, 0.55, std({ color: '#f7f3ea', roughness: 0.9 }), 4.6, 0.7, -2.72, 0, 0.1);
-  furniture(bd, 'Closet', 2.4, -5.8, -3.8, Math.PI / 2);
-  furniture(bd, 'BookCaseLargeBooks', 2.1, -3.6, -4.5);
-  furniture(bd, 'Table', 0.66, -0.1, -3.5);
-  furniture(bd, 'Chair', 0.95, -1.32, -3.48, -Math.PI / 2 + 0.55);
-  furniture(bd, 'Table', 0.6, 2.7, -4.2);
-  furniture(bd, 'Plant', 0.9, 1.9, -4.5);
-  world.bedClock = makeClock(bd, 3.7, 2.55, -4.82, 0.36);
-  picture(bd, art(3), 1.3, 0.95, 5.2, 2.35, -4.82);
-  picture(bd, art(7), 1.1, 0.8, -3.6, 2.9, -4.82);
+  block(bd, 3.2, 0.9, 0.3, paint, 0, 0.45, -5, 3);
+  // Neat architectural window sill (inner face at z = -4.77, well behind the curtains at z = -4.53!)
+  block(bd, 3.44, 0.07, 0.26, trim, 0, 0.9, -4.9, 0, 0.02);
+  for (const x of [-1.6, 0, 1.6]) block(bd, 0.08, 2.1, 0.1, trim, x, 1.98, -5);
+  block(bd, 3.3, 0.08, 0.1, trim, 0, 3.0, -5);
 
-  // Open study book on the bedroom desk (turns pages in Scene 13, opens in Final Scene)
+  // Exterior courtyard façade trim (seen in Scene 5 Shot 3 when the boy steps into the morning garden)
+  block(bd, 14, 0.55, 0.12, std({ color: '#d4c3ab', roughness: 0.88, map: brick.map }), 0, 0.275, -5.18, 2);
+  block(bd, 3.56, 0.1, 0.22, trim, 0, 0.88, -5.22, 0, 0.02);
+
+  // Soft pleated fabric curtains hung cleanly at z = -4.53 (zero sill intersection!)
+  const curtainTex = canvasTexture(128, 256, (ctx, w, h) => {
+    ctx.fillStyle = '#ead2be';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = 'rgba(255, 248, 238, 0.45)';
+    for (let y = 12; y < h; y += 28) for (let x = (y % 56) / 2; x < w; x += 28) ctx.fillRect(x, y, 5, 5);
+    ctx.fillStyle = 'rgba(175, 125, 95, 0.28)';
+    ctx.fillRect(0, h - 18, w, 6);
+  });
+  const curtainMat = new THREE.MeshPhysicalMaterial({
+    map: curtainTex, roughness: 0.9, sheen: 0.65, sheenRoughness: 0.6, sheenColor: new THREE.Color('#fff5ea'),
+    side: THREE.DoubleSide, normalMap: assets.fabric, normalScale: new THREE.Vector2(0.25, 0.25),
+  });
+  for (const sx of [-1, 1]) {
+    const g = new THREE.PlaneGeometry(0.84, 2.72, 36, 28);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 34) * 0.045);
+    g.computeVertexNormals();
+    const m = add(bd, mesh(g, curtainMat), sx * 1.76, 2.02, -4.53);
+    world.curtains.push({ mesh: m, base: Float32Array.from(p.array as Float32Array) });
+    // Wall bracket holding the curtain rod out from the wall
+    add(bd, mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.34, 8).rotateX(Math.PI / 2), metal), sx * 1.95, 3.4, -4.7);
+  }
+  add(bd, mesh(new THREE.CylinderGeometry(0.022, 0.022, 4.45, 10), metal), 0, 3.4, -4.53).rotation.z = Math.PI / 2;
+
+  // Cohesive wooden single bed aligned along Z (x = 4.6, z ∈ [-2.78, -0.34], mattress top at y = 0.58m)
+  const bedWood = std({ color: '#7d5233', roughness: 0.48, map: assets.surf.wood.map });
+  // Headboard (z = -2.76) & footboard (z = -0.36)
+  block(bd, 1.44, 0.96, 0.07, bedWood, 4.6, 0.48, -2.76, 0, 0.025);
+  block(bd, 1.44, 0.56, 0.07, bedWood, 4.6, 0.28, -0.36, 0, 0.025);
+  for (const sx of [-0.69, 0.69]) {
+    block(bd, 0.06, 0.22, 2.42, bedWood, 4.6 + sx, 0.31, -1.56, 0, 0.015);
+    add(bd, mesh(new THREE.CylinderGeometry(0.04, 0.035, 1.02, 10), bedWood), 4.6 + sx, 0.51, -2.76);
+    add(bd, mesh(new THREE.CylinderGeometry(0.04, 0.035, 0.62, 10), bedWood), 4.6 + sx, 0.31, -0.36);
+  }
+  // Fitted warm cream mattress (top at y = 0.58m) & plump rounded cotton pillow at z = -2.44
+  block(bd, 1.32, 0.24, 2.32, std({ color: '#f3eee3', roughness: 0.92 }), 4.6, 0.46, -1.56, 0, 0.08);
+  const pillowGeo = new THREE.SphereGeometry(0.38, 24, 16).scale(1.02, 0.17, 0.58);
+  const pp = pillowGeo.attributes.position;
+  for (let i = 0; i < pp.count; i++) {
+    const r2 = (pp.getX(i) / 0.2) ** 2 + (pp.getZ(i) / 0.17) ** 2;
+    if (pp.getY(i) > 0) pp.setY(i, pp.getY(i) - 0.032 * Math.exp(-r2));
+  }
+  pillowGeo.computeVertexNormals();
+  add(bd, mesh(pillowGeo, std({ color: '#fbf8f0', roughness: 0.88 })), 4.6, 0.585, -2.45);
+
+  // Body-conforming woven diamond-quilted blanket + crisp white folded sheet cuff!
+  // Spans world z ∈ [-2.15, -0.37] (right from the sleeping boy's chest down to his toes & mattress foot)
+  const quilt = new THREE.PlaneGeometry(1.66, 1.78, 64, 72).rotateX(-Math.PI / 2);
+  const qp = quilt.attributes.position;
+  const qCol = new Float32Array(qp.count * 3);
+  const whiteCuff = new THREE.Color('#f7f3ea');
+  const tealQuilt = new THREE.Color('#ffffff');
+  const tmpC = new THREE.Color();
+  for (let i = 0; i < qp.count; i++) {
+    const x = qp.getX(i); // local x relative to 4.6
+    const lz = qp.getZ(i); // -0.89 (chest) .. +0.89 (foot)
+    const wz = -1.26 + lz; // world z: -2.15 .. -0.37
+
+    // Anatomical height profile of the sleeping boy underneath (chest & tucked arms -> hips -> twin legs -> toes)
+    const chestZone = Math.exp(-(((wz + 1.98) / 0.27) ** 2)) * Math.exp(-((x / 0.32) ** 2)) * 0.232 * THREE.MathUtils.smoothstep(wz, -2.17, -2.06);
+    const hipZone = Math.exp(-(((wz + 1.72) / 0.25) ** 2)) * Math.exp(-((x / 0.28) ** 2)) * 0.205;
+    const legSpan = THREE.MathUtils.smoothstep(wz, -1.78, -1.6) * (1 - THREE.MathUtils.smoothstep(wz, -1.16, -0.98));
+    const twoLegs = (Math.exp(-(((x - 0.1) / 0.14) ** 2)) + Math.exp(-(((x + 0.1) / 0.14) ** 2)) + 0.45 * Math.exp(-((x / 0.24) ** 2))) * 0.145 * legSpan;
+    const toeTent = Math.exp(-(((wz + 1.18) / 0.14) ** 2)) * Math.exp(-((x / 0.28) ** 2)) * 0.115;
+    const figureH = Math.max(chestZone, hipZone, twoLegs + toeTent);
+
+    // Gentle fabric tenting around the body so the quilt slopes naturally onto the mattress with zero pokethrough
+    const tentSpread = Math.exp(-((x / 0.46) ** 2)) * THREE.MathUtils.smoothstep(wz, -2.16, -2.02) * (1 - THREE.MathUtils.smoothstep(wz, -1.04, -0.74)) * 0.055;
+    const sideDrop = THREE.MathUtils.smoothstep(Math.abs(x), 0.62, 0.83);
+    const footDrop = THREE.MathUtils.smoothstep(wz, -0.44, -0.36);
+    const edgeDrop = Math.max(sideDrop, footDrop * 0.65);
+    const softPleat = (Math.sin(x * 11 + wz * 4) * 0.005 + Math.cos(wz * 9 - x * 6) * 0.004) * (0.4 + 0.6 * sideDrop);
+    const cuffThick = (1 - THREE.MathUtils.smoothstep(wz, -2.14, -1.98)) * 0.01;
+
+    const y = 0.586 + figureH + tentSpread + cuffThick + softPleat - edgeDrop * 0.22;
+    qp.setY(i, y);
+    qp.setX(i, x * (1 - sideDrop * 0.08));
+
+    // Top 15cm is the folded white cotton sheet cuff («ملحفه برگردان لبه‌ی پتو»)
+    const cuffMix = 1 - THREE.MathUtils.smoothstep(wz, -2.03, -1.99);
+    tmpC.copy(tealQuilt).lerp(whiteCuff, cuffMix);
+    qCol.set([tmpC.r, tmpC.g, tmpC.b], i * 3);
+  }
+  quilt.setAttribute('color', new THREE.BufferAttribute(qCol, 3));
+  quilt.computeVertexNormals();
+  const quiltMat = new THREE.MeshPhysicalMaterial({
+    map: tex.quilt,
+    vertexColors: true,
+    normalMap: assets.fabric,
+    normalScale: new THREE.Vector2(0.32, 0.32),
+    roughness: 0.88,
+    sheen: 0.82,
+    sheenRoughness: 0.55,
+    sheenColor: new THREE.Color('#dceaf2'),
+    side: THREE.DoubleSide,
+  });
+  const quiltMesh = add(bd, mesh(quilt, quiltMat), 4.6, 0, -1.26);
+  quiltMesh.castShadow = false;
+  quiltMesh.receiveShadow = true;
+
+  // Proportioned bedside nightstand (0.48 x 0.40 x 0.54m) & delicate warm reading lamp (02:40)
+  block(bd, 0.48, 0.03, 0.4, bedWood, 3.46, 0.525, -2.44, 0, 0.01);
+  block(bd, 0.44, 0.34, 0.36, bedWood, 3.46, 0.34, -2.44, 0, 0.015);
+  block(bd, 0.38, 0.13, 0.02, std({ color: '#946542', roughness: 0.5 }), 3.46, 0.41, -2.255, 0, 0.006);
+  add(bd, mesh(new THREE.SphereGeometry(0.014, 8, 8), goldTrim), 3.46, 0.41, -2.238);
+  for (const [dx, dz] of [[-0.19, -0.15], [0.19, -0.15], [-0.19, 0.15], [0.19, 0.15]] as const) {
+    add(bd, mesh(new THREE.CylinderGeometry(0.016, 0.012, 0.17, 8), bedWood), 3.46 + dx, 0.085, -2.44 + dz);
+  }
+  // Proportioned bedside lamp sitting on top of nightstand (y = 0.54..0.86m)
+  add(bd, mesh(new THREE.CylinderGeometry(0.065, 0.08, 0.024, 16), goldTrim), 3.46, 0.552, -2.44);
+  add(bd, mesh(new THREE.CylinderGeometry(0.014, 0.024, 0.17, 12), goldTrim), 3.46, 0.645, -2.44);
+  add(bd, mesh(new THREE.CylinderGeometry(0.085, 0.135, 0.16, 22, 1, true), std({ color: '#f5e4c3', emissive: '#ffc478', emissiveIntensity: 0.85, side: THREE.DoubleSide })), 3.46, 0.77, -2.44);
+  world.bedLamp = add(bd, new THREE.PointLight('#ffc98a', 4, 9, 1.6), 3.46, 0.82, -2.38);
+
+  // Wardrobe, bookcase & natural potted geranium on a neat wooden corner stand (02:40)
+  furniture(bd, 'Closet', 2.25, -5.8, -3.8, Math.PI / 2);
+  furniture(bd, 'BookCaseLargeBooks', 2.05, -3.55, -4.52);
+  // Small turned-wood plant stand + terracotta potted geranium near the window
+  add(bd, mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.026, 18), bedWood), 2.05, 0.44, -4.38);
+  for (let l = 0; l < 3; l++) {
+    const la = (l / 3) * Math.PI * 2 + 0.4;
+    add(bd, mesh(new THREE.CylinderGeometry(0.015, 0.012, 0.44, 8), bedWood), 2.05 + Math.cos(la) * 0.13, 0.22, -4.38 + Math.sin(la) * 0.13);
+  }
+  addPottedPlant(bd, 2.05, 0.453, -4.38, 1.08, 73);
+
+  // Study Desk & Chair squarely aligned at x = -0.55 facing the sunlit window (-Z) for 06:36 & Finale!
+  const studyWood = std({ color: '#b58354', roughness: 0.46, map: assets.surf.wood.map });
+  // Desk top at y = 0.595m, centered at (-0.55, -3.56) -> spans z ∈ [-3.83, -3.29]
+  block(bd, 1.06, 0.028, 0.54, studyWood, -0.55, 0.581, -3.56, 0, 0.01);
+  block(bd, 0.96, 0.08, 0.46, studyWood, -0.55, 0.53, -3.56, 0, 0.006);
+  for (const [dx, dz] of [[-0.47, -0.22], [0.47, -0.22], [-0.47, 0.22], [0.47, 0.22]] as const) {
+    add(bd, mesh(new THREE.CylinderGeometry(0.02, 0.015, 0.56, 10), studyWood), -0.55 + dx, 0.28, -3.56 + dz);
+  }
+  // Wooden pencil cup + colored pencils on the left corner of the desk
+  add(bd, mesh(new THREE.CylinderGeometry(0.036, 0.032, 0.095, 14), bedWood), -0.9, 0.642, -3.68);
+  ['#d4483b', '#2f6ea6', '#3d8c4f', '#e0a229'].forEach((pc, pi) => {
+    const pen = mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.14, 6), std({ color: pc, roughness: 0.5 }));
+    pen.rotation.set(0.14 * Math.cos(pi * 1.7), 0, 0.14 * Math.sin(pi * 1.7));
+    add(bd, pen, -0.9 + (pi - 1.5) * 0.008, 0.68, -3.68);
+  });
+
+  // Study Chair squarely centered at (-0.55, -3.14) facing -Z (seat top at y = 0.375m, backrest at z = -2.97m)
+  block(bd, 0.4, 0.024, 0.38, studyWood, -0.55, 0.363, -3.15, 0, 0.01);
+  block(bd, 0.4, 0.16, 0.022, studyWood, -0.55, 0.585, -2.97, 0, 0.01);
+  for (const sx of [-0.175, 0.175]) {
+    add(bd, mesh(new THREE.CylinderGeometry(0.016, 0.013, 0.36, 8), studyWood), -0.55 + sx, 0.18, -3.31);
+    add(bd, mesh(new THREE.CylinderGeometry(0.016, 0.014, 0.66, 8), studyWood), -0.55 + sx, 0.33, -2.97);
+  }
+
+  world.bedClock = makeClock(bd, 3.7, 2.55, -4.82, 0.34);
+  picture(bd, art(3), 1.2, 0.88, 5.1, 2.3, -4.82);
+  picture(bd, art(7), 1.05, 0.78, -3.55, 2.85, -4.82);
+
+  // Open Grade 4 Persian textbook centered squarely on the desk right in front of the student (-0.55, 0.596, -3.48)!
   const bookGroup = new THREE.Group();
-  const coverMat = std({ color: '#1f5a52', roughness: 0.6 });
+  const coverMat = std({ color: '#1d6b68', roughness: 0.55 });
   const pageMat = std({ map: tex.page, roughness: 0.92, side: THREE.DoubleSide });
-  const leftBase = mesh(new THREE.BoxGeometry(0.24, 0.022, 0.32), coverMat);
-  leftBase.position.set(-0.125, 0.011, 0);
-  const leftStack = mesh(new THREE.BoxGeometry(0.22, 0.016, 0.295), pageMat);
-  leftStack.position.set(-0.115, 0.028, 0);
+  // Left page stack & cover (RTL second page)
+  const leftBase = mesh(new THREE.BoxGeometry(0.165, 0.014, 0.225), coverMat);
+  leftBase.position.set(-0.084, 0.007, 0);
+  const leftStack = mesh(new THREE.BoxGeometry(0.155, 0.012, 0.212), pageMat);
+  leftStack.position.set(-0.078, 0.016, 0);
   bookGroup.add(leftBase, leftStack);
+  // Right cover & page stack (hinged at spine x = 0 so RTL book opens cleanly from closed to flat!)
   const rightCover = new THREE.Group();
-  const rightBase = mesh(new THREE.BoxGeometry(0.24, 0.022, 0.32), coverMat);
-  rightBase.position.set(0.125, 0.011, 0);
-  const rightStack = mesh(new THREE.BoxGeometry(0.22, 0.016, 0.295), pageMat);
-  rightStack.position.set(0.115, 0.028, 0);
+  const rightBase = mesh(new THREE.BoxGeometry(0.165, 0.014, 0.225), coverMat);
+  rightBase.position.set(0.084, 0.007, 0);
+  const rightStack = mesh(new THREE.BoxGeometry(0.155, 0.012, 0.212), pageMat);
+  rightStack.position.set(0.078, 0.016, 0);
   rightCover.add(rightBase, rightStack);
   bookGroup.add(rightCover);
+  // Arched turning page leaf (hinged at spine, lifted slightly so it never clips through the flat pages)
   const turnPage = new THREE.Group();
-  turnPage.position.y = 0.038;
-  const pageLeaf = mesh(new THREE.PlaneGeometry(0.215, 0.29, 8, 2).rotateX(-Math.PI / 2).translate(0.11, 0, 0), pageMat);
+  turnPage.position.y = 0.024;
+  const leafPlane = new THREE.PlaneGeometry(0.152, 0.21, 10, 2).rotateX(-Math.PI / 2).translate(0.076, 0, 0);
+  const lp = leafPlane.attributes.position;
+  for (let i = 0; i < lp.count; i++) {
+    const u = lp.getX(i) / 0.152;
+    lp.setY(i, Math.sin(u * Math.PI) * 0.014);
+  }
+  leafPlane.computeVertexNormals();
+  const pageLeaf = mesh(leafPlane, pageMat);
   turnPage.add(pageLeaf);
   bookGroup.add(turnPage);
-  bookGroup.rotation.y = 0.35;
-  add(bd, bookGroup, -0.58, 0.67, -3.48);
+  bookGroup.rotation.y = 0; // squarely aligned with desk & facing the student at z = -3.14!
+  add(bd, bookGroup, -0.55, 0.596, -3.48);
   world.deskBook = { group: bookGroup, rightCover, turnPage };
-  const rug = mesh(new THREE.PlaneGeometry(4.4, 2.8), std({ map: tex.carpet, roughness: 1, normalMap: assets.fabric }), false);
+
+  const rug = mesh(new THREE.PlaneGeometry(4.2, 2.7), std({ map: tex.carpet, roughness: 1, normalMap: assets.fabric }), false);
   rug.rotation.x = -Math.PI / 2;
-  add(bd, rug, -0.3, 0.02, -2.3);
-  add(bd, mesh(new THREE.CylinderGeometry(0.14, 0.24, 0.28, 24, 1, true), std({ color: '#f2dfb7', emissive: '#ffc070', emissiveIntensity: 0.9, side: THREE.DoubleSide })), 2.7, 1.05, -4.2);
-  add(bd, mesh(new THREE.CylinderGeometry(0.02, 0.09, 0.35, 12), metal), 2.7, 0.78, -4.2);
-  world.bedLamp = add(bd, new THREE.PointLight('#ffc98a', 4, 9, 1.6), 2.6, 1.3, -3.9);
+  add(bd, rug, -0.45, 0.018, -2.35);
   world.bedLamp.castShadow = true;
   world.bedSun = add(bd, new THREE.SpotLight('#ffdfb0', 45, 16, 0.42, 0.7, 1.4), 1.8, 4.2, -8.5);
   world.bedSun.target.position.set(-0.8, 0.4, -2.8);
@@ -898,7 +1257,7 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
     add(bd, mesh(new THREE.TubeGeometry(curve, 20, r0, 10, false), bark));
   };
   limb([[2.6, 0, -11], [2.4, 1.6, -10.8], [2.2, 3, -10.6], [2.4, 5, -10.8]], 0.24);
-  limb([[2.3, 2.5, -10.7], [1, 2.95, -10.3], [-0.4, 3, -10.1], [-1.9, 3.15, -9.8]], 0.055);
+  limb(WINDOW_LIMB_PTS, 0.055);
   limb([[0.2, 2.98, -10.2], [-0.2, 3.4, -10.7], [-0.9, 3.8, -11]], 0.03);
   const leafShape = new THREE.Shape();
   leafShape.moveTo(0, 0);
@@ -919,14 +1278,22 @@ export function buildWorld(assets: Assets, tex: Textures, q: QualityPreset): Wor
   }
   leaves.castShadow = true;
   bd.add(leaves);
-  // Sunlit garden stepping-stone path & growing tree metaphor (Scene 13)
-  const pathStoneMat = pbr(assets, 'plaza', 2, 2);
-  pathStoneMat.color.setRGB(2.4, 2.2, 1.9);
-  for (let i = 0; i < 10; i++) {
-    const z = -9.5 - i * 1.75;
-    const x = Math.sin(i * 0.45) * 0.45;
-    add(bd, mesh(new THREE.CylinderGeometry(0.62, 0.68, 0.06, 16), pathStoneMat, false), x, 0.03, z);
+  // Natural courtyard stone flagstones & garden flower edging (replacing oversized round discs)
+  const pathStoneMat = pbr(assets, 'plaza', 1.5, 1.2);
+  pathStoneMat.color.setRGB(2.55, 2.35, 2.05);
+  for (let i = 0; i < 16; i++) {
+    const z = -8.6 - i * 1.05;
+    const x = -0.35 + Math.sin(i * 0.35) * 0.38;
+    const paver = block(bd, 0.56 + (i % 3) * 0.05, 0.045, 0.42, pathStoneMat, x, 0.025, z, 0, 0.02);
+    paver.rotation.y = ((i % 3) - 1) * 0.08;
+    paver.castShadow = false;
   }
+  // Small courtyard flower bushes flanking the garden path
+  const yardRoses: Placement[] = [];
+  for (let i = 0; i < 8; i++) {
+    yardRoses.push({ x: (i % 2 ? 1.35 : -2.05) + (r() - 0.5) * 0.3, y: 0.02, z: -9.5 - i * 1.6, yaw: r() * 6, sx: 0.48, sy: 0.42, sz: 0.48 });
+  }
+  instance(bd, roseShrub, yardRoses);
   const growTree = new THREE.Group();
   for (const part of makeTree(assets, world, 89, '#5e9634')) {
     growTree.add(mesh(part.geometry, part.material, true));
@@ -1138,53 +1505,86 @@ function buildSunflowers(world: World, assets: Assets, tex: Textures, q: Quality
     uv.setXY(i, dp.getX(i) / 0.38 + 0.5, dp.getY(i) / 0.38 + 0.5);
   }
   disc.computeVertexNormals();
-  const green = std({ color: '#4f7a2a', roughness: 0.75, side: THREE.DoubleSide });
+  const green = std({ color: '#4c7a29', roughness: 0.75, side: THREE.DoubleSide });
   const leaf = new THREE.Shape();
   leaf.moveTo(0, 0);
   leaf.bezierCurveTo(0.18, 0.2, 0.42, 0.12, 0.48, 0);
   leaf.bezierCurveTo(0.42, -0.14, 0.18, -0.2, 0, 0);
-  const plant: THREE.BufferGeometry[] = [new THREE.CylinderGeometry(0.025, 0.04, 1.6, 8).translate(0, 0.8, -0.03).toNonIndexed()];
+
+  // Lower rooted stem + broad leaves (up to y = 1.38, where the flexible upper neck begins!)
+  const plant: THREE.BufferGeometry[] = [new THREE.CylinderGeometry(0.024, 0.04, 1.4, 8).translate(0, 0.7, 0).toNonIndexed()];
   for (let i = 0; i < 6; i++) {
     const g = new THREE.ShapeGeometry(leaf, 8);
-    g.rotateX(-1.1);
+    g.rotateX(-1.05);
     g.rotateZ(-0.25);
-    g.rotateY(i * 2.4);
-    g.translate(0, 0.35 + i * 0.18, -0.03);
+    g.rotateY(i * 2.35);
+    g.translate(0, 0.32 + i * 0.17, 0);
     plant.push(g.index ? g.toNonIndexed() : g);
   }
   const plantGeo = mergeGeometries(plant)!;
 
+  // Articulated upper stem neck + star-shaped green calyx cup («کاسبرگ سبز پشت گل») that turns WITH the bloom!
+  // Pivot is at (0, 0, 0) = top of lower stem (y = 1.38 * h); bloom center sits at (0, 0.22, 0.04)
+  const neckCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, -0.02, 0),
+    new THREE.Vector3(0, 0.11, 0.01),
+    new THREE.Vector3(0, 0.21, 0.02),
+  ]);
+  const calyxParts: THREE.BufferGeometry[] = [
+    new THREE.TubeGeometry(neckCurve, 7, 0.023, 7, false).toNonIndexed(),
+    new THREE.ConeGeometry(0.16, 0.09, 14).rotateX(-Math.PI / 2).translate(0, 0.22, -0.015).toNonIndexed(),
+  ];
+  for (let s = 0; s < 14; s++) {
+    const sa = (s / 14) * Math.PI * 2;
+    const sepal = new THREE.ConeGeometry(0.032, 0.13, 4).translate(0, 0.19, 0).rotateZ(sa).rotateX(0.28).translate(0, 0.22, -0.01);
+    calyxParts.push(sepal.toNonIndexed());
+  }
+  const calyxGeo = mergeGeometries(calyxParts)!;
+  const headPetalGeo = petalGeo.clone().translate(0, 0.22, 0.035);
+  const headDiscGeo = disc.clone().translate(0, 0.22, 0.035);
+
   const n = q.id === 'low' ? 380 : 750;
   const stems = new THREE.InstancedMesh(plantGeo, green, n);
-  const petalsM = new THREE.InstancedMesh(petalGeo, std({ color: '#ffc414', roughness: 0.6, side: THREE.DoubleSide, emissive: '#4a2c00' }), n);
-  const discs = new THREE.InstancedMesh(disc, std({ map: seeds, roughness: 0.9 }), n);
+  const necks = new THREE.InstancedMesh(calyxGeo, green, n);
+  const petalsM = new THREE.InstancedMesh(headPetalGeo, std({ color: '#ffc414', roughness: 0.56, side: THREE.DoubleSide, emissive: '#593600', emissiveIntensity: 0.55 }), n);
+  const discs = new THREE.InstancedMesh(headDiscGeo, std({ map: seeds, roughness: 0.88 }), n);
   const data: World['heads']['data'] = [];
-  const sunDir = new THREE.Vector3(0, 0.3, -1).normalize();
+  // Morning sun rises in the northeast (+X, -Z), so a 3/4 sunward camera sees the golden front petals turning smoothly into the light!
+  const sunDir = new THREE.Vector3(0.58, 0.22, -0.78).normalize();
+  const restDir = new THREE.Vector3(-0.22, -0.26, -0.94).normalize();
   const d = new THREE.Object3D();
   const cols = 30;
   for (let i = 0; i < n; i++) {
-    const x = ((i % cols) - cols / 2) * 1.5 + (r() - 0.5) * 0.8;
-    const z = 24 - Math.floor(i / cols) * 2 + (r() - 0.5) * 0.9;
-    const h = 0.8 + r() * 0.35;
+    let x = ((i % cols) - cols / 2) * 1.45 + (r() - 0.5) * 0.75;
+    let z = 20 - Math.floor(i / cols) * 1.9 + (r() - 0.5) * 0.85;
+    // Keep a natural camera clearing by relocating any lens-blocking plant cleanly to the back rows (zero flower overlap!)
+    if (Math.hypot(x - 6.8, z + 9.4) < 3.2 || Math.hypot(x + 10.5, z - 10.5) < 2.8) {
+      z = -31 - (i % 6) * 2.1;
+    }
+    const h = 0.84 + r() * 0.28;
     d.position.set(x, 0, z);
     d.rotation.set(0, r() * 6, 0);
     d.scale.set(1, h, 1);
     d.updateMatrix();
     stems.setMatrixAt(i, d.matrix);
-    // heads start turned away (bowed), then swing to face the rising sun
-    const q0 = new THREE.Quaternion().setFromEuler(new THREE.Euler(0.4 + r() * 0.3, (r() - 0.5) * 2.4, 0, 'YXZ'));
-    const q1 = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), sunDir).multiply(new THREE.Quaternion().setFromAxisAngle(UP, (r() - 0.5) * 0.25));
-    data.push({ pos: new THREE.Vector3(x, 1.6 * h, z), q0, q1, s: 0.8 + r() * 0.35 });
+    // Coherent, natural heliotropism: blooms start gently bowed & angled ~48° aside, then lift & turn smoothly toward the rising sun!
+    const d0 = restDir.clone().add(new THREE.Vector3((r() - 0.5) * 0.16, (r() - 0.5) * 0.08, 0)).normalize();
+    const d1 = sunDir.clone().add(new THREE.Vector3((r() - 0.5) * 0.1, (r() - 0.5) * 0.06, 0)).normalize();
+    const lookQuat = (dir: THREE.Vector3) => {
+      const m4 = new THREE.Matrix4().lookAt(dir, new THREE.Vector3(), UP);
+      return new THREE.Quaternion().setFromRotationMatrix(m4);
+    };
+    data.push({ pos: new THREE.Vector3(x, 1.38 * h, z), q0: lookQuat(d0), q1: lookQuat(d1), s: 0.84 + r() * 0.28 });
   }
-  for (const m of [stems, petalsM, discs]) {
+  for (const m of [stems, necks, petalsM, discs]) {
     m.castShadow = true;
     m.receiveShadow = true;
     m.frustumCulled = false;
     sf.add(m);
   }
-  world.heads = { meshes: [petalsM, discs], data };
-  world.sunDisc = add(sf, new THREE.Sprite(new THREE.SpriteMaterial({ map: tex.soft, color: new THREE.Color(5, 3.6, 2), depthWrite: false, fog: false, transparent: true })), 0, 20, -225);
-  world.sunDisc.scale.setScalar(52);
+  world.heads = { meshes: [petalsM, discs, necks], data };
+  world.sunDisc = add(sf, new THREE.Sprite(new THREE.SpriteMaterial({ map: tex.soft, color: new THREE.Color(5.2, 3.7, 2.0), depthWrite: false, fog: false, transparent: true })), 130, 22, -175);
+  world.sunDisc.scale.setScalar(56);
   void assets;
 }
 
@@ -1244,23 +1644,26 @@ export function updateWorld(w: World, t: number, dt: number, st: WorldAnimState)
     const pos = c.mesh.geometry.attributes.position as THREE.BufferAttribute;
     const arr = pos.array as Float32Array;
     for (let i = 0; i < arr.length; i += 3) {
-      const hang = (1.35 - c.base[i + 1]) / 2.7; // free end moves most
-      arr[i + 2] = c.base[i + 2] + (Math.sin(t * 1.7 + c.base[i + 1] * 2) + Math.sin(t * 2.9 + c.base[i] * 4) * 0.4) * 0.14 * wind * hang * hang;
+      const hang = (1.36 - c.base[i + 1]) / 2.72;
+      // Morning breeze blows INWARD (+Z) into the room so curtains never touch the window sill behind them!
+      const billow = (0.55 + 0.45 * Math.sin(t * 1.65 + c.base[i + 1] * 1.9) + Math.sin(t * 2.8 + c.base[i] * 4) * 0.25) * 0.16 * wind;
+      arr[i + 2] = c.base[i + 2] + Math.max(-0.01, billow) * hang * hang;
     }
     pos.needsUpdate = true;
     c.mesh.geometry.computeVertexNormals();
   }
   if (w.sets.sunfield.visible) {
     w.heads.data.forEach((h, i) => {
-      // each flower turns a little later than its neighbour
-      const k = THREE.MathUtils.smoothstep(sunflowerP * 1.35 - ((i * 0.618) % 1) * 0.35, 0, 1);
+      // Gentle spatial wave across the field from sunward side outward
+      const waveDelay = THREE.MathUtils.clamp((25 - h.pos.x) / 60, 0, 1) * 0.24 + ((i * 0.618) % 1) * 0.14;
+      const k = THREE.MathUtils.smoothstep(sunflowerP * 1.38 - waveDelay, 0, 1);
       qa.slerpQuaternions(h.q0, h.q1, k);
-      qb.setFromAxisAngle(UP, Math.sin(t * 0.9 + i) * 0.05 * wind);
+      qb.setFromAxisAngle(UP, Math.sin(t * 0.85 + i * 0.7) * 0.035 * wind);
       ma.compose(h.pos, qa.multiply(qb), va.setScalar(h.s));
       for (const m of w.heads.meshes) m.setMatrixAt(i, ma);
     });
     for (const m of w.heads.meshes) m.instanceMatrix.needsUpdate = true;
-    w.sunDisc.position.y = 14 + sunRise * 45;
+    w.sunDisc.position.y = 14 + sunRise * 28;
   }
   w.water.visible = waterOn > 0;
   if (waterOn > 0) {

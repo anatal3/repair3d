@@ -55,9 +55,9 @@ export const LIGHTS: Record<LightName, LightPreset> = {
     fog: '#cfdbe4', fogD: 0.0024, exposure: 1.0,
   },
   sunrise: {
-    sun: [0.0, 0.24, -1], sunColor: '#ffb474', sunI: 1.75,
-    hemiSky: '#9fb8df', hemiGround: '#727e4d', hemiI: 0.92,
-    fog: '#f4c694', fogD: 0.0032, exposure: 1.08,
+    sun: [0.58, 0.28, -0.76], sunColor: '#ffc27e', sunI: 2.05,
+    hemiSky: '#adc4e8', hemiGround: '#828b58', hemiI: 0.98,
+    fog: '#f4cca0', fogD: 0.0026, exposure: 1.12,
   },
   arrival: {
     sun: [0.42, 0.72, -0.38], sunColor: '#fff0d8', sunI: 2.35,
@@ -84,7 +84,12 @@ export const SET_CENTERS: Record<SetName, V3> = {
   nightsky: [500, 0, 0],
 };
 
-export interface Birds { c: V3; r: number; n: number }
+export interface Birds {
+  c: V3;
+  r: number;
+  n: number;
+  mode?: 'window' | 'cityPerch' | 'soar';
+}
 
 /** Which choreography ("stage") a shot films. */
 export const STAGE = {
@@ -124,65 +129,65 @@ export interface SceneDef {
 }
 
 const S = STAGE;
-const WINDOW_BIRDS: Birds = { c: [500, 3.1, -10.2], r: 2, n: 4 };
+const WINDOW_BIRDS: Birds = { c: [500, 3.1, -10.2], r: 2, n: 4, mode: 'window' };
 
 export const SCENES: SceneDef[] = [
-  // 1 — A CITY WAITING: aerial, the student on his way, shopkeepers, flags over the street
+  // 1 — A CITY WAITING: aerial, the student on the clean sidewalk, shopkeepers, flags over the street
   {
     id: 's01', light: ['morning', 'day'], music: 0.55, wind: 0.45, murmur: 0.28,
     shots: [
-      { w: 0.33, fov: 40, st: S.flags, sp: [0, 0.5], birds: { c: [-20, 24, 40], r: 16, n: 8 }, k: [[[-112, 62, 112], [-6, 4, -10]], [[-52, 38, 84], [-8, 3, -14]], [[14, 22, 66], [-6, 3, -28]]] },
-      { w: 0.25, fov: 32, st: S.streetMorning, sp: [0.1, 0.45], mix: 1.2, k: [[[-46.4, 1.42, 64.7], [-50.2, 1.02, 62.6]], [[-34.9, 1.36, 64.4], [-38.4, 1.05, 62.6]]] },
+      { w: 0.33, fov: 40, st: S.flags, sp: [0, 0.5], birds: { c: [-20, 22, 40], r: 18, n: 8, mode: 'soar' }, k: [[[-112, 62, 112], [-6, 4, -10]], [[-52, 38, 84], [-8, 3, -14]], [[14, 22, 66], [-6, 3, -28]]] },
+      { w: 0.25, fov: 32, st: S.streetMorning, sp: [0.1, 0.45], mix: 1.2, k: [[[-46.2, 1.38, 60.2], [-50.2, 1.02, 58.35]], [[-34.7, 1.34, 60.0], [-38.4, 1.05, 58.35]]] },
       { w: 0.21, fov: 36, st: S.cleaning, sp: [0, 0.3], mix: 0.8, k: [[[-39.2, 1.72, -47.9], [-35.2, 1.25, -51.2]], [[-36.6, 1.62, -47.4], [-35.0, 1.25, -51.2]]] },
       { w: 0.21, fov: 38, st: S.flags, sp: [0.5, 1], mix: 0.8, k: [[[-64, 7.6, 54], [-42, 5.8, 30]], [[-46, 7.4, 26], [-20, 5.6, -12]]] },
     ],
   },
-  // 2 — THE CITY GETS READY: sweeping, washing, decorating, children with flags, families watching
+  // 2 — THE CITY GETS READY: step-and-sweep cleaner (00:38), washing, decorating, children with flags
   {
     id: 's02', light: ['day', 'day'], music: 0.62, joyfulMusic: true, wind: 0.5, murmur: 0.4,
     shots: [
-      { w: 0.24, fov: 36, st: S.cleaning, sp: [0, 0.25], k: [[[-17.2, 1.35, 28.4], [-20.2, 0.86, 24.6]], [[-19.8, 1.25, 28.9], [-20.6, 0.86, 24.6]]] },
+      { w: 0.24, fov: 36, st: S.cleaning, sp: [0, 0.25], k: [[[-17.4, 1.32, 27.6], [-20.6, 0.84, 24.4]], [[-19.1, 1.26, 28.2], [-20.2, 0.84, 24.8]]] },
       { w: 0.26, fov: 38, st: S.cleaning, sp: [0.3, 0.64], mix: 0.6, k: [[[8.6, 1.35, 35.4], [11.9, 0.82, 31.1]], [[11.4, 1.5, 36.2], [11.6, 0.82, 30.9]]] },
       { w: 0.22, fov: 36, st: S.flags, sp: [0, 0.4], mix: 0.6, k: [[[-23.8, 1.25, 21.9], [-20.0, 1.75, 17.5]], [[-22.2, 1.5, 22.4], [-19.8, 1.6, 17.5]]] },
       { w: 0.28, fov: 34, st: S.flags, sp: [0.4, 1], mix: 0.6, k: [[[-15.4, 1.35, 22.6], [-17.4, 1.02, 18.9]], [[-18.2, 1.3, 23.0], [-17.3, 1.02, 18.9]]] },
     ],
   },
-  // 3 — THE SCHOOL PREPARES: classroom, the student, the clock, lines in the yard, faces
+  // 3 — THE SCHOOL PREPARES: varied classroom students & ergonomic desks (01:20), clock, lines in the yard
   {
     id: 's03', light: ['day', 'day'], music: 0.55, wind: 0.4, murmur: 0.3,
     shots: [
-      { w: 0.26, fov: 36, st: S.school, sp: [0, 0.4], k: [[[302.4, 1.65, -3.6], [299.0, 0.85, 0.9]], [[299.8, 1.5, -3.8], [298.9, 0.88, 0.9]]] },
-      { w: 0.18, fov: 30, st: S.school, sp: [0.4, 0.6], mix: 0.7, k: [[[299.9, 1.32, -1.7], [298.5, 0.98, 0.6]], [[299.3, 1.28, -1.9], [298.5, 1.0, 0.6]]] },
+      { w: 0.26, fov: 36, st: S.school, sp: [0, 0.4], k: [[[302.5, 1.56, -3.45], [299.1, 0.78, 0.75]], [[300.1, 1.46, -3.65], [298.9, 0.8, 0.75]]] },
+      { w: 0.18, fov: 30, st: S.school, sp: [0.4, 0.6], mix: 0.7, k: [[[299.75, 1.24, -1.25], [298.5, 0.86, 0.45]], [[299.15, 1.2, -1.4], [298.5, 0.88, 0.45]]] },
       { w: 0.12, fov: 30, st: S.school, sp: [0.6, 0.75], mix: 0.5, k: [[[298.4, 2.1, -1.6], [294.2, 2.75, -5.8]], [[298.0, 2.2, -2.4], [294.2, 2.8, -5.8]]] },
       { w: 0.22, fov: 42, st: S.lines, sp: [0, 0.4], walk: -100, mix: 0.9, k: [[[-70.5, 4.2, 26], [-81, 1.0, 11]], [[-86, 3.2, 25], [-82, 1.0, 11]]] },
       { w: 0.22, fov: 32, st: S.lines, sp: [0.4, 1], walk: -80, mix: 0.6, k: [[[-86.6, 1.32, 16.4], [-83.2, 1.08, 11.4]], [[-79.2, 1.28, 16.2], [-81.0, 1.08, 11.2]]] },
     ],
   },
-  // 4 — THE NIGHT BEFORE
+  // 4 — THE NIGHT BEFORE (02:00 body-draped quilt & 02:20 sill-clear curtains)
   {
     id: 's04', light: ['night', 'predawn'], music: 0.45, wind: 0.18, murmur: 0,
     shots: [
-      { w: 0.4, fov: 44, st: S.night, sp: [0, 0.42], k: [[[502.9, 1.7, -0.9], [504.5, 0.85, -2.2]], [[503.45, 1.5, -1.75], [504.6, 0.9, -2.5]]] },
+      { w: 0.4, fov: 42, st: S.night, sp: [0, 0.42], k: [[[502.85, 1.52, -0.85], [504.55, 0.72, -2.0]], [[503.38, 1.32, -1.65], [504.58, 0.72, -2.25]]] },
       { w: 0.22, fov: 32, st: S.night, sp: [0.42, 0.62], mix: 1, k: [[[501.2, 2.25, -1.5], [503.7, 2.55, -4.85]], [[502.0, 2.4, -2.4], [503.7, 2.55, -4.85]]] },
-      { w: 0.38, fov: 50, st: S.night, sp: [0.62, 1], mix: 1.2, k: [[[500.2, 2.05, -0.6], [500.0, 2.1, -24]], [[500.0, 2.25, -3.5], [500.0, 3.6, -42]]] },
+      { w: 0.38, fov: 48, st: S.night, sp: [0.62, 1], mix: 1.2, k: [[[500.15, 2.0, -0.7], [500.0, 2.1, -24]], [[500.0, 2.18, -3.35], [500.0, 3.4, -42]]] },
     ],
   },
-  // 5 — THE MORNING OF THE ARRIVAL
+  // 5 — THE MORNING OF THE ARRIVAL (02:40 natural potted geranium & proportioned room props)
   {
     id: 's05', light: ['predawn', 'dawn'], music: 0.5, wind: 0.78, murmur: 0,
     shots: [
-      { w: 0.27, fov: 40, st: S.wake, sp: [0, 0.3], birds: WINDOW_BIRDS, k: [[[498.7, 1.62, -1.5], [500.7, 1.2, -4.3]], [[499.5, 1.5, -2.4], [500.75, 1.22, -4.4]]] },
+      { w: 0.27, fov: 40, st: S.wake, sp: [0, 0.3], birds: WINDOW_BIRDS, k: [[[498.85, 1.52, -1.65], [500.85, 1.12, -4.2]], [[499.55, 1.44, -2.45], [500.85, 1.15, -4.25]]] },
       { w: 0.42, fov: 24, st: S.wake, sp: [0.3, 0.68], birds: WINDOW_BIRDS, mix: 0.8, k: [[[500.75, 3.22, -8.3], [499.8, 3.1, -10.15]], [[499.3, 3.18, -8.45], [499.7, 3.1, -10.1]]] },
       { w: 0.31, fov: 38, st: S.wake, sp: [0.72, 1], birds: WINDOW_BIRDS, mix: 0.8, k: [[[498.3, 1.42, -13.0], [499.6, 1.2, -10.5]], [[499.1, 1.5, -13.6], [499.8, 1.45, -10.5]]] },
     ],
   },
-  // 6 — THE SPARROWS AND THE CITY
+  // 6 — THE SPARROWS AND THE CITY (03:28 sparrows perched & hopping on real city tree branches; 03:39 clean sidewalk)
   {
     id: 's06', light: ['dawn', 'morning'], music: 0.56, wind: 0.6, murmur: 0.1,
     shots: [
       { w: 0.3, fov: 26, st: S.wake, sp: [0.3, 0.6], birds: { ...WINDOW_BIRDS, n: 3 }, k: [[[498.7, 3.35, -8.2], [500.1, 3.1, -10.2]], [[500.0, 3.05, -8.0], [500.2, 3.12, -10.2]]] },
-      { w: 0.38, fov: 44, st: S.walkToSchool, sp: [0.2, 0.55], birds: { c: [-66, 13, 44], r: 13, n: 12 }, mix: 1.2, k: [[[-34, 17, 72], [-58, 9, 40]], [[-52, 15, 56], [-78, 7, 14]], [[-58, 12, 44], [-30, 3, 0]]] },
-      { w: 0.32, fov: 34, st: S.walkToSchool, sp: [0.08, 0.25], birds: { c: [-40, 6.5, 55], r: 5, n: 6 }, mix: 1, k: [[[-34.4, 1.42, 63.0], [-30.8, 1.08, 60.4]], [[-46.9, 1.36, 62.8], [-43.8, 1.1, 60.4]]] },
+      { w: 0.38, fov: 32, st: S.walkToSchool, sp: [0.2, 0.55], birds: { c: [-54, 3.8, 49.5], r: 4, n: 7, mode: 'cityPerch' }, mix: 1.2, k: [[[-50.6, 4.15, 53.8], [-53.8, 3.72, 49.5]], [[-55.6, 4.25, 53.9], [-53.8, 3.78, 49.4]]] },
+      { w: 0.32, fov: 34, st: S.walkToSchool, sp: [0.08, 0.25], birds: { c: [-40, 12, 52], r: 11, n: 6, mode: 'soar' }, mix: 1, k: [[[-34.2, 1.38, 60.35], [-30.6, 1.06, 58.35]], [[-46.6, 1.34, 60.2], [-43.4, 1.08, 58.35]]] },
     ],
   },
   // 7 — STUDENTS BEGIN THEIR JOURNEY
@@ -204,36 +209,43 @@ export const SCENES: SceneDef[] = [
       { w: 0.32, fov: 34, st: S.crowd, sp: [0.9, 1], mix: 0.8, k: [[[14, 1.75, 10.5], [8, 1.35, 16]], [[4, 1.8, 11.5], [-2, 1.35, 17.5]]] },
     ],
   },
-  // 9 — THE MOMENT OF ARRIVAL (hush, faces, everyone turns, distant dignified silhouette)
+  // 9 — THE MOMENT OF ARRIVAL (05:23–05:41 strictly anonymous: hushed faces -> crowd turns -> sunlit faces -> close-up of ONLY the calm hand on lectern!)
   {
     id: 's09', light: ['day', 'arrival'], music: 0.36, wind: 0.28, murmur: 0.7, applause: true,
     shots: [
-      { w: 0.27, fov: 32, st: S.arrival, sp: [0.05, 0.36], k: [[[-6.4, 1.52, -2.9], [-5.0, 1.32, 1.2]], [[4.0, 1.5, -2.9], [3.4, 1.32, 1.2]]] },
-      { w: 0.25, fov: 42, st: S.arrival, sp: [0.38, 0.62], mix: 0.7, k: [[[9, 5.2, -20], [-2, 0.9, 4]], [[2, 4.4, -22], [-2, 0.9, 6]]] },
-      { w: 0.25, fov: 34, st: S.arrival, sp: [0.55, 0.8], mix: 0.7, k: [[[12, 2.6, -14], [-19, 1.5, -40]], [[14, 2.8, -15], [-6, 1.9, -33]]] },
-      { w: 0.23, fov: 44, st: S.arrival, sp: [0.8, 1], mix: 0.8, k: [[[4.6, 3.0, -36.4], [0, 1.7, 0]], [[3.0, 2.95, -35.8], [-0.6, 1.6, 6]]] },
+      { w: 0.26, fov: 32, st: S.arrival, sp: [0.05, 0.36], k: [[[-6.4, 1.52, -2.9], [-5.0, 1.32, 1.2]], [[4.0, 1.5, -2.9], [3.4, 1.32, 1.2]]] },
+      { w: 0.26, fov: 42, st: S.arrival, sp: [0.38, 0.62], mix: 0.7, k: [[[9, 5.2, -20], [-2, 0.9, 4]], [[2, 4.4, -22], [-2, 0.9, 6]]] },
+      // 05:23–05:33: Respectful close pan across front-row students, mothers & elders looking forward as warm arrival light washes over them (guest off-screen!)
+      { w: 0.25, fov: 30, st: S.arrival, sp: [0.6, 0.74], mix: 0.8, k: [[[-4.6, 1.44, -2.5], [-3.2, 1.26, 1.0]], [[2.2, 1.46, -2.5], [1.4, 1.28, 1.0]]] },
+      // 05:33–05:42: Dignified close-up of ONLY the guest's hand & cuff resting calmly on the walnut lectern beside the microphone (crowd blurred beyond!)
+      { w: 0.23, fov: 25, st: S.arrival, sp: [0.75, 0.98], mix: 0.8, k: [[[-0.36, 2.22, -30.68], [0.09, 2.0, -29.92]], [[-0.26, 2.2, -30.64], [0.08, 2.0, -29.88]]] },
     ],
   },
-  // 10 — THE SUN AND THE SUNFLOWERS (match cut: flower heads -> people)
+  // 10 — THE SUN AND THE SUNFLOWERS (05:53–06:00 natural heliotropic turn with flexible stem & calyx -> match cut to crowd)
   {
     id: 's10', light: ['sunrise', 'sunrise'], music: 0.6, wind: 0.4, murmur: 0.05,
     shots: [
-      { w: 0.26, fov: 44, st: S.arrival, sp: [0.2, 0.3], k: [[[4.6, 3.6, 915], [0, 3.0, 880]], [[2.8, 2.9, 912], [0, 2.7, 880]]] },
-      { w: 0.3, fov: 38, st: S.arrival, sp: [0.27, 0.48], mix: 1, k: [[[2.2, 3.0, 887.4], [0, 1.0, 896]], [[-0.8, 2.75, 889.4], [0, 1.0, 898]]] },
-      { w: 0.26, fov: 38, st: S.arrival, sp: [0.38, 0.72], light: ['arrival', 'arrival'], mix: 2.2, k: [[[2.2, 2.75, -6.6], [0, 0.85, 1.6]], [[-0.8, 2.55, -5.0], [0, 0.85, 3.4]]] },
+      // Rising golden sun above the hills & field of sunflowers
+      { w: 0.24, fov: 42, st: S.arrival, sp: [0.05, 0.22], k: [[[-12, 2.85, 912], [18, 2.6, 882]], [[-9, 2.65, 909], [18, 2.8, 882]]] },
+      // 05:51–06:02: Sunlit 3/4 front view as the sunflowers smoothly lift & turn their golden blooms toward the morning sun!
+      { w: 0.32, fov: 35, st: S.arrival, sp: [0.2, 0.52], mix: 1.0, k: [[[7.6, 2.18, 890.8], [0.2, 1.48, 899.6]], [[5.8, 2.12, 889.8], [-0.8, 1.5, 900.4]]] },
+      // Visual match cut onto the crowd turning in the same 3/4 wave
+      { w: 0.26, fov: 36, st: S.arrival, sp: [0.38, 0.72], light: ['arrival', 'arrival'], mix: 1.9, k: [[[5.8, 2.65, -6.2], [-0.4, 0.95, 2.0]], [[2.4, 2.5, -5.2], [-0.8, 0.95, 3.4]]] },
       { w: 0.18, fov: 46, st: S.arrival, sp: [0.72, 0.74], light: ['arrival', 'arrival'], mix: 0.9, k: [[[3, 8, -26], [0, 0.4, 6]], [[0, 11, -27], [0, 0, 10]]] },
     ],
   },
-  // 11 — THE SPEECH AND THE POWER OF THINKING (rear view, listeners, then images of thought)
+  // 11 — THE SPEECH AND THE POWER OF THINKING (06:19–06:27 strictly anonymous podium/mic/hand -> listeners -> 06:36 student squarely facing book!)
   {
     id: 's11', light: ['arrival', 'day'], music: 0.44, wind: 0.25, murmur: 0.05,
     shots: [
-      { w: 0.17, fov: 42, st: S.speech, sp: [0, 0.3], k: [[[1.9, 2.75, -34.4], [-0.5, 1.75, -10]], [[1.3, 2.7, -34.1], [0.1, 1.65, -8]]] },
+      // 06:18–06:27: Strictly anonymous close framing over the lectern, paper notes, microphone & subtle hand gesture toward the attentive crowd!
+      { w: 0.17, fov: 26, st: S.speech, sp: [0, 0.3], k: [[[-0.32, 2.23, -30.68], [0.09, 1.98, -29.82]], [[-0.22, 2.21, -30.64], [0.07, 1.97, -29.78]]] },
       { w: 0.17, fov: 30, st: S.speech, sp: [0.3, 0.6], mix: 0.8, k: [[[-5.2, 1.5, -2.9], [-4.0, 1.32, 1.0]], [[2.6, 1.48, -2.9], [2.0, 1.32, 1.0]]] },
-      { w: 0.19, fov: 34, st: S.reading, sp: [0.05, 0.36], light: ['morning', 'day'], mix: 1.2, k: [[[500.6, 1.5, -1.9], [499.0, 0.9, -3.45]], [[500.0, 1.34, -2.2], [499.0, 0.88, -3.45]]] },
-      { w: 0.17, fov: 40, st: S.school, sp: [0.2, 0.7], light: ['morning', 'day'], mix: 1.2, k: [[[299.6, 1.55, 2.6], [297.8, 1.32, -3.9]], [[300.6, 1.5, 1.7], [297.9, 1.35, -3.9]]] },
+      // 06:35–06:45 (06:36): Student seated squarely at his desk directly facing the open illustrated Persian textbook!
+      { w: 0.19, fov: 34, st: S.reading, sp: [0.05, 0.38], light: ['morning', 'day'], mix: 1.1, k: [[[500.42, 1.26, -4.08], [499.45, 0.78, -3.32]], [[500.2, 1.2, -3.96], [499.45, 0.76, -3.35]]] },
+      { w: 0.17, fov: 38, st: S.school, sp: [0.2, 0.7], light: ['morning', 'day'], mix: 1.2, k: [[[299.6, 1.52, 2.5], [297.9, 1.3, -3.8]], [[300.5, 1.48, 1.7], [298.0, 1.32, -3.8]]] },
       { w: 0.14, fov: 42, st: S.reading, sp: [0.36, 0.7], light: ['morning', 'day'], mix: 1.2, birds: { ...WINDOW_BIRDS, n: 2 }, k: [[[498.8, 2.1, -6.2], [500.2, 2.2, -16.0]], [[499.6, 2.4, -7.8], [500.0, 2.6, -18.0]]] },
-      { w: 0.16, fov: 30, st: S.reading, sp: [0.7, 1], light: ['morning', 'day'], mix: 1.2, k: [[[500.4, 1.3, -2.1], [498.95, 1.0, -3.42]], [[500.1, 1.34, -2.0], [498.95, 1.04, -3.42]]] },
+      { w: 0.16, fov: 30, st: S.reading, sp: [0.7, 1], light: ['morning', 'day'], mix: 1.2, k: [[[500.28, 1.16, -2.42], [499.45, 0.78, -3.44]], [[500.18, 1.22, -2.35], [499.45, 0.88, -3.55]]] },
     ],
   },
   // 12 — THE MEANING OF THE LESSON (montage, then the city from the hills)
@@ -244,18 +256,18 @@ export const SCENES: SceneDef[] = [
       { w: 0.13, fov: 34, st: S.journey, sp: [0.3, 0.5], walk: 40, follow: true, light: ['morning', 'morning'], mix: 1.2, k: [[[4.8, 1.3, 2.6], [0.4, 1.0, 0]], [[4.2, 1.35, 3.6], [0.4, 1.0, 0]]] },
       { w: 0.12, fov: 24, st: S.wake, sp: [0.35, 0.6], light: ['dawn', 'dawn'], birds: WINDOW_BIRDS, mix: 1.2, k: [[[499.2, 3.2, -8.4], [499.75, 3.12, -10.1]], [[500.0, 3.2, -8.5], [499.8, 3.12, -10.1]]] },
       { w: 0.13, fov: 42, st: S.crowd, sp: [0.8, 1], light: ['day', 'day'], mix: 1.2, k: [[[-14, 6, 30], [2, 0.8, 0]], [[-6, 9, 32], [2, 0.6, -4]]] },
-      { w: 0.12, fov: 38, st: S.arrival, sp: [0.3, 0.46], light: ['sunrise', 'sunrise'], mix: 1.2, k: [[[1.4, 2.9, 888], [0, 1.0, 896.5]], [[-0.4, 2.7, 889], [0, 1.0, 897.5]]] },
-      { w: 0.13, fov: 32, st: S.reading, sp: [0.7, 1], light: ['morning', 'day'], mix: 1.2, k: [[[500.7, 1.4, -2.3], [499.0, 0.96, -3.42]], [[500.3, 1.36, -2.1], [499.0, 0.98, -3.42]]] },
-      { w: 0.25, fov: 50, st: S.sunset, sp: [0.4, 1], light: ['sunset', 'sunset'], birds: { c: [-50, 14, 50], r: 14, n: 10 }, mix: 1.4, k: [[[-40, 12, 60], [-4, 4, -24]], [[-86, 44, 118], [0, 4, -28]], [[-150, 92, 190], [0, 4, -30]]] },
+      { w: 0.12, fov: 34, st: S.arrival, sp: [0.24, 0.48], light: ['sunrise', 'sunrise'], mix: 1.2, k: [[[7.2, 2.05, 891.0], [0.2, 1.52, 899.6]], [[5.8, 2.0, 890.2], [-0.6, 1.54, 900.2]]] },
+      { w: 0.13, fov: 32, st: S.reading, sp: [0.7, 1], light: ['morning', 'day'], mix: 1.2, k: [[[500.32, 1.2, -3.94], [499.45, 0.76, -3.36]], [[500.18, 1.16, -3.86], [499.45, 0.82, -3.42]]] },
+      { w: 0.25, fov: 50, st: S.sunset, sp: [0.4, 1], light: ['sunset', 'sunset'], birds: { c: [-50, 16, 50], r: 16, n: 10, mode: 'soar' }, mix: 1.4, k: [[[-40, 12, 60], [-4, 4, -24]], [[-86, 44, 118], [0, 4, -28]], [[-150, 92, 190], [0, 4, -30]]] },
     ],
   },
-  // 13 — THINK AND UNDERSTAND
+  // 13 — THINK AND UNDERSTAND (reading at sunlit desk -> gazing at sparrow on branch -> gentle pull-back)
   {
     id: 's13', light: ['sunset', 'finalWarm'], music: 0.46, wind: 0.22, murmur: 0, showEndCard: true,
     shots: [
-      { w: 0.42, fov: 34, st: S.finale, sp: [0, 0.55], birds: { ...WINDOW_BIRDS, n: 1 }, k: [[[500.5, 1.42, -2.0], [499.0, 0.88, -3.45]], [[500.1, 1.3, -2.25], [499.05, 0.9, -3.45]]] },
-      { w: 0.2, fov: 26, st: S.finale, sp: [0.55, 0.75], birds: { ...WINDOW_BIRDS, n: 1 }, mix: 1.2, k: [[[500.3, 2.05, -5.0], [500.8, 3.1, -10.25]], [[500.4, 2.15, -5.3], [500.8, 3.1, -10.25]]] },
-      { w: 0.38, fov: 44, st: S.finale, sp: [0.75, 1], birds: { ...WINDOW_BIRDS, n: 1 }, mix: 1.4, k: [[[500.9, 1.45, -1.5], [499.4, 1.15, -4.0]], [[501.8, 1.75, 0.8], [499.7, 1.4, -4.4]]] },
+      { w: 0.42, fov: 34, st: S.finale, sp: [0, 0.54], birds: { ...WINDOW_BIRDS, n: 1 }, k: [[[500.44, 1.28, -4.1], [499.45, 0.78, -3.32]], [[500.18, 1.2, -3.96], [499.45, 0.76, -3.38]]] },
+      { w: 0.22, fov: 28, st: S.finale, sp: [0.54, 0.76], birds: { ...WINDOW_BIRDS, n: 1 }, mix: 1.2, k: [[[499.95, 1.38, -2.55], [500.35, 2.35, -8.2]], [[500.1, 1.95, -4.6], [500.6, 3.05, -10.2]]] },
+      { w: 0.36, fov: 42, st: S.finale, sp: [0.76, 1], birds: { ...WINDOW_BIRDS, n: 1 }, mix: 1.4, k: [[[500.6, 1.42, -1.8], [499.5, 1.05, -3.8]], [[501.6, 1.72, 0.6], [499.65, 1.32, -4.2]]] },
     ],
   },
 ];

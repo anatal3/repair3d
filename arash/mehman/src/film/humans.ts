@@ -20,6 +20,8 @@ export interface Look {
   bottom?: string; // trousers
   scarf?: string;
   skin?: string; // multiplier
+  hair?: string; // hair & eyebrows tint on head
+  accent?: string; // vest / collar / cuff layer on body
 }
 
 interface HumanPart {
@@ -27,7 +29,7 @@ interface HumanPart {
   lods: THREE.BufferGeometry[];
   material: THREE.MeshStandardMaterial;
   mask: THREE.Texture | null;
-  mean: [number, number];
+  mean: [number, number, number];
 }
 
 export interface HumanModel {
@@ -88,12 +90,13 @@ export function prepareHuman(name: HumanName, gltf: GLTF, clips: THREE.Animation
     const v = new THREE.Vector3();
     const p = m.geometry.attributes.position;
     for (let i = 0; i < p.count; i += 2) box.expandByPoint(m.applyBoneTransform(i, v.fromBufferAttribute(p, i)));
+    const rawMean = (mat.userData as { mean?: number[] }).mean ?? [0.2, 0.2, 0.12];
     parts.set(kind, {
       kind,
       lods: [m.geometry, lodGeometry(m.geometry, 0.22, 0.03), lodGeometry(m.geometry, kind === 'head' ? 0.03 : 0.06, 0.12)],
       material: mat,
       mask,
-      mean: ((mat.userData as { mean?: [number, number] }).mean ?? [0.2, 0.2]),
+      mean: [rawMean[0] ?? 0.2, rawMean[1] ?? 0.2, rawMean[2] ?? 0.12],
     });
   });
   const k = hip / ANIM_HIP;
@@ -115,11 +118,14 @@ export function prepareHuman(name: HumanName, gltf: GLTF, clips: THREE.Animation
 const TINT_FRAG = /* glsl */ `
 #include <map_fragment>
 {
-  vec2 mk = texture2D( uMask, vMapUv ).rg;
+  vec3 mk = texture2D( uMask, vMapUv ).rgb;
   float lum = dot( diffuseColor.rgb, vec3( 0.2126, 0.7152, 0.0722 ) );
   vec3 col = diffuseColor.rgb * TINT_SKIN;
   col = mix( col, TINT_TOP * clamp( mix( 1.0, lum / max( uMean.x, 0.004 ), 0.82 ), 0.12, 2.0 ), mk.r );
   col = mix( col, TINT_BOTTOM * clamp( mix( 1.0, lum / max( uMean.y, 0.004 ), 0.7 ), 0.2, 1.8 ), mk.g );
+  #ifdef USE_ACCENT
+    col = mix( col, uAccent * clamp( mix( 1.0, lum / max( uMean.z, 0.004 ), 0.72 ), 0.18, 1.9 ), mk.b * uAccentMix );
+  #endif
   diffuseColor.rgb = col;
 }`;
 
@@ -155,17 +161,20 @@ export function dressMaterial(part: HumanPart, look: Look) {
   }
   m.normalScale.set(0.85, -0.85);
   m.envMapIntensity = 0.7;
+  const accentHex = part.kind === 'head' ? look.hair : part.kind === 'body' ? look.accent : undefined;
   const u = {
     uMask: { value: part.mask ?? black },
-    uMean: { value: new THREE.Vector2(...part.mean) },
+    uMean: { value: new THREE.Vector3(...part.mean) },
     uTop: { value: headScarf(part, look) },
     uBottom: { value: col(look.bottom, '#30353d') },
     uSkin: { value: part.kind === 'body' || part.kind === 'head' ? col(look.skin, '#ffffff') : new THREE.Color(1, 1, 1) },
+    uAccent: { value: accentHex ? new THREE.Color(accentHex) : new THREE.Color(1, 1, 1) },
+    uAccentMix: { value: accentHex ? 1.0 : 0.0 },
   };
-  if (part.kind === 'head') m.defines = { ...m.defines, HUMAN_HEAD: 1 };
+  m.defines = { ...m.defines, USE_ACCENT: 1, ...(part.kind === 'head' ? { HUMAN_HEAD: 1 } : {}) };
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u);
-    s.fragmentShader = ('uniform sampler2D uMask; uniform vec2 uMean; uniform vec3 uTop; uniform vec3 uBottom; uniform vec3 uSkin;\n#define TINT_TOP uTop\n#define TINT_BOTTOM uBottom\n#define TINT_SKIN uSkin\n' + s.fragmentShader)
+    s.fragmentShader = ('uniform sampler2D uMask; uniform vec3 uMean; uniform vec3 uTop; uniform vec3 uBottom; uniform vec3 uSkin; uniform vec3 uAccent; uniform float uAccentMix;\n#define TINT_TOP uTop\n#define TINT_BOTTOM uBottom\n#define TINT_SKIN uSkin\n' + s.fragmentShader)
       .replace('#include <map_fragment>', TINT_FRAG)
       .replace('#include <roughnessmap_fragment>', EYE_ROUGH);
   };
@@ -315,10 +324,10 @@ export function crowdMaterial(part: HumanPart, u: CrowdUniforms, far: boolean) {
   m.defines = { ...m.defines, ...(far ? { CROWD_FAR: 1 } : {}) };
   const isHead = part.kind === 'head';
   m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, u, { uMask: { value: part.mask ?? black }, uMean: { value: new THREE.Vector2(...part.mean) } });
+    Object.assign(s.uniforms, u, { uMask: { value: part.mask ?? black }, uMean: { value: new THREE.Vector3(...part.mean) } });
     s.vertexShader = patchVertex('attribute vec3 aTop; attribute vec3 aBottom; attribute vec3 aScarf; attribute vec3 aSkin; varying vec3 vTop; varying vec3 vBottom; varying vec3 vSkinT;\n' + s.vertexShader, true)
       .replace('#include <uv_vertex>', `#include <uv_vertex>\nvTop = ${isHead ? 'aScarf' : 'aTop'}; vBottom = aBottom; vSkinT = aSkin;`);
-    s.fragmentShader = ('uniform sampler2D uMask; uniform vec2 uMean; varying vec3 vTop; varying vec3 vBottom; varying vec3 vSkinT;\n#define TINT_TOP vTop\n#define TINT_BOTTOM vBottom\n#define TINT_SKIN vSkinT\n' + s.fragmentShader)
+    s.fragmentShader = ('uniform sampler2D uMask; uniform vec3 uMean; varying vec3 vTop; varying vec3 vBottom; varying vec3 vSkinT;\n#define TINT_TOP vTop\n#define TINT_BOTTOM vBottom\n#define TINT_SKIN vSkinT\n' + s.fragmentShader)
       .replace('#include <map_fragment>', TINT_FRAG);
   };
   m.customProgramCacheKey = () => `crowd-${isHead}-${far}`;
@@ -340,9 +349,13 @@ export function crowdProp(base: THREE.MeshStandardMaterial, u: CrowdUniforms, un
   const m = base.clone();
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u, { uUnit: { value: unit } });
-    s.vertexShader = 'uniform float uUnit;\n' + patchVertex(s.vertexShader, true).replace(
+    s.vertexShader = 'uniform float uUnit;\nvarying float vStick;\n' + patchVertex(s.vertexShader, true).replace(
       'transformed = ( cPose',
-      'transformed += normal * sin( uTime * 7.0 + aSeed.x * 9.0 - uv.x * 5.0 ) * uUnit * uv.x;\ntransformed = ( cPose',
+      'vStick = step( uv.x, -0.5 );\ntransformed += normal * sin( uTime * 7.0 + aSeed.x * 9.0 - max( uv.x, 0.0 ) * 5.0 ) * uUnit * max( uv.x, 0.0 );\ntransformed = ( cPose',
+    );
+    s.fragmentShader = 'varying float vStick;\n' + s.fragmentShader.replace(
+      '#include <map_fragment>',
+      '#include <map_fragment>\nif ( vStick > 0.5 ) diffuseColor.rgb = vec3( 0.84, 0.86, 0.89 );',
     );
   };
   m.customProgramCacheKey = () => 'crowd-prop';

@@ -37,7 +37,7 @@ export async function loadAssets(onProgress?: (p: number) => void): Promise<Asse
   const gl = new GLTFLoader();
   gl.setMeshoptDecoder(MeshoptDecoder);
   const tl = new THREE.TextureLoader();
-  const names = [...HUMANS.map((h) => `P_${h}`), 'P_Anims', 'P_Sparrow', ...PROPS];
+  const names = [...HUMANS.map((h) => `P_${h}`), 'P_Anims', 'P_Sparrow', 'P_Hand', ...PROPS];
   const surfaces: SurfaceName[] = ['plaza', 'asphalt', 'grass', 'ground', 'brick', 'plaster', 'wood'];
   const skies: SkyName[] = ['day', 'dawn', 'night', 'sunset'];
   const total = names.length + surfaces.length * 3 + skies.length + 1;
@@ -197,33 +197,108 @@ export function rng(seed: number) {
 }
 
 export function buildTextures() {
-  const flag = canvasTexture(512, 292, (ctx, w, h) => {
-    ['#239f40', '#ffffff', '#da0000'].forEach((c, i) => {
-      ctx.fillStyle = c;
-      ctx.fillRect(0, (i * h) / 3, w, h / 3 + 1);
-    });
-    // simplified central emblem and the border pattern
+  // Official 4:7 Iranian flag with 3 equal bands, 2x11 geometric Kufic "Allahu Akbar" borders, and tapered tulip emblem
+  const flag = canvasTexture(1024, 585, (ctx, w, h) => {
+    const bh = h / 3;
+    ctx.fillStyle = '#239f40';
+    ctx.fillRect(0, 0, w, bh);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, bh, w, bh);
+    ctx.fillStyle = '#da0000';
+    ctx.fillRect(0, bh * 2, w, bh + 1);
+
+    // 11 geometric Kufic "الله اکبر" units along bottom of green band & 11 along top of red band (22 total)
+    ctx.fillStyle = '#ffffff';
+    const margin = w * 0.018;
+    const unitW = (w - margin * 2) / 11;
+    const drawKuficRow = (baseY: number, dir: 1 | -1) => {
+      // dir = -1 grows upward into green band; dir = +1 grows downward into red band
+      const kh = bh * 0.145;
+      const bar = Math.max(2, kh * 0.18);
+      for (let i = 0; i < 11; i++) {
+        const x0 = margin + i * unitW + unitW * 0.05;
+        const uw = unitW * 0.9;
+        const yTop = dir < 0 ? baseY - kh : baseY;
+        // continuous geometric Kufic baseline & upper framing bar
+        ctx.fillRect(x0, dir < 0 ? baseY - bar : baseY, uw, bar);
+        ctx.fillRect(x0, dir < 0 ? baseY - kh : baseY + kh - bar, uw * 0.44, bar * 0.9);
+        ctx.fillRect(x0 + uw * 0.52, dir < 0 ? baseY - kh : baseY + kh - bar, uw * 0.48, bar * 0.9);
+        // 7 vertical Kufic stems ("ا ل ل ه   ا ک ب ر")
+        const stems = [0.0, 0.13, 0.25, 0.38, 0.54, 0.69, 0.84, 0.95];
+        for (let s = 0; s < stems.length; s++) {
+          const sx = x0 + uw * stems[s];
+          const tall = s !== 3 && s !== 7;
+          const sh = tall ? kh : kh * 0.68;
+          ctx.fillRect(sx, dir < 0 ? baseY - sh : baseY, uw * 0.055, sh);
+        }
+        // middle Kufic crossbar teeth
+        ctx.fillRect(x0 + uw * 0.13, yTop + kh * 0.46, uw * 0.28, bar * 0.85);
+        ctx.fillRect(x0 + uw * 0.69, yTop + kh * 0.46, uw * 0.27, bar * 0.85);
+      }
+    };
+    drawKuficRow(bh - 2, -1);
+    drawKuficRow(bh * 2 + 2, 1);
+
+    // Central Emblem of Iran (symmetric tapered crescents, central sword, and upper tashdid)
+    const cx = w / 2;
+    const cy = h / 2;
+    const R = bh * 0.41;
+    ctx.fillStyle = '#da0000';
     ctx.strokeStyle = '#da0000';
-    ctx.lineWidth = 9;
-    ctx.lineCap = 'round';
-    for (const r of [16, 34]) {
+
+    // Helper: symmetric tapered crescent blade (outer arc + inner offset arc -> sharp tips)
+    const crescent = (ox: number, oy: number, rOut: number, ix: number, iy: number, rIn: number, a0: number, a1: number) => {
+      ctx.save();
       ctx.beginPath();
-      ctx.arc(w / 2, h / 2, r, Math.PI * 0.62, Math.PI * 1.4);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(w / 2, h / 2, r, -Math.PI * 0.4, Math.PI * 0.38);
-      ctx.stroke();
+      ctx.arc(ox, oy, rOut, a0, a1, false);
+      ctx.arc(ix, iy, rIn, a1, a0, true);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    };
+
+    for (const s of [-1, 1]) {
+      // Inner crescent curving from bottom stem up around center
+      crescent(
+        cx + s * R * 0.08, cy + R * 0.02, R * 0.68,
+        cx + s * R * 0.21, cy - R * 0.02, R * 0.62,
+        s > 0 ? -Math.PI * 0.42 : Math.PI * 0.58,
+        s > 0 ? Math.PI * 0.48 : Math.PI * 1.42,
+      );
+      // Outer crescent embracing the inner crescent
+      crescent(
+        cx - s * R * 0.04, cy + R * 0.04, R * 0.94,
+        cx + s * R * 0.09, cy + R * 0.01, R * 0.86,
+        s > 0 ? -Math.PI * 0.34 : Math.PI * 0.64,
+        s > 0 ? Math.PI * 0.36 : Math.PI * 1.34,
+      );
     }
+
+    // Central vertical sword/pillar with pointed apex & flared base
     ctx.beginPath();
-    ctx.moveTo(w / 2, h / 2 - 40);
-    ctx.lineTo(w / 2, h / 2 + 40);
+    ctx.moveTo(cx, cy - R * 0.95);
+    ctx.lineTo(cx + R * 0.085, cy - R * 0.72);
+    ctx.lineTo(cx + R * 0.065, cy + R * 0.76);
+    ctx.lineTo(cx + R * 0.16, cy + R * 0.92);
+    ctx.lineTo(cx, cy + R * 1.02);
+    ctx.lineTo(cx - R * 0.16, cy + R * 0.92);
+    ctx.lineTo(cx - R * 0.065, cy + R * 0.76);
+    ctx.lineTo(cx - R * 0.085, cy - R * 0.72);
+    ctx.closePath();
+    ctx.fill();
+
+    // Upper tashdid ("ّ" / double-curve crown above the central tip)
+    ctx.lineWidth = R * 0.095;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.arc(cx - R * 0.13, cy - R * 1.03, R * 0.13, Math.PI * 0.12, Math.PI * 0.92, false);
     ctx.stroke();
-    ctx.fillStyle = '#fff';
-    for (let x = 4; x < w; x += 22) {
-      ctx.fillRect(x, h / 3 - 9, 12, 6);
-      ctx.fillRect(x, (2 * h) / 3 + 3, 12, 6);
-    }
+    ctx.beginPath();
+    ctx.arc(cx + R * 0.13, cy - R * 1.03, R * 0.13, Math.PI * 0.08, Math.PI * 0.88, false);
+    ctx.stroke();
   });
+  flag.wrapS = flag.wrapT = THREE.ClampToEdgeWrapping;
 
   // Persian-style carpet for the stage and rooms
   const carpet = canvasTexture(512, 320, (ctx, w, h) => {
@@ -287,17 +362,118 @@ export function buildTextures() {
     ctx.fillRect(0, 0, w, h);
   });
 
-  const page = canvasTexture(256, 180, (ctx, w, h) => {
-    ctx.fillStyle = '#f6efdc';
+  // Illustrated Grade 4 Persian textbook page spread («درس هفتم: مهمان شهر ما»)
+  const page = canvasTexture(512, 360, (ctx, w, h) => {
+    ctx.fillStyle = '#fbf5e6';
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(120,90,60,.25)';
-    ctx.fillRect(w / 2 - 3, 0, 6, h);
-    ctx.fillStyle = '#4b4a52';
-    for (let i = 0; i < 9; i++)
-      for (const x of [14, w / 2 + 14]) ctx.fillRect(x, 20 + i * 16, 96 - (i % 3) * 14, 3);
+    // Center spine crease shadow
+    const sp = ctx.createLinearGradient(w / 2 - 18, 0, w / 2 + 18, 0);
+    sp.addColorStop(0, 'rgba(120,95,65,0)');
+    sp.addColorStop(0.5, 'rgba(95,70,45,0.28)');
+    sp.addColorStop(1, 'rgba(120,95,65,0)');
+    ctx.fillStyle = sp;
+    ctx.fillRect(w / 2 - 18, 0, 36, h);
+
+    // Decorative Persian textbook borders on both pages
+    ctx.strokeStyle = '#3b8c88';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(18, 18, w / 2 - 34, h - 36);
+    ctx.strokeRect(w / 2 + 16, 18, w / 2 - 34, h - 36);
+
+    // Right page (RTL start): header banner + text lines
+    ctx.fillStyle = '#d8ecea';
+    ctx.fillRect(w / 2 + 28, 30, w / 2 - 58, 36);
+    ctx.fillStyle = '#185458';
+    ctx.font = 'bold 18px Vazirmatn, Tahoma, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.direction = 'rtl';
+    ctx.fillText('درس هفتم: مهمان شهر ما', w * 0.75, 54);
+
+    ctx.fillStyle = '#3c3b42';
+    for (let i = 0; i < 10; i++) {
+      const lw = w / 2 - 64 - (i % 4 === 3 ? 42 : (i % 2) * 14);
+      ctx.fillRect(w - 34 - lw, 84 + i * 23, lw, 3.5);
+    }
+
+    // Left page: small warm textbook illustration (sunflowers & sky) + text lines
+    ctx.fillStyle = '#cde6f5';
+    ctx.fillRect(32, 32, w / 2 - 62, 112);
+    ctx.fillStyle = '#f5c23b';
+    ctx.beginPath();
+    ctx.arc(76, 62, 18, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#6ba347';
+    ctx.fillRect(32, 114, w / 2 - 62, 30);
+    for (let sx = 52; sx < w / 2 - 42; sx += 26) {
+      ctx.fillStyle = '#4a7a2e';
+      ctx.fillRect(sx - 1.5, 94, 3, 28);
+      ctx.fillStyle = '#f2b718';
+      ctx.beginPath();
+      ctx.arc(sx, 92, 8, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#523012';
+      ctx.beginPath();
+      ctx.arc(sx, 92, 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.fillStyle = '#3c3b42';
+    for (let i = 0; i < 7; i++) {
+      const lw = w / 2 - 64 - (i === 6 ? 55 : (i % 3) * 12);
+      ctx.fillRect(w / 2 - 32 - lw, 164 + i * 23, lw, 3.5);
+    }
+  });
+  page.wrapS = page.wrapT = THREE.ClampToEdgeWrapping;
+
+  // Soft woven quilted blanket texture (diamond stitching + fine cotton weave + warm border)
+  const quilt = canvasTexture(512, 512, (ctx, w, h) => {
+    ctx.fillStyle = '#4e798e';
+    ctx.fillRect(0, 0, w, h);
+    const rr = rng(313);
+    // subtle woven yarn variation
+    for (let y = 0; y < h; y += 2) {
+      ctx.fillStyle = y % 4 === 0 ? 'rgba(255,255,255,0.035)' : 'rgba(20,35,48,0.04)';
+      ctx.fillRect(0, y, w, 1);
+    }
+    for (let x = 0; x < w; x += 2) {
+      ctx.fillStyle = x % 4 === 0 ? 'rgba(255,248,235,0.03)' : 'rgba(15,30,42,0.035)';
+      ctx.fillRect(x, 0, 1, h);
+    }
+    // soft quilted diamond seam channels
+    ctx.strokeStyle = 'rgba(28, 48, 62, 0.34)';
+    ctx.lineWidth = 2.2;
+    const step = 48;
+    for (let i = -h; i < w + h; i += step) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i + h, h);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(i, h);
+      ctx.lineTo(i + h, 0);
+      ctx.stroke();
+    }
+    // subtle highlight puff in center of each diamond
+    for (let y = 0; y < h + step; y += step / 2) {
+      for (let x = 0; x < w + step; x += step) {
+        const px = x + ((Math.round(y / (step / 2)) % 2) * step) / 2;
+        const g = ctx.createRadialGradient(px, y, 1, px, y, step * 0.36);
+        g.addColorStop(0, 'rgba(225, 242, 250, 0.11)');
+        g.addColorStop(1, 'rgba(225, 242, 250, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(px - step * 0.4, y - step * 0.4, step * 0.8, step * 0.8);
+      }
+    }
+    // decorative Persian-inspired woven border stripes along edges
+    ctx.fillStyle = 'rgba(236, 224, 198, 0.32)';
+    ctx.fillRect(18, 0, 10, h);
+    ctx.fillRect(w - 28, 0, 10, h);
+    ctx.fillStyle = 'rgba(185, 122, 75, 0.26)';
+    ctx.fillRect(32, 0, 4, h);
+    ctx.fillRect(w - 36, 0, 4, h);
+    void rr;
   });
 
-  return { flag, carpet, tile, soft, page };
+  return { flag, carpet, tile, soft, page, quilt };
 }
 
 export type Textures = ReturnType<typeof buildTextures>;

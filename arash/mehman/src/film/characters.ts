@@ -45,35 +45,54 @@ const SCARF_COLORS = ['#eae4d7', '#dfd5c5', '#2a3342', '#c8d1cc', '#57363f', '#d
 
 // Protagonist palettes (exact same face & hair in both school uniform and home clothes)
 const HERO_SCHOOL_PAL: Palette = {
-  Skin: '#e8bc92', Eyes: '#1a120d', Eyebrows: '#1a120d', Hair: '#1a120d',
-  Jacket: '#33475c', Shirt: '#c9e2f7', Pants: '#23293a', Shoes: '#202938', Sole: '#f0efe9',
+  Skin: '#e8bc92', Eyes: '#1a120d', Eyebrows: '#1d140e', Hair: '#1d140e',
+  Jacket: '#314862', Accent: '#23364d', Shirt: '#c9e2f7', Pants: '#23293a', Shoes: '#202938', Sole: '#f0efe9',
   Bag: '#2b66a3', BagTrim: '#1c4570', BagStrap: '#1c2430', Buckle: '#d9b24c',
 };
 
 const HERO_HOME_PAL: Palette = {
-  Skin: '#e8bc92', Eyes: '#1a120d', Eyebrows: '#1a120d', Hair: '#1a120d',
-  Shirt: '#7f97a8', Pants: '#273549', Shoes: '#3c4856', Sole: '#dcdad4',
+  Skin: '#e8bc92', Eyes: '#1a120d', Eyebrows: '#1d140e', Hair: '#1d140e',
+  Shirt: '#6f8ea4', Accent: '#59788f', Pants: '#273549', Shoes: '#3c4856', Sole: '#dcdad4',
 };
 
-const pick =  <T,>(r: () => number, a: T[]) => a[Math.floor(r() * a.length)];
+const pick = <T,>(r: () => number, a: T[]) => a[Math.floor(r() * a.length)];
+
+const BOY_HAIRS = ['#120e0c', '#291a11', '#4a2e1b', '#634126', '#362317', '#543822'];
+const BOY_TOPS = ['#2e4663', '#526f8a', '#2d535c', '#5e7994', '#3a4b66', '#466178'];
+const BOY_VESTS = ['#203248', '#25374d', '#3a6570', '#2b3d57', '#53657d', '#2b4057'];
+const BOY_PANTS = ['#1e2636', '#2d323b', '#33312d', '#243140'];
 
 function schoolBoyPalette(r: () => number, idx: number): Palette {
-  const hair = pick(r, HAIR);
+  const hair = BOY_HAIRS[(idx + Math.floor(r() * 2)) % BOY_HAIRS.length];
   const bagCols = ['#2b66a3', '#336b52', '#784838', '#3e516e', '#2d5e6e'];
-  const bag = bagCols[idx % bagCols.length];
+  const style = idx % BOY_TOPS.length;
   return {
-    Skin: pick(r, SKIN), Eyes: '#1a120d', Eyebrows: hair, Hair: hair,
-    Jacket: '#35495e', Shirt: '#cde4f7', Pants: '#23293a', Shoes: '#202630', Sole: '#eeede8',
-    Bag: bag, BagTrim: '#1f2d3d', BagStrap: '#1c222b', Buckle: '#cfa94a',
+    Skin: SKIN[(idx + Math.floor(r() * 3)) % SKIN.length],
+    Eyes: '#1a120d', Eyebrows: hair, Hair: hair,
+    Jacket: BOY_TOPS[style],
+    Accent: BOY_VESTS[style],
+    Shirt: '#cde4f7',
+    Pants: BOY_PANTS[idx % BOY_PANTS.length],
+    Shoes: '#202630', Sole: '#eeede8',
+    Bag: bagCols[idx % bagCols.length], BagTrim: '#1f2d3d', BagStrap: '#1c222b', Buckle: '#cfa94a',
   };
 }
 
+const GIRL_MANTEAUS = ['#2c425e', '#355666', '#3e4763', '#45596e', '#2e4e54', '#494761'];
+const GIRL_SCARVES = ['#f4f2ec', '#e4eef6', '#f0e8d9', '#dce6eb', '#2a3d56', '#e4ebe5'];
+const GIRL_TRIMS = ['#dce5ee', '#e8ecee', '#28334a', '#26384a', '#d8e2ea', '#313048'];
+
 function schoolGirlPalette(r: () => number, idx: number): Palette {
   const bagCols = ['#7d3b52', '#2d6964', '#465682', '#8a5438', '#3c6378'];
+  const style = idx % GIRL_MANTEAUS.length;
+  const hair = BOY_HAIRS[(idx + 2) % BOY_HAIRS.length];
   return {
-    Skin: pick(r, SKIN), Eyes: '#1a120d',
-    Headscarf: '#f2f0ea', // crisp white Iranian elementary maghnaeh
-    Jacket: '#33455a', Shirt: '#f2f0ea', Pants: '#192438', Socks: '#192438', Shoes: '#1b1918',
+    Skin: SKIN[(idx + 1 + Math.floor(r() * 3)) % SKIN.length],
+    Eyes: '#1a120d', Hair: hair,
+    Headscarf: GIRL_SCARVES[style],
+    Jacket: GIRL_MANTEAUS[style],
+    Accent: GIRL_TRIMS[style],
+    Shirt: '#f2f0ea', Pants: BOY_PANTS[(idx + 1) % BOY_PANTS.length], Socks: '#192438', Shoes: '#1b1918',
     Bag: bagCols[idx % bagCols.length], BagTrim: '#232c3b', BagStrap: '#1e2229', Buckle: '#cfa94a',
   };
 }
@@ -155,8 +174,8 @@ const TAKES: Record<Clip, [string[], string[]]> = {
   Look: [['Look'], ['LookF']],
   Listen: [['Listen', 'Idle2'], ['ListenF', 'IdleF']],
   Walk: [['Walk'], ['WalkF']],
-  Sitting: [['Sit'], ['SitF']],
-  Think: [['Think'], ['Think']],
+  Sitting: [['Sit', 'Sit2', 'SitLook', 'SitRelax', 'SitWait', 'Think'], ['SitF', 'SitF2', 'SitLookF', 'SitRelaxF', 'SitWaitF']],
+  Think: [['Think'], ['SitLookF']],
   Clapping: [['Clap'], ['ClapF']],
   Wave: [['Wave'], ['WaveF']],
   Interact: [['Talk'], ['Present']],
@@ -164,7 +183,7 @@ const TAKES: Record<Clip, [string[], string[]]> = {
   Present: [['Present'], ['Present']],
 };
 
-const FACE = { Blink: 0, Smile: 1, Brow: 2, IdJaw: 3, IdNose: 4 };
+const FACE = { Blink: 0, Smile: 1, Brow: 2, IdJaw: 3, IdNose: 4, IdBrow: 5 };
 
 const _ax = new THREE.Vector3();
 const _q2 = new THREE.Quaternion();
@@ -186,12 +205,12 @@ function turn(a: { root: THREE.Object3D }, bone: THREE.Object3D | undefined, axi
 function castHuman(role: CharModel, pal: Palette, n: number, elderly: boolean): [HumanName, Look] {
   const tone = new THREE.Color(pal.Skin ?? '#dca87e');
   const ref = new THREE.Color('#e2b48c');
-  const soft = (x: number, y: number) => THREE.MathUtils.clamp(0.55 + 0.45 * (x / y), 0.72, 1.1);
+  const soft = (x: number, y: number) => THREE.MathUtils.clamp(0.45 + 0.55 * (x / y), 0.68, 1.12);
   const skin = `#${new THREE.Color(soft(tone.r, ref.r), soft(tone.g, ref.g), soft(tone.b, ref.b)).getHexString()}`;
   switch (role) {
-    case 'Char_StudentBoy': return ['Boy', { top: pal.Jacket, bottom: pal.Pants, skin }];
-    case 'Char_StudentHome': return ['Boy', { top: pal.Shirt, bottom: pal.Pants, skin }];
-    case 'Char_StudentGirl': return ['Girl', { top: pal.Jacket, scarf: pal.Headscarf, skin }];
+    case 'Char_StudentBoy': return ['Boy', { top: pal.Jacket, bottom: pal.Pants, hair: pal.Hair, accent: pal.Accent, skin }];
+    case 'Char_StudentHome': return ['Boy', { top: pal.Shirt, bottom: pal.Pants, hair: pal.Hair, accent: pal.Accent, skin }];
+    case 'Char_StudentGirl': return ['Girl', { top: pal.Jacket, bottom: pal.Pants, scarf: pal.Headscarf, hair: pal.Hair, accent: pal.Accent, skin }];
     case 'Char_Worker': return ['Worker', { skin }];
     case 'Char_WomanModest': return ['WomanModest', { top: pal.Jacket, scarf: pal.Headscarf, skin }];
     case 'Char_WomanChador': return ['WomanChador', { skin }];
@@ -307,11 +326,6 @@ export class People {
   private crowd!: Crowd;
   flock: Flock;
 
-  private guestPath = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-42, 0, -46), new THREE.Vector3(-26, 0, -43), new THREE.Vector3(-15, 0, -38),
-    new THREE.Vector3(-7, 0.82, -33), new THREE.Vector3(0, 0.82, -31.15),
-  ]);
-
   constructor(assets: Assets, tex: Textures, world: World, q: QualityPreset) {
     this.assets = assets;
     this.flagMat = new THREE.MeshStandardMaterial({ map: tex.flag, side: THREE.DoubleSide, roughness: 0.8 });
@@ -335,7 +349,7 @@ export class People {
     const model = this.assets.humans[name];
     const { body, meshes } = instantiate(model, look);
     const scale = height / model.height;
-    const wide = child ? 1 : 0.97 + this.rand() * 0.08;
+    const wide = child ? 0.94 + this.rand() * 0.12 : 0.97 + this.rand() * 0.08;
     body.scale.set(scale * wide, scale, scale * wide);
     const root = new THREE.Group();
     root.add(body);
@@ -346,11 +360,15 @@ export class People {
     for (const [n, c] of model.clips) actions.set(n, mixer.clipAction(c));
     const bones: Actor['bones'] = {};
     for (const [k, n] of Object.entries(BONES)) bones[k] = body.getObjectByName(n);
+    if (bones.Head && child) {
+      const hs = 0.96 + this.rand() * 0.08;
+      bones.Head.scale.set(hs, 0.97 + this.rand() * 0.06, hs);
+    }
     const tracked = Object.entries(bones).filter(([k, b]) => b && k !== 'Body').map(([, b]) => b!);
     const actor: Actor = {
       root, body, mixer, actions, clip: '', prev: '', fade: 1, height, stride: (model.hip * scale) / 0.905,
       female: model.female, child, elderly, bones, tracked, saved: tracked.map((b) => b.quaternion.clone()),
-      phase: this.rand() * 20, travel: this.rand() * 3, last: new THREE.Vector3(), smile: child ? 0.42 : 0.24,
+      phase: this.rand() * 20, travel: this.rand() * 3, last: new THREE.Vector3(), smile: child ? 0.28 + this.rand() * 0.24 : 0.24,
       lod: 0, seat: 0, shadowOn: true, fresh: 2, parts: meshes, faces: meshes.filter((m) => m.mesh.morphTargetInfluences?.length).map((m) => m.mesh),
     };
     // the renderer refreshes every matrix each frame; skip whole skeletons that were not posed
@@ -360,16 +378,50 @@ export class People {
       actor.fresh--;
       refresh.call(root, force);
     };
-    // every person gets a slightly different face structure
-    const jaw = (this.rand() - 0.45) * (child ? 1.1 : 1.6);
-    const nose = (this.rand() - 0.4) * (child ? 0.7 : 1.6);
+    // Distinct facial structure per individual (protagonist stays consistent via fixed seed order)
+    const jaw = (this.rand() - 0.45) * (child ? 2.1 : 1.6);
+    const nose = (this.rand() - 0.45) * (child ? 1.8 : 1.6);
+    const brow = (this.rand() - 0.45) * 1.4;
     for (const f of actor.faces) {
-      f.morphTargetInfluences![FACE.IdJaw] = jaw;
-      f.morphTargetInfluences![FACE.IdNose] = nose;
+      const inf = f.morphTargetInfluences!;
+      inf[FACE.IdJaw] = jaw;
+      inf[FACE.IdNose] = nose;
+      if (inf.length > FACE.IdBrow) inf[FACE.IdBrow] = brow;
     }
     if (bag) this.attachBag(actor, bag);
     this.allActors.push(actor);
     return actor;
+  }
+
+  /** Lightweight wire-rimmed student eyeglasses attached to the Head bone for visual individuality. */
+  private attachGlasses(a: Actor, color = '#2a3340') {
+    const head = a.bones.Head;
+    if (!head) return;
+    const baking = this.baking;
+    this.baking = true;
+    this.pose(a, 'Idle', 0);
+    this.baking = baking;
+    const g = new THREE.Group();
+    const frameMat = new THREE.MeshStandardMaterial({ color, metalness: 0.6, roughness: 0.35 });
+    for (const sx of [-1, 1]) {
+      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.02, 0.0024, 6, 16), frameMat);
+      rim.position.set(sx * 0.03, 0, 0);
+      g.add(rim);
+      const temple = new THREE.Mesh(new THREE.CylinderGeometry(0.0018, 0.0018, 0.085, 5).rotateX(Math.PI / 2), frameMat);
+      temple.position.set(sx * 0.049, 0.002, -0.042);
+      g.add(temple);
+    }
+    const bridge = new THREE.Mesh(new THREE.CylinderGeometry(0.002, 0.002, 0.02, 5).rotateZ(Math.PI / 2), frameMat);
+    g.add(bridge);
+    const eyeL = new THREE.Vector3().setFromMatrixPosition(a.bones.EyeL!.matrixWorld);
+    const eyeR = new THREE.Vector3().setFromMatrixPosition(a.bones.EyeR!.matrixWorld);
+    const mid = eyeL.add(eyeR).multiplyScalar(0.5);
+    a.root.updateMatrixWorld(true);
+    a.root.worldToLocal(mid);
+    g.position.set(mid.x, mid.y - 0.003, mid.z + 0.024);
+    a.root.add(g);
+    a.root.updateMatrixWorld(true);
+    head.attach(g);
   }
 
   /** Padded school bag, carried by the chest bone so it follows breathing and the walk. */
@@ -588,26 +640,28 @@ export class People {
     this.heroCity = this.spawn('Char_StudentBoy', 1.36, HERO_SCHOOL_PAL, city, true);
     this.heroCity.flag = this.makeFlag(this.heroCity.root, 0.34);
 
-    // 16 classmates in coordinated Iranian boys' & girls' school uniforms
+    // 16 classmates in varied Iranian boys' & girls' school uniforms
     for (let i = 0; i < 16; i++) {
-      const girl = i >= 8; // one neat column/row of boys and one neat column/row of girls!
+      const girl = i >= 8;
       const a = girl
-        ? this.spawn('Char_StudentGirl', 1.33 + r() * 0.08, schoolGirlPalette(r, i), city, true)
-        : this.spawn('Char_StudentBoy', 1.34 + r() * 0.08, schoolBoyPalette(r, i), city, true);
+        ? this.spawn('Char_StudentGirl', 1.28 + r() * 0.12, schoolGirlPalette(r, i), city, true)
+        : this.spawn('Char_StudentBoy', 1.29 + r() * 0.12, schoolBoyPalette(r, i), city, true);
+      if (i === 2 || i === 11) this.attachGlasses(a);
       const start = new THREE.Vector3(-78 - (i % 8) * 1.18 + (r() - 0.5) * 0.12, 0, 9.8 + Math.floor(i / 8) * 1.75 + (r() - 0.5) * 0.12);
       a.root.position.copy(start);
       if (i % 2 === 0 || i % 3 === 0) a.flag = this.makeFlag(a.root, 0.34);
       this.kids.push(a);
 
-      const lane = Math.floor(i / 8) * 1.55;
+      // Route stays 100% on open paved stone (south of the garden parterre z <= 24.2!)
+      const lane = Math.floor(i / 8) * 1.35;
       const curve = new THREE.CatmullRomCurve3([
         start.clone(),
-        new THREE.Vector3(-71 - lane * 0.5, 0, 22),
-        new THREE.Vector3(-71 - lane * 0.3, 0, 32),
-        new THREE.Vector3(-60, 0, 39 - lane),
-        new THREE.Vector3(-46, 0, 35 - lane),
-        new THREE.Vector3(-30, 0, 27 - lane),
-        new THREE.Vector3(-18 - (i % 8) * 1.2, 0, 17 - lane),
+        new THREE.Vector3(-71.2 - lane * 0.4, 0, 22),
+        new THREE.Vector3(-70.8 - lane * 0.3, 0, 31.5),
+        new THREE.Vector3(-59, 0, 34.8 - lane * 0.9),
+        new THREE.Vector3(-45, 0, 32.8 - lane * 0.9),
+        new THREE.Vector3(-31, 0, 28.2 - lane * 0.9),
+        new THREE.Vector3(-18 - (i % 8) * 1.15, 0, 18.2 - lane * 0.9),
       ], false, 'centripetal');
       this.routes.set(a, { curve, len: curve.getLength(), speed: 1.05, start });
     }
@@ -634,9 +688,9 @@ export class People {
       a.root.position.copy(start);
       a.root.rotation.y = i === 0 ? 0.55 : -0.55;
       const curve = new THREE.CatmullRomCurve3([
-        start.clone(), new THREE.Vector3(-73, 0, 24), new THREE.Vector3(-71, 0, 34),
-        new THREE.Vector3(-55, 0, 40 - i * 6.5), new THREE.Vector3(-38, 0, 34 - i * 6.5),
-        new THREE.Vector3(-24, 0, 24 - i * 7.5),
+        start.clone(), new THREE.Vector3(-72.8, 0, 23.5), new THREE.Vector3(-70.8, 0, 32.5),
+        new THREE.Vector3(-56, 0, 36.2 - i * 4.2), new THREE.Vector3(-42, 0, 34.0 - i * 4.2),
+        new THREE.Vector3(-25, 0, 25.5 - i * 4.5),
       ], false, 'centripetal');
       this.routes.set(a, { curve, len: curve.getLength(), speed: 1.08, start });
       this.teachers.push(a);
@@ -652,11 +706,22 @@ export class People {
       Cap: '#1f6142', Vest: '#f25f18', Reflective: '#eaf53d',
       Shirt: '#21543d', Pants: '#1d3b2d', Pocket: '#172e23', Shoes: '#242629', Sole: '#16171a',
     }, city);
-    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 1.48, 8), new THREE.MeshStandardMaterial({ color: '#9a7144' }));
-    stick.position.y = 0.74;
-    const bristles = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.38, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#b89448', roughness: 1, side: THREE.DoubleSide }));
-    bristles.position.y = 0.19;
-    this.broom.add(stick, bristles);
+    // Natural municipal twig/straw broom («جاروی دسته‌بلند پاکبانی»)
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.017, 1.32, 8), new THREE.MeshStandardMaterial({ color: '#8f673c', roughness: 0.75 }));
+    stick.position.y = 0.78;
+    const strawMat = new THREE.MeshStandardMaterial({ color: '#b89246', roughness: 0.95 });
+    const tieMat = new THREE.MeshStandardMaterial({ color: '#b5382a', roughness: 0.8 });
+    const bundle = new THREE.Group();
+    for (let bi = 0; bi < 14; bi++) {
+      const ang = (bi / 14) * Math.PI * 2;
+      const twig = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.018, 0.36, 5), strawMat);
+      twig.position.set(Math.cos(ang) * 0.045, 0.18, Math.sin(ang) * 0.028);
+      twig.rotation.set(Math.sin(ang) * 0.18, 0, -Math.cos(ang) * 0.24);
+      bundle.add(twig);
+    }
+    const band = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.042, 0.045, 12), tieMat);
+    band.position.y = 0.31;
+    this.broom.add(stick, bundle, band);
     this.broom.traverse((o) => (o.castShadow = true));
     this.workers.sweep.root.add(this.broom);
 
@@ -720,15 +785,15 @@ export class People {
     this.flagVendor.root.position.set(-18.1, 0, 17.45);
     this.flagVendor.root.rotation.y = 0;
 
-    // 6. Protagonist's Mother seeing him off warmly on the clear sunny sidewalk in Scene 7!
+    // 6. Protagonist's Mother seeing him off warmly on the clear sunny sidewalk (away from curb!)
     this.mother = this.spawn(
       'Char_WomanModest',
       1.65,
       womanModestPalette(r, '#275961', '#efe8da'),
       city,
     );
-    this.mother.root.position.set(-21.2, 0, 60.2);
-    this.mother.root.rotation.y = -Math.PI / 2 + 0.25;
+    this.mother.root.position.set(-21.2, 0, 58.15);
+    this.mother.root.rotation.y = -Math.PI / 2 + 0.2;
 
     // 7. Children receiving small flags at the flag table + Iranian family watching street washing
     for (let i = 0; i < 2; i++) {
@@ -772,8 +837,9 @@ export class People {
       const a = this.spawn(role, h, pal, city, false, elderly);
       if (elderly) this.giveCane(a);
       const ang = r() * Math.PI * 2;
-      const mid = new THREE.Vector3((r() - 0.5) * 82, 0, -14 + r() * 58);
-      this.walkers.push({ a, mid, axis: new THREE.Vector3(Math.cos(ang), 0, Math.sin(ang)), half: 5 + r() * 6, speed: 0.82 + r() * 0.26, phase: r() * 100 });
+      // Keep strolling citizens strictly within the open stone plaza (clear of garden beds x = ±52 and stage z < -25!)
+      const mid = new THREE.Vector3((r() - 0.5) * 66, 0, -12 + r() * 48);
+      this.walkers.push({ a, mid, axis: new THREE.Vector3(Math.cos(ang), 0, Math.sin(ang)), half: 4 + r() * 4.5, speed: 0.82 + r() * 0.26, phase: r() * 100 });
     }
 
     // 9. Front-row Audience for emotional close-up reactions (Scenes 10–12):
@@ -808,79 +874,85 @@ export class People {
 
   private buildClassroom(cl: THREE.Object3D) {
     const r = this.rand;
+    const boySitTakes = ['Sit', 'Sit2', 'SitLook', 'SitRelax', 'SitWait', 'Think'];
+    const girlSitTakes = ['SitF', 'SitF2', 'SitLookF', 'SitRelaxF', 'SitWaitF'];
     for (let row = 0; row < 3; row++)
       for (let col = 0; col < 4; col++) {
         const i = row * 4 + col;
         const isHero = row === 1 && col === 1;
         const girl = !isHero && col >= 2;
+        const h = isHero ? 1.36 : 1.28 + r() * 0.11;
         const a = isHero
-          ? this.spawn('Char_StudentBoy', 1.36, HERO_SCHOOL_PAL, cl, true)
+          ? this.spawn('Char_StudentBoy', h, HERO_SCHOOL_PAL, cl, true)
           : girl
-            ? this.spawn('Char_StudentGirl', 1.33, schoolGirlPalette(r, i), cl, true)
-            : this.spawn('Char_StudentBoy', 1.34, schoolBoyPalette(r, i), cl, true);
+            ? this.spawn('Char_StudentGirl', h, schoolGirlPalette(r, i), cl, true)
+            : this.spawn('Char_StudentBoy', h, schoolBoyPalette(r, i), cl, true);
+        if (!isHero && (i === 0 || i === 10)) this.attachGlasses(a);
         if (a.backpack) a.backpack.visible = false;
-        a.root.position.set(-4.5 + col * 3, 0, -1.8 + row * 2.2 + 0.24);
+        // Exact 1-to-1 alignment with ergonomic school chair (zSeat = -1.6 + row * 2.15, seat top = 0.372m)
+        a.seat = girl ? -0.022 : 0.0;
+        a.root.position.set(-4.5 + col * 3.0, 0, -1.6 + row * 2.15);
         a.root.rotation.y = Math.PI;
+        a.root.userData.sitTake = isHero ? 'Sit2' : girl ? girlSitTakes[i % girlSitTakes.length] : boySitTakes[i % boySitTakes.length];
+        a.root.userData.sitRate = 0.78 + (i % 5) * 0.09;
         if (isHero) this.heroClass = a;
         else this.pupils.push(a);
       }
     // Modest Iranian female classroom teacher in maghnaeh & formal manteau
     this.teacher = this.spawn('Char_WomanModest', 1.69, womanModestPalette(r, '#2b3952', '#1d2536'), cl);
-    this.teacher.root.position.set(-2.4, 0, -3.5);
-    this.teacher.root.rotation.y = 0.35;
+    this.teacher.root.position.set(-2.1, 0, -3.65);
+    this.teacher.root.rotation.y = 0.28;
   }
 
   private buildGuest(city: THREE.Object3D) {
-    // STRICT ANONYMITY: visually anonymous, dignified robed silhouette only.
-    const anonPal: Palette = {
-      Skin: '#332c27', Eyes: '#332c27', Eyebrows: '#332c27', Hair: '#29231f',
-      Jacket: '#26201c', Shirt: '#26201c', Pants: '#1f1b18', Shoes: '#171513',
-    };
-    this.guest = this.spawnHuman('ManElder', 1.76, { top: anonPal.Jacket, bottom: anonPal.Pants }, city);
-    const cloakMat = new THREE.MeshStandardMaterial({ color: '#3a2c22', roughness: 0.92, side: THREE.DoubleSide });
-    // long cloak hanging from the shoulders: elliptical rings with vertical folds
-    const rings: [number, number, number, number][] = [
-      [0.05, 0.31, 0.25, -0.03], [0.35, 0.29, 0.225, -0.03], [0.7, 0.265, 0.2, -0.025], [1.0, 0.25, 0.175, -0.02], [1.2, 0.25, 0.16, -0.02],
-      [1.34, 0.245, 0.145, -0.025], [1.42, 0.205, 0.125, -0.03], [1.465, 0.13, 0.1, -0.03], [1.49, 0.085, 0.085, -0.025],
-    ];
-    const seg = 96;
-    const cp: number[] = [];
-    const ci: number[] = [];
-    rings.forEach(([y, rx, rz, oz], ri) => {
-      for (let i = 0; i <= seg; i++) {
-        // open at the front
-        const ang = Math.PI / 2 + 0.3 + (i / seg) * (Math.PI * 2 - 0.6);
-        const fold = (Math.sin(ang * 11) * 0.6 + Math.sin(ang * 19 + 1) * 0.4) * 0.02 * Math.max(0, 1 - y / 1.4);
-        cp.push(Math.cos(ang) * (rx + fold), y, Math.sin(ang) * (rz + fold) + oz);
-        if (ri && i) {
-          const q = ri * (seg + 1) + i;
-          ci.push(q - seg - 2, q - seg - 1, q, q - seg - 2, q, q - 1);
-        }
+    // STRICT ANONYMITY: No full guest body/head/face is ever shown on screen!
+    // Only a realistic scanned anatomical human hand & tailored robe sleeve appear briefly by the lectern.
+    this.guest = this.spawnHuman('ManElder', 1.76, { top: '#26201c', bottom: '#1f1b18' }, city);
+    this.guest.root.visible = false;
+
+    this.podiumHand = new THREE.Group();
+    const handModel = this.assets.models.P_Hand.scene.clone(true);
+    handModel.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) {
+        m.castShadow = m.receiveShadow = true;
+        const mat = (m.material as THREE.MeshStandardMaterial).clone();
+        mat.roughness = 0.65;
+        mat.envMapIntensity = 0.65;
+        m.material = mat;
       }
     });
-    const cloakGeo = new THREE.BufferGeometry();
-    cloakGeo.setAttribute('position', new THREE.Float32BufferAttribute(cp, 3));
-    cloakGeo.setIndex(ci);
-    cloakGeo.computeVertexNormals();
-    const cloak = new THREE.Mesh(cloakGeo, cloakMat);
-    cloak.castShadow = cloak.receiveShadow = true;
-    this.guest.root.add(cloak);
+    this.podiumHand.add(handModel);
 
-    // Cropped sleeve + calm resting hand on wooden podium edge for Scene 12 Shot 2
-    this.podiumHand = new THREE.Group();
-    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.068, 0.24, 12).rotateX(Math.PI / 2), cloakMat);
-    sleeve.position.set(0, 0.02, -0.15);
-    const handMat = new THREE.MeshStandardMaterial({ color: '#cfa07a', roughness: 0.72 });
-    const palm = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.032, 0.11), handMat);
-    palm.position.set(0, 0.015, 0);
-    this.podiumHand.add(sleeve, palm);
-    for (let f = 0; f < 4; f++) {
-      const finger = new THREE.Mesh(new THREE.CapsuleGeometry(0.0085, 0.048, 4, 8).rotateX(Math.PI / 2), handMat);
-      finger.position.set(-0.03 + f * 0.02, 0.012, 0.075);
-      this.podiumHand.add(finger);
-    }
-    this.podiumHand.position.set(0.24, 1.96, -30.18);
-    this.podiumHand.rotation.set(0.22, -0.22, 0);
+    // Tailored matte cotton inner cuff + dark brown/charcoal woven cloak sleeve extending back from wrist
+    const cuffCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.005, -0.012, -0.012),
+      new THREE.Vector3(0.008, -0.009, -0.055),
+    ]);
+    const cuffMat = new THREE.MeshStandardMaterial({ color: '#dfd8ca', roughness: 0.96 });
+    const cuff = new THREE.Mesh(new THREE.TubeGeometry(cuffCurve, 6, 0.043, 16, false), cuffMat);
+    cuff.scale.set(1.08, 0.84, 1);
+
+    const sleeveCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0.006, -0.01, -0.028),
+      new THREE.Vector3(0.02, 0.015, -0.15),
+      new THREE.Vector3(0.045, 0.055, -0.32),
+    ]);
+    const cloakMat = new THREE.MeshPhysicalMaterial({
+      color: '#382b22',
+      roughness: 0.9,
+      sheen: 0.55,
+      sheenRoughness: 0.65,
+      sheenColor: new THREE.Color('#6e5849'),
+      normalMap: this.assets.fabric,
+      normalScale: new THREE.Vector2(0.35, 0.35),
+      side: THREE.DoubleSide,
+    });
+    const sleeve = new THREE.Mesh(new THREE.TubeGeometry(sleeveCurve, 14, 0.056, 18, false), cloakMat);
+    sleeve.scale.set(1.06, 0.92, 1);
+    this.podiumHand.add(cuff, sleeve);
+    this.podiumHand.position.set(0.24, 2.01, -30.16);
+    this.podiumHand.rotation.set(0.22, -0.18, 0);
     this.podiumHand.traverse((o) => (o.castShadow = true));
     city.add(this.podiumHand);
   }
@@ -930,21 +1002,21 @@ export class People {
     this.sleepy = sceneIdx === 4 ? THREE.MathUtils.smoothstep(progress, 0.5, 0.75) : 0;
     const look = (a: Actor, k = 0.38) => Math.sin(t * 0.45 + a.phase) * k;
 
-    // 1. Honored Guest (Scenes 11 & 12 only — idx 10 & 11 — strictly anonymous)
-    const guestVisible = sceneIdx === 10 || sceneIdx === 11;
-    this.guest.root.visible = guestVisible;
-    this.podiumHand.visible = false;
-    const gp = sceneIdx === 10 ? THREE.MathUtils.clamp((progress - 0.52) / 0.3, 0, 1) : 1;
-    if (guestVisible) {
-      const walking = sceneIdx === 10 && gp > 0 && gp < 1;
-      this.guest.root.position.copy(this.guestPath.getPointAt(gp));
-      const tan = this.guestPath.getTangentAt(THREE.MathUtils.clamp(gp, 0.001, 0.999));
-      this.guest.root.rotation.y = walking ? Math.atan2(tan.x, tan.z) : 0;
-      this.pose(this.guest, walking ? 'Walk' : 'Idle', walking ? t * 0.78 : t * 0.55, 0, 0);
-      if (sceneIdx === 11) {
-        arm(this.guest, 'L', [0.28, -0.75, 0.42], [-0.12 - Math.sin(t * 1.2) * 0.12, 0.18 + Math.sin(t * 1.7) * 0.14, 0.85]);
-        this.podiumHand.position.y = 1.96 + Math.sin(t * 1.4) * 0.005;
-      }
+    // 1. Honored Guest — STRICTLY ANONYMOUS: full body/head is NEVER shown; only the calm hand & sleeve appear at the lectern!
+    this.guest.root.visible = false;
+    const showArrivalHand = sceneIdx === 10 && progress > 0.74;
+    const showSpeechHand = sceneIdx === 11 && progress < 0.32;
+    this.podiumHand.visible = showArrivalHand || showSpeechHand;
+    if (showArrivalHand) {
+      // Hand gently enters & comes to rest calmly on the walnut lectern edge (05:34–05:41)
+      const u = THREE.MathUtils.smoothstep(progress, 0.76, 0.9);
+      this.podiumHand.position.set(0.18, 2.048 - u * 0.034, -30.2 + u * 0.075);
+      this.podiumHand.rotation.set(0.12 + u * 0.1, -0.14, 0);
+    } else if (showSpeechHand) {
+      // Subtle, dignified resting hand emphasis beside the microphone (06:19–06:27)
+      const pulse = Math.max(0, Math.sin(t * 1.35));
+      this.podiumHand.position.set(0.18, 2.014 + pulse * 0.018, -30.125);
+      this.podiumHand.rotation.set(0.22 - pulse * 0.1, -0.14 + Math.sin(t * 0.7) * 0.03, 0);
     }
     const focus = sceneIdx === 10 || sceneIdx === 11 ? new THREE.Vector3(0, 1.5, -30.5) : null;
 
@@ -952,7 +1024,6 @@ export class People {
     const hc = this.heroCity;
     this.mother.root.visible = sceneIdx === 6 && progress < 0.65;
     if (this.mother.root.visible) {
-      // Mother waving goodbye warmly as her child heads to school!
       this.pose(this.mother, 'Wave', t * 0.95, -0.35, 0.05);
     }
 
@@ -961,7 +1032,8 @@ export class People {
       if (hc.backpack) hc.backpack.visible = true;
       if (hc.flag) hc.flag.visible = false;
       const x = -54 + progress * 34;
-      hc.root.position.set(x, 0, 62.6);
+      // Walk squarely down the clean pedestrian sidewalk (z = 58.35, well clear of the z = 60.7 curb!)
+      hc.root.position.set(x, 0, 58.35);
       hc.root.rotation.y = Math.PI / 2;
       this.pose(hc, 'Walk', t, Math.sin(t * 0.8) * 0.35, -0.08);
     } else if (sceneIdx === 6) {
@@ -970,11 +1042,11 @@ export class People {
       if (hc.flag) hc.flag.visible = false;
       if (progress < 0.62) {
         const u = progress / 0.62;
-        hc.root.position.set(-24.2 - u * 47.8, 0, 60.4);
+        hc.root.position.set(-24.2 - u * 46.8, 0, 58.35);
         hc.root.rotation.y = -Math.PI / 2;
       } else {
         const u = (progress - 0.62) / 0.38;
-        hc.root.position.set(-72, 0, 60.4 - u * 31.5);
+        hc.root.position.set(-71, 0, 58.35 - u * 29.5);
         hc.root.rotation.y = Math.PI;
       }
       this.pose(hc, 'Walk', t, Math.sin(t * 1.2) * 0.22);
@@ -1019,7 +1091,7 @@ export class People {
         if (a.root.visible) {
           const order = i >= 8 ? i - 3 : i;
           const x = -14 - order * 6.5 - progress * 44;
-          a.root.position.set(x, 0, 57.5 + (order % 3) * 0.8);
+          a.root.position.set(x, 0, 57.35 + (order % 3) * 0.6);
           a.root.rotation.y = -Math.PI / 2;
           this.pose(a, 'Walk', t, Math.sin(t + i) * 0.2);
         }
@@ -1064,19 +1136,61 @@ export class People {
     const sweep = this.workers.sweep;
     sweep.root.visible = prep;
     if (prep) {
-      const sw = Math.sin(t * 2.4);
-      sweep.root.position.set(-20.4 + Math.sin(t * 0.08) * 2.0, 0, 24.5);
-      sweep.root.rotation.y = 0.5 + Math.sin(t * 0.3) * 0.15;
-      this.pose(sweep, 'Idle', t, sw * 0.15, 0.28);
-      arm(sweep, 'R', [-0.1 + sw * 0.18, -0.8, 0.5], [0.4 + sw * 0.25, -0.35, 0.85]);
-      arm(sweep, 'L', [0.0 + sw * 0.18, -0.6, 0.7], [-0.55 + sw * 0.25, -0.15, 0.8]);
-      handLocal(sweep, 'R', _a);
-      const hand = handLocal(sweep, 'L');
-      const top = _a.clone().add(hand).multiplyScalar(0.5);
-      const tip = new THREE.Vector3(sw * 0.35, 0.02, 0.95);
-      this.broom.position.copy(tip);
-      _d.copy(top).sub(tip).normalize();
-      this.broom.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), _d);
+      // Physically grounded step-and-sweep cycle (00:38):
+      //  - 0..4.0s: feet 100% planted on the cobbles (zero sliding!) while torso & arms drive natural broom arcs;
+      //  - 4.0..5.8s: takes a genuine Stroll stride forward (driven by `sweep.travel`, boots lifting & planting cleanly!).
+      const cycleDur = 5.8;
+      const cyc = Math.floor(local / cycleDur);
+      const inCyc = local - cyc * cycleDur;
+      const stepLen = 0.88;
+      const heading = 0.48;
+      const stepping = inCyc >= 4.0;
+      const stepU = stepping ? THREE.MathUtils.smoothstep(inCyc, 4.0, cycleDur) : 0;
+      const distAlong = (cyc + stepU) * stepLen;
+
+      sweep.root.position.set(
+        -21.0 + Math.sin(heading) * distAlong,
+        0,
+        24.0 + Math.cos(heading) * distAlong,
+      );
+      sweep.root.rotation.y = heading;
+
+      if (stepping) {
+        // Real stride-locked footstep animation while advancing to the next patch
+        const moved = Math.hypot(sweep.root.position.x - sweep.last.x, sweep.root.position.z - sweep.last.z);
+        sweep.last.copy(sweep.root.position);
+        if (moved < 1.2) sweep.travel += moved;
+        if (this.seen(sweep)) {
+          this.poseTake(sweep, 'Stroll', t);
+          this.living(sweep, 'Walk', 0.05, 0.18);
+          turn(sweep, sweep.bones.Torso, 'x', 0.08);
+          arm(sweep, 'L', [0.05, -0.54, 0.64], [-0.22, -0.06, 0.88]);
+          arm(sweep, 'R', [-0.14, -0.76, 0.5], [0.16, -0.3, 0.86]);
+          const hL = handLocal(sweep, 'L', _a.clone());
+          const tip = new THREE.Vector3(0.06, 0.075, 0.76); // bristles lifted 7.5cm off the stone while stepping!
+          this.broom.position.copy(tip);
+          _d.copy(hL).sub(tip).normalize();
+          this.broom.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), _d);
+        } else sweep.fresh = 0;
+      } else {
+        // Planted sweeping stance: feet never slide; torso twists rhythmically to push & return the broom
+        const strokePhase = (inCyc / 4.0) * Math.PI * 4; // two natural strokes per stop
+        const sw = Math.sin(strokePhase);
+        const lift = Math.max(0, -Math.cos(strokePhase)) * 0.035; // slight lift on backswing
+        this.pose(sweep, 'Idle', t * 0.7, sw * 0.12, 0.24);
+        if (sweep.body.visible) {
+          turn(sweep, sweep.bones.Torso, 'x', 0.17);
+          turn(sweep, sweep.bones.Torso, 'y', sw * 0.22);
+          turn(sweep, sweep.bones.Chest, 'y', sw * 0.12);
+          arm(sweep, 'L', [0.04 + sw * 0.08, -0.54, 0.64], [-0.24 + sw * 0.14, -0.06, 0.88]);
+          arm(sweep, 'R', [-0.14 + sw * 0.2, -0.76, 0.5], [0.18 + sw * 0.3, -0.32, 0.86]);
+          const hL = handLocal(sweep, 'L', _a.clone());
+          const tip = new THREE.Vector3(sw * 0.38, 0.01 + lift, 0.86 - Math.abs(sw) * 0.05);
+          this.broom.position.copy(tip);
+          _d.copy(hL).sub(tip).normalize();
+          this.broom.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), _d);
+        }
+      }
     }
 
     const w = this.workers.water;
@@ -1146,48 +1260,86 @@ export class People {
       this.holdFlag(a, t, sceneIdx === 11 ? -0.4 : 0.1);
     });
 
-    // 6. Classroom (Scene 4 — idx 3)
+    // 6. Classroom (01:20 & Scene 11 teacher shot): natural, varied motion-captured seated students!
     if (this.heroClass.root.parent!.visible) {
       this.pupils.forEach((a, i) => {
-        const glance = i % 3 === 0 ? -0.6 : Math.sin(t * 1.1 + a.phase) * 0.5;
-        this.pose(a, 'Sitting', t * 0.6 + a.phase, glance, -0.04);
-        arm(a, 'R', [-0.2, -0.7, 0.5], [0.2, 0.1 + Math.sin(t * 2.2 + a.phase) * 0.2, 0.85]);
-        arm(a, 'L', [0.15, -0.8, 0.45], [-0.2, -0.1, 0.9]);
+        a.last.copy(a.root.position);
+        if (!this.seen(a)) {
+          a.fresh = 0;
+          return;
+        }
+        const take = (a.root.userData.sitTake as string) || (a.female ? 'SitF' : 'Sit');
+        const rate = (a.root.userData.sitRate as number) || 0.85;
+        this.poseTake(a, take, t * rate + a.phase * 2.7);
+        // Varied natural attention: watching teacher, glancing at textbook, or smiling toward classmate
+        const yawTarget = i % 4 === 0
+          ? -0.22 + Math.sin(t * 0.45 + i) * 0.12
+          : i % 4 === 1
+            ? Math.sin(t * 0.55 + a.phase) * 0.28
+            : i % 4 === 2
+              ? 0.25 * Math.sin(t * 0.38 + i * 2)
+              : -0.15;
+        const pitchTarget = i % 3 === 1 ? 0.18 : -0.05 + Math.sin(t * 0.5 + i) * 0.05;
+        this.living(a, 'Sitting', yawTarget, pitchTarget);
       });
-      this.pose(this.heroClass, 'Sitting', t * 0.6, Math.sin(t * 0.9) * 0.5, -0.06);
-      arm(this.heroClass, 'R', [-0.25, -0.65, 0.55], [0.15, 0.2 + Math.sin(t * 2.4) * 0.18, 0.85]);
-      this.pose(this.teacher, 'Idle', t, Math.sin(t * 0.5) * 0.35);
-      arm(this.teacher, 'R', [-0.55, -0.45, 0.4], [-0.1 + Math.sin(t * 1.1) * 0.16, 0.45 + Math.sin(t * 1.8) * 0.2, 0.6]);
+
+      const hc = this.heroClass;
+      hc.last.copy(hc.root.position);
+      if (this.seen(hc)) {
+        this.poseTake(hc, 'Sit2', t * 0.82 + 1.4);
+        const clockGlance = THREE.MathUtils.smoothstep(progress, 0.48, 0.62) * -0.42;
+        this.living(hc, 'Sitting', Math.sin(t * 0.55) * 0.2 + clockGlance, -0.06 + (clockGlance < -0.1 ? -0.12 : 0.08));
+      } else hc.fresh = 0;
+
+      this.pose(this.teacher, 'Present', t * 0.85, Math.sin(t * 0.45) * 0.3, 0.04);
     }
 
-    // 7. Protagonist at Home in indoor clothes (Scenes 5, 6, 13, Final Scene — idx 4, 5, 12, 14)
+    // 7. Protagonist at Home in indoor clothes (02:00 night, 02:40 wake, 06:36 reading, Finale)
     if (this.heroHome.root.parent!.visible) {
       const c = this.heroHome;
       c.root.rotation.set(0, 0, 0);
+      c.seat = 0;
       if (sceneIdx === 4) {
-        c.root.position.set(4.6, 0.81, -1.32);
+        // Sleeping comfortably on his back on the y=0.58m mattress, head cradled in the pillow (z=-2.44),
+        // chest tucked cleanly right under the folded white sheet cuff of the quilt!
+        c.root.position.set(4.6, 0.632, -1.16);
         c.root.rotation.set(-Math.PI / 2, 0, 0);
-        const asleep = THREE.MathUtils.smoothstep(progress, 0.55, 0.82);
-        this.pose(c, 'Idle', t * 0.3, 0.45 * (1 - asleep), 0.12 * asleep);
+        const asleep = THREE.MathUtils.smoothstep(progress, 0.5, 0.78);
+        this.pose(c, 'Idle', t * 0.25, 0.28 * (1 - asleep), 0.08 * asleep);
+        if (c.body.visible) {
+          // Relax arms flat along the mattress beside his ribs so they rest smoothly beneath the quilt
+          arm(c, 'R', [-0.08, -0.99, 0.02], [0.06, -0.99, 0.06]);
+          arm(c, 'L', [0.08, -0.99, 0.02], [-0.06, -0.99, 0.06]);
+        }
       } else if (sceneIdx === 5) {
         if (progress < 0.7) {
-          c.root.position.set(0.75, 0, -4.15);
-          c.root.rotation.y = Math.PI - 0.15;
-          this.pose(c, 'Idle', t * 0.75, Math.sin(t * 0.45) * 0.32, -0.18);
+          c.root.position.set(0.62, 0, -4.05);
+          c.root.rotation.y = Math.PI - 0.16;
+          this.pose(c, 'Idle', t * 0.72, Math.sin(t * 0.45) * 0.26, -0.16);
         } else {
-          c.root.position.set(-0.35, 0, -10.5);
-          c.root.rotation.y = Math.PI + 0.55;
-          this.pose(c, 'Idle', t * 0.7, Math.sin(t * 0.5) * 0.38, -0.28);
+          c.root.position.set(-0.35, 0, -10.65);
+          c.root.rotation.y = Math.PI + 0.45;
+          this.pose(c, 'Idle', t * 0.68, Math.sin(t * 0.5) * 0.32, -0.26);
         }
       } else {
-        c.root.position.set(-1.12, 0, -3.42);
-        c.root.rotation.y = 0.88;
+        // Seated squarely on the study chair (-0.55, 0, -3.14) facing -Z (directly facing the open book at -3.48 & the sunlit window!)
+        c.root.position.set(-0.55, 0, -3.14);
+        c.root.rotation.y = Math.PI;
         const lookUp = sceneIdx === 12
-          ? THREE.MathUtils.smoothstep(progress, 0.68, 0.82)
-          : THREE.MathUtils.smoothstep(progress, 0.72, 0.88);
-        this.pose(c, 'Sitting', t * 0.5, lookUp * 0.72, 0.32 - lookUp * 0.4);
-        arm(c, 'R', [-0.2, -0.62, 0.76], [0.34, 0.1, 0.93]);
-        arm(c, 'L', [0.2, -0.62, 0.76], [-0.3, 0.1 + lookUp * 0.05, 0.94]);
+          ? THREE.MathUtils.smoothstep(progress, 0.7, 0.85)
+          : THREE.MathUtils.smoothstep(progress, 0.54, 0.68);
+        c.last.copy(c.root.position);
+        if (this.seen(c)) {
+          this.poseTake(c, 'Sit', t * 0.65);
+          const readScan = (1 - lookUp) * Math.sin(t * 0.95) * 0.06;
+          const gazeYaw = readScan - lookUp * 0.24;
+          const gazePitch = 0.36 * (1 - lookUp) - 0.22 * lookUp;
+          this.living(c, 'Sitting', gazeYaw, gazePitch);
+          turn(c, c.bones.Torso, 'x', 0.1 * (1 - lookUp * 0.6));
+          // Forearms & hands resting naturally on the desk along the outer margins of the open textbook
+          arm(c, 'R', [-0.28, -0.68, 0.66], [0.14, -0.05, 0.98]);
+          arm(c, 'L', [0.28, -0.68, 0.66], [-0.14, -0.05, 0.98]);
+        } else c.fresh = 0;
       }
     }
 
@@ -1284,7 +1436,7 @@ class Crowd {
       const stick = new THREE.CylinderGeometry(0.005, 0.005, 0.44, 5).translate(h.x, h.y + 0.15, h.z);
       const cloth = new THREE.PlaneGeometry(0.27, 0.165, 6, 2).translate(h.x + 0.135, h.y + 0.285, h.z);
       const su = stick.attributes.uv;
-      for (let i = 0; i < su.count; i++) su.setXY(i, 0, 0.5);
+      for (let i = 0; i < su.count; i++) su.setXY(i, -1, 0.5); // rendered as clean silver pole by crowdProp shader
       const flagGeo = mergeGeometries([stick, cloth])!;
       flagGeo.applyMatrix4(toBind);
       const n = flagGeo.attributes.position.count;
