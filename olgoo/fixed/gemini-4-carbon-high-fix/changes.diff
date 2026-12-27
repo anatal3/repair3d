@@ -1,0 +1,255 @@
+diff -ruN a/src/core/audit.ts b/src/core/audit.ts
+--- a/src/core/audit.ts	2026-12-27 09:51:43.862055763 +0000
++++ b/src/core/audit.ts	2026-12-27 10:23:05.846055763 +0000
+@@ -1,5 +1,5 @@
+-import { d1 } from "./bezier";
+-import { type Draft, minRadius, sewnWidth } from "./draft";
++import { type Seg, at, curvature, d1 } from "./bezier";
++import { type Draft, sewnWidth } from "./draft";
+ import { fa } from "./format";
+ import type { Scene } from "./scene";
+ import { seamActive } from "./seam";
+@@ -20,6 +20,47 @@
+ const TOL = 0.05; // نیم میلی‌متر
+ const near = (a: number, b: number) => Math.abs(a - b) <= TOL;
+ 
++function concaveRadius(segs: Seg[]): number {
++  let k = 0;
++  for (const s of segs) if (s.k === "C") for (let i = 0; i <= 60; i++) k = Math.max(k, -curvature(s, i / 60));
++  return k > 0 ? 1 / k : Infinity;
++}
++
++function outlineBad(d: Draft): string | null {
++  for (const [piece, name] of [["back", "پشت"], ["front", "جلو"], ["sleeve", "آستین"]] as const) {
++    const segs = d.edges[piece].flatMap((e) => e.segs);
++    const pts: { a: { x: number; y: number }; b: { x: number; y: number } }[] = [];
++    for (let i = 0; i < segs.length; i++) {
++      const s = segs[i];
++      const next = segs[(i + 1) % segs.length].a;
++      if (Math.hypot(s.b.x - next.x, s.b.y - next.y) > 0.01) return `خط دور الگوی ${name} باز مانده است.`;
++      const k = s.k === "L" ? 1 : 24;
++      let prev = s.a;
++      for (let j = 1; j <= k; j++) {
++        const cur = at(s, j / k);
++        if (Math.hypot(cur.x - prev.x, cur.y - prev.y) > 1e-6) pts.push({ a: prev, b: cur });
++        prev = cur;
++      }
++    }
++    for (let i = 0; i < pts.length; i++) {
++      for (let j = i + 2; j < pts.length; j++) {
++        if (i === 0 && j === pts.length - 1) continue;
++        const { a: p, b: p2 } = pts[i];
++        const { a: q, b: q2 } = pts[j];
++        const rx = p2.x - p.x, ry = p2.y - p.y;
++        const sx = q2.x - q.x, sy = q2.y - q.y;
++        const det = rx * sy - ry * sx;
++        if (Math.abs(det) < 1e-10) continue;
++        const dx = q.x - p.x, dy = q.y - p.y;
++        const t = (dx * sy - dy * sx) / det;
++        const u = (dx * ry - dy * rx) / det;
++        if (t > 1e-5 && t < 1 - 1e-5 && u > 1e-5 && u < 1 - 1e-5) return `خط دور الگوی ${name} خودش را قطع کرده است.`;
++      }
++    }
++  }
++  return null;
++}
++
+ /** کنترل نهایی (جایگزین auditHTML): همهٔ عددها از روی هندسهٔ کشیده‌شده خوانده می‌شوند، نه از روی فرمول ورودی. */
+ export function auditDraft(d: Draft, scene: Scene): AuditRow[] {
+   const { M, E, b, s, fit } = d;
+@@ -85,9 +126,12 @@
+   });
+ 
+   if (!s.ok) {
++    const shortSl = s.W < b.AH + E.cap && M.sl - 8 < Math.min(b.back.armLen + 0.6 * E.cap, b.front.armLen + 0.4 * E.cap);
+     push({
+       id: "cap", group: "حلقه و آستین", label: "خورد آستین", value: "جور نشد", target: fa(E.cap, 1), level: "bad",
+-      note: `پهنای آستین (${fa(s.W)}) برای حلقهٔ ${fa(b.AH)} زیاد است. آزادی بازو را کم کن یا گودی حلقه را بیشتر کن. این آستین را نبُر.`,
++      note: shortSl
++        ? `قد آستین (${fa(M.sl)}) برای ارتفاع کاپ کوتاه است. قد آستین یا آزادی بازو را بیشتر کن. این آستین را نبُر.`
++        : `پهنای آستین (${fa(s.W)}) برای حلقهٔ ${fa(b.AH)} زیاد است. آزادی بازو را کم کن یا گودی حلقه را بیشتر کن. این آستین را نبُر.`,
+     });
+   } else {
+     const ease = s.capLenB + s.capLenF - b.AH;
+@@ -141,11 +185,18 @@
+   });
+ 
+   if (seamActive(d.S.seam)) {
+-    const r = Math.min(minRadius([b.back.neck]), minRadius([b.front.neck]), minRadius(b.back.arm), minRadius(b.front.arm));
++    const r = concaveRadius([b.back.neck, b.front.neck, ...b.back.arm, ...b.front.arm, ...s.capB, ...s.capF]);
+     push({
+       id: "sa", group: "تعادل درزها", label: "تنگ‌ترین منحنی و جای دوخت", value: `شعاع ${fa(r)}`, target: `بیش از ${fa(d.S.seam.curve)}`,
+       level: scene.seamTight || r <= d.S.seam.curve ? "bad" : "ok",
+-      note: scene.seamTight || r <= d.S.seam.curve ? "جای دوخت یقه و حلقه از شعاع منحنی بیشتر است و لبهٔ برش می‌شکند. آن را ۱ سانت یا کمتر کن." : undefined,
++      note: scene.seamTight || r <= d.S.seam.curve ? "جای دوخت منحنی از شعاع تنگ‌ترین قوس بیشتر است و لبهٔ برش می‌شکند. آن را ۱ سانت یا کمتر کن." : undefined,
++    });
++  }
++  const cross = outlineBad(d);
++  if (cross) {
++    push({
++      id: "geom", group: "تعادل درزها", label: "سلامت خط دور الگو", value: "متقاطع/باز", target: "بسته و ساده", level: "bad",
++      note: `${cross} اندازه‌ها و گودی حلقه را بررسی کن و این الگو را نبُر.`,
+     });
+   }
+   return rows;
+diff -ruN a/src/export/pdf.ts b/src/export/pdf.ts
+--- a/src/export/pdf.ts	2026-12-27 09:51:43.866055763 +0000
++++ b/src/export/pdf.ts	2026-12-27 10:27:29.346055763 +0000
+@@ -223,6 +223,7 @@
+       box.x0 = Math.min(box.x0, p.x - 1); box.x1 = Math.max(box.x1, p.x + 1);
+       box.y0 = Math.min(box.y0, p.y - 1); box.y1 = Math.max(box.y1, p.y + 1);
+     }
++    if (!Number.isFinite(box.x0)) box.x0 = box.y0 = box.x1 = box.y1 = 0;
+     const W = box.x1 - box.x0;
+     const H = box.y1 - box.y0;
+     const layout = (pw: number, ph: number) => {
+@@ -266,8 +267,11 @@
+   for (const it of items) {
+     if (it.t === "text") c.text(it.p.x, it.p.y, it.text, TEXT_MM[it.size], it.align, textColor(it), it.rot);
+     else if (it.t === "dot") {
+-      c.stroke(colorOf(it), 1.5);
+-      c.line(it.p.x, it.p.y, it.p.x, it.p.y); // خط به طول صفر با سر گرد = نقطه
++      const { x, y } = it.p;
++      const r = 0.75;
++      const k = r * 0.5523;
++      c.fill(colorOf(it));
++      c.raw(`${n(x + r)} ${n(y)} m ${n(x + r)} ${n(y + k)} ${n(x + k)} ${n(y + r)} ${n(x)} ${n(y + r)} c ${n(x - k)} ${n(y + r)} ${n(x - r)} ${n(y + k)} ${n(x - r)} ${n(y)} c ${n(x - r)} ${n(y - k)} ${n(x - k)} ${n(y - r)} ${n(x)} ${n(y - r)} c ${n(x + k)} ${n(y - r)} ${n(x + r)} ${n(y - k)} ${n(x + r)} ${n(y)} c f`);
+     } else {
+       const st = STROKE_MM[it.stroke];
+       c.stroke(colorOf(it), st.w, st.dash);
+@@ -341,16 +345,25 @@
+   };
+   const { M, E, S } = o.draft;
+ 
+-  const head = (c: Canvas, title: string, page: number) => {
++  const fitText = (txt: string, size: number, maxW: number) => {
++    if (textWidth(txt, size) <= maxW) return txt;
++    let s = txt;
++    while (s.length > 1 && textWidth(`${s}…`, size) > maxW) s = s.slice(0, -1).trimEnd();
++    return `${s}…`;
++  };
++  const head = (c: Canvas, title: string, page: number, scaled = false) => {
+     c.fill(TAPE);
+     c.rect(L, 12, 180, 6, "f");
+-    c.stroke(INK, 0.2);
+-    for (let i = 0; i <= 180; i++) c.line(L + i, 12, L + i, 12 + (i % 10 === 0 ? 4 : i % 5 === 0 ? 2.8 : 1.6));
++    if (!scaled) {
++      c.stroke(INK, 0.2);
++      for (let i = 0; i <= 180; i++) c.line(L + i, 12, L + i, 12 + (i % 10 === 0 ? 4 : i % 5 === 0 ? 2.8 : 1.6));
++    }
+     c.text(R, 28, title, 6.2, "r", INK, 0, true);
+-    const who = [o.title, o.client].filter(Boolean).join("، ");
++    const pg = `برگ ${fa(page, 0)} از ${fa(total, 0)}`;
++    const who = fitText([o.title, o.client].filter(Boolean).join("، "), 3.6, R - L - textWidth(pg, 3.6) - 4);
+     c.text(R, 34.5, who, 3.6, "r", GREY);
+     c.text(L, 28, o.date, 3.6, "l", GREY);
+-    c.text(L, 34.5, `برگ ${fa(page, 0)} از ${fa(total, 0)}`, 3.6, "l", GREY);
++    c.text(L, 34.5, pg, 3.6, "l", GREY);
+   };
+   const table = (c: Canvas, x: number, w: number, y: number, title: string, rows: [string, string][]) => {
+     c.text(x + w, y, title, 4.2, "r", INK, 0, true);
+@@ -367,8 +380,8 @@
+   };
+ 
+   // ——— برگ ۱: اندازه‌ها، آزادی‌ها، مربع کالیبراسیون ———
+-  const drawTables = (c: Canvas, page: number) => {
+-    head(c, "خلاصهٔ الگو", page);
++  const drawTables = (c: Canvas, page: number, scaled = false) => {
++    head(c, "خلاصهٔ الگو", page, scaled);
+     const m: [string, string][] = M_FIELDS.filter((f) => M[f.key] !== null).map((f) => [f.label, faRaw(M[f.key] as number)]);
+     const e: [string, string][] = E_FIELDS.map((f) => [f.label, faRaw(E[f.key])]);
+     const cutFa = { shirt: "قد شومیز", dress: "قد لباس", hip: "خط باسن", waist: "خط کمر" }[S.cut];
+@@ -421,7 +434,7 @@
+     const c = new Canvas();
+     c.text(pw - 10, 17, "کالیبراسیون چاپ", 5, "r", INK, 0, true);
+     c.text(10, 17, `برگ ${fa(1, 0)} از ${fa(total, 0)}`, 3.6, "l", GREY);
+-    c.text(pw - 10, 24, [o.title, o.client].filter(Boolean).join("، "), 3.4, "r", GREY);
++    c.text(pw - 10, 24, fitText([o.title, o.client].filter(Boolean).join("، "), 3.4, pw - 20), 3.4, "r", GREY);
+     if (ph >= 210) {
+       const right = Math.min(pw - 10, (pw + 140) / 2);
+       drawCalibration(c, (pw - 100) / 2, 30, right, 140, right - Math.max(10, (pw - 140) / 2) - 5);
+@@ -430,7 +443,7 @@
+     // برگ ۲: اندازه‌ها و آزادی‌ها
+     const t = new Canvas();
+     origin(flowX);
+-    const bottom = drawTables(t, 2);
++    const bottom = drawTables(t, 2, !roomy);
+     await addFlow(t.toString(), bottom);
+   }
+ 
+@@ -438,7 +451,7 @@
+   {
+     const c = new Canvas();
+     origin(flowX);
+-    head(c, "نقشهٔ چیدن برگ‌ها و کنترل نهایی", summary - 1);
++    head(c, "نقشهٔ چیدن برگ‌ها و کنترل نهایی", summary - 1, !roomy);
+     const slot = 180 / plans.length;
+     const scale = Math.min(...plans.map((p) => {
+       const W = p.cols * (p.w - OVERLAP) + OVERLAP;
+@@ -473,8 +486,14 @@
+         const th = y0 + (t.row + 1) * sy + (t.row < p.rows - 1 ? ov : 2 * ov) - ty;
+         c.stroke(GREY, 0.2);
+         c.rect(tx, ty, tw, th);
+-        if (t.page) c.text(tx + tw - 1.2, ty + 4.6, fa(t.page, 0), 4, "r", INK, 0, true);
+-        else c.text(tx + tw / 2, ty + th / 2, "خالی", 2.8, "c", GREY);
++        if (t.page) {
++          const lbl = fa(t.page, 0);
++          const ns = Math.min(4, (tw - 2) / textWidth(lbl, 1), th * 0.65);
++          c.text(tx + (ns < 4 ? tw / 2 : tw - 1.2), ty + (ns < 4 ? (th + ns * 0.72) / 2 : 4.6), lbl, ns, ns < 4 ? "c" : "r", INK, 0, true);
++        } else {
++          const es = Math.min(2.8, (tw - 0.8) / textWidth("خالی", 1), th * 0.7);
++          c.text(tx + tw / 2, ty + th / 2, "خالی", es, "c", GREY);
++        }
+       }
+     });
+     let y = 150;
+@@ -500,7 +519,7 @@
+   {
+     const c = new Canvas();
+     origin(flowX);
+-    head(c, "پروو روی متقال", summary);
++    head(c, "پروو روی متقال", summary, !roomy);
+     let y = 46;
+     for (const m of MUSLIN) {
+       c.stroke(INK, 0.35);
+diff -ruN a/src/export/svg.ts b/src/export/svg.ts
+--- a/src/export/svg.ts	2026-12-27 09:51:43.866055763 +0000
++++ b/src/export/svg.ts	2026-12-27 10:22:37.018055763 +0000
+@@ -76,6 +76,7 @@
+       }
+     }
+   }
++  if (!Number.isFinite(b.x0)) b.x0 = b.y0 = b.x1 = b.y1 = 0;
+   const pad = 10;
+   const w = b.x1 - b.x0 + pad * 2;
+   const h = b.y1 - b.y0 + pad * 2;
+diff -ruN a/src/studio/ExportDialog.tsx b/src/studio/ExportDialog.tsx
+--- a/src/studio/ExportDialog.tsx	2026-12-27 09:51:43.866055763 +0000
++++ b/src/studio/ExportDialog.tsx	2026-12-27 10:22:47.542055763 +0000
+@@ -44,7 +44,7 @@
+   const warns = audit.filter((r) => r.level === "warn");
+ 
+   const pdf = async () => {
+-    if (!paper) return;
++    if (!paper || blockers.length > 0) return;
+     setBusy(true);
+     setErr(null);
+     try {
+@@ -128,7 +128,7 @@
+               <p className="num mt-2 text-ink-2">{fa(pages, 0)} برگ: {fa(summary, 0)} برگ خلاصه و {fa(pages - summary, 0)} برگ الگو</p>
+             </div>
+           )}
+-          <button type="button" className="btn btn-main mt-4 w-full" disabled={busy || !pieces.length || !paper} onClick={pdf}>
++          <button type="button" className="btn btn-main mt-4 w-full" disabled={busy || !pieces.length || !paper || blockers.length > 0} onClick={pdf}>
+             <Icon name="download" />{busy ? "در حال ساختن…" : "گرفتن PDF"}
+           </button>
+           {err && <p role="alert" className="mt-2 text-bad">{err}</p>}
+@@ -147,7 +147,7 @@
+           <p className="mt-3 text-[14px] leading-6 text-ink-2">
+             {text === "outline" ? "متن فارسی به مسیر تبدیل می‌شود و در ایلاستریتور و کورل به هم نمی‌ریزد." : text === "live" ? "متن قابل ویرایش می‌ماند. در ایلاستریتور موتور Middle Eastern را روشن کن." : "فقط خط‌ها؛ مناسب برش لیزری."}
+           </p>
+-          <button type="button" className="btn btn-line mt-4 w-full" disabled={!pieces.length} onClick={svg}><Icon name="download" />گرفتن SVG</button>
++          <button type="button" className="btn btn-line mt-4 w-full" disabled={!pieces.length || blockers.length > 0} onClick={svg}><Icon name="download" />گرفتن SVG</button>
+           <p className="mt-2 text-[13px] leading-6 text-muted">واحد فایل میلی‌متر است. اگر برنامه پرسید، ۹۶ DPI را انتخاب کن.</p>
+         </section>
+       </div>

@@ -1,0 +1,5 @@
+no CompressionStream: A4/A3 byte-identical to old-v1: 6/6
+no CompressionStream 148x210: {"bytes":3542100,"flate":false,"pages":59,"sizeErr":0.0000144,"scaleErr":7.09e-10,"square":{"w":100.00000002499999,"h":100.00000002499998,"inside":true},"asmErr":0,"missing":0,"shapeErr":0.00049}
+no CompressionStream 210x148: {"bytes":3451356,"flate":false,"pages":57,"sizeErr":0.0000144,"scaleErr":7.09e-10,"square":{"w":100.00000002499999,"h":100.00000002499998,"inside":true},"asmErr":0,"missing":0,"shapeErr":0.00049}
+no CompressionStream 300x200: {"bytes":2692624,"flate":false,"pages":32,"sizeErr":0.0000119,"scaleErr":7.09e-10,"square":{"w":100.00000002499999,"h":100.00000002499999,"inside":true},"asmErr":0,"missing":0,"shapeErr":0.00049}
+no CompressionStream 594x841: {"bytes":1950839,"flate":false,"pages":6,"sizeErr":0.00000972,"scaleErr":7.09e-10,"square":{"w":100.00000002500002,"h":100.00000002500002,"inside":true},"asmErr":0,"missing":0,"shapeErr":0.00049}

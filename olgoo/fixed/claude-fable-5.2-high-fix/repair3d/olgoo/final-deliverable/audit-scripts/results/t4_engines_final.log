@@ -1,0 +1,8 @@
+A MuPDF page bounds: 8 files, 259 pages, worst error 5.97e-5 mm
+B square {"w":148,"h":210} MuPDF 100.001 x 100.001 mm | pdf.js 100.001 x 100.002 mm (1 px = 0.0423 mm)
+B square {"w":210,"h":148} MuPDF 99.999 x 100.001 mm | pdf.js 100.000 x 100.002 mm (1 px = 0.0423 mm)
+B square {"w":300,"h":200} MuPDF 99.999 x 100.000 mm | pdf.js 100.000 x 100.002 mm (1 px = 0.0423 mm)
+B square "A4" MuPDF 100.000 x 100.000 mm | pdf.js 100.000 x 99.991 mm (1 px = 0.0423 mm)
+C dots: % of a 1.2 mm disc painted at each dot centre
+   MuPDF : 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 
+   pdf.js: 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100 100

@@ -1,0 +1,14 @@
+/* Persian subtitles: RTL, max two lines, readable size, never clipped by the letterbox */
+.subtitle-wrap { position: absolute; left: 0; right: 0; bottom: 7.2%; display: flex; justify-content: center; pointer-events: none; padding: 0 7%; }
+.subtitle {
+  direction: rtl; unicode-bidi: plaintext; text-align: center;
+  font-family: 'Vazirmatn', Tahoma, sans-serif; font-weight: 500;
+  font-size: clamp(14px, 2.25vw, 34px); line-height: 1.75;
+  color: #fffaf0; max-width: 31em; text-wrap: balance;
+  background: rgba(8, 6, 4, 0.58); padding: 0.12em 0.8em 0.2em; border-radius: 0.35em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  transition: opacity 0.18s ease;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.subtitle:empty { display: none; }
+.stage:has(.controls.is-visible) .subtitle-wrap { bottom: 15.5%; }
