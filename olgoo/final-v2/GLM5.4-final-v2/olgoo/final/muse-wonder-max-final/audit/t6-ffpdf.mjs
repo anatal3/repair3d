@@ -1,0 +1,10 @@
+import { firefox } from "playwright-core";
+import { readFileSync } from "node:fs";
+const exe = process.env.HOME + "/.cache/ms-playwright/firefox-1589/firefox/firefox";
+const b64 = readFileSync(process.argv[2] ?? "audit/out-base-a4.pdf").toString("base64");
+const browser = await firefox.launch({ executablePath: exe, headless: true });
+const page = await browser.newPage();
+await page.goto("http://127.0.0.1:8321/audit/fftest.html");
+const out = await page.evaluate((b) => window.run(b), b64);
+console.log(process.argv[2] ?? "base", JSON.stringify(out));
+await browser.close();

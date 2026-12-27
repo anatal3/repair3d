@@ -1,0 +1,379 @@
+{
+ "C": {
+  "pdfs": 96,
+  "issues": 0,
+  "markProb": 16,
+  "clipMk": 0,
+  "maxShift": 0.001000000000288992,
+  "skippedTiles": 7,
+  "islandsProblems": 0,
+  "lostPoints": 0,
+  "sizeErr": 0.000016944444439559447,
+  "rulerErr": 1.249999570518412e-8,
+  "sqErr": 2.500001983207767e-8,
+  "worst": {
+   "minClear": 0.53,
+   "paper": {
+    "w": 369,
+    "h": 405.4
+   },
+   "cfg": "def",
+   "piece": "back",
+   "at": {
+    "key": "fill|0.29 0.345 0.408",
+    "at": [
+     -11.705,
+     732.15
+    ],
+    "text": "قد شومیز ۷۳"
+   }
+  },
+  "lostCases": []
+ },
+ "E": {
+  "titleLen": [
+   80,
+   80
+  ],
+  "cases": [
+   {
+    "cfg": "default",
+    "paper": {
+     "w": 148,
+     "h": 210
+    },
+    "pages": 59,
+    "summary": 4,
+    "where": 3.2,
+    "whereGap": 8.7928,
+    "footClash": 0,
+    "lost": 0,
+    "markProb": 0,
+    "issues": 0,
+    "sum": [
+     {
+      "page": 1,
+      "scale": 1,
+      "minText": 3.4,
+      "offPage": 1,
+      "minX": -106.2322,
+      "textOverlaps": 0
+     },
+     {
+      "page": 2,
+      "scale": 0.7048,
+      "minText": 2.3257,
+      "offPage": 1,
+      "minX": -44.822,
+      "textOverlaps": 1
+     },
+     {
+      "page": 3,
+      "scale": 0.7048,
+      "minText": 1.9733,
+      "offPage": 1,
+      "minX": -44.822,
+      "textOverlaps": 1,
+      "map": {
+       "tileRects": 56,
+       "labels": 55,
+       "labelHeightMm": 2.819,
+       "minTileW": 7.9166,
+       "minTileH": 11.63,
+       "labelsOverflowingTile": 0,
+       "maxOverflowMm": 0,
+       "labelPairsOverlapping": 0,
+       "noRect": 0
+      }
+     },
+     {
+      "page": 4,
+      "scale": 0.7048,
+      "minText": 2.3962,
+      "offPage": 1,
+      "minX": -44.822,
+      "textOverlaps": 1
+     }
+    ]
+   },
+   {
+    "cfg": "default",
+    "paper": {
+     "w": 210,
+     "h": 148
+    },
+    "pages": 57,
+    "summary": 4,
+    "where": 3.2,
+    "whereGap": 70.7872,
+    "footClash": 0,
+    "lost": 0,
+    "markProb": 0,
+    "issues": 0,
+    "sum": [
+     {
+      "page": 1,
+      "scale": 1,
+      "minText": 3.4,
+      "offPage": 1,
+      "minX": -44.2322,
+      "textOverlaps": 0
+     },
+     {
+      "page": 2,
+      "scale": 0.9743,
+      "minText": 3.2153,
+      "offPage": 1,
+      "minX": -59.2699,
+      "textOverlaps": 1
+     },
+     {
+      "page": 3,
+      "scale": 0.6486,
+      "minText": 2.0105,
+      "offPage": 1,
+      "minX": -4.3453,
+      "textOverlaps": 1,
+      "map": {
+       "tileRects": 53,
+       "labels": 53,
+       "labelHeightMm": 2.5942,
+       "minTileW": 10.9294,
+       "minTileH": 6.4953,
+       "labelsOverflowingTile": 0,
+       "maxOverflowMm": 0,
+       "labelPairsOverlapping": 0,
+       "noRect": 0
+      }
+     },
+     {
+      "page": 4,
+      "scale": 0.5859,
+      "minText": 1.9921,
+      "offPage": 0,
+      "minX": 6.217,
+      "textOverlaps": 1
+     }
+    ]
+   },
+   {
+    "cfg": "default",
+    "paper": "A4",
+    "pages": 26,
+    "summary": 3,
+    "where": 3.2,
+    "whereGap": 74.8354,
+    "footClash": 0,
+    "lost": 0,
+    "markProb": 0,
+    "issues": 0,
+    "sum": [
+     {
+      "page": 1,
+      "scale": 1,
+      "minText": 3.3,
+      "offPage": 1,
+      "minX": -63.5988,
+      "textOverlaps": 1
+     },
+     {
+      "page": 2,
+      "scale": 1,
+      "minText": 3.1,
+      "offPage": 1,
+      "minX": -63.5988,
+      "textOverlaps": 1,
+      "map": {
+       "tileRects": 23,
+       "labels": 23,
+       "labelHeightMm": 4,
+       "minTileW": 16.852,
+       "minTileH": 15.985,
+       "labelsOverflowingTile": 0,
+       "maxOverflowMm": 0,
+       "labelPairsOverlapping": 0,
+       "noRect": 0
+      }
+     },
+     {
+      "page": 3,
+      "scale": 1,
+      "minText": 3.4,
+      "offPage": 1,
+      "minX": -63.5988,
+      "textOverlaps": 1
+     }
+    ]
+   },
+   {
+    "cfg": "big",
+    "paper": {
+     "w": 148,
+     "h": 210
+    },
+    "pages": 102,
+    "summary": 4,
+    "where": 3.2,
+    "whereGap": 9.07,
+    "footClash": 0,
+    "lost": 0,
+    "markProb": 0,
+    "issues": 0,
+    "sum": [
+     {
+      "page": 1,
+      "scale": 1,
+      "minText": 3.4,
+      "offPage": 1,
+      "minX": -106.2322,
+      "textOverlaps": 0
+     },
+     {
+      "page": 2,
+      "scale": 0.7048,
+      "minText": 2.3257,
+      "offPage": 1,
+      "minX": -44.822,
+      "textOverlaps": 1
+     },
+     {
+      "page": 3,
+      "scale": 0.7048,
+      "minText": 1.9733,
+      "offPage": 1,
+      "minX": -44.822,
+      "textOverlaps": 1,
+      "map": {
+       "tileRects": 130,
+       "labels": 98,
+       "labelHeightMm": 2.819,
+       "minTileW": 3.9939,
+       "minTileH": 5.8671,
+       "labelsOverflowingTile": 24,
+       "maxOverflowMm": 0.394,
+       "labelPairsOverlapping": 0,
+       "noRect": 0
+      }
+     },
+     {
+      "page": 4,
+      "scale": 0.7048,
+      "minText": 2.3962,
+      "offPage": 1,
+      "minX": -44.822,
+      "textOverlaps": 1
+     }
+    ]
+   },
+   {
+    "cfg": "big",
+    "paper": {
+     "w": 210,
+     "h": 148
+    },
+    "pages": 116,
+    "summary": 4,
+    "where": 3.2,
+    "whereGap": 70.1802,
+    "footClash": 0,
+    "lost": 0,
+    "markProb": 0,
+    "issues": 0,
+    "sum": [
+     {
+      "page": 1,
+      "scale": 1,
+      "minText": 3.4,
+      "offPage": 1,
+      "minX": -44.2322,
+      "textOverlaps": 0
+     },
+     {
+      "page": 2,
+      "scale": 0.9743,
+      "minText": 3.2153,
+      "offPage": 1,
+      "minX": -59.2699,
+      "textOverlaps": 1
+     },
+     {
+      "page": 3,
+      "scale": 0.6486,
+      "minText": 1.816,
+      "offPage": 1,
+      "minX": -4.3453,
+      "textOverlaps": 1,
+      "map": {
+       "tileRects": 128,
+       "labels": 112,
+       "labelHeightMm": 2.5942,
+       "minTileW": 5.6781,
+       "minTileH": 3.3744,
+       "labelsOverflowingTile": 0,
+       "maxOverflowMm": 0,
+       "labelPairsOverlapping": 0,
+       "noRect": 0
+      }
+     },
+     {
+      "page": 4,
+      "scale": 0.5859,
+      "minText": 1.9921,
+      "offPage": 0,
+      "minX": 6.217,
+      "textOverlaps": 1
+     }
+    ]
+   },
+   {
+    "cfg": "big",
+    "paper": "A4",
+    "pages": 55,
+    "summary": 3,
+    "where": 3.2,
+    "whereGap": 70.5144,
+    "footClash": 0,
+    "lost": 0,
+    "markProb": 0,
+    "issues": 0,
+    "sum": [
+     {
+      "page": 1,
+      "scale": 1,
+      "minText": 3.3,
+      "offPage": 1,
+      "minX": -63.5988,
+      "textOverlaps": 1
+     },
+     {
+      "page": 2,
+      "scale": 1,
+      "minText": 3.1,
+      "offPage": 1,
+      "minX": -63.5988,
+      "textOverlaps": 1,
+      "map": {
+       "tileRects": 52,
+       "labels": 52,
+       "labelHeightMm": 4,
+       "minTileW": 8.776,
+       "minTileH": 8.325,
+       "labelsOverflowingTile": 0,
+       "maxOverflowMm": 0,
+       "labelPairsOverlapping": 0,
+       "noRect": 0
+      }
+     },
+     {
+      "page": 3,
+      "scale": 1,
+      "minText": 3.4,
+      "offPage": 1,
+      "minX": -63.5988,
+      "textOverlaps": 1
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,44 @@
+cross-front { bust: 105, closed: 35.5175550838386, expected: 36, audit: 'ok' }
+cross-front { bust: 122, closed: 35.22050323206256, expected: 36, audit: 'ok' }
+large-cup cross-front 35.22050323206256
+armhole indentation cm { sh: 14, piece: 'back', intrusion: 0 }
+armhole indentation cm { sh: 14, piece: 'front', intrusion: 0 }
+armhole indentation cm { sh: 10, piece: 'back', intrusion: 0.25253693011383405 }
+armhole indentation cm { sh: 10, piece: 'front', intrusion: 0.14118315171839413 }
+armhole indentation cm { sh: 8, piece: 'back', intrusion: 0.22289058057459954 }
+armhole indentation cm { sh: 8, piece: 'front', intrusion: 1.449002330907291 }
+grain beyond hem mm back 17
+grain beyond hem mm front 27
+hem retrace cm back 0.5160051943582644
+hem retrace cm front 0.5160051943582644
+length label {
+  input: 72.5,
+  label: {
+    t: 'text',
+    id: 'i52',
+    piece: 'back',
+    layer: 'shirt',
+    step: 'b8',
+    p: { x: -3, y: 726.2 },
+    a: { x: 0, y: 725 },
+    text: 'قد شومیز ۷۳',
+    short: undefined,
+    size: 'm',
+    align: 'r',
+    rot: 0,
+    prio: 2
+  }
+}
+default warnings [
+  { id: 'ah', value: '۴۵٫۰۲', level: 'warn' },
+  { id: 'ratio', value: '۸٫۹ (۲۰٪)', level: 'warn' },
+  { id: 'slope', value: '۱۹٫۳°', level: 'warn' }
+]
+solver flag versus actual ease {
+  ok: true,
+  actual: 2,
+  target: 2,
+  bad: [],
+  body: [ { key: 'wrist', msg: 'مچ آستین از بازو پهن‌تر است.' } ]
+}
+Base defect reproduced; this is not the final regression suite.

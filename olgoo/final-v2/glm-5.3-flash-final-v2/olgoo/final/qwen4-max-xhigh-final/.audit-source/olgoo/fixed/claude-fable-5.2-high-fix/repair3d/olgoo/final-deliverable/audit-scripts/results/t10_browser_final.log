@@ -1,0 +1,18 @@
+browser: Chromium 161.0.8219.4
+[v1] A4: dialog shows 26 sheets | file 26 pages, 894781 bytes | sizeErr 1.3e-5 mm, square 100.0000x100.0000, asmErr 0.0000 mm, missing ink 0/54718, shapeErr 0.0005 mm
+[v1] A3: dialog shows 13 sheets | file 13 pages, 752332 bytes | sizeErr 1.3e-5 mm, square 100.0000x100.0000, asmErr 0.0000 mm, missing ink 0/54718, shapeErr 0.0005 mm
+[v1] page errors: 0 
+[final] A4: dialog shows 26 sheets | file 26 pages, 894781 bytes | sizeErr 1.3e-5 mm, square 100.0000x100.0000, asmErr 0.0000 mm, missing ink 0/54718, shapeErr 0.0005 mm
+[final] A3: dialog shows 13 sheets | file 13 pages, 752332 bytes | sizeErr 1.3e-5 mm, square 100.0000x100.0000, asmErr 0.0000 mm, missing ink 0/54718, shapeErr 0.0005 mm
+[final] custom, empty: PDF button disabled = true
+[final] custom "148" x "210": dialog shows 59 sheets | file 59 pages, sizes 148.0000x210.0000 | sizeErr 1.4e-5 mm, scaleErr 7.1e-10, square 100.0000x100.0000, asmErr 0.0000 mm, missing ink 0/54718, shapeErr 0.0005 mm
+[final] custom "210" x "148": dialog shows 57 sheets | file 57 pages, sizes 210.0000x148.0000 | sizeErr 1.4e-5 mm, scaleErr 7.1e-10, square 100.0000x100.0000, asmErr 0.0000 mm, missing ink 0/54718, shapeErr 0.0005 mm
+[final] custom "۲۱۰٫۵" x "۲۹۷٫۳": dialog shows 27 sheets | file 27 pages, sizes 210.5000x297.3000 | sizeErr 1.5e-5 mm, scaleErr 7.1e-10, square 100.0000x100.0000, asmErr 0.0000 mm, missing ink 0/54718, shapeErr 0.0005 mm
+[final] custom "300" x "200": dialog shows 32 sheets | file 32 pages, sizes 300.0000x200.0000 | sizeErr 1.2e-5 mm, scaleErr 7.1e-10, square 100.0000x100.0000, asmErr 0.0000 mm, missing ink 0/54718, shapeErr 0.0005 mm
+[final] custom "215.9" x "279.4": dialog shows 28 sheets | file 28 pages, sizes 215.9000x279.4000 | sizeErr 2.8e-14 mm, scaleErr 7.1e-10, square 100.0000x100.0000, asmErr 0.0010 mm, missing ink 0/54718, shapeErr 0.0005 mm
+[final] invalid sizes typed: 10 | button enabled: 0 | files downloaded after forcing the button: 0
+[final] page errors: 0 
+A4 downloaded from old-v1 app vs fixed app: byte-identical (894781 / 894781 bytes) | A3: byte-identical (752332 / 752332 bytes)
+[site] embedded app shows sign-up button: true | back button: true
+[site desktop] horizontal overflow 0px | zip download: 199900 bytes, name olgoo-final.zip | page errors: 0
+[site mobile] horizontal overflow 0px | zip download: n/a | page errors: 0

@@ -1,0 +1,26 @@
+N1 allowance default violations: 0  | by edge: {}
+N1 allowance shirt56 violations: 0  | by edge: {}
+N1 allowance cut=waist violations: 0  | by edge: {}
+N1 allowance cut=hip violations: 0  | by edge: {}
+N1 allowance cut=dress violations: 0  | by edge: {}
+N1 allowance cb violations: 0  | by edge: {}
+N1 allowance no shoulder dart violations: 0  | by edge: {}
+N1 allowance wide 2/1.5/4 violations: 0  | by edge: {}
+N1 plausible bodies without red rows: 876 with thin allowance: 0 {} 
+N2 notch outer end on cut line: {"notches":1400,"offBy_gt_0_1mm":0,"worst_mm":0.005}
+N3 grain line past the hem: {"shirt":{"bodies":367,"grainPastHem":0,"worst_cm":0},"dress":{"bodies":384,"grainPastHem":0,"worst_cm":0},"hip":{"bodies":380,"grainPastHem":0,"worst_cm":0},"waist":{"bodies":357,"grainPastHem":0,"worst_cm":0}} 
+N5 armhole/cap extremes: {"bodies":570,"armholeInsideBackWidth":106,"armholeInsideChestWidth":16,"worst_cm":3.226,"capLeavesItsBox":0}
+N6 svg mm per unit: 1 1
+N4 {"label":"148x210","pages":59,"offPage":0,"offPageMax":0,"offPages":[],"tape":[126.86,126.86,126.86],"minText":1.973,"bboxClip":0}
+N4 {"label":"182x257","pages":37,"offPage":0,"offPageMax":0,"offPages":[],"tape":[156,156,156],"minText":2.687,"bboxClip":0}
+N4 {"label":"210x148","pages":57,"offPage":0,"offPageMax":0,"offPages":[],"tape":[175.38,116.74,105.46],"minText":1.992,"bboxClip":0}
+N4 {"label":"300x200","pages":32,"offPage":0,"offPageMax":0,"offPages":[],"tape":[180,157.76,142.52],"minText":2.692,"bboxClip":0}
+N4 {"label":"210x275","pages":32,"offPage":0,"offPageMax":0,"offPages":[],"tape":[180,180,180],"minText":3.1,"bboxClip":0}
+N4 {"label":"A4","pages":26,"offPage":0,"offPageMax":0,"offPages":[],"tape":[180,180,180],"minText":3.1,"bboxClip":0}
+N4 {"label":"A4 long names","pages":26,"offPage":0,"offPageMax":0,"offPages":[],"tape":[180,180,180],"minText":2.388,"bboxClip":0}
+N4 {"label":"148x210 long names","pages":59,"offPage":0,"offPageMax":0,"offPages":[],"tape":[126.86,126.86,126.86],"minText":1.68,"bboxClip":0}
+N4 {"label":"A3 long names","pages":13,"offPage":0,"offPageMax":0,"offPages":[],"tape":[180,180,180],"minText":2.391,"bboxClip":0}
+N4 {"label":"148x210 seam+fit","pages":60,"offPage":0,"offPageMax":0,"offPages":[],"tape":[126.86,126.86,126.86],"minText":2.185,"bboxClip":0}
+F10 map 148x210 {"sheets":91,"cells":116,"labels":87,"minCell":[3.994,5.867],"digitHeight":1.894,"numbersOutsideCell":0,"worstOverhang":0,"numbersTouching":0}
+F10 map 210x148 {"sheets":102,"cells":114,"labels":100,"minCell":[5.678,3.374],"digitHeight":1.677,"numbersOutsideCell":0,"worstOverhang":0,"numbersTouching":0}
+F10 map A4 {"sheets":51,"cells":48,"labels":48,"minCell":[13.515,8.325],"digitHeight":2.688,"numbersOutsideCell":0,"worstOverhang":0,"numbersTouching":0}

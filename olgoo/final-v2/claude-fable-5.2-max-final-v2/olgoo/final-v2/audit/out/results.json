@@ -1,0 +1,2508 @@
+{
+ "seed": 20250101,
+ "sets": 1601,
+ "patterns": 3202,
+ "quick": false,
+ "targets": {
+  "base": {
+   "sweep": {
+    "n": 3202,
+    "crash": 0,
+    "red": 1351,
+    "redIds": {
+     "cap": 776,
+     "sa": 569,
+     "gBP": 308,
+     "fit": 112,
+     "gB": 44,
+     "gW": 2,
+     "sh": 14
+    },
+    "unconfirmed": 3,
+    "unconfirmedIds": {
+     "sa": 3
+    },
+    "missed": 1811,
+    "missedKinds": {
+     "chest": 1795,
+     "backwidth": 615,
+     "cross": 49,
+     "cut-spur": 389,
+     "cut-cross": 42,
+     "cut-inside-pattern": 2
+    },
+    "r1": {
+     "feasible": 2332,
+     "miss": 2204,
+     "maxMiss": 4.758823807523482,
+     "tipInside": 664,
+     "tipUnflagged": 664,
+     "tipMaxLow": 14.96735855412088,
+     "underInside": 206,
+     "underNotRed": 35,
+     "tipMaxDip": 4.581346133325805,
+     "tipDip": 373
+    },
+    "r3": {
+     "feasible": 2380,
+     "narrow": 264,
+     "maxShort": 0.7420567937774649,
+     "tipInside": 776,
+     "tipUnflagged": 776,
+     "underInside": 46,
+     "underNotRed": 16,
+     "tipMaxDip": 1.3090937805027654,
+     "tipDip": 424
+    },
+    "r2": {
+     "n": 1601,
+     "cross": 806,
+     "spur": 1401,
+     "open": 0,
+     "outside": 109,
+     "any": 883,
+     "anyExportable": 259,
+     "exportable": 790,
+     "thin": 13,
+     "thinN": 685,
+     "thinMax": 15
+    },
+    "r9": {
+     "capMiss": 776,
+     "rowOk": 0,
+     "solverOk": 14,
+     "maxMiss": 293.5174441876656
+    },
+    "r11": {
+     "miss": 14,
+     "notRed": 0
+    },
+    "capWhy": {},
+    "byTag": {
+     "edge": {
+      "n": 122,
+      "red": 25
+     },
+     "real": {
+      "n": 1400,
+      "red": 382
+     },
+     "wide": {
+      "n": 1400,
+      "red": 810
+     },
+     "targeted": {
+      "n": 280,
+      "red": 134
+     }
+    },
+    "examples": {
+     "missed:chest:miss": [
+      "0",
+      "0+",
+      "2",
+      "4",
+      "4+",
+      "5"
+     ],
+     "r1-miss": [
+      "0",
+      "0+",
+      "2",
+      "2+",
+      "3",
+      "3+"
+     ],
+     "r2-cross-back": [
+      "1+",
+      "2+",
+      "18+",
+      "29+",
+      "57+",
+      "67+"
+     ],
+     "r2-spur-back": [
+      "1+",
+      "2+",
+      "26+",
+      "29+",
+      "30+",
+      "57+"
+     ],
+     "r2-cross-front": [
+      "1+",
+      "2+",
+      "15+",
+      "29+",
+      "56+",
+      "69+"
+     ],
+     "r2-spur-front": [
+      "1+",
+      "2+",
+      "15+",
+      "20+",
+      "26+",
+      "29+"
+     ],
+     "missed:backwidth:narrow": [
+      "7",
+      "7+",
+      "77",
+      "77+",
+      "83",
+      "83+"
+     ],
+     "r3-narrow": [
+      "7",
+      "7+",
+      "61",
+      "61+",
+      "77",
+      "77+"
+     ],
+     "r2-spur-sleeve": [
+      "11+",
+      "15+",
+      "46+",
+      "78+",
+      "84+",
+      "85+"
+     ],
+     "r2-outside-front": [
+      "15+",
+      "765+",
+      "772+",
+      "811+",
+      "826+",
+      "833+"
+     ],
+     "r2-cross-sleeve": [
+      "15+",
+      "769+",
+      "841+",
+      "849+",
+      "855+",
+      "910+"
+     ],
+     "missed:backwidth:underarm-inside": [
+      "18",
+      "820",
+      "879",
+      "991",
+      "1102",
+      "1102+"
+     ],
+     "r3-under-notred": [
+      "18",
+      "820",
+      "879",
+      "991",
+      "1102",
+      "1102+"
+     ],
+     "missed:cross:bust-dart": [
+      "19",
+      "19+",
+      "765",
+      "862",
+      "949",
+      "958"
+     ],
+     "missed:chest:underarm-inside": [
+      "20",
+      "20+",
+      "765",
+      "820",
+      "856",
+      "856+"
+     ],
+     "r1-under-notred": [
+      "20",
+      "20+",
+      "765",
+      "820",
+      "856",
+      "856+"
+     ],
+     "missed:cut-spur:front": [
+      "20+",
+      "26+",
+      "30+",
+      "62+",
+      "71+",
+      "83+"
+     ],
+     "r2-thin": [
+      "20+",
+      "221+",
+      "371+",
+      "416+",
+      "696+",
+      "793+"
+     ],
+     "r2-exportable": [
+      "20+",
+      "26+",
+      "30+",
+      "46+",
+      "62+",
+      "71+"
+     ],
+     "missed:chest:dip": [
+      "23",
+      "23+",
+      "71",
+      "71+",
+      "74",
+      "74+"
+     ],
+     "missed:backwidth:dip": [
+      "23",
+      "23+",
+      "68",
+      "68+",
+      "71",
+      "71+"
+     ],
+     "r1-tip-unflagged": [
+      "23",
+      "23+",
+      "61",
+      "61+",
+      "67",
+      "67+"
+     ],
+     "r1-tip-dip": [
+      "23",
+      "23+",
+      "71",
+      "71+",
+      "74",
+      "74+"
+     ],
+     "r3-tip-unflagged": [
+      "23",
+      "23+",
+      "67",
+      "67+",
+      "68",
+      "68+"
+     ],
+     "r3-tip-dip": [
+      "23",
+      "23+",
+      "68",
+      "68+",
+      "71",
+      "71+"
+     ],
+     "missed:cut-spur:back": [
+      "26+",
+      "30+",
+      "62+",
+      "71+",
+      "83+",
+      "106+"
+     ],
+     "missed:cut-spur:sleeve": [
+      "46+",
+      "78+",
+      "84+",
+      "91+",
+      "107+",
+      "111+"
+     ],
+     "missed:cut-cross:back": [
+      "108+",
+      "118+",
+      "143+",
+      "183+",
+      "197+",
+      "252+"
+     ],
+     "missed:cross:front": [
+      "765",
+      "820",
+      "849",
+      "955",
+      "993",
+      "1008"
+     ],
+     "r2-outside-back": [
+      "772+",
+      "826+",
+      "847+",
+      "1042+",
+      "1075+",
+      "1078+"
+     ],
+     "r9-solver-ok": [
+      "841",
+      "841+",
+      "910",
+      "910+",
+      "928",
+      "928+"
+     ],
+     "unconfirmed:sa": [
+      "842+",
+      "1024+",
+      "1340+"
+     ],
+     "missed:cut-cross:front": [
+      "856+",
+      "1102+",
+      "1160+",
+      "1207+",
+      "1219+",
+      "1378+"
+     ],
+     "missed:cut-cross:sleeve": [
+      "1180+"
+     ],
+     "missed:cross:back": [
+      "1378",
+      "1378+",
+      "1450"
+     ],
+     "missed:cut-inside-pattern:back": [
+      "1378+"
+     ],
+     "missed:cut-inside-pattern:front": [
+      "1378+"
+     ]
+    }
+   },
+   "suite": {
+    "pdf": {
+     "A4": {
+      "pages": 31,
+      "bad": 0,
+      "kb": 1053,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 28,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 28,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 0,
+      "falseRulers": 0,
+      "zero": 230,
+      "offPage": 3,
+      "overlap": 3,
+      "tileCells": 28,
+      "tileOverflow": 0,
+      "tapeErr": 4.5000007276030374e-8,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 394,
+      "sceneMiss": 0
+     },
+     "A3": {
+      "pages": 15,
+      "bad": 0,
+      "kb": 884,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 12,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 12,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 0,
+      "falseRulers": 0,
+      "zero": 96,
+      "offPage": 3,
+      "overlap": 3,
+      "tileCells": 12,
+      "tileOverflow": 0,
+      "tapeErr": 4.4999978854320943e-8,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 394,
+      "sceneMiss": 0
+     },
+     "custom-148x210": {
+      "pages": 60,
+      "bad": 0,
+      "kb": 1412,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 56,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 56,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 3,
+      "falseRulers": 0,
+      "zero": 460,
+      "offPage": 3,
+      "overlap": 3,
+      "tileCells": 56,
+      "tileOverflow": 0,
+      "tapeErr": 0,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 394,
+      "sceneMiss": 0
+     },
+     "custom-210x148": {
+      "pages": 72,
+      "bad": 0,
+      "kb": 1528,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 68,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 68,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 3,
+      "falseRulers": 0,
+      "zero": 551,
+      "offPage": 3,
+      "overlap": 3,
+      "tileCells": 69,
+      "tileOverflow": 0,
+      "tapeErr": 0,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 394,
+      "sceneMiss": 0
+     },
+     "custom-914x1300": {
+      "pages": 6,
+      "bad": 0,
+      "kb": 795,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 3,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 3,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 0,
+      "falseRulers": 0,
+      "zero": 24,
+      "offPage": 0,
+      "overlap": 3,
+      "tileCells": 3,
+      "tileOverflow": 0,
+      "tapeErr": 4.5000035697739804e-8,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 394,
+      "sceneMiss": 0
+     },
+     "wide-148x210": {
+      "pages": 93,
+      "bad": 0,
+      "kb": 1785,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 89,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 89,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 3,
+      "falseRulers": 0,
+      "zero": 774,
+      "offPage": 3,
+      "overlap": 3,
+      "tileCells": 136,
+      "tileOverflow": 17,
+      "tapeErr": 0,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 410,
+      "sceneMiss": 0
+     }
+    },
+    "gate": {
+     "red": 12,
+     "redPdfOut": 12,
+     "redSvgOut": 12,
+     "clean": 12,
+     "cleanPdfFail": 0,
+     "cleanSvgFail": 0,
+     "dialog": "ok",
+     "dlgRedEnabled": 24,
+     "dlgCleanDisabled": 0,
+     "bodyMsgs": 18,
+     "bodyHidden": 18,
+     "warnHidden": 29
+    },
+    "empty": {
+     "cases": 12,
+     "broken": 9
+    },
+    "hints": {
+     "checked": 6,
+     "wrong": [
+      "bl",
+      "shirt",
+      "dress",
+      "wh",
+      "sbp"
+     ]
+    },
+    "parse": {
+     "cases": 16,
+     "wrong": 0,
+     "values": [
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      -3,
+      -3.25,
+      41,
+      0.5,
+      5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "render": {
+     "pdfjsDots": 2,
+     "pdfjsMin": 0.38,
+     "dotInk": 1
+    },
+    "defaultRed": [],
+    "wideRed": [
+     "sa"
+    ],
+    "svgUnitErr": 0,
+    "svgPts": 394,
+    "svgMiss": 0,
+    "svgDots": 0,
+    "drop": {
+     "n": 7,
+     "out": 7,
+     "unclear": 7
+    }
+   }
+  },
+  "fable": {
+   "sweep": {
+    "n": 3202,
+    "crash": 0,
+    "red": 1840,
+    "redIds": {
+     "cap": 842,
+     "chest": 912,
+     "sa": 577,
+     "gBP": 306,
+     "geom": 174,
+     "fit": 128,
+     "gB": 46,
+     "gW": 2,
+     "sh": 14
+    },
+    "unconfirmed": 154,
+    "unconfirmedIds": {
+     "chest": 143,
+     "sa": 11
+    },
+    "missed": 219,
+    "missedKinds": {
+     "backwidth": 7,
+     "cross": 12,
+     "cut-spur": 310,
+     "cut-cross": 34
+    },
+    "r1": {
+     "feasible": 2330,
+     "miss": 40,
+     "maxMiss": 2.0396272591518247,
+     "tipInside": 666,
+     "tipUnflagged": 0,
+     "tipMaxLow": 14.96735855412088,
+     "underInside": 206,
+     "underNotRed": 0,
+     "tipMaxDip": 4.573303541102952
+    },
+    "r3": {
+     "feasible": 2376,
+     "narrow": 0,
+     "maxShort": 0.04753655465749773,
+     "tipInside": 780,
+     "tipUnflagged": 780,
+     "underInside": 46,
+     "underNotRed": 7,
+     "tipMaxDip": 0.04999087011434611
+    },
+    "r2": {
+     "n": 1601,
+     "cross": 881,
+     "spur": 1746,
+     "open": 0,
+     "outside": 105,
+     "any": 1037,
+     "anyExportable": 204,
+     "exportable": 593,
+     "thin": 5,
+     "thinN": 521,
+     "thinMax": 11.231289917205455
+    },
+    "r9": {
+     "capMiss": 842,
+     "rowOk": 0,
+     "solverOk": 14,
+     "maxMiss": 293.0574411972753
+    },
+    "r11": {
+     "miss": 14,
+     "notRed": 0
+    },
+    "capWhy": {},
+    "byTag": {
+     "edge": {
+      "n": 122,
+      "red": 29
+     },
+     "real": {
+      "n": 1400,
+      "red": 592
+     },
+     "wide": {
+      "n": 1400,
+      "red": 1010
+     },
+     "targeted": {
+      "n": 280,
+      "red": 209
+     }
+    },
+    "examples": {
+     "r2-cross-back": [
+      "1+",
+      "2+",
+      "18+",
+      "29+",
+      "57+",
+      "67+"
+     ],
+     "r2-spur-back": [
+      "1+",
+      "2+",
+      "18+",
+      "23+",
+      "26+",
+      "29+"
+     ],
+     "r2-cross-front": [
+      "1+",
+      "2+",
+      "15+",
+      "29+",
+      "56+",
+      "67+"
+     ],
+     "r2-spur-front": [
+      "1+",
+      "2+",
+      "15+",
+      "20+",
+      "26+",
+      "29+"
+     ],
+     "r2-cross-sleeve": [
+      "11+",
+      "15+",
+      "769+",
+      "781+",
+      "796+",
+      "801+"
+     ],
+     "r2-spur-sleeve": [
+      "11+",
+      "15+",
+      "46+",
+      "78+",
+      "84+",
+      "85+"
+     ],
+     "r2-outside-front": [
+      "15+",
+      "765+",
+      "772+",
+      "811+",
+      "826+",
+      "833+"
+     ],
+     "missed:backwidth:underarm-inside": [
+      "18",
+      "1294",
+      "1303",
+      "1303+",
+      "1363",
+      "1390"
+     ],
+     "r3-under-notred": [
+      "18",
+      "1294",
+      "1303",
+      "1303+",
+      "1363",
+      "1390"
+     ],
+     "missed:cross:bust-dart": [
+      "19",
+      "19+",
+      "862",
+      "958",
+      "958+",
+      "966"
+     ],
+     "unconfirmed:chest": [
+      "23",
+      "71",
+      "132",
+      "134",
+      "172",
+      "230"
+     ],
+     "r3-tip-unflagged": [
+      "23",
+      "23+",
+      "67",
+      "67+",
+      "68",
+      "68+"
+     ],
+     "missed:cut-spur:back": [
+      "26+",
+      "30+",
+      "62+",
+      "106+",
+      "108+",
+      "118+"
+     ],
+     "missed:cut-spur:front": [
+      "26+",
+      "30+",
+      "62+",
+      "106+",
+      "151+",
+      "156+"
+     ],
+     "r2-exportable": [
+      "26+",
+      "30+",
+      "46+",
+      "62+",
+      "78+",
+      "84+"
+     ],
+     "missed:cut-spur:sleeve": [
+      "46+",
+      "78+",
+      "84+",
+      "107+",
+      "111+",
+      "115+"
+     ],
+     "unconfirmed:sa": [
+      "66+",
+      "171+",
+      "257+",
+      "291+",
+      "390+",
+      "395+"
+     ],
+     "missed:cut-cross:back": [
+      "108+",
+      "118+",
+      "143+",
+      "183+",
+      "254+",
+      "343+"
+     ],
+     "r2-thin": [
+      "221+",
+      "545+",
+      "958+",
+      "1303+",
+      "1390+"
+     ],
+     "missed:cut-cross:front": [
+      "254+",
+      "560+",
+      "614+",
+      "1160+",
+      "1579+",
+      "1583+"
+     ],
+     "r1-miss": [
+      "349",
+      "349+",
+      "414",
+      "414+",
+      "709",
+      "709+"
+     ],
+     "r2-outside-back": [
+      "772+",
+      "826+",
+      "847+",
+      "1042+",
+      "1075+",
+      "1078+"
+     ],
+     "r9-solver-ok": [
+      "841",
+      "841+",
+      "910",
+      "910+",
+      "928",
+      "928+"
+     ]
+    }
+   },
+   "suite": {
+    "pdf": {
+     "A4": {
+      "pages": 31,
+      "bad": 0,
+      "kb": 1052,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 28,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 28,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 0,
+      "falseRulers": 0,
+      "zero": 230,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 28,
+      "tileOverflow": 0,
+      "tapeErr": 4.5000007276030374e-8,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 392,
+      "sceneMiss": 0
+     },
+     "A3": {
+      "pages": 15,
+      "bad": 0,
+      "kb": 883,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 12,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 12,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 0,
+      "falseRulers": 0,
+      "zero": 96,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 12,
+      "tileOverflow": 0,
+      "tapeErr": 4.4999978854320943e-8,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 392,
+      "sceneMiss": 0
+     },
+     "custom-148x210": {
+      "pages": 60,
+      "bad": 0,
+      "kb": 1411,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 56,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 56,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 3,
+      "falseRulers": 0,
+      "zero": 460,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 56,
+      "tileOverflow": 0,
+      "tapeErr": 0,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 392,
+      "sceneMiss": 0
+     },
+     "custom-210x148": {
+      "pages": 72,
+      "bad": 0,
+      "kb": 1528,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 68,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 68,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 3,
+      "falseRulers": 0,
+      "zero": 551,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 69,
+      "tileOverflow": 0,
+      "tapeErr": 0,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 392,
+      "sceneMiss": 0
+     },
+     "custom-914x1300": {
+      "pages": 6,
+      "bad": 0,
+      "kb": 794,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 3,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 3,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 0,
+      "falseRulers": 0,
+      "zero": 24,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 3,
+      "tileOverflow": 0,
+      "tapeErr": 4.5000035697739804e-8,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 392,
+      "sceneMiss": 0
+     },
+     "wide-148x210": {
+      "pages": 93,
+      "bad": 0,
+      "kb": 1785,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 89,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 89,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 3,
+      "falseRulers": 0,
+      "zero": 774,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 136,
+      "tileOverflow": 0,
+      "tapeErr": 0,
+      "dots": 24,
+      "dotsMissing": 24,
+      "scenePts": 408,
+      "sceneMiss": 0
+     }
+    },
+    "gate": {
+     "red": 12,
+     "redPdfOut": 12,
+     "redSvgOut": 12,
+     "clean": 12,
+     "cleanPdfFail": 0,
+     "cleanSvgFail": 0,
+     "dialog": "ok",
+     "dlgRedEnabled": 0,
+     "dlgCleanDisabled": 0,
+     "bodyMsgs": 19,
+     "bodyHidden": 19,
+     "warnHidden": 32
+    },
+    "empty": {
+     "cases": 12,
+     "broken": 9
+    },
+    "hints": {
+     "checked": 6,
+     "wrong": [
+      "wh",
+      "sbp"
+     ]
+    },
+    "parse": {
+     "cases": 16,
+     "wrong": 0,
+     "values": [
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      -3,
+      -3.25,
+      41,
+      0.5,
+      5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "render": {},
+    "defaultRed": [],
+    "wideRed": [
+     "sa"
+    ],
+    "svgUnitErr": 0,
+    "svgPts": 392,
+    "svgMiss": 0,
+    "svgDots": 0,
+    "drop": {
+     "n": 7,
+     "out": 7,
+     "unclear": 7
+    }
+   }
+  },
+  "final": {
+   "sweep": {
+    "n": 3202,
+    "crash": 0,
+    "red": 1243,
+    "redIds": {
+     "cap": 736,
+     "chest": 206,
+     "bwid": 46,
+     "gBP": 298,
+     "dart": 154,
+     "cutline": 169,
+     "fit": 118,
+     "geom": 144,
+     "gB": 46,
+     "gW": 2,
+     "sh": 14,
+     "drop": 14
+    },
+    "unconfirmed": 0,
+    "unconfirmedIds": {},
+    "missed": 0,
+    "missedKinds": {},
+    "r1": {
+     "feasible": 2324,
+     "miss": 0,
+     "maxMiss": 0.04862792555124962,
+     "tipInside": 674,
+     "tipUnflagged": 0,
+     "tipMaxLow": 14.96735855412088,
+     "underInside": 204,
+     "underNotRed": 0,
+     "tipMaxDip": 0.04995100607510494
+    },
+    "r3": {
+     "feasible": 2372,
+     "narrow": 0,
+     "maxShort": 0.04753655465749773,
+     "tipInside": 784,
+     "tipUnflagged": 0,
+     "underInside": 46,
+     "underNotRed": 0,
+     "tipMaxDip": 0.049990202912628234
+    },
+    "r2": {
+     "n": 1601,
+     "cross": 0,
+     "spur": 228,
+     "open": 0,
+     "outside": 64,
+     "any": 185,
+     "anyExportable": 0,
+     "exportable": 954,
+     "thin": 0,
+     "thinN": 832,
+     "thinMax": 0.19986539334654196
+    },
+    "r9": {
+     "capMiss": 736,
+     "rowOk": 0,
+     "solverOk": 0,
+     "maxMiss": 74.83714937430577
+    },
+    "r11": {
+     "miss": 14,
+     "notRed": 0
+    },
+    "capWhy": {
+     "ok": 2466,
+     "wide": 652,
+     "sl": 66,
+     "miss": 14,
+     "narrow": 4
+    },
+    "byTag": {
+     "edge": {
+      "n": 122,
+      "red": 26
+     },
+     "real": {
+      "n": 1400,
+      "red": 323
+     },
+     "wide": {
+      "n": 1400,
+      "red": 762
+     },
+     "targeted": {
+      "n": 280,
+      "red": 132
+     }
+    },
+    "examples": {
+     "r2-spur-front": [
+      "15+",
+      "20+",
+      "116+",
+      "169+",
+      "170+",
+      "209+"
+     ],
+     "r2-outside-front": [
+      "765+",
+      "820+",
+      "826+",
+      "840+",
+      "847+",
+      "853+"
+     ],
+     "r2-spur-back": [
+      "774+",
+      "784+",
+      "787+",
+      "868+",
+      "879+",
+      "897+"
+     ],
+     "r2-outside-back": [
+      "826+",
+      "847+",
+      "1042+",
+      "1075+",
+      "1078+",
+      "1255+"
+     ],
+     "r2-spur-sleeve": [
+      "1057+",
+      "1171+",
+      "1309+"
+     ]
+    }
+   },
+   "suite": {
+    "pdf": {
+     "A4": {
+      "pages": 31,
+      "bad": 0,
+      "kb": 1024,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 28,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 28,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 0,
+      "falseRulers": 0,
+      "zero": 0,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 28,
+      "tileOverflow": 0,
+      "tapeErr": 4.5000007276030374e-8,
+      "dots": 24,
+      "dotsMissing": 0,
+      "scenePts": 392,
+      "sceneMiss": 0
+     },
+     "A3": {
+      "pages": 15,
+      "bad": 0,
+      "kb": 855,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 12,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 12,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 0,
+      "falseRulers": 0,
+      "zero": 0,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 12,
+      "tileOverflow": 0,
+      "tapeErr": 4.4999978854320943e-8,
+      "dots": 24,
+      "dotsMissing": 0,
+      "scenePts": 392,
+      "sceneMiss": 0
+     },
+     "custom-148x210": {
+      "pages": 60,
+      "bad": 0,
+      "kb": 1362,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 56,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 56,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 3,
+      "falseRulers": 0,
+      "zero": 0,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 56,
+      "tileOverflow": 0,
+      "tapeErr": 0,
+      "dots": 24,
+      "dotsMissing": 0,
+      "scenePts": 392,
+      "sceneMiss": 0
+     },
+     "custom-210x148": {
+      "pages": 72,
+      "bad": 0,
+      "kb": 1490,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 68,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 68,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 3,
+      "falseRulers": 0,
+      "zero": 0,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 69,
+      "tileOverflow": 0,
+      "tapeErr": 0,
+      "dots": 24,
+      "dotsMissing": 0,
+      "scenePts": 392,
+      "sceneMiss": 0
+     },
+     "custom-914x1300": {
+      "pages": 6,
+      "bad": 0,
+      "kb": 766,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 3,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 3,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 0,
+      "falseRulers": 0,
+      "zero": 0,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 3,
+      "tileOverflow": 0,
+      "tapeErr": 4.5000035697739804e-8,
+      "dots": 24,
+      "dotsMissing": 0,
+      "scenePts": 392,
+      "sceneMiss": 0
+     },
+     "wide-148x210": {
+      "pages": 93,
+      "bad": 0,
+      "kb": 1754,
+      "mediaWrong": 0,
+      "rotated": 0,
+      "tilePages": 89,
+      "squares": 1,
+      "squareErr": 2.499999141036824e-8,
+      "rulers": 89,
+      "rulerErr": 1.2499988599756762e-8,
+      "scaleErr": 2.499997986404878e-10,
+      "scaled": 3,
+      "falseRulers": 0,
+      "zero": 0,
+      "offPage": 0,
+      "overlap": 0,
+      "tileCells": 136,
+      "tileOverflow": 0,
+      "tapeErr": 0,
+      "dots": 24,
+      "dotsMissing": 0,
+      "scenePts": 408,
+      "sceneMiss": 0
+     }
+    },
+    "gate": {
+     "red": 12,
+     "redPdfOut": 0,
+     "redSvgOut": 0,
+     "clean": 12,
+     "cleanPdfFail": 0,
+     "cleanSvgFail": 0,
+     "dialog": "ok",
+     "dlgRedEnabled": 0,
+     "dlgCleanDisabled": 0,
+     "bodyMsgs": 22,
+     "bodyHidden": 0,
+     "warnHidden": 0
+    },
+    "empty": {
+     "cases": 12,
+     "broken": 0
+    },
+    "hints": {
+     "checked": 6,
+     "wrong": []
+    },
+    "parse": {
+     "cases": 16,
+     "wrong": 0,
+     "values": [
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      -3,
+      -3.25,
+      41,
+      0.5,
+      5,
+      null,
+      null,
+      null,
+      null
+     ]
+    },
+    "render": {
+     "pdfjsDots": 2,
+     "pdfjsMin": 1,
+     "dotInk": 1,
+     "pages": 11
+    },
+    "defaultRed": [],
+    "wideRed": [],
+    "svgUnitErr": 0,
+    "svgPts": 392,
+    "svgMiss": 0,
+    "svgDots": 0,
+    "drop": {
+     "n": 7,
+     "out": 0,
+     "unclear": 0
+    }
+   }
+  }
+ },
+ "onePoint": {
+  "pdfjs": "5.6.205",
+  "zero-length": {
+   "pdfjs": 0,
+   "mupdf": 1
+  },
+  "filled-circle": {
+   "pdfjs": 1,
+   "mupdf": 1
+  }
+ },
+ "defaultDiff": {
+  "seamOff": {
+   "chest": {
+    "base": 35.07275315573818,
+    "final": 36.00000268023602,
+    "diff": 0.9272495244978458
+   },
+   "frontArm": {
+    "base": 20.277490903650968,
+    "final": 19.55579029982759,
+    "diff": -0.7217006038233791
+   },
+   "backArm": {
+    "base": 24.73890633371011,
+    "final": 24.73890633371011,
+    "diff": 0
+   },
+   "backNarrow": {
+    "base": 20,
+    "final": 20,
+    "diff": 0
+   },
+   "capH": {
+    "base": 8.934209784362437,
+    "final": 8.189181027173944,
+    "diff": -0.7450287571884928
+   },
+   "capLen": {
+    "base": 47.01641095062999,
+    "final": 46.29471052796558,
+    "diff": -0.7217004226644121
+   },
+   "bustGirth": {
+    "base": 115,
+    "final": 115,
+    "diff": 0
+   },
+   "waistGirth": {
+    "base": 91,
+    "final": 91,
+    "diff": 0
+   }
+  },
+  "pieces": {
+   "back": 0,
+   "front": 5.1782606776753255,
+   "sleeve": 7.450287571884928
+  },
+  "pagesA4": {
+   "base": 31,
+   "final": 31
+  }
+ },
+ "render": "mupdf",
+ "build": {
+  "tsc": 0,
+  "tscErrors": 0,
+  "tscOut": "",
+  "vite": 0,
+  "viteOut": "",
+  "kb": 583
+ },
+ "table": [
+  {
+   "req": "۱",
+   "label": "کارور جلو: الگوهای شدنی که باریک‌ترین جای حلقهٔ بسته بیش از ۰٫۵ میلی‌متر با نصف کارور فرق دارد",
+   "v": {
+    "base": {
+     "v": 2204,
+     "ok": false
+    },
+    "fable": {
+     "v": 40,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱",
+   "label": "کارور جلو: بزرگ‌ترین خطا در الگوهای شدنی (میلی‌متر)",
+   "v": {
+    "base": {
+     "v": 47.59,
+     "ok": false
+    },
+    "fable": {
+     "v": 20.4,
+     "ok": false
+    },
+    "final": {
+     "v": 0.49,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱",
+   "label": "کارور جلو: سرِ شانه درون خط کارور (رسم‌نشدنی دقیق) و بدون هیچ هشدار",
+   "v": {
+    "base": {
+     "v": 664,
+     "ok": false
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱",
+   "label": "کارور جلو: سرِ شانه درون خط، ولی حلقه از خودِ سرِ شانه هم تورفته‌تر یا دوباره به درون خط برگشته (بدون ردیف قرمز)",
+   "v": {
+    "base": {
+     "v": 373,
+     "ok": false
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱",
+   "label": "کارور جلو: زیر بغل درون خط کارور و بدون ردیف قرمز",
+   "v": {
+    "base": {
+     "v": 35,
+     "ok": false
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۲",
+   "label": "خط برش: الگوهای قابل خروجی با تقاطع، زائده، باز بودن یا بریدن الگو",
+   "v": {
+    "base": {
+     "v": 259,
+     "ok": false
+    },
+    "fable": {
+     "v": 204,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۲",
+   "label": "خط برش: همین نقص‌ها در همهٔ الگوهای دارای جای دوخت (حتی قرمزها)",
+   "v": {
+    "base": {
+     "v": 883,
+     "ok": null
+    },
+    "fable": {
+     "v": 1037,
+     "ok": null
+    },
+    "final": {
+     "v": 185,
+     "ok": null
+    }
+   }
+  },
+  {
+   "req": "۲",
+   "label": "خط برش: شمار قطعه‌های دارای تقاطع با خود / دارای زائده",
+   "v": {
+    "base": {
+     "v": "806 / 1401",
+     "ok": null
+    },
+    "fable": {
+     "v": "881 / 1746",
+     "ok": null
+    },
+    "final": {
+     "v": "0 / 228",
+     "ok": null
+    }
+   }
+  },
+  {
+   "req": "۲",
+   "label": "خط برش: الگوهای قابل خروجی که خط برش بیش از ۰٫۳ میلی‌متر از کوچک‌ترین جای دوختِ همان الگو به خط دوخت نزدیک‌تر است",
+   "v": {
+    "base": {
+     "v": "13 از 685",
+     "ok": false
+    },
+    "fable": {
+     "v": "5 از 521",
+     "ok": false
+    },
+    "final": {
+     "v": "0 از 832",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۲",
+   "label": "خط برش: بزرگ‌ترین کمبود جای دوخت در الگوهای قابل خروجی (میلی‌متر)",
+   "v": {
+    "base": {
+     "v": 15,
+     "ok": null
+    },
+    "fable": {
+     "v": 11.23,
+     "ok": null
+    },
+    "final": {
+     "v": 0.2,
+     "ok": null
+    }
+   }
+  },
+  {
+   "req": "۳",
+   "label": "حلقهٔ پشت: الگوهای شدنی که حلقه از خط پهنای پشت تو رفته",
+   "v": {
+    "base": {
+     "v": 264,
+     "ok": false
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۳",
+   "label": "حلقهٔ پشت: بزرگ‌ترین تورفتگی در الگوهای شدنی (میلی‌متر)",
+   "v": {
+    "base": {
+     "v": 7.42,
+     "ok": false
+    },
+    "fable": {
+     "v": 0.48,
+     "ok": true
+    },
+    "final": {
+     "v": 0.48,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۳",
+   "label": "حلقهٔ پشت: سرِ شانه درون خط پهنای پشت و بدون هیچ هشدار",
+   "v": {
+    "base": {
+     "v": 776,
+     "ok": false
+    },
+    "fable": {
+     "v": 780,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۳",
+   "label": "حلقهٔ پشت: سرِ شانه درون خط، ولی حلقه از خودِ سرِ شانه هم تورفته‌تر یا دوباره به درون خط برگشته (بدون ردیف قرمز)",
+   "v": {
+    "base": {
+     "v": 424,
+     "ok": false
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۳",
+   "label": "حلقهٔ پشت: زیر بغل درون خط پهنای پشت و بدون ردیف قرمز",
+   "v": {
+    "base": {
+     "v": 16,
+     "ok": false
+    },
+    "fable": {
+     "v": 7,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۴",
+   "label": "دروازه: الگوی دارای ردیف قرمز که PDF داد",
+   "v": {
+    "base": {
+     "v": 12,
+     "ok": false
+    },
+    "fable": {
+     "v": 12,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۴",
+   "label": "دروازه: الگوی دارای ردیف قرمز که SVG داد",
+   "v": {
+    "base": {
+     "v": 12,
+     "ok": false
+    },
+    "fable": {
+     "v": 12,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۴",
+   "label": "دروازه: الگوی سالم که PDF یا SVG نداد",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۴",
+   "label": "پنجرهٔ خروجی: دکمهٔ فعال با ردیف قرمز",
+   "v": {
+    "base": {
+     "v": 24,
+     "ok": false
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۴",
+   "label": "پنجرهٔ خروجی: هشدار اندازه (checkBody) که دیده نمی‌شود",
+   "v": {
+    "base": {
+     "v": "18 از 18",
+     "ok": false
+    },
+    "fable": {
+     "v": "19 از 19",
+     "ok": false
+    },
+    "final": {
+     "v": "0 از 22",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۵",
+   "label": "الگوهای دارای ردیف قرمز (از همهٔ الگوها)",
+   "v": {
+    "base": {
+     "v": "1351 (42.2٪)",
+     "ok": null
+    },
+    "fable": {
+     "v": "1840 (57.5٪)",
+     "ok": null
+    },
+    "final": {
+     "v": "1243 (38.8٪)",
+     "ok": null
+    }
+   }
+  },
+  {
+   "req": "۵",
+   "label": "ردیف قرمز بدون هیچ نقص مستقل در رسم (مسدودی کاذب)",
+   "v": {
+    "base": {
+     "v": 3,
+     "ok": false
+    },
+    "fable": {
+     "v": 154,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۵",
+   "label": "نقص سخت در رسم بدون ردیف قرمز (از دست رفته)",
+   "v": {
+    "base": {
+     "v": 1811,
+     "ok": false
+    },
+    "fable": {
+     "v": 219,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۶",
+   "label": "PDF: نقطهٔ الگو که دایرهٔ توپر نیست",
+   "v": {
+    "base": {
+     "v": 24,
+     "ok": false
+    },
+    "fable": {
+     "v": 24,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۶",
+   "label": "PDF: خط به طول صفر",
+   "v": {
+    "base": {
+     "v": 2135,
+     "ok": false
+    },
+    "fable": {
+     "v": 2135,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۶",
+   "label": "pdf.js: کمترین سهم جوهر در دایرهٔ نقطه‌های یک برگ الگو (۱ = کاملاً پر)",
+   "v": {
+    "base": {
+     "v": 0.38,
+     "ok": false
+    },
+    "fable": {
+     "v": "—",
+     "ok": null
+    },
+    "final": {
+     "v": 1,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۷",
+   "label": "PDF: متنی که از برگ بیرون زده (نام و عنوان بلند)",
+   "v": {
+    "base": {
+     "v": 15,
+     "ok": false
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۷",
+   "label": "PDF: جفت متنِ افتاده روی هم",
+   "v": {
+    "base": {
+     "v": 18,
+     "ok": false
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۷",
+   "label": "PDF: شمارهٔ برگ بیرون از خانهٔ خودش در نقشهٔ چیدن",
+   "v": {
+    "base": {
+     "v": "17 از 304",
+     "ok": false
+    },
+    "fable": {
+     "v": "0 از 304",
+     "ok": true
+    },
+    "final": {
+     "v": "0 از 304",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۸",
+   "label": "بدون لایهٔ چاپی: کادر بی‌نهایت یا فایل خراب",
+   "v": {
+    "base": {
+     "v": "9 از 12",
+     "ok": false
+    },
+    "fable": {
+     "v": "9 از 12",
+     "ok": false
+    },
+    "final": {
+     "v": "0 از 12",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۹",
+   "label": "کاپ آستین: طول کاپ بیش از ۰٫۵ میلی‌متر دور از هدف",
+   "v": {
+    "base": {
+     "v": 776,
+     "ok": null
+    },
+    "fable": {
+     "v": 842,
+     "ok": null
+    },
+    "final": {
+     "v": 736,
+     "ok": null
+    }
+   }
+  },
+  {
+   "req": "۹",
+   "label": "کاپ آستین: همین حالت ولی حل‌کننده «موفق» گزارش داده",
+   "v": {
+    "base": {
+     "v": 14,
+     "ok": false
+    },
+    "fable": {
+     "v": 14,
+     "ok": false
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۹",
+   "label": "کاپ آستین: همین حالت بدون ردیف قرمز",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۰",
+   "label": "راهنمای فیلد ناسازگار با قرارداد رسم",
+   "v": {
+    "base": {
+     "v": "5 از 6 (bl، shirt، dress، wh، sbp)",
+     "ok": false
+    },
+    "fable": {
+     "v": "2 از 6 (wh، sbp)",
+     "ok": false
+    },
+    "final": {
+     "v": "0 از 6",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۱",
+   "label": "سرشانهٔ کشیده‌شده با اندازه نمی‌خواند (افت بیشتر از طول)",
+   "v": {
+    "base": {
+     "v": 14,
+     "ok": null
+    },
+    "fable": {
+     "v": 14,
+     "ok": null
+    },
+    "final": {
+     "v": 14,
+     "ok": null
+    }
+   }
+  },
+  {
+   "req": "۱۱",
+   "label": "همین حالت بدون ردیف قرمز",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۱",
+   "label": "الگوهای هدفمندِ «افت بیشتر از طول سرشانه» که PDF یا SVG می‌دهند",
+   "v": {
+    "base": {
+     "v": "7 از 7",
+     "ok": false
+    },
+    "fable": {
+     "v": "7 از 7",
+     "ok": false
+    },
+    "final": {
+     "v": "0 از 7",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۱",
+   "label": "همان الگوها بدون پیامی که افت سرشانه و اندازه‌های مشکوک را نام ببرد",
+   "v": {
+    "base": {
+     "v": "7 از 7",
+     "ok": false
+    },
+    "fable": {
+     "v": "7 از 7",
+     "ok": false
+    },
+    "final": {
+     "v": "0 از 7",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۲",
+   "label": "مربع ۱۰۰×۱۰۰: شمار در هر فایل (باید ۱ باشد)",
+   "v": {
+    "base": {
+     "v": "1، 1، 1، 1، 1، 1",
+     "ok": true
+    },
+    "fable": {
+     "v": "1، 1، 1، 1، 1، 1",
+     "ok": true
+    },
+    "final": {
+     "v": "1، 1، 1، 1، 1، 1",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۲",
+   "label": "مربع ۱۰۰×۱۰۰: بزرگ‌ترین خطا (میلی‌متر)",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۲",
+   "label": "خط‌کش ۵۰: برگ الگوی بدون خط‌کش",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۲",
+   "label": "خط‌کش ۵۰: بزرگ‌ترین خطا (میلی‌متر)",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۲",
+   "label": "مقیاس خودِ الگو روی برگ: خطا در هر ۱۰۰۰ میلی‌متر",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۲",
+   "label": "مختصات خط‌های الگو در PDF که با صحنه یکی نیست",
+   "v": {
+    "base": {
+     "v": "0 از 2380",
+     "ok": true
+    },
+    "fable": {
+     "v": "0 از 2368",
+     "ok": true
+    },
+    "final": {
+     "v": "0 از 2368",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۲",
+   "label": "برگ کوچک‌شده: شمار / خط‌کش روی آن‌ها",
+   "v": {
+    "base": {
+     "v": "9 / 0",
+     "ok": true
+    },
+    "fable": {
+     "v": "9 / 0",
+     "ok": true
+    },
+    "final": {
+     "v": "9 / 0",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۲",
+   "label": "نوار متر برگ‌های ۱:۱: بزرگ‌ترین خطا (میلی‌متر)",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۲",
+   "label": "SVG: اختلاف پهنای سند (mm) با viewBox",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۲",
+   "label": "SVG: مختصات خط‌های الگو که با صحنه یکی نیست",
+   "v": {
+    "base": {
+     "v": "0 از 394",
+     "ok": true
+    },
+    "fable": {
+     "v": "0 از 392",
+     "ok": true
+    },
+    "final": {
+     "v": "0 از 392",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۳",
+   "label": "parseNum: پاسخ نادرست",
+   "v": {
+    "base": {
+     "v": "0 از 16",
+     "ok": true
+    },
+    "fable": {
+     "v": "0 از 16",
+     "ok": true
+    },
+    "final": {
+     "v": "0 از 16",
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۳",
+   "label": "parseNum: تفاوت با نسخهٔ پایه",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "۱۳",
+   "label": "کاغذ دلخواه: برگی که اندازه‌اش چرخیده یا عوض شده",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "ساخت",
+   "label": "tsc --noEmit: شمار خطا",
+   "v": {
+    "base": {
+     "v": "—",
+     "ok": null
+    },
+    "fable": {
+     "v": "—",
+     "ok": null
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "ساخت",
+   "label": "vite build: کد خروج",
+   "v": {
+    "base": {
+     "v": "—",
+     "ok": null
+    },
+    "fable": {
+     "v": "—",
+     "ok": null
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "—",
+   "label": "خطای اجرا (crash) در جاروب",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  },
+  {
+   "req": "—",
+   "label": "PDF: عدد نامعتبر (NaN/Infinity) در فایل‌ها",
+   "v": {
+    "base": {
+     "v": 0,
+     "ok": true
+    },
+    "fable": {
+     "v": 0,
+     "ok": true
+    },
+    "final": {
+     "v": 0,
+     "ok": true
+    }
+   }
+  }
+ ],
+ "fail": 0
+}

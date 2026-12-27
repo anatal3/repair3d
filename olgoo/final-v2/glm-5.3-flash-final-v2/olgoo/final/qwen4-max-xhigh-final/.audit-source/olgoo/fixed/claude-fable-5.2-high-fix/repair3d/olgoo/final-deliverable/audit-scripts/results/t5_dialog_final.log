@@ -1,0 +1,2 @@
+D dialog [default] red rows: none | banner "نباید بریده شود": false | PDF button disabled: false
+D dialog [bust 60 / hip 200 / waist 45] red rows: cap | banner "نباید بریده شود": true | PDF button disabled: false
