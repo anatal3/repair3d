@@ -1,0 +1,33 @@
+{
+ "C": {
+  "pdfs": 96,
+  "issues": 0,
+  "markProb": 0,
+  "clipMk": 0,
+  "maxShift": 0.001000000000288992,
+  "skippedTiles": 7,
+  "islandsProblems": 0,
+  "lostPoints": 0,
+  "sizeErr": 0.000016944444439559447,
+  "rulerErr": 1.249999570518412e-8,
+  "sqErr": 2.500001983207767e-8,
+  "worst": {
+   "minClear": 0.53,
+   "paper": {
+    "w": 369,
+    "h": 405.4
+   },
+   "cfg": "def",
+   "piece": "back",
+   "at": {
+    "key": "fill|0.29 0.345 0.408",
+    "at": [
+     -11.705,
+     732.15
+    ],
+    "text": "قد شومیز ۷۳"
+   }
+  },
+  "lostCases": []
+ }
+}

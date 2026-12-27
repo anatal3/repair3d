@@ -1,0 +1,2990 @@
+{
+ "A": {
+  "compared": 120,
+  "same": 120,
+  "diff": 0,
+  "skippedCfg": 0,
+  "diffs": []
+ },
+ "B": [
+  {
+   "paper": "A4",
+   "issues": [],
+   "pages": 26,
+   "bytes": 888429,
+   "countFn": 26,
+   "sizeErr": null,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 23,
+   "skipped": 0,
+   "grid": "back:2x3 front:3x3 sleeve:2x4",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      14.825,
+      11.9,
+      14.9,
+      32.825
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499999,
+      "x0": 15,
+      "y0": 164,
+      "edge": 15,
+      "textClash": 0
+     },
+     "textBottomGap": 70.3466,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      14.9,
+      11.9,
+      14.9,
+      76.725
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      14.9,
+      11.9,
+      14.825,
+      58.2018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 0.00001411111111559017,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 5.684341886080802e-14,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 74.8354,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 3,
+     "printed": 6,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 4.236,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     },
+     "geoMaxDev": 0.0125,
+     "geoUnmatched": 0,
+     "geoClasses": 9,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     },
+     "geoMaxDev": 0.0125,
+     "geoUnmatched": 0,
+     "geoClasses": 9,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 2,
+     "rows": 4,
+     "printed": 8,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     },
+     "geoMaxDev": 0.0132,
+     "geoUnmatched": 0,
+     "geoClasses": 8,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "paper": "A3",
+   "issues": [],
+   "pages": 13,
+   "bytes": 745987,
+   "countFn": 13,
+   "sizeErr": null,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 10,
+   "skipped": 0,
+   "grid": "back:1x3 front:1x3 sleeve:2x2",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      58.325,
+      11.9,
+      58.4,
+      155.825
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499999,
+      "x0": 58.5,
+      "y0": 164,
+      "edge": 58.5,
+      "textClash": 0
+     },
+     "textBottomGap": 193.3466,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      58.4,
+      11.9,
+      58.4,
+      199.725
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      58.4,
+      11.9,
+      58.325,
+      181.2018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 0.00001411111111559017,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 7.105427357601002e-14,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 159.91,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 1,
+     "rows": 3,
+     "printed": 3,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 1,
+     "rows": 3,
+     "printed": 3,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 2,
+     "rows": 2,
+     "printed": 4,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 148,
+    "h": 210
+   },
+   "issues": [],
+   "pages": 59,
+   "bytes": 1257229,
+   "countFn": 59,
+   "sizeErr": 0.000014444444417449631,
+   "extraKeys": [],
+   "summary": 4,
+   "tiles": 55,
+   "skipped": 1,
+   "grid": "back:4x5 front:4x5 sleeve:4x4",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      10.1656,
+      13.4625,
+      10.0391,
+      22.3018
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499998,
+      "x0": 24,
+      "y0": 30,
+      "edge": 24,
+      "textClash": 0
+     },
+     "textBottomGap": 22.3018
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      10.501,
+      8.3867,
+      10.5009,
+      108.5319
+     ],
+     "tapeLen": 126.8572
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      10.501,
+      8.3867,
+      10.5009,
+      54.7586
+     ],
+     "tapeLen": 126.8572
+    },
+    {
+     "page": 4,
+     "flow": 1,
+     "margins": [
+      10.501,
+      8.3867,
+      10.4481,
+      41.7041
+     ],
+     "tapeLen": 126.8572
+    }
+   ],
+   "scaleErr": 0.0000035277778089771845,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 2.2737367544323206e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 8.7928,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 4,
+     "rows": 5,
+     "printed": 20,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     },
+     "geoMaxDev": 0.0125,
+     "geoUnmatched": 0,
+     "geoClasses": 9,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 4,
+     "rows": 5,
+     "printed": 20,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     },
+     "geoMaxDev": 0.0125,
+     "geoUnmatched": 0,
+     "geoClasses": 9,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 4,
+     "rows": 4,
+     "printed": 15,
+     "skipped": 1,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     },
+     "geoMaxDev": 0.0132,
+     "geoUnmatched": 0,
+     "geoClasses": 8,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 210,
+    "h": 148
+   },
+   "issues": [],
+   "pages": 57,
+   "bytes": 1224598,
+   "countFn": 57,
+   "sizeErr": 0.000014444444417449631,
+   "extraKeys": [],
+   "summary": 4,
+   "tiles": 53,
+   "skipped": 0,
+   "grid": "back:2x7 front:3x7 sleeve:3x6",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      9.825,
+      13.4625,
+      10.0391,
+      17.825
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499998,
+      "x0": 10,
+      "y0": 30,
+      "edge": 10,
+      "textClash": 0
+     },
+     "textBottomGap": 61.7868
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      17.2134,
+      11.5945,
+      17.2132,
+      7.7216
+     ],
+     "tapeLen": 175.3785
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      46.5655,
+      7.7178,
+      46.5651,
+      5.1398
+     ],
+     "tapeLen": 116.7397
+    },
+    {
+     "page": 4,
+     "flow": 1,
+     "margins": [
+      52.21,
+      6.9723,
+      52.1656,
+      8.0865
+     ],
+     "tapeLen": 105.4633
+    }
+   ],
+   "scaleErr": 0.00001411111111559017,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 1.1368683772161603e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 70.7872,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 7,
+     "printed": 14,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 3.13,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -11.705,
+       732.15
+      ],
+      "text": "قد شومیز ۷۳"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 3,
+     "rows": 7,
+     "printed": 21,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 3.13,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       778.465,
+       732.15
+      ],
+      "text": "قد شومیز ۷۳"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 3,
+     "rows": 6,
+     "printed": 18,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 215.9,
+    "h": 279.4
+   },
+   "issues": [],
+   "pages": 28,
+   "bytes": 909999,
+   "countFn": 28,
+   "sizeErr": 2.842170943040401e-14,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 25,
+   "skipped": 0,
+   "grid": "back:2x4 front:2x4 sleeve:3x3",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      17.775,
+      11.9,
+      17.85,
+      15.225
+     ],
+     "square": {
+      "w": 100.000000025,
+      "h": 100.00000002499999,
+      "x0": 17.95,
+      "y0": 164,
+      "edge": 15.4,
+      "textClash": 0
+     },
+     "textBottomGap": 52.7466,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      17.85,
+      11.9,
+      17.85,
+      59.125
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      17.85,
+      11.9,
+      17.775,
+      40.6018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 2.499997986404878e-10,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 0.0010000000001468834,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 76.351,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 4,
+     "printed": 8,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 2,
+     "rows": 4,
+     "printed": 8,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 4.111,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 210,
+    "h": 275
+   },
+   "issues": [],
+   "pages": 32,
+   "bytes": 954734,
+   "countFn": 32,
+   "sizeErr": 0.00001444444444587134,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 29,
+   "skipped": 0,
+   "grid": "back:2x4 front:3x4 sleeve:3x3",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      14.825,
+      11.9,
+      14.9,
+      10.825
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499999,
+      "x0": 15,
+      "y0": 164,
+      "edge": 11,
+      "textClash": 0
+     },
+     "textBottomGap": 48.3466,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      14.9,
+      11.9,
+      14.9,
+      54.725
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      14.9,
+      11.9,
+      14.825,
+      36.2018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 0.00001411111111559017,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 1.1368683772161603e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 70.148,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 4,
+     "printed": 8,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 4.236,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 3,
+     "rows": 4,
+     "printed": 12,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 209.9,
+    "h": 297
+   },
+   "issues": [],
+   "pages": 28,
+   "bytes": 913493,
+   "countFn": 28,
+   "sizeErr": 0.000012777777783412603,
+   "extraKeys": [],
+   "summary": 4,
+   "tiles": 24,
+   "skipped": 0,
+   "grid": "back:2x3 front:3x3 sleeve:3x3",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      10.1404,
+      13.4625,
+      10.0475,
+      120.5018
+     ],
+     "square": {
+      "w": 100.00000002499998,
+      "h": 100.00000002499996,
+      "x0": 54.95,
+      "y0": 30,
+      "edge": 30,
+      "textClash": 0
+     },
+     "textBottomGap": 120.5018
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      14.8929,
+      11.8943,
+      14.8929,
+      153.0935
+     ],
+     "tapeLen": 179.9143
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      14.8929,
+      11.8943,
+      14.8929,
+      76.8298
+     ],
+     "tapeLen": 179.9143
+    },
+    {
+     "page": 4,
+     "flow": 1,
+     "margins": [
+      14.8929,
+      11.8943,
+      14.8179,
+      58.3155
+     ],
+     "tapeLen": 179.9143
+    }
+   ],
+   "scaleErr": 0.00001411111111559017,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 1.1368683772161603e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 70.351,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 3,
+     "printed": 6,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 4.136,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 210,
+    "h": 296.9
+   },
+   "issues": [],
+   "pages": 27,
+   "bytes": 901609,
+   "countFn": 27,
+   "sizeErr": 0.0000033333333249174757,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 24,
+   "skipped": 0,
+   "grid": "back:2x3 front:3x3 sleeve:3x3",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      14.825,
+      11.9,
+      14.9,
+      32.725
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499999,
+      "x0": 15,
+      "y0": 164,
+      "edge": 15,
+      "textClash": 0
+     },
+     "textBottomGap": 70.2466,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      14.9,
+      11.9,
+      14.9,
+      76.625
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      14.9,
+      11.9,
+      14.825,
+      58.1018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 2.499997986404878e-10,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 1.1368683772161603e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 70.451,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 3,
+     "printed": 6,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 4.236,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 182,
+    "h": 257
+   },
+   "issues": [],
+   "pages": 37,
+   "bytes": 1013661,
+   "countFn": 37,
+   "sizeErr": 0.000013055555541541253,
+   "extraKeys": [],
+   "summary": 4,
+   "tiles": 33,
+   "skipped": 0,
+   "grid": "back:3x4 front:3x4 sleeve:3x3",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      10.1404,
+      13.4625,
+      10.0475,
+      80.5018
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499998,
+      "x0": 41,
+      "y0": 30,
+      "edge": 30,
+      "textClash": 0
+     },
+     "textBottomGap": 80.5018
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      12.9133,
+      10.3133,
+      12.9133,
+      132.2216
+     ],
+     "tapeLen": 156.0001
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      12.9133,
+      10.3133,
+      12.9133,
+      66.0949
+     ],
+     "tapeLen": 156.0001
+    },
+    {
+     "page": 4,
+     "flow": 1,
+     "margins": [
+      12.9133,
+      10.3133,
+      12.8483,
+      50.0415
+     ],
+     "tapeLen": 156.0001
+    }
+   ],
+   "scaleErr": 0.00001411111107548398,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 1.1368683772161603e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 41.857,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 3,
+     "rows": 4,
+     "printed": 12,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 3,
+     "rows": 4,
+     "printed": 12,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 300,
+    "h": 200
+   },
+   "issues": [],
+   "pages": 32,
+   "bytes": 951083,
+   "countFn": 32,
+   "sizeErr": 0.000011944444480604943,
+   "extraKeys": [],
+   "summary": 4,
+   "tiles": 28,
+   "skipped": 0,
+   "grid": "back:2x5 front:2x5 sleeve:2x4",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      9.825,
+      13.4625,
+      10.0391,
+      69.825
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499999,
+      "x0": 10,
+      "y0": 30,
+      "edge": 10,
+      "textClash": 0
+     },
+     "textBottomGap": 113.7868
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      59.9,
+      11.9,
+      59.9,
+      56.025
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      71.0337,
+      10.4294,
+      71.0347,
+      6.9457
+     ],
+     "tapeLen": 157.7563
+    },
+    {
+     "page": 4,
+     "flow": 1,
+     "margins": [
+      78.6623,
+      9.422,
+      78.6021,
+      10.9277
+     ],
+     "tapeLen": 142.5179
+    }
+   ],
+   "scaleErr": 0.000010583333346719174,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 5.684341886080802e-14,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 161.5688,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 5,
+     "printed": 10,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 2,
+     "rows": 5,
+     "printed": 10,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 2,
+     "rows": 4,
+     "printed": 8,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 420,
+    "h": 594
+   },
+   "issues": [],
+   "pages": 11,
+   "bytes": 724061,
+   "countFn": 11,
+   "sizeErr": 0.000009722222216623777,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 8,
+   "skipped": 0,
+   "grid": "back:1x2 front:1x2 sleeve:2x2",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      119.825,
+      11.9,
+      119.9,
+      329.825
+     ],
+     "square": {
+      "w": 100.000000025,
+      "h": 100.00000002499996,
+      "x0": 120,
+      "y0": 164,
+      "edge": 120,
+      "textClash": 0
+     },
+     "textBottomGap": 367.3466,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      119.9,
+      11.9,
+      119.9,
+      373.725
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      119.9,
+      11.9,
+      119.825,
+      355.2018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 0.000010583333306612984,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 1.4210854715202004e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 284.538,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 1,
+     "rows": 2,
+     "printed": 2,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 1,
+     "rows": 2,
+     "printed": 2,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 2,
+     "rows": 2,
+     "printed": 4,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 914,
+    "h": 1500
+   },
+   "issues": [],
+   "pages": 6,
+   "bytes": 673795,
+   "countFn": 6,
+   "sizeErr": 0.00001472222220399999,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 3,
+   "skipped": 0,
+   "grid": "back:1x1 front:1x1 sleeve:1x1",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      366.825,
+      11.9,
+      366.9,
+      1235.825
+     ],
+     "square": {
+      "w": 100.00000002499996,
+      "h": 100.00000002499999,
+      "x0": 367,
+      "y0": 164,
+      "edge": 164,
+      "textClash": 0
+     },
+     "textBottomGap": 1273.3466,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      366.9,
+      11.9,
+      366.9,
+      1279.725
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      366.9,
+      11.9,
+      366.825,
+      1261.2018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 2.499997986404878e-10,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 0,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 781.986,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 1,
+     "rows": 1,
+     "printed": 1,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 1,
+     "rows": 1,
+     "printed": 1,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 1,
+     "rows": 1,
+     "printed": 1,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 5000,
+    "h": 148
+   },
+   "issues": [],
+   "pages": 24,
+   "bytes": 852742,
+   "countFn": 24,
+   "sizeErr": 0.000016388888980145566,
+   "extraKeys": [],
+   "summary": 4,
+   "tiles": 20,
+   "skipped": 0,
+   "grid": "back:1x7 front:1x7 sleeve:1x6",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      9.825,
+      13.4625,
+      10.0391,
+      17.825
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499998,
+      "x0": 10,
+      "y0": 30,
+      "edge": 10,
+      "textClash": 0
+     },
+     "textBottomGap": 61.7868
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      2412.2134,
+      11.5945,
+      2412.2132,
+      7.7216
+     ],
+     "tapeLen": 175.3785
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      2441.5655,
+      7.7178,
+      2441.5651,
+      5.1398
+     ],
+     "tapeLen": 116.7397
+    },
+    {
+     "page": 4,
+     "flow": 1,
+     "margins": [
+      2447.21,
+      6.9723,
+      2447.1656,
+      8.0865
+     ],
+     "tapeLen": 105.4633
+    }
+   ],
+   "scaleErr": 0.00001411111111559017,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 1.1368683772161603e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 4863.2808,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 1,
+     "rows": 7,
+     "printed": 7,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 3.13,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -11.705,
+       732.15
+      ],
+      "text": "قد شومیز ۷۳"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 1,
+     "rows": 7,
+     "printed": 7,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 3.13,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       778.465,
+       732.15
+      ],
+      "text": "قد شومیز ۷۳"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 1,
+     "rows": 6,
+     "printed": 6,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 148,
+    "h": 5000
+   },
+   "issues": [],
+   "pages": 16,
+   "bytes": 775093,
+   "countFn": 16,
+   "sizeErr": 0.000016388888980145566,
+   "extraKeys": [],
+   "summary": 4,
+   "tiles": 12,
+   "skipped": 0,
+   "grid": "back:4x1 front:4x1 sleeve:4x1",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      10.1404,
+      13.4625,
+      10.0391,
+      4812.3018
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002500032,
+      "x0": 24,
+      "y0": 30,
+      "edge": 24,
+      "textClash": 0
+     },
+     "textBottomGap": 4812.3018
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      10.501,
+      8.3867,
+      10.5009,
+      4898.5319
+     ],
+     "tapeLen": 126.8572
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      10.501,
+      8.3867,
+      10.5009,
+      4844.7586
+     ],
+     "tapeLen": 126.8572
+    },
+    {
+     "page": 4,
+     "flow": 1,
+     "margins": [
+      10.501,
+      8.3867,
+      10.4481,
+      4831.7041
+     ],
+     "tapeLen": 126.8572
+    }
+   ],
+   "scaleErr": 0.000017638888443293075,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 2.2737367544323206e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 12.1274,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 4,
+     "rows": 1,
+     "printed": 4,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 4,
+     "rows": 1,
+     "printed": 4,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 4,
+     "rows": 1,
+     "printed": 4,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 5000,
+    "h": 5000
+   },
+   "issues": [],
+   "pages": 6,
+   "bytes": 673933,
+   "countFn": 6,
+   "sizeErr": 0.000016388888980145566,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 3,
+   "skipped": 0,
+   "grid": "back:1x1 front:1x1 sleeve:1x1",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      2409.825,
+      11.9,
+      2409.9,
+      4735.825
+     ],
+     "square": {
+      "w": 100.00000002499974,
+      "h": 100.00000002499965,
+      "x0": 2410,
+      "y0": 164,
+      "edge": 164,
+      "textClash": 0
+     },
+     "textBottomGap": 4773.3466,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      2409.9,
+      11.9,
+      2409.9,
+      4779.725
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      2409.9,
+      11.9,
+      2409.825,
+      4761.2018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 0.000017638888443293075,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 0,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 4867.986,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 1,
+     "rows": 1,
+     "printed": 1,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 1,
+     "rows": 1,
+     "printed": 1,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 1,
+     "rows": 1,
+     "printed": 1,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 150.123,
+    "h": 333.456
+   },
+   "issues": [],
+   "pages": 37,
+   "bytes": 1016579,
+   "countFn": 37,
+   "sizeErr": 0.000004166666684568554,
+   "extraKeys": [],
+   "summary": 4,
+   "tiles": 33,
+   "skipped": 0,
+   "grid": "back:3x3 front:4x3 sleeve:4x3",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      10.1404,
+      13.4625,
+      10.0391,
+      145.7578
+     ],
+     "square": {
+      "w": 100.000000025,
+      "h": 100.00000002499995,
+      "x0": 25.061,
+      "y0": 30,
+      "edge": 25.061,
+      "textClash": 0
+     },
+     "textBottomGap": 145.7578
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      10.6516,
+      8.507,
+      10.6517,
+      230.5324
+     ],
+     "tapeLen": 128.6768
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      10.6516,
+      8.507,
+      10.6517,
+      175.9878
+     ],
+     "tapeLen": 128.6768
+    },
+    {
+     "page": 4,
+     "flow": 1,
+     "margins": [
+      10.6516,
+      8.507,
+      10.598,
+      162.7461
+     ],
+     "tapeLen": 128.6768
+    }
+   ],
+   "scaleErr": 0.000003527777768870995,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 5.684341886080802e-14,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 10.5368,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 1.921,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 4,
+     "rows": 3,
+     "printed": 12,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 4,
+     "rows": 3,
+     "printed": 12,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 210,
+    "h": 297
+   },
+   "issues": [],
+   "pages": 27,
+   "bytes": 901253,
+   "countFn": 27,
+   "sizeErr": 0.000012777777783412603,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 24,
+   "skipped": 0,
+   "grid": "back:2x3 front:3x3 sleeve:3x3",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      14.825,
+      11.9,
+      14.9,
+      32.825
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499999,
+      "x0": 15,
+      "y0": 164,
+      "edge": 15,
+      "textClash": 0
+     },
+     "textBottomGap": 70.3466,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      14.9,
+      11.9,
+      14.9,
+      76.725
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      14.9,
+      11.9,
+      14.825,
+      58.2018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 0.00001411111111559017,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 1.1368683772161603e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 70.451,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 3,
+     "printed": 6,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 4.236,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": {
+    "w": 297,
+    "h": 420
+   },
+   "issues": [],
+   "pages": 15,
+   "bytes": 767411,
+   "countFn": 15,
+   "sizeErr": 0.000012777777783412603,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 12,
+   "skipped": 0,
+   "grid": "back:2x2 front:2x2 sleeve:2x2",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      58.325,
+      11.9,
+      58.4,
+      155.825
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499999,
+      "x0": 58.5,
+      "y0": 164,
+      "edge": 58.5,
+      "textClash": 0
+     },
+     "textBottomGap": 193.3466,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      58.4,
+      11.9,
+      58.4,
+      199.725
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      58.4,
+      11.9,
+      58.325,
+      181.2018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 0.000007055555617954369,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 7.105427357601002e-14,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 160.209,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 2,
+     "printed": 4,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 63,
+     "coverPts": 46175,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -25.244,
+       233.95
+      ],
+      "text": "خط حلقه ۲۳٫۵"
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 2,
+     "rows": 2,
+     "printed": 4,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 66,
+     "coverPts": 48247,
+     "minClear": 5.078,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.737 0.184 0.29",
+      "at": [
+       801.365,
+       36.499
+      ],
+      "text": "گودی: گردن ÷ ۵ − ۰٫۵ = ۷٫۷"
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 2,
+     "rows": 2,
+     "printed": 4,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 41,
+     "coverPts": 28421,
+     "minClear": 5.113,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.047 0.455 0.345",
+      "at": [
+       869.809,
+       88.53
+      ],
+      "text": "۲۰"
+     }
+    }
+   ]
+  },
+  {
+   "paper": "A4",
+   "issues": [],
+   "pages": 31,
+   "bytes": 855633,
+   "countFn": 31,
+   "sizeErr": null,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 28,
+   "skipped": 0,
+   "grid": "back:2x5 front:2x5 sleeve:2x4",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      14.825,
+      11.9,
+      14.9,
+      32.825
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499999,
+      "x0": 15,
+      "y0": 164,
+      "edge": 15,
+      "textClash": 0
+     },
+     "textBottomGap": 75.7018,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      14.9,
+      11.9,
+      14.9,
+      71.125
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      14.9,
+      11.9,
+      14.825,
+      58.2018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 0.00001411111111559017,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 5.684341886080802e-14,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 159.0254,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 5,
+     "printed": 10,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 24,
+     "coverPts": 26671,
+     "minClear": 5.137,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -22.332,
+       438.95
+      ],
+      "text": "خط کمر ۴۴٫۰"
+     },
+     "geoMaxDev": 0.0125,
+     "geoUnmatched": 0,
+     "geoClasses": 7,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 2,
+     "rows": 5,
+     "printed": 10,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 23,
+     "coverPts": 27455,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       787.328,
+       440.145
+      ],
+      "text": "خط کمر ۴۴٫۰"
+     },
+     "geoMaxDev": 0.0125,
+     "geoUnmatched": 0,
+     "geoClasses": 7,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 2,
+     "rows": 4,
+     "printed": 8,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 18,
+     "coverPts": 20897,
+     "minClear": 5.75,
+     "lost": 0,
+     "worst": {
+      "key": "S|0.09 0.125 0.18|0.5|",
+      "at": [
+       1112.6718,
+       -10
+      ]
+     },
+     "geoMaxDev": 0.0132,
+     "geoUnmatched": 0,
+     "geoClasses": 5,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    }
+   ],
+   "cfg": "seam+plain"
+  },
+  {
+   "paper": {
+    "w": 148,
+    "h": 210
+   },
+   "issues": [],
+   "pages": 59,
+   "bytes": 1175608,
+   "countFn": 59,
+   "sizeErr": 0.000014444444417449631,
+   "extraKeys": [],
+   "summary": 4,
+   "tiles": 55,
+   "skipped": 1,
+   "grid": "back:4x5 front:4x5 sleeve:4x4",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      10.1656,
+      13.4625,
+      10.0391,
+      22.3018
+     ],
+     "square": {
+      "w": 100.00000002499999,
+      "h": 100.00000002499998,
+      "x0": 24,
+      "y0": 30,
+      "edge": 24,
+      "textClash": 0
+     },
+     "textBottomGap": 22.3018
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      10.501,
+      8.3867,
+      10.5009,
+      108.5319
+     ],
+     "tapeLen": 126.8572
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      10.501,
+      8.3867,
+      10.5009,
+      50.8119
+     ],
+     "tapeLen": 126.8572
+    },
+    {
+     "page": 4,
+     "flow": 1,
+     "margins": [
+      10.501,
+      8.3867,
+      10.4481,
+      41.7041
+     ],
+     "tapeLen": 126.8572
+    }
+   ],
+   "scaleErr": 0.0000035277778089771845,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 1.1368683772161603e-13,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 8.7928,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 4,
+     "rows": 5,
+     "printed": 19,
+     "skipped": 1,
+     "islands": 1,
+     "refPrims": 24,
+     "coverPts": 26671,
+     "minClear": 5.137,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -22.332,
+       438.95
+      ],
+      "text": "خط کمر ۴۴٫۰"
+     },
+     "geoMaxDev": 0.0125,
+     "geoUnmatched": 0,
+     "geoClasses": 7,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 4,
+     "rows": 5,
+     "printed": 20,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 23,
+     "coverPts": 27455,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       787.328,
+       440.145
+      ],
+      "text": "خط کمر ۴۴٫۰"
+     },
+     "geoMaxDev": 0.0125,
+     "geoUnmatched": 0,
+     "geoClasses": 7,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 4,
+     "rows": 4,
+     "printed": 16,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 18,
+     "coverPts": 20897,
+     "minClear": 5.75,
+     "lost": 0,
+     "worst": {
+      "key": "S|0.09 0.125 0.18|0.5|",
+      "at": [
+       1112.6718,
+       -10
+      ]
+     },
+     "geoMaxDev": 0.0132,
+     "geoUnmatched": 0,
+     "geoClasses": 5,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    }
+   ],
+   "cfg": "seam+plain"
+  },
+  {
+   "paper": {
+    "w": 215.9,
+    "h": 279.4
+   },
+   "issues": [],
+   "pages": 28,
+   "bytes": 827661,
+   "countFn": 28,
+   "sizeErr": 2.842170943040401e-14,
+   "extraKeys": [],
+   "summary": 3,
+   "tiles": 25,
+   "skipped": 0,
+   "grid": "back:2x4 front:2x4 sleeve:3x3",
+   "sum": [
+    {
+     "page": 1,
+     "flow": 1,
+     "margins": [
+      17.775,
+      11.9,
+      17.85,
+      15.225
+     ],
+     "square": {
+      "w": 100.000000025,
+      "h": 100.00000002499999,
+      "x0": 17.95,
+      "y0": 164,
+      "edge": 15.4,
+      "textClash": 0
+     },
+     "textBottomGap": 58.1018,
+     "tapeLen": 180
+    },
+    {
+     "page": 2,
+     "flow": 1,
+     "margins": [
+      17.85,
+      11.9,
+      17.85,
+      53.525
+     ],
+     "tapeLen": 180
+    },
+    {
+     "page": 3,
+     "flow": 1,
+     "margins": [
+      17.85,
+      11.9,
+      17.775,
+      40.6018
+     ],
+     "tapeLen": 180
+    }
+   ],
+   "scaleErr": 2.499997986404878e-10,
+   "formScaleErr": 2.499997986404878e-10,
+   "rulerErr": 1.249999570518412e-8,
+   "maxShift": 5.684341886080802e-14,
+   "markSpread": 0,
+   "markProblems": 0,
+   "clippedMarks": 0,
+   "minWhere": 3.2,
+   "whereGap": 76.351,
+   "footClash": 0,
+   "unknownOps": [],
+   "pieces": [
+    {
+     "piece": "back",
+     "cols": 2,
+     "rows": 4,
+     "printed": 8,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 24,
+     "coverPts": 26671,
+     "minClear": 5.137,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       -22.332,
+       438.95
+      ],
+      "text": "خط کمر ۴۴٫۰"
+     },
+     "geoMaxDev": 0.0125,
+     "geoUnmatched": 0,
+     "geoClasses": 7,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    },
+    {
+     "piece": "front",
+     "cols": 2,
+     "rows": 4,
+     "printed": 8,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 23,
+     "coverPts": 27455,
+     "minClear": 5.141,
+     "lost": 0,
+     "worst": {
+      "key": "fill|0.29 0.345 0.408",
+      "at": [
+       787.328,
+       440.145
+      ],
+      "text": "خط کمر ۴۴٫۰"
+     },
+     "geoMaxDev": 0.0125,
+     "geoUnmatched": 0,
+     "geoClasses": 7,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    },
+    {
+     "piece": "sleeve",
+     "cols": 3,
+     "rows": 3,
+     "printed": 9,
+     "skipped": 0,
+     "islands": 1,
+     "refPrims": 18,
+     "coverPts": 20897,
+     "minClear": 5.75,
+     "lost": 0,
+     "worst": {
+      "key": "S|0.09 0.125 0.18|0.5|",
+      "at": [
+       1112.6718,
+       -10
+      ]
+     },
+     "geoMaxDev": 0.0132,
+     "geoUnmatched": 0,
+     "geoClasses": 5,
+     "dotR": {
+      "pdf": 0.75,
+      "svg": 0.8
+     }
+    }
+   ],
+   "cfg": "seam+plain"
+  }
+ ]
+}
