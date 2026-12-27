@@ -1,0 +1,18 @@
+{
+  "pdfs": 80,
+  "pages": 1893,
+  "tiles": 1631,
+  "skipped": 7,
+  "referencePoints": 1433480,
+  "lost": 0,
+  "adjacentPairs": 1959,
+  "maxSizeError": 123.00000666666665,
+  "maxSquareError": 2.5000318260026688e-8,
+  "maxRulerError": 1.249999570518412e-8,
+  "maxAssemblyError": 0.0010000000001468834,
+  "maxGeometryError": 0.0006821048408966522,
+  "minTextSize": 0.2681111111111111,
+  "identity": 0,
+  "identityCases": 2,
+  "invalidRejected": 8
+}

@@ -1,0 +1,12 @@
+import { buildDraft } from "./lib/core/draft.js";
+import { buildScene } from "./lib/core/scene.js";
+import { auditDraft } from "./lib/core/audit.js";
+import { DEFAULT_M, DEFAULT_E, DEFAULT_S } from "./lib/core/fields.js";
+import { makePdf } from "./lib/export/pdf.js";
+import { writeFileSync } from "node:fs";
+const d = buildDraft(DEFAULT_M, DEFAULT_E, DEFAULT_S);
+const scene = buildScene(d);
+const layers = new Set(["outline","guide","points","darts","grain","waist","dress","shirt","formula","seam"]);
+const bytes = await makePdf({ draft: d, scene, audit: auditDraft(d, scene), title: "آزمون", client: "", date: "امروز", paper: "A4", pieces: ["back","front","sleeve"], layers });
+writeFileSync("audit/out-base-a4.pdf", bytes);
+console.log("wrote", bytes.length, "bytes");

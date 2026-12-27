@@ -1,0 +1,5 @@
+t1 baseline (pristine new-v2), console output of: node t1_print.mjs v2orig
+[v2orig] CUSTOM files 162, pages 4134, tilePages 3576, sizeErr 0.0000164 mm, scaleErr 7.09e-10, square err 2.5e-8 mm, ruler err 1.25e-8 mm, asmErr 0.001 mm, asmPairs 17372, hidden marks 0, weak joins 0, missing ink 0 of 8291736, shapeErr 0.0005 mm
+[v2orig] A4/A3 files 18, pages 369, tilePages 315, sizeErr 0.0000128 mm, asmPairs 1315, missing 0 of 921304, shapeErr 0.0005 mm
+[v2orig] A4/A3 byte-identical to old-v1: 18/18
+(summary transcribed from the run; the full JSON line for the fixed code is in t1_print_final.log)

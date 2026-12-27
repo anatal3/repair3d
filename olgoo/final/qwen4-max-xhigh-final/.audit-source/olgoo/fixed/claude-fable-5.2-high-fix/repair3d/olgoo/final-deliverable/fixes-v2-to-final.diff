@@ -1,0 +1,66 @@
+diff --git a/olgoo/metric-pattern-maker-custom-print-new-v2/src/core/scene.ts b/olgoo/metric-pattern-maker-custom-print-new-v2/src/core/scene.ts
+index 61a56ab..48232bd 100644
+--- a/olgoo/metric-pattern-maker-custom-print-new-v2/src/core/scene.ts
++++ b/olgoo/metric-pattern-maker-custom-print-new-v2/src/core/scene.ts
+@@ -236,7 +236,7 @@ export function buildScene(d: Draft): Scene {
+   lengths("back", "b8");
+   const gB = (B.dart.x + b.Wp.x) / 2 - 1.5;
+   const gBot = Math.min(d.cutY - 5, b.bl + b.hipY - b.bl - 6);
+-  ln("back", "grain", "b8", pt(gB, b.D + 4), pt(gB, Math.max(b.D + 14, b.bl - 4)), "grain");
++  ln("back", "grain", "b8", pt(gB, b.D + 4), pt(gB, Math.min(d.cutY - 1, Math.max(b.D + 14, b.bl - 4))), "grain");
+ 
+   // ————— جلو —————
+   const F = b.front;
+@@ -275,7 +275,7 @@ export function buildScene(d: Draft): Scene {
+   waistDart("front", "f7", F.dart);
+   lengths("front", "f8");
+   const gF = (F.dart.x + b.Wp.x) / 2 - 1;
+-  ln("front", "grain", "f8", pt(gF, b.D + 5), pt(gF, Math.max(b.D + 15, b.bl - 4)), "grain");
++  ln("front", "grain", "f8", pt(gF, b.D + 5), pt(gF, Math.min(d.cutY - 1, Math.max(b.D + 15, b.bl - 4))), "grain");
+ 
+   // ————— آستین —————
+   ln("sleeve", "guide", "s1", pt(0, s.h), pt(s.W, s.h), "guide");
+diff --git a/olgoo/metric-pattern-maker-custom-print-new-v2/src/export/pdf.ts b/olgoo/metric-pattern-maker-custom-print-new-v2/src/export/pdf.ts
+index bdb4783..36be916 100644
+--- a/olgoo/metric-pattern-maker-custom-print-new-v2/src/export/pdf.ts
++++ b/olgoo/metric-pattern-maker-custom-print-new-v2/src/export/pdf.ts
+@@ -345,12 +345,15 @@ export async function makePdf(o: PdfInput): Promise<Uint8Array> {
+     c.fill(TAPE);
+     c.rect(L, 12, 180, 6, "f");
+     c.stroke(INK, 0.2);
+-    for (let i = 0; i <= 180; i++) c.line(L + i, 12, L + i, 12 + (i % 10 === 0 ? 4 : i % 5 === 0 ? 2.8 : 1.6));
++    // برگ کوچک‌شده: نوار بدون درجه می‌ماند تا با خط‌کش واقعی اشتباه نشود
++    if (roomy) for (let i = 0; i <= 180; i++) c.line(L + i, 12, L + i, 12 + (i % 10 === 0 ? 4 : i % 5 === 0 ? 2.8 : 1.6));
+     c.text(R, 28, title, 6.2, "r", INK, 0, true);
+     const who = [o.title, o.client].filter(Boolean).join("، ");
+-    c.text(R, 34.5, who, 3.6, "r", GREY);
++    const count = `برگ ${fa(page, 0)} از ${fa(total, 0)}`;
++    // نام بلند کوچک می‌شود تا از برگ بیرون نزند و روی شمارهٔ برگ نیفتد
++    c.text(R, 34.5, who, Math.min(3.6, (175 - textWidth(count, 3.6)) / textWidth(who, 1)), "r", GREY);
+     c.text(L, 28, o.date, 3.6, "l", GREY);
+-    c.text(L, 34.5, `برگ ${fa(page, 0)} از ${fa(total, 0)}`, 3.6, "l", GREY);
++    c.text(L, 34.5, count, 3.6, "l", GREY);
+   };
+   const table = (c: Canvas, x: number, w: number, y: number, title: string, rows: [string, string][]) => {
+     c.text(x + w, y, title, 4.2, "r", INK, 0, true);
+@@ -421,7 +424,8 @@ export async function makePdf(o: PdfInput): Promise<Uint8Array> {
+     const c = new Canvas();
+     c.text(pw - 10, 17, "کالیبراسیون چاپ", 5, "r", INK, 0, true);
+     c.text(10, 17, `برگ ${fa(1, 0)} از ${fa(total, 0)}`, 3.6, "l", GREY);
+-    c.text(pw - 10, 24, [o.title, o.client].filter(Boolean).join("، "), 3.4, "r", GREY);
++    const who = [o.title, o.client].filter(Boolean).join("، ");
++    c.text(pw - 10, 24, who, Math.min(3.4, (pw - 20) / textWidth(who, 1)), "r", GREY);
+     if (ph >= 210) {
+       const right = Math.min(pw - 10, (pw + 140) / 2);
+       drawCalibration(c, (pw - 100) / 2, 30, right, 140, right - Math.max(10, (pw - 140) / 2) - 5);
+@@ -473,7 +477,9 @@ export async function makePdf(o: PdfInput): Promise<Uint8Array> {
+         const th = y0 + (t.row + 1) * sy + (t.row < p.rows - 1 ? ov : 2 * ov) - ty;
+         c.stroke(GREY, 0.2);
+         c.rect(tx, ty, tw, th);
+-        if (t.page) c.text(tx + tw - 1.2, ty + 4.6, fa(t.page, 0), 4, "r", INK, 0, true);
++        // در خانهٔ ریز، شماره کوچک می‌شود تا به شمارهٔ خانهٔ همسایه نچسبد
++        const fs = Math.min(4, (tw - 2.4) / textWidth(fa(t.page, 0), 1), th / 1.45);
++        if (t.page) c.text(tx + tw - 1.2, ty + 4.6 * (fs / 4), fa(t.page, 0), fs, "r", INK, 0, true);
+         else c.text(tx + tw / 2, ty + th / 2, "خالی", 2.8, "c", GREY);
+       }
+     });

@@ -1,0 +1,20 @@
+F1 nape {"bl":44,"nd":2,"CB_nape_to_waist":42,"shirt":73,"hem_below_nape":71,"armholeLine_from_top":23.5,"from_nape":21.5,"backShoulderDrop_from_top":4,"sideNeck_to_waist_vertical":44}
+F1 nd=4 {"CB":40}
+F3 default {"AH":45.0164,"ah":49,"capH":8.9342,"ratio":0.1985,"slope":19.3069,"flare":6.7,"flareCap":6.03} ah:warn,ratio:warn,slope:warn
+F3 fitArm {"ed":4.969,"AH":49,"ratio":0.254} slope:warn | cbSeam {"slope":17.5,"cb":1.3399} ah:warn,ratio:warn | both: no warnings
+F4 {"bust":180} {"ed":10} {"D":46,"bl":44,"crossings":2} audit: gB:bad,ah:warn,ratio:warn | body: bl
+F4 {"bl":30} {"ed":14} {"D":35,"bl":30,"crossings":2} audit: gB:bad,gBP:bad,ah:warn,ratio:warn,slope:warn | body: sbp,bl
+F4 {"bust":144.5,"hb":107,"bps":13} {} {"D":24.9,"bl":44,"crossings":3} audit: gBP:bad,ah:warn,ratio:warn | body: chest
+F4 random full-range 3000: {"selfCrossing":697,"withoutRedRow":173,"withoutRedRowAndWithoutBodyMsg":15} {"M":{"bust":147.5,"waist":175,"hip":167.5,"neck":29.5,"ah":66,"arm":49.5,"wrist":14,"hb":133,"back":33,"chest":49.5,"bps":28.5,"sh":9.5,"bl":48.5,"sbp":24.5,"wh":18,"dress":157.5,"shirt":159,"sl":25},"E":{"eb":17.5,"ew":8,"eh":3,"ea":24,"ec":1,"ed":8,"cap":0.5,"dw":1.5,"sd":2.5,"bd":4,"nd":4.5,"fd":2.5}} {"M":{"bust":172,"waist":45.5,"hip":193.5,"neck":42.5,"ah":36.5,"arm":52,"wrist":20.5,"hb":111.5,"back":42.5,"chest":25.5,"bps":23,"sh":16,"bl":39.5,"sbp":26.5,"wh":22.5,"dress":113,"shirt":132.5,"sl":33},"E":{"eb":36,"ew":34,"eh":35,"ea":12,"ec":22.5,"ed":3,"cap":5,"dw":-2.5,"sd":3,"bd":-3.5,"nd":6,"fd":6.5}}
+F4 random plausible(±15%) 3000: {"selfCrossing":0,"withoutRedRow":0}
+F6 A4 26 210.0x297.0|297.0x210.0 vs custom {"w":210,"h":297} 27 210.0x297.0
+F6 A4 26 210.0x297.0|297.0x210.0 vs custom {"w":297,"h":210} 32 297.0x210.0
+F6 A3 13 297.0x420.0|420.0x297.0 vs custom {"w":297,"h":420} 15 297.0x420.0
+F6 A3 13 297.0x420.0|420.0x297.0 vs custom {"w":420,"h":297} 15 420.0x297.0
+F7 notch mismatch full-range: 23 / 3000 {"armB":15.5722,"armF":9.5317,"capB":19.1967,"capF":19.2803,"body":2,"sleeve":3,"audit":"neck:warn,ah:warn,cap:bad,slope:warn"} | plausible: 0 /3000
+F8 parseNum {"210/297":210.297,"1/2":1.2,"1,500":1.5,"297/420":297.42,"21 0":210,"1e3":null,"210mm":null,"+210":null,"۲۱۰٫۵":210.5,"44/5":44.5,"":null,"-210":-210,"٢١٠":210} validSize(210.297,297): true
+F12 sleeve ok-but-wrong: {"n":3000,"okWrong":55,"worst":22.6799,"withoutRedRow":0,"plausible":0,"plausibleSleeveFailed":716} | F13 shoulder mismatch: {"shMis":33,"shWorst":1.42,"withoutRedRow":0}
+F17 spur shirt=56 [{"p":"back","tip":{"x":29.8277,"y":59.4879},"back":0.516},{"p":"front","tip":{"x":29.8277,"y":59.4879},"back":0.516}] cut self-crossings: 0/0/0
+F17 spur shirt=73 [] cut self-crossings: 0/0/0
+F20 invalid sizes: 12 tried, PDFs made: 0
+F11 empty layers: PDF contains 'Infinity': true | forms: BBox [Infinity Infinity -Infinity -Infinity] BBox [Infinity Infinity -Infinity -Infinity] BBox [Infinity Infinity -Infinity -Infinity]

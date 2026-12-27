@@ -1,0 +1,589 @@
+{
+ "defaults": {
+  "default": {
+   "shoulderBack": 14,
+   "shoulderFront": 14,
+   "shoulderDiff": 7.105427357601002e-15,
+   "backDartLegs": 8.881784197001252e-16,
+   "bustDartLegs": 0,
+   "sideBack": 50.66,
+   "sideFront": 50.66,
+   "sideDiff": 0,
+   "armholeBack": 24.74,
+   "armholeFront": 20.28,
+   "AH": 45.02,
+   "capBack": 25.94,
+   "capFront": 21.08,
+   "capMinusAH": 2,
+   "easeBack": 1.2,
+   "easeFront": 0.8,
+   "capEaseErr": 0.000013713268891990538,
+   "sleeveSeamDiff": 0,
+   "capHeight": 8.93,
+   "sleeveW": 42,
+   "ratio": 19.85,
+   "sleeveOk": true,
+   "D": 23.5,
+   "napeToWaistOnPattern": 42,
+   "napeToArmholeLine": 21.5,
+   "slope": 19.31,
+   "flare": 6.7,
+   "girthBust": 115,
+   "girthHip": 131,
+   "girthWaist": 91,
+   "ed": 2.5,
+   "fit": "off",
+   "cb": 0,
+   "wdB": 3.8,
+   "wdF": 2.8,
+   "princess": 0,
+   "notOk": "ah:warn,ratio:warn,slope:warn",
+   "body": []
+  },
+  "fitArm on": {
+   "shoulderBack": 14,
+   "shoulderFront": 14,
+   "shoulderDiff": 8.881784197001252e-15,
+   "backDartLegs": 0,
+   "bustDartLegs": 3.552713678800501e-15,
+   "sideBack": 48.22,
+   "sideFront": 48.22,
+   "sideDiff": 0,
+   "armholeBack": 26.43,
+   "armholeFront": 22.57,
+   "AH": 49,
+   "capBack": 27.63,
+   "capFront": 23.37,
+   "capMinusAH": 2,
+   "easeBack": 1.2,
+   "easeFront": 0.8,
+   "capEaseErr": 0.000008217958722411822,
+   "sleeveSeamDiff": 0,
+   "capHeight": 12.45,
+   "sleeveW": 42,
+   "ratio": 25.4,
+   "sleeveOk": true,
+   "D": 25.97,
+   "napeToWaistOnPattern": 42,
+   "napeToArmholeLine": 23.97,
+   "slope": 19.31,
+   "flare": 6.7,
+   "girthBust": 115,
+   "girthHip": 131,
+   "girthWaist": 91,
+   "ed": 4.97,
+   "fit": "ok",
+   "cb": 0,
+   "wdB": 3.8,
+   "wdF": 2.8,
+   "princess": 0,
+   "notOk": "slope:warn",
+   "body": []
+  },
+  "cbSeam on": {
+   "shoulderBack": 14,
+   "shoulderFront": 14,
+   "shoulderDiff": 7.105427357601002e-15,
+   "backDartLegs": 8.881784197001252e-16,
+   "bustDartLegs": 0,
+   "sideBack": 50.39,
+   "sideFront": 50.39,
+   "sideDiff": 0,
+   "armholeBack": 24.74,
+   "armholeFront": 20.28,
+   "AH": 45.02,
+   "capBack": 25.94,
+   "capFront": 21.08,
+   "capMinusAH": 2,
+   "easeBack": 1.2,
+   "easeFront": 0.8,
+   "capEaseErr": 0.000013713268891990538,
+   "sleeveSeamDiff": 0,
+   "capHeight": 8.93,
+   "sleeveW": 42,
+   "ratio": 19.85,
+   "sleeveOk": true,
+   "D": 23.5,
+   "napeToWaistOnPattern": 42,
+   "napeToArmholeLine": 21.5,
+   "slope": 17.5,
+   "flare": 6.03,
+   "girthBust": 115,
+   "girthHip": 131,
+   "girthWaist": 91,
+   "ed": 2.5,
+   "fit": "off",
+   "cb": 1.34,
+   "wdB": 3.8,
+   "wdF": 2.8,
+   "princess": 0,
+   "notOk": "ah:warn,ratio:warn",
+   "body": []
+  },
+  "fitArm+cbSeam": {
+   "shoulderBack": 14,
+   "shoulderFront": 14,
+   "shoulderDiff": 8.881784197001252e-15,
+   "backDartLegs": 0,
+   "bustDartLegs": 3.552713678800501e-15,
+   "sideBack": 47.94,
+   "sideFront": 47.94,
+   "sideDiff": 0,
+   "armholeBack": 26.43,
+   "armholeFront": 22.57,
+   "AH": 49,
+   "capBack": 27.63,
+   "capFront": 23.37,
+   "capMinusAH": 2,
+   "easeBack": 1.2,
+   "easeFront": 0.8,
+   "capEaseErr": 0.000008217958722411822,
+   "sleeveSeamDiff": 0,
+   "capHeight": 12.45,
+   "sleeveW": 42,
+   "ratio": 25.4,
+   "sleeveOk": true,
+   "D": 25.97,
+   "napeToWaistOnPattern": 42,
+   "napeToArmholeLine": 23.97,
+   "slope": 17.5,
+   "flare": 6.03,
+   "girthBust": 115,
+   "girthHip": 131,
+   "girthWaist": 91,
+   "ed": 4.97,
+   "fit": "ok",
+   "cb": 1.34,
+   "wdB": 3.8,
+   "wdF": 2.8,
+   "princess": 0,
+   "notOk": "",
+   "body": []
+  },
+  "ed=6.5 manual": {
+   "shoulderBack": 14,
+   "shoulderFront": 14,
+   "shoulderDiff": 1.7763568394002505e-15,
+   "backDartLegs": 0,
+   "bustDartLegs": 3.552713678800501e-15,
+   "sideBack": 46.71,
+   "sideFront": 46.71,
+   "sideDiff": 0,
+   "armholeBack": 27.5,
+   "armholeFront": 24.01,
+   "AH": 51.51,
+   "capBack": 28.7,
+   "capFront": 24.81,
+   "capMinusAH": 2,
+   "easeBack": 1.2,
+   "easeFront": 0.8,
+   "capEaseErr": 0.000005223846805790799,
+   "sleeveSeamDiff": 0,
+   "capHeight": 14.4,
+   "sleeveW": 42,
+   "ratio": 27.95,
+   "sleeveOk": true,
+   "D": 27.5,
+   "napeToWaistOnPattern": 42,
+   "napeToArmholeLine": 25.5,
+   "slope": 19.31,
+   "flare": 6.7,
+   "girthBust": 115,
+   "girthHip": 131,
+   "girthWaist": 91,
+   "ed": 6.5,
+   "fit": "off",
+   "cb": 0,
+   "wdB": 3.8,
+   "wdF": 2.8,
+   "princess": 0,
+   "notOk": "ah:warn,slope:warn",
+   "body": []
+  },
+  "ea=2 (narrower sleeve)": {
+   "shoulderBack": 14,
+   "shoulderFront": 14,
+   "shoulderDiff": 7.105427357601002e-15,
+   "backDartLegs": 8.881784197001252e-16,
+   "bustDartLegs": 0,
+   "sideBack": 50.66,
+   "sideFront": 50.66,
+   "sideDiff": 0,
+   "armholeBack": 24.74,
+   "armholeFront": 20.28,
+   "AH": 45.02,
+   "capBack": 25.94,
+   "capFront": 21.08,
+   "capMinusAH": 2,
+   "easeBack": 1.2,
+   "easeFront": 0.8,
+   "capEaseErr": 0.000009463513571006388,
+   "sleeveSeamDiff": 0,
+   "capHeight": 11.26,
+   "sleeveW": 39,
+   "ratio": 25.01,
+   "sleeveOk": true,
+   "D": 23.5,
+   "napeToWaistOnPattern": 42,
+   "napeToArmholeLine": 21.5,
+   "slope": 19.31,
+   "flare": 6.7,
+   "girthBust": 115,
+   "girthHip": 131,
+   "girthWaist": 91,
+   "ed": 2.5,
+   "fit": "off",
+   "cb": 0,
+   "wdB": 3.8,
+   "wdF": 2.8,
+   "princess": 0,
+   "notOk": "ah:warn,slope:warn",
+   "body": []
+  }
+ },
+ "notches": {
+  "backArmhole": [
+   8,
+   9.2
+  ],
+  "frontArmhole": [
+   8
+  ],
+  "sleeveBack": [
+   8,
+   9.2
+  ],
+  "sleeveFront": [
+   8
+  ],
+  "count": 4
+ },
+ "sizes": [
+  {
+   "size": 10,
+   "bust": 84,
+   "appDepthFromTop": 19.3,
+   "appDepthFromNape": 17.3,
+   "standardDepthFromNape": 21,
+   "shallowBy": 3.7,
+   "AH": 36.38,
+   "capHeight": 8.94,
+   "ratio": 24.56,
+   "slope": 13.49,
+   "notOk": "",
+   "withStandardDepth": {
+    "ed": 6.2,
+    "AH": 42.28,
+    "capHeight": 13.36,
+    "ratio": 31.6
+   }
+  },
+  {
+   "size": 12,
+   "bust": 88,
+   "appDepthFromTop": 20.1,
+   "appDepthFromNape": 18.1,
+   "standardDepthFromNape": 21.5,
+   "shallowBy": 3.4,
+   "AH": 37.71,
+   "capHeight": 9.18,
+   "ratio": 24.34,
+   "slope": 13.3,
+   "notOk": "",
+   "withStandardDepth": {
+    "ed": 5.9,
+    "AH": 43.21,
+    "capHeight": 13.35,
+    "ratio": 30.9
+   }
+  },
+  {
+   "size": 14,
+   "bust": 92,
+   "appDepthFromTop": 20.9,
+   "appDepthFromNape": 18.9,
+   "standardDepthFromNape": 22,
+   "shallowBy": 3.1,
+   "AH": 39.06,
+   "capHeight": 9.44,
+   "ratio": 24.15,
+   "slope": 13.12,
+   "notOk": "",
+   "withStandardDepth": {
+    "ed": 5.6,
+    "AH": 44.15,
+    "capHeight": 13.34,
+    "ratio": 30.21
+   }
+  },
+  {
+   "size": 16,
+   "bust": 97,
+   "appDepthFromTop": 21.9,
+   "appDepthFromNape": 19.9,
+   "standardDepthFromNape": 22.5,
+   "shallowBy": 2.6,
+   "AH": 40.98,
+   "capHeight": 9.88,
+   "ratio": 24.12,
+   "slope": 12.94,
+   "notOk": "",
+   "withStandardDepth": {
+    "ed": 5.1,
+    "AH": 45.3,
+    "capHeight": 13.25,
+    "ratio": 29.24
+   }
+  },
+  {
+   "size": 18,
+   "bust": 102,
+   "appDepthFromTop": 22.9,
+   "appDepthFromNape": 20.9,
+   "standardDepthFromNape": 23,
+   "shallowBy": 2.1,
+   "AH": 42.86,
+   "capHeight": 10.3,
+   "ratio": 24.02,
+   "slope": 12.76,
+   "notOk": "",
+   "withStandardDepth": {
+    "ed": 4.6,
+    "AH": 46.4,
+    "capHeight": 13.09,
+    "ratio": 28.22
+   }
+  },
+  {
+   "size": 20,
+   "bust": 107,
+   "appDepthFromTop": 23.9,
+   "appDepthFromNape": 21.9,
+   "standardDepthFromNape": 23.5,
+   "shallowBy": 1.6,
+   "AH": 44.77,
+   "capHeight": 10.73,
+   "ratio": 23.98,
+   "slope": 12.59,
+   "notOk": "",
+   "withStandardDepth": {
+    "ed": 4.1,
+    "AH": 47.5,
+    "capHeight": 12.92,
+    "ratio": 27.21
+   }
+  },
+  {
+   "size": 22,
+   "bust": 112,
+   "appDepthFromTop": 24.9,
+   "appDepthFromNape": 22.9,
+   "standardDepthFromNape": 24,
+   "shallowBy": 1.1,
+   "AH": 46.7,
+   "capHeight": 11.2,
+   "ratio": 23.97,
+   "slope": 12.43,
+   "notOk": "",
+   "withStandardDepth": {
+    "ed": 3.6,
+    "AH": 48.6,
+    "capHeight": 12.74,
+    "ratio": 26.22
+   }
+  },
+  {
+   "size": 24,
+   "bust": 117,
+   "appDepthFromTop": 25.9,
+   "appDepthFromNape": 23.9,
+   "standardDepthFromNape": 24.7,
+   "shallowBy": 0.8,
+   "AH": 48.67,
+   "capHeight": 11.54,
+   "ratio": 23.72,
+   "slope": 12.32,
+   "notOk": "",
+   "withStandardDepth": {
+    "ed": 3.3,
+    "AH": 50.07,
+    "capHeight": 12.7,
+    "ratio": 25.37
+   }
+  }
+ ],
+ "fuzz": {
+  "all-min": {
+   "n": 32,
+   "crash": 0,
+   "nan": 0,
+   "open": 0,
+   "selfX": 0,
+   "seamX": 16,
+   "silentSelfX": 0,
+   "silentOpen": 0,
+   "silentSeamX": 0,
+   "cleanAndNoWarnings": 0,
+   "ex": []
+  },
+  "all-max": {
+   "n": 32,
+   "crash": 0,
+   "nan": 0,
+   "open": 0,
+   "selfX": 0,
+   "seamX": 0,
+   "silentSelfX": 0,
+   "silentOpen": 0,
+   "silentSeamX": 0,
+   "cleanAndNoWarnings": 0,
+   "ex": []
+  },
+  "all-min+hb": {
+   "n": 32,
+   "crash": 0,
+   "nan": 0,
+   "open": 0,
+   "selfX": 0,
+   "seamX": 16,
+   "silentSelfX": 0,
+   "silentOpen": 0,
+   "silentSeamX": 0,
+   "cleanAndNoWarnings": 0,
+   "ex": []
+  },
+  "all-max+hb": {
+   "n": 32,
+   "crash": 0,
+   "nan": 0,
+   "open": 0,
+   "selfX": 0,
+   "seamX": 0,
+   "silentSelfX": 0,
+   "silentOpen": 0,
+   "silentSeamX": 0,
+   "cleanAndNoWarnings": 0,
+   "ex": []
+  },
+  "default": {
+   "n": 32,
+   "crash": 0,
+   "nan": 0,
+   "open": 0,
+   "selfX": 0,
+   "seamX": 0,
+   "silentSelfX": 0,
+   "silentOpen": 0,
+   "silentSeamX": 0,
+   "cleanAndNoWarnings": 8,
+   "ex": []
+  },
+  "one body measure at min/max, rest default": {
+   "n": 1152,
+   "crash": 0,
+   "nan": 0,
+   "open": 0,
+   "selfX": 32,
+   "seamX": 106,
+   "silentSelfX": 0,
+   "silentOpen": 0,
+   "silentSeamX": 0,
+   "cleanAndNoWarnings": 112,
+   "ex": []
+  },
+  "one ease at min/max, rest default": {
+   "n": 768,
+   "crash": 0,
+   "nan": 0,
+   "open": 0,
+   "selfX": 0,
+   "seamX": 32,
+   "silentSelfX": 0,
+   "silentOpen": 0,
+   "silentSeamX": 0,
+   "cleanAndNoWarnings": 128,
+   "ex": []
+  },
+  "plausible: default ±15%": {
+   "n": 4000,
+   "crash": 0,
+   "nan": 0,
+   "open": 0,
+   "selfX": 0,
+   "seamX": 791,
+   "silentSelfX": 0,
+   "silentOpen": 0,
+   "silentSeamX": 5,
+   "cleanAndNoWarnings": 93,
+   "ex": [
+    {
+     "silentSeamX": [
+      "back",
+      "front"
+     ],
+     "M": "{\"bust\":119,\"waist\":95,\"hip\":108.5,\"neck\":43.5,\"ah\":53.5,\"arm\":35.5,\"wrist\":18.5,\"hb\":114,\"back\":44.5,\"chest\":35.5,\"bps\":21.5,\"sh\":13,\"bl\":44.5,\"sbp\":34,\"wh\":24,\"dress\":67.5,\"shirt\":62.5,\"sl\":64}",
+     "E": "{\"eb\":9,\"ew\":6,\"eh\":6.5,\"ea\":5,\"ec\":6.5,\"ed\":1.5,\"cap\":1.5,\"dw\":-1,\"sd\":2.5,\"bd\":0.5,\"nd\":3,\"fd\":0}"
+    },
+    {
+     "silentSeamX": [
+      "front"
+     ],
+     "M": "{\"bust\":111.5,\"waist\":76,\"hip\":141.5,\"neck\":46.5,\"ah\":56,\"arm\":35.5,\"wrist\":19.5,\"hb\":null,\"back\":39.5,\"chest\":35,\"bps\":19.5,\"sh\":15.5,\"bl\":49.5,\"sbp\":29,\"wh\":30.5,\"dress\":72.5,\"shirt\":65.5,\"sl\":58}",
+     "E": "{\"eb\":10,\"ew\":8,\"eh\":8.5,\"ea\":6,\"ec\":6.5,\"ed\":4.5,\"cap\":1.5,\"dw\":1,\"sd\":2.5,\"bd\":0,\"nd\":2.5,\"fd\":-1}"
+    },
+    {
+     "silentSeamX": [
+      "front"
+     ],
+     "M": "{\"bust\":116,\"waist\":95.5,\"hip\":114,\"neck\":37.5,\"ah\":54,\"arm\":42,\"wrist\":19.5,\"hb\":null,\"back\":33.5,\"chest\":41.5,\"bps\":21.5,\"sh\":13,\"bl\":50.5,\"sbp\":33,\"wh\":29.5,\"dress\":73,\"shirt\":67,\"sl\":53}",
+     "E": "{\"eb\":11.5,\"ew\":5,\"eh\":9.5,\"ea\":6,\"ec\":4.5,\"ed\":1.5,\"cap\":2.5,\"dw\":0,\"sd\":2.5,\"bd\":2,\"nd\":1.5,\"fd\":1}"
+    },
+    {
+     "silentSeamX": [
+      "front"
+     ],
+     "M": "{\"bust\":94.5,\"waist\":80.5,\"hip\":105.5,\"neck\":41,\"ah\":54,\"arm\":34.5,\"wrist\":18.5,\"hb\":84,\"back\":35,\"chest\":31.5,\"bps\":20.5,\"sh\":13.5,\"bl\":42.5,\"sbp\":31.5,\"wh\":27.5,\"dress\":61.5,\"shirt\":74.5,\"sl\":52.5}",
+     "E": "{\"eb\":11,\"ew\":5,\"eh\":7,\"ea\":4.5,\"ec\":3.5,\"ed\":4.5,\"cap\":2,\"dw\":0.5,\"sd\":1.5,\"bd\":0,\"nd\":3.5,\"fd\":0.5}"
+    }
+   ]
+  },
+  "wild: uniform over full allowed ranges": {
+   "n": 4000,
+   "crash": 0,
+   "nan": 0,
+   "open": 0,
+   "selfX": 855,
+   "seamX": 1575,
+   "silentSelfX": 7,
+   "silentOpen": 0,
+   "silentSeamX": 2,
+   "cleanAndNoWarnings": 2,
+   "ex": [
+    {
+     "silentSelfX": [
+      "front"
+     ],
+     "M": "{\"bust\":144.5,\"waist\":77,\"hip\":136.5,\"neck\":40,\"ah\":48,\"arm\":42.5,\"wrist\":17,\"hb\":107,\"back\":34.5,\"chest\":38.5,\"bps\":13,\"sh\":12,\"bl\":54,\"sbp\":39.5,\"wh\":26.5,\"dress\":60.5,\"shirt\":119,\"sl\":72.5}"
+    },
+    {
+     "silentSelfX": [
+      "front"
+     ],
+     "M": "{\"bust\":157,\"waist\":156,\"hip\":158,\"neck\":59,\"ah\":30,\"arm\":63,\"wrist\":15,\"hb\":113,\"back\":24,\"chest\":47,\"bps\":30.5,\"sh\":17.5,\"bl\":52.5,\"sbp\":26.5,\"wh\":34,\"dress\":94,\"shirt\":80,\"sl\":48.5}"
+    },
+    {
+     "silentSelfX": [
+      "front"
+     ],
+     "M": "{\"bust\":150,\"waist\":132,\"hip\":156,\"neck\":50,\"ah\":46.5,\"arm\":58,\"wrist\":12,\"hb\":118,\"back\":27,\"chest\":24,\"bps\":13.5,\"sh\":15,\"bl\":44.5,\"sbp\":28,\"wh\":32,\"dress\":117.5,\"shirt\":67.5,\"sl\":54.5}"
+    },
+    {
+     "silentSelfX": [
+      "front"
+     ],
+     "M": "{\"bust\":163.5,\"waist\":72,\"hip\":168.5,\"neck\":28.5,\"ah\":76,\"arm\":37,\"wrist\":11.5,\"hb\":78.5,\"back\":60,\"chest\":54,\"bps\":34.5,\"sh\":11,\"bl\":46.5,\"sbp\":23.5,\"wh\":31.5,\"dress\":131,\"shirt\":157,\"sl\":45}"
+    }
+   ]
+  }
+ }
+}

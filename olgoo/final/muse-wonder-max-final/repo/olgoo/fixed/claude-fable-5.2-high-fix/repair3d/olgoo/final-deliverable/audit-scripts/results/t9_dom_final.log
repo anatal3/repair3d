@@ -1,0 +1,16 @@
+dialog A4: shown 26 sheets | file 26 pages, sizes 210.000x297.000 & 297.000x210.000
+dialog custom, empty fields: button disabled = true
+dialog custom "148" x "210": button disabled = false | shown 59 sheets | file 59 pages, sizes 148.000x210.000
+dialog custom "210" x "148": button disabled = false | shown 57 sheets | file 57 pages, sizes 210.000x148.000
+dialog custom "۲۱۰٫۵" x "۲۹۷٫۳": button disabled = false | shown 27 sheets | file 27 pages, sizes 210.500x297.300
+dialog custom "300" x "200": button disabled = false | shown 32 sheets | file 32 pages, sizes 300.000x200.000
+dialog custom "215/9" x "279.4": button disabled = false | shown 28 sheets | file 28 pages, sizes 215.900x279.400
+dialog after swap button: fields "279.4" x "215/9" | file 32 pages, sizes 279.400x215.900
+dialog invalid sizes: 11 typed, button enabled: 0
+dialog invalid sizes, button forced on and clicked: 11 tried, files made: 0
+site report view: h1 = true, table rows = 24, cards = 24, diff lines = 66
+site filter "قابل بررسی نبود": table rows = 1
+site zip button: blob 190004 bytes, starts with PK = true
+site app view: mounted = true, inputs = 4, back button = true, text sample = "الگوی پایه را با اندازه‌های خودت بکش"
+site back to report: h1 = true
+jsdom errors: 0  | console.error calls: 0 

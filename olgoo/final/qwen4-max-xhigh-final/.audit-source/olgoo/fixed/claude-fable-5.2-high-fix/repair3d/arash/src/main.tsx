@@ -1,0 +1,19 @@
+import "@fontsource/vazirmatn/arabic-400.css";
+import "@fontsource/vazirmatn/arabic-500.css";
+import "@fontsource/vazirmatn/arabic-600.css";
+import "@fontsource/vazirmatn/arabic-700.css";
+import "@fontsource/vazirmatn/latin-400.css";
+import "@fontsource/vazirmatn/latin-500.css";
+import "@fontsource/vazirmatn/latin-600.css";
+import "@fontsource/vazirmatn/latin-700.css";
+import "@fontsource/lalezar/arabic-400.css";
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>
+);

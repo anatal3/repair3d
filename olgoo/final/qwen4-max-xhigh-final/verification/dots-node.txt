@@ -1,0 +1,18 @@
+[
+  {
+    "target": "base",
+    "version": "5.6.205",
+    "page": 4,
+    "dots": 6,
+    "minCoverage": 1,
+    "maxCoverage": 1
+  },
+  {
+    "target": "final",
+    "version": "5.6.205",
+    "page": 4,
+    "dots": 6,
+    "minCoverage": 1,
+    "maxCoverage": 1
+  }
+]

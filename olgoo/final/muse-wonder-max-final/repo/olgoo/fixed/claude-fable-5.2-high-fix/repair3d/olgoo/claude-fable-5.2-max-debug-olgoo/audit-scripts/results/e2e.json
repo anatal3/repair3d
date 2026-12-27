@@ -1,0 +1,206 @@
+{
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+ "cs": "function",
+ "identical": {
+  "A4": {
+   "oldBytes": 892789,
+   "newBytes": 892789,
+   "same": true,
+   "pages": 26,
+   "issues": 0
+  },
+  "A3": {
+   "oldBytes": 750366,
+   "newBytes": 750366,
+   "same": true,
+   "pages": 13,
+   "issues": 0
+  }
+ },
+ "emptyDisabled": true,
+ "invalid": [
+  {
+   "w": "",
+   "h": "",
+   "disabled": true,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "148",
+   "h": "",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "100",
+   "h": "100",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "147.99",
+   "h": "210",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "148",
+   "h": "209.9",
+   "disabled": true,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "210",
+   "h": "abc",
+   "disabled": true,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "5000.01",
+   "h": "300",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "1,500",
+   "h": "900",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "-210",
+   "h": "297",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "NaN",
+   "h": "297",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "1e3",
+   "h": "500",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "210mm",
+   "h": "297mm",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "Infinity",
+   "h": "300",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  },
+  {
+   "w": "0",
+   "h": "0",
+   "disabled": false,
+   "noPdfWhenForced": true,
+   "noPdfOnEnter": true
+  }
+ ],
+ "valid": [
+  {
+   "w": "148",
+   "h": "210",
+   "disabled": false,
+   "pages": 59,
+   "uiCount": "۵۹ برگ: ۴ برگ خلاصه و ۵۵ برگ الگو",
+   "uiNote": "هر برگ PDF دقیقاً ۱۴۸ عرض × ۲۱۰ ارتفاع میلی‌متر است. در تنظی",
+   "maxSizeErrMm": 0.000014444444417449631,
+   "square": [
+    100.00000002499999,
+    100.00000002499998
+   ],
+   "issues": 0,
+   "flate": true
+  },
+  {
+   "w": "۲۱۰٫۵",
+   "h": "۲۹۷٫۳",
+   "disabled": false,
+   "pages": 27,
+   "uiCount": "۲۷ برگ: ۳ برگ خلاصه و ۲۴ برگ الگو",
+   "uiNote": "هر برگ PDF دقیقاً ۲۱۰٫۵ عرض × ۲۹۷٫۳ ارتفاع میلی‌متر است. در ",
+   "maxSizeErrMm": 0.00001499999996212864,
+   "square": [
+    100.00000002499998,
+    100.00000002499999
+   ],
+   "issues": 0,
+   "flate": true
+  },
+  {
+   "w": "215.9",
+   "h": "279.4",
+   "disabled": false,
+   "pages": 28,
+   "uiCount": "۲۸ برگ: ۳ برگ خلاصه و ۲۵ برگ الگو",
+   "uiNote": "هر برگ PDF دقیقاً ۲۱۵٫۹ عرض × ۲۷۹٫۴ ارتفاع میلی‌متر است. در ",
+   "maxSizeErrMm": 2.842170943040401e-14,
+   "square": [
+    100.000000025,
+    100.00000002499999
+   ],
+   "issues": 0,
+   "flate": true
+  },
+  {
+   "w": "5000",
+   "h": "148",
+   "disabled": false,
+   "pages": 24,
+   "uiCount": "۲۴ برگ: ۴ برگ خلاصه و ۲۰ برگ الگو",
+   "uiNote": "هر برگ PDF دقیقاً ۵۰۰۰ عرض × ۱۴۸ ارتفاع میلی‌متر است. در تنظ",
+   "maxSizeErrMm": 0.000016388888980145566,
+   "square": [
+    100.00000002499999,
+    100.00000002499998
+   ],
+   "issues": 0,
+   "flate": true
+  },
+  {
+   "w": "210",
+   "h": "297",
+   "disabled": false,
+   "pages": 27,
+   "uiCount": "۲۷ برگ: ۳ برگ خلاصه و ۲۴ برگ الگو",
+   "uiNote": "هر برگ PDF دقیقاً ۲۱۰ عرض × ۲۹۷ ارتفاع میلی‌متر است. در تنظی",
+   "maxSizeErrMm": 0.000012777777783412603,
+   "square": [
+    100.00000002499999,
+    100.00000002499999
+   ],
+   "issues": 0,
+   "flate": true
+  }
+ ],
+ "swap": [
+  "200",
+  "300"
+ ],
+ "pageErrors": {
+  "new": [],
+  "old": []
+ }
+}

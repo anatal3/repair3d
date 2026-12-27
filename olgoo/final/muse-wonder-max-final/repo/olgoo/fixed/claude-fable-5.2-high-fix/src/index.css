@@ -1,0 +1,11 @@
+/* قلم، رنگ‌ها و کلاس‌های خودِ برنامهٔ اصلاح‌شده؛ گزارش هم با همان‌ها ساخته شده است */
+@import "../repair3d/olgoo/metric-pattern-maker-custom-print-new-v2/src/index.css";
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

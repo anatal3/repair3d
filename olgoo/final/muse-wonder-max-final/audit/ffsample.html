@@ -1,0 +1,31 @@
+<!doctype html><html><body><script>
+async function sample(b64, dotmap) {
+  const pdfjs = await import("/node_modules/pdfjs-dist/build/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/node_modules/pdfjs-dist/build/pdf.worker.min.mjs";
+  const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const doc = await pdfjs.getDocument({ data: bytes }).promise;
+  const K = 72 / 25.4, S = 4;
+  const out = [];
+  for (const [pns, dots] of Object.entries(dotmap)) {
+    const pg = await doc.getPage(Number(pns));
+    const vp = pg.getViewport({ scale: S });
+    const cv = document.createElement("canvas");
+    cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    await pg.render({ canvasContext: ctx, viewport: vp }).promise;
+    const img = ctx.getImageData(0, 0, cv.width, cv.height);
+    for (const dt of dots) {
+      const cx = Math.round(dt.x * K * S), cy = Math.round(dt.y * K * S);
+      let painted = 0, tot = 0;
+      for (let j = -6; j <= 6; j++) for (let i = -6; i <= 6; i++) {
+        const o = ((cy + j) * cv.width + (cx + i)) * 4; tot++;
+        const r = img.data[o], g = img.data[o + 1], b = img.data[o + 2];
+        if (r < 240 || g < 240 || b < 240) painted++;
+      }
+      out.push({ page: Number(pns), x: dt.x, y: dt.y, painted, tot });
+    }
+  }
+  return out;
+}
+</script></body></html>

@@ -1,0 +1,2 @@
+plausible {"bodies":2500,"nan":0,"open":0,"outlineCross":0,"cutCross":83,"retrace":341,"noRedCross":0,"noMessageCross":0,"shoulderMismatch":0,"sleeveFlagWrong":0,"notchMismatch":1,"armDip":30139,"maxArmDip":1.0481947764720942,"maxSeamError":2.1316282072803006e-14,"examples":8}
+full-range {"bodies":750,"nan":0,"open":0,"outlineCross":175,"cutCross":185,"retrace":73,"noRedCross":14,"noMessageCross":2,"shoulderMismatch":6,"sleeveFlagWrong":15,"notchMismatch":6,"armDip":29942,"maxArmDip":65.3012013820851,"maxSeamError":13.01962516899304,"examples":8}
