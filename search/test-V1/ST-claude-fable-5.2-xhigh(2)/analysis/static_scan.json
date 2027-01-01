@@ -1,0 +1,2392 @@
+{
+ "S-claude-fable-5.1-max": {
+  "bertina": 23,
+  "aparat_bale_code": 0,
+  "filter_range": 12,
+  "iframe_check": 5,
+  "foreign_probe_google_cf": 0,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 1,
+  "robots": 10,
+  "rate_limit": 1,
+  "rtl": 2,
+  "lang_fa": 2,
+  "google_fonts": 0,
+  "fts5": 0,
+  "pg_fulltext": 14,
+  "ahocorasick": 15,
+  "automaton_persist": 0,
+  "katana": 13,
+  "httpx_bin": 24,
+  "dnsx": 12,
+  "playwright": 28,
+  "trafilatura": 1,
+  "scrapy": 0,
+  "zwnj_norm": 99,
+  "arabic_yeh_kaf": 10,
+  "pause_resume": 24,
+  "check_history": 10,
+  "user_overrides": 45,
+  "update_check_off": 3,
+  "files": {
+   "zwnj_norm": [
+    "src/components/ResultActions.tsx(3)",
+    "src/components/api.ts(2)",
+    "src/components/SearchView.tsx(14)",
+    "src/components/SitesView.tsx(5)"
+   ],
+   "pause_resume": [
+    "src/components/SearchView.tsx(5)",
+    "src/components/JobsView.tsx(4)",
+    "src/lib/crawl/engine.ts(9)",
+    "src/db/schema.ts(1)"
+   ],
+   "katana": [
+    "src/components/SettingsView.tsx(1)",
+    "src/lib/net/tools.ts(10)",
+    "scripts/make-offline-bundle.sh(2)"
+   ],
+   "httpx_bin": [
+    "src/components/SettingsView.tsx(1)",
+    "src/lib/verify/checker.ts(6)",
+    "src/lib/net/tools.ts(14)",
+    "src/db/schema.ts(1)"
+   ],
+   "dnsx": [
+    "src/components/SettingsView.tsx(1)",
+    "src/lib/net/tools.ts(8)",
+    "src/db/schema.ts(1)",
+    "scripts/make-offline-bundle.sh(2)"
+   ],
+   "check_history": [
+    "src/lib/store.ts(3)",
+    "src/db/schema.ts(3)",
+    "src/app/api/history/route.ts(4)"
+   ],
+   "user_overrides": [
+    "src/lib/store.ts(14)",
+    "src/lib/seed.ts(3)",
+    "src/lib/search.ts(8)",
+    "src/db/schema.ts(2)"
+   ],
+   "bertina": [
+    "src/lib/seed.ts(1)",
+    "src/lib/search.ts(1)",
+    "src/lib/sources/index.ts(9)",
+    "src/db/schema.ts(1)"
+   ],
+   "pg_fulltext": [
+    "src/lib/seed.ts(2)",
+    "src/lib/search.ts(9)",
+    "src/app/api/sites/route.ts(3)"
+   ],
+   "playwright": [
+    "src/lib/sources/index.ts(4)",
+    "src/lib/verify/checker.ts(6)",
+    "src/lib/net/tools.ts(14)",
+    "src/db/schema.ts(1)"
+   ],
+   "filter_range": [
+    "src/lib/verify/classify.ts(4)",
+    "src/lib/net/http.ts(4)",
+    "src/lib/net/dns.ts(1)",
+    "src/lib/net/resolvers.ts(1)"
+   ],
+   "iframe_check": [
+    "src/lib/verify/classify.ts(1)",
+    "src/lib/crawl/extract.ts(1)",
+    "src/app/api/mock/[page]/route.ts(3)"
+   ],
+   "update_check_off": [
+    "src/lib/net/tools.ts(3)"
+   ],
+   "ssrf_ip_checks": [
+    "src/lib/net/resolvers.ts(1)"
+   ],
+   "ahocorasick": [
+    "src/lib/text/tagger.ts(9)",
+    "src/lib/text/ahocorasick.ts(6)"
+   ],
+   "arabic_yeh_kaf": [
+    "src/lib/text/normalize.ts(4)",
+    "src/app/api/tests/acceptance/route.ts(6)"
+   ],
+   "robots": [
+    "src/lib/crawl/fetchpage.ts(10)"
+   ],
+   "rate_limit": [
+    "src/lib/crawl/fetchpage.ts(1)"
+   ],
+   "trafilatura": [
+    "src/lib/crawl/extract.ts(1)"
+   ],
+   "rtl": [
+    "src/app/layout.tsx(1)",
+    "src/app/api/mock/[page]/route.ts(1)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)",
+    "src/app/api/mock/[page]/route.ts(1)"
+   ]
+  },
+  "loc": {
+   "py": 0,
+   "ts": 4400,
+   "sh": 48,
+   "test_loc": 150
+  },
+  "data_files": [
+   [
+    "data/seed/bootmortis-domains.txt",
+    127069,
+    1726
+   ],
+   [
+    "data/seed/chocolate4u-ir.txt",
+    57559,
+    1217
+   ],
+   [
+    "data/automaton.json",
+    1,
+    88
+   ]
+  ],
+  "license_files": []
+ },
+ "S-claude-fable-5.2-high": {
+  "bertina": 31,
+  "aparat_bale_code": 0,
+  "filter_range": 10,
+  "iframe_check": 5,
+  "foreign_probe_google_cf": 0,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 21,
+  "robots": 25,
+  "rate_limit": 20,
+  "rtl": 4,
+  "lang_fa": 2,
+  "google_fonts": 1,
+  "fts5": 4,
+  "pg_fulltext": 0,
+  "ahocorasick": 4,
+  "automaton_persist": 2,
+  "katana": 26,
+  "httpx_bin": 31,
+  "dnsx": 10,
+  "playwright": 57,
+  "trafilatura": 3,
+  "scrapy": 19,
+  "zwnj_norm": 223,
+  "arabic_yeh_kaf": 4,
+  "pause_resume": 53,
+  "check_history": 11,
+  "user_overrides": 27,
+  "update_check_off": 7,
+  "files": {
+   "zwnj_norm": [
+    "src/proxy.ts(1)",
+    "src/components/search-view.tsx(19)",
+    "src/components/settings-view.tsx(33)",
+    "src/components/sites-view.tsx(12)"
+   ],
+   "rtl": [
+    "src/components/search-view.tsx(1)",
+    "src/components/ui.tsx(1)",
+    "src/app/layout.tsx(1)",
+    "engine/tests/mocks.py(1)"
+   ],
+   "robots": [
+    "src/components/settings-view.tsx(2)",
+    "src/components/job-panel.tsx(2)",
+    "src/lib/settings.ts(1)",
+    "engine/tests/acceptance.py(4)"
+   ],
+   "rate_limit": [
+    "src/components/settings-view.tsx(3)",
+    "src/lib/settings.ts(3)",
+    "engine/tests/acceptance.py(8)",
+    "engine/roozaneh/spider.py(6)"
+   ],
+   "bertina": [
+    "src/components/sites-view.tsx(2)",
+    "src/lib/actions.ts(3)",
+    "src/db/schema.ts(1)",
+    "tools/build_seed.py(2)"
+   ],
+   "pause_resume": [
+    "src/components/job-panel.tsx(7)",
+    "src/lib/types.ts(2)",
+    "src/lib/actions.ts(6)",
+    "src/db/schema.ts(2)"
+   ],
+   "ssrf_ip_checks": [
+    "src/components/network-view.tsx(1)",
+    "tools/build_seed.py(1)",
+    "engine/roozaneh/classify.py(2)",
+    "engine/roozaneh/gateway.py(5)"
+   ],
+   "katana": [
+    "src/components/network-view.tsx(2)",
+    "engine/roozaneh/discover.py(4)",
+    "engine/roozaneh/gateway.py(2)",
+    "engine/roozaneh/extract.py(1)"
+   ],
+   "httpx_bin": [
+    "src/components/network-view.tsx(2)",
+    "engine/roozaneh/discover.py(7)",
+    "engine/roozaneh/gateway.py(2)",
+    "engine/roozaneh/verify.py(10)"
+   ],
+   "playwright": [
+    "src/components/network-view.tsx(1)",
+    "engine/roozaneh/__main__.py(1)",
+    "engine/roozaneh/browser.py(9)",
+    "engine/roozaneh/discover.py(1)"
+   ],
+   "scrapy": [
+    "src/components/network-view.tsx(1)",
+    "src/db/schema.ts(1)",
+    "engine/roozaneh/schema.sql(1)",
+    "engine/roozaneh/gateway.py(2)"
+   ],
+   "check_history": [
+    "src/lib/queries.ts(4)",
+    "src/db/schema.ts(2)",
+    "engine/tests/acceptance.py(2)",
+    "engine/roozaneh/schema.sql(2)"
+   ],
+   "user_overrides": [
+    "src/lib/queries.ts(3)",
+    "src/lib/actions.ts(15)",
+    "src/db/schema.ts(2)",
+    "engine/tests/acceptance.py(3)"
+   ],
+   "fts5": [
+    "src/lib/text.ts(1)",
+    "src/db/schema.ts(1)",
+    "engine/roozaneh/schema.sql(2)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)",
+    "engine/tests/mocks.py(1)"
+   ],
+   "arabic_yeh_kaf": [
+    "tools/build_seed.py(2)",
+    "engine/roozaneh/text.py(2)"
+   ],
+   "filter_range": [
+    "engine/tests/acceptance.py(1)",
+    "engine/tests/mocks.py(4)",
+    "engine/roozaneh/resolver.py(1)",
+    "engine/roozaneh/gateway.py(2)"
+   ],
+   "update_check_off": [
+    "engine/tests/acceptance.py(1)",
+    "engine/roozaneh/tools.py(4)",
+    "bundle/install.sh(1)",
+    "bundle/build-bundle.sh(1)"
+   ],
+   "iframe_check": [
+    "engine/tests/mocks.py(2)",
+    "engine/roozaneh/classify.py(1)",
+    "engine/roozaneh/extract.py(2)"
+   ],
+   "google_fonts": [
+    "engine/tests/mocks.py(1)"
+   ],
+   "trafilatura": [
+    "engine/roozaneh/extract.py(3)"
+   ],
+   "dnsx": [
+    "engine/roozaneh/verify.py(1)",
+    "engine/roozaneh/tools.py(3)",
+    "bundle/fetch-runtime.sh(6)"
+   ],
+   "ahocorasick": [
+    "engine/roozaneh/tagger.py(4)"
+   ],
+   "automaton_persist": [
+    "engine/roozaneh/tagger.py(2)"
+   ]
+  },
+  "loc": {
+   "py": 4036,
+   "ts": 2517,
+   "sh": 260,
+   "test_loc": 764
+  },
+  "data_files": [],
+  "license_files": []
+ },
+ "S-claude-fable-5.2-max": {
+  "bertina": 26,
+  "aparat_bale_code": 0,
+  "filter_range": 8,
+  "iframe_check": 15,
+  "foreign_probe_google_cf": 6,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 10,
+  "robots": 44,
+  "rate_limit": 36,
+  "rtl": 2,
+  "lang_fa": 1,
+  "google_fonts": 1,
+  "fts5": 5,
+  "pg_fulltext": 0,
+  "ahocorasick": 14,
+  "automaton_persist": 4,
+  "katana": 18,
+  "httpx_bin": 13,
+  "dnsx": 10,
+  "playwright": 13,
+  "trafilatura": 4,
+  "scrapy": 0,
+  "zwnj_norm": 172,
+  "arabic_yeh_kaf": 19,
+  "pause_resume": 48,
+  "check_history": 7,
+  "user_overrides": 11,
+  "update_check_off": 6,
+  "files": {
+   "bertina": [
+    "src/components/jostar-app.tsx(4)",
+    "engine/config.py(8)",
+    "engine/test_acceptance.py(2)",
+    "engine/engine.py(12)"
+   ],
+   "filter_range": [
+    "src/components/jostar-app.tsx(1)",
+    "engine/config.py(1)",
+    "engine/test_acceptance.py(5)",
+    "engine/engine.py(1)"
+   ],
+   "iframe_check": [
+    "src/components/jostar-app.tsx(1)",
+    "engine/test_acceptance.py(3)",
+    "engine/engine.py(11)"
+   ],
+   "robots": [
+    "src/components/jostar-app.tsx(1)",
+    "engine/config.py(2)",
+    "engine/store.py(13)",
+    "engine/test_acceptance.py(4)"
+   ],
+   "rate_limit": [
+    "src/components/jostar-app.tsx(1)",
+    "engine/config.py(10)",
+    "engine/store.py(8)",
+    "engine/test_acceptance.py(1)"
+   ],
+   "rtl": [
+    "src/components/jostar-app.tsx(1)",
+    "src/app/layout.tsx(1)"
+   ],
+   "fts5": [
+    "src/components/jostar-app.tsx(1)",
+    "src/db/schema.ts(1)",
+    "engine/store.py(3)"
+   ],
+   "katana": [
+    "src/components/jostar-app.tsx(1)",
+    "engine/config.py(1)",
+    "engine/test_acceptance.py(2)",
+    "engine/engine.py(13)"
+   ],
+   "httpx_bin": [
+    "src/components/jostar-app.tsx(1)",
+    "engine/engine.py(11)",
+    "offline_bundle/install.sh(1)"
+   ],
+   "dnsx": [
+    "src/components/jostar-app.tsx(1)",
+    "engine/engine.py(8)",
+    "offline_bundle/install.sh(1)"
+   ],
+   "zwnj_norm": [
+    "src/components/jostar-app.tsx(131)",
+    "src/lib/utils.ts(3)",
+    "src/app/layout.tsx(1)",
+    "engine/config.py(1)"
+   ],
+   "pause_resume": [
+    "src/components/jostar-app.tsx(12)",
+    "src/app/api/engine/[action]/route.ts(4)",
+    "engine/test_acceptance.py(18)",
+    "engine/engine.py(14)"
+   ],
+   "update_check_off": [
+    "src/components/jostar-app.tsx(1)",
+    "engine/engine.py(3)",
+    "offline_bundle/install.sh(1)",
+    "offline_bundle/start.sh(1)"
+   ],
+   "arabic_yeh_kaf": [
+    "src/lib/utils.ts(2)",
+    "engine/config.py(2)",
+    "engine/test_acceptance.py(15)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)"
+   ],
+   "foreign_probe_google_cf": [
+    "engine/config.py(2)",
+    "engine/test_acceptance.py(4)"
+   ],
+   "ssrf_ip_checks": [
+    "engine/config.py(10)"
+   ],
+   "ahocorasick": [
+    "engine/store.py(1)",
+    "engine/test_acceptance.py(1)",
+    "engine/engine.py(12)"
+   ],
+   "check_history": [
+    "engine/store.py(5)",
+    "engine/test_acceptance.py(2)"
+   ],
+   "user_overrides": [
+    "engine/store.py(10)",
+    "engine/test_acceptance.py(1)"
+   ],
+   "google_fonts": [
+    "engine/test_acceptance.py(1)"
+   ],
+   "playwright": [
+    "engine/test_acceptance.py(1)",
+    "engine/engine.py(10)",
+    "offline_bundle/install.sh(2)"
+   ],
+   "automaton_persist": [
+    "engine/engine.py(4)"
+   ],
+   "trafilatura": [
+    "engine/engine.py(4)"
+   ]
+  },
+  "loc": {
+   "py": 3054,
+   "ts": 1183,
+   "sh": 72,
+   "test_loc": 504
+  },
+  "data_files": [
+   [
+    "offline_bundle/initial/iran-hosted-domains.txt",
+    127069,
+    1726
+   ]
+  ],
+  "license_files": []
+ },
+ "S-claude-opus-5.6": {
+  "bertina": 23,
+  "aparat_bale_code": 0,
+  "filter_range": 5,
+  "iframe_check": 7,
+  "foreign_probe_google_cf": 3,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 0,
+  "robots": 20,
+  "rate_limit": 1,
+  "rtl": 1,
+  "lang_fa": 2,
+  "google_fonts": 1,
+  "fts5": 0,
+  "pg_fulltext": 11,
+  "ahocorasick": 8,
+  "automaton_persist": 2,
+  "katana": 16,
+  "httpx_bin": 16,
+  "dnsx": 14,
+  "playwright": 30,
+  "trafilatura": 0,
+  "scrapy": 0,
+  "zwnj_norm": 60,
+  "arabic_yeh_kaf": 4,
+  "pause_resume": 32,
+  "check_history": 7,
+  "user_overrides": 8,
+  "update_check_off": 8,
+  "files": {
+   "playwright": [
+    "next.config.ts(1)",
+    "src/components/StatusTab.tsx(3)",
+    "src/engine/browser.ts(16)",
+    "src/app/api/status/route.ts(3)"
+   ],
+   "zwnj_norm": [
+    "src/components/SourcesTab.tsx(3)",
+    "src/components/SitesTab.tsx(2)",
+    "src/components/shared.tsx(5)",
+    "src/components/SearchTab.tsx(8)"
+   ],
+   "pause_resume": [
+    "src/components/SearchTab.tsx(5)",
+    "src/engine/scheduler.ts(1)",
+    "src/engine/search.ts(10)",
+    "src/db/schema.ts(1)"
+   ],
+   "robots": [
+    "src/components/StatusTab.tsx(2)",
+    "src/engine/settings.ts(1)",
+    "src/engine/search.ts(16)",
+    "tests/mock-server.ts(1)"
+   ],
+   "ahocorasick": [
+    "src/components/StatusTab.tsx(1)",
+    "src/engine/tagger.ts(1)",
+    "tests/acceptance.ts(1)",
+    "tools/tagger.py(4)"
+   ],
+   "katana": [
+    "src/components/StatusTab.tsx(4)",
+    "src/engine/tools.ts(4)",
+    "src/engine/search.ts(3)",
+    "src/app/api/status/route.ts(2)"
+   ],
+   "httpx_bin": [
+    "src/components/StatusTab.tsx(4)",
+    "src/engine/tools.ts(5)",
+    "src/engine/verify.ts(4)",
+    "src/app/api/status/route.ts(2)"
+   ],
+   "dnsx": [
+    "src/components/StatusTab.tsx(4)",
+    "src/engine/tools.ts(4)",
+    "src/engine/verify.ts(3)",
+    "src/app/api/status/route.ts(2)"
+   ],
+   "update_check_off": [
+    "src/engine/tools.ts(5)",
+    "scripts/make-bundle.sh(1)",
+    "scripts/install.sh(2)"
+   ],
+   "filter_range": [
+    "src/engine/verify.ts(1)",
+    "src/engine/net.ts(1)",
+    "tests/mock-server.ts(1)",
+    "tests/acceptance.ts(2)"
+   ],
+   "iframe_check": [
+    "src/engine/parse.ts(1)",
+    "src/engine/classify.ts(4)",
+    "tests/mock-server.ts(2)"
+   ],
+   "bertina": [
+    "src/engine/net.ts(2)",
+    "src/engine/search.ts(15)",
+    "tests/mock-server.ts(1)",
+    "tests/acceptance.ts(5)"
+   ],
+   "rate_limit": [
+    "src/engine/net.ts(1)"
+   ],
+   "arabic_yeh_kaf": [
+    "src/engine/normalize.ts(2)",
+    "tools/tagger.py(2)"
+   ],
+   "check_history": [
+    "src/engine/store.ts(2)",
+    "src/db/schema.ts(2)",
+    "tests/acceptance.ts(3)"
+   ],
+   "user_overrides": [
+    "src/engine/store.ts(3)",
+    "src/db/schema.ts(2)",
+    "src/app/api/status/route.ts(1)",
+    "tests/acceptance.ts(2)"
+   ],
+   "foreign_probe_google_cf": [
+    "src/engine/settings.ts(2)",
+    "src/engine/guard.ts(1)"
+   ],
+   "pg_fulltext": [
+    "src/engine/search.ts(3)",
+    "src/db/schema.ts(6)",
+    "src/app/api/sites/route.ts(2)"
+   ],
+   "rtl": [
+    "src/app/layout.tsx(1)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)",
+    "tests/mock-server.ts(1)"
+   ],
+   "google_fonts": [
+    "tests/acceptance.ts(1)"
+   ],
+   "automaton_persist": [
+    "tools/tagger.py(2)"
+   ]
+  },
+  "loc": {
+   "py": 175,
+   "ts": 3584,
+   "sh": 128,
+   "test_loc": 526
+  },
+  "data_files": [
+   [
+    "data/dictionary.tsv",
+    7558,
+    343
+   ]
+  ],
+  "license_files": []
+ },
+ "S-claude-opus-5.6-max": {
+  "bertina": 54,
+  "aparat_bale_code": 2,
+  "filter_range": 7,
+  "iframe_check": 7,
+  "foreign_probe_google_cf": 2,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 23,
+  "robots": 27,
+  "rate_limit": 10,
+  "rtl": 2,
+  "lang_fa": 2,
+  "google_fonts": 1,
+  "fts5": 6,
+  "pg_fulltext": 0,
+  "ahocorasick": 5,
+  "automaton_persist": 3,
+  "katana": 21,
+  "httpx_bin": 32,
+  "dnsx": 14,
+  "playwright": 54,
+  "trafilatura": 5,
+  "scrapy": 19,
+  "zwnj_norm": 326,
+  "arabic_yeh_kaf": 12,
+  "pause_resume": 29,
+  "check_history": 6,
+  "user_overrides": 6,
+  "update_check_off": 5,
+  "files": {
+   "zwnj_norm": [
+    "src/components/search-view.tsx(52)",
+    "src/components/connections-view.tsx(35)",
+    "src/components/settings-view.tsx(42)",
+    "src/components/sites-view.tsx(16)"
+   ],
+   "katana": [
+    "src/components/connections-view.tsx(2)",
+    "src/lib/client.ts(1)",
+    "engine/tests/test_acceptance.py(3)",
+    "engine/peyda/egress.py(3)"
+   ],
+   "httpx_bin": [
+    "src/components/connections-view.tsx(2)",
+    "src/components/sites-view.tsx(2)",
+    "src/lib/client.ts(1)",
+    "engine/tests/test_acceptance.py(2)"
+   ],
+   "bertina": [
+    "src/components/settings-view.tsx(1)",
+    "src/components/job-panel.tsx(3)",
+    "src/lib/client.ts(1)",
+    "engine/tests/mockweb.py(3)"
+   ],
+   "robots": [
+    "src/components/settings-view.tsx(3)",
+    "src/components/job-panel.tsx(2)",
+    "src/lib/client.ts(1)",
+    "src/app/layout.tsx(1)"
+   ],
+   "rate_limit": [
+    "src/components/settings-view.tsx(1)",
+    "engine/tests/test_acceptance.py(1)",
+    "engine/peyda/config.py(3)",
+    "engine/peyda/spider.py(5)"
+   ],
+   "pause_resume": [
+    "src/components/job-panel.tsx(5)",
+    "src/lib/client.ts(1)",
+    "engine/tests/test_acceptance.py(8)",
+    "engine/peyda/jobs.py(7)"
+   ],
+   "dnsx": [
+    "src/lib/client.ts(1)",
+    "engine/tests/test_acceptance.py(1)",
+    "engine/peyda/verify.py(4)",
+    "engine/peyda/tools.py(4)"
+   ],
+   "rtl": [
+    "src/app/layout.tsx(1)",
+    "engine/tests/mockweb.py(1)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)",
+    "engine/tests/mockweb.py(1)"
+   ],
+   "filter_range": [
+    "engine/tests/mockweb.py(5)",
+    "engine/tests/fake_iran.py(1)",
+    "engine/peyda/classify.py(1)"
+   ],
+   "iframe_check": [
+    "engine/tests/mockweb.py(3)",
+    "engine/peyda/classify.py(1)",
+    "engine/peyda/extract.py(3)"
+   ],
+   "google_fonts": [
+    "engine/tests/mockweb.py(1)"
+   ],
+   "aparat_bale_code": [
+    "engine/tests/test_acceptance.py(1)",
+    "engine/peyda/config.py(1)"
+   ],
+   "foreign_probe_google_cf": [
+    "engine/tests/test_acceptance.py(2)"
+   ],
+   "fts5": [
+    "engine/tests/test_acceptance.py(1)",
+    "engine/peyda/text.py(2)",
+    "engine/peyda/db.py(3)"
+   ],
+   "playwright": [
+    "engine/tests/test_acceptance.py(1)",
+    "engine/peyda/__main__.py(8)",
+    "engine/peyda/browser.py(19)",
+    "engine/peyda/config.py(1)"
+   ],
+   "scrapy": [
+    "engine/tests/test_acceptance.py(1)",
+    "engine/peyda/spider.py(18)"
+   ],
+   "arabic_yeh_kaf": [
+    "engine/tests/test_acceptance.py(3)",
+    "engine/tools/build_dictionary.py(4)",
+    "engine/peyda/classify.py(1)",
+    "engine/peyda/text.py(4)"
+   ],
+   "check_history": [
+    "engine/tests/test_acceptance.py(1)",
+    "engine/peyda/index.py(1)",
+    "engine/peyda/server.py(1)",
+    "engine/peyda/db.py(2)"
+   ],
+   "ssrf_ip_checks": [
+    "engine/tools/build_seed.py(2)",
+    "engine/peyda/resolver.py(7)",
+    "engine/peyda/classify.py(2)",
+    "engine/peyda/egress.py(4)"
+   ],
+   "user_overrides": [
+    "engine/peyda/index.py(3)",
+    "engine/peyda/server.py(1)",
+    "engine/peyda/db.py(1)",
+    "engine/peyda/seed.py(1)"
+   ],
+   "trafilatura": [
+    "engine/peyda/extract.py(5)"
+   ],
+   "update_check_off": [
+    "engine/peyda/tools.py(4)",
+    "scripts/build-bundle.sh(1)"
+   ],
+   "ahocorasick": [
+    "engine/peyda/tagger.py(5)"
+   ],
+   "automaton_persist": [
+    "engine/peyda/tagger.py(3)"
+   ]
+  },
+  "loc": {
+   "py": 5264,
+   "ts": 1974,
+   "sh": 344,
+   "test_loc": 893
+  },
+  "data_files": [],
+  "license_files": []
+ },
+ "S-claude-opus-5.6-max(2)": {
+  "bertina": 28,
+  "aparat_bale_code": 0,
+  "filter_range": 10,
+  "iframe_check": 5,
+  "foreign_probe_google_cf": 0,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 21,
+  "robots": 25,
+  "rate_limit": 19,
+  "rtl": 4,
+  "lang_fa": 2,
+  "google_fonts": 1,
+  "fts5": 4,
+  "pg_fulltext": 0,
+  "ahocorasick": 4,
+  "automaton_persist": 2,
+  "katana": 25,
+  "httpx_bin": 27,
+  "dnsx": 9,
+  "playwright": 56,
+  "trafilatura": 3,
+  "scrapy": 19,
+  "zwnj_norm": 205,
+  "arabic_yeh_kaf": 4,
+  "pause_resume": 53,
+  "check_history": 11,
+  "user_overrides": 27,
+  "update_check_off": 6,
+  "files": {
+   "rtl": [
+    "src/components/search-view.tsx(1)",
+    "src/components/ui.tsx(1)",
+    "src/app/layout.tsx(1)",
+    "engine/tests/mocks.py(1)"
+   ],
+   "zwnj_norm": [
+    "src/components/search-view.tsx(19)",
+    "src/components/settings-view.tsx(33)",
+    "src/components/sites-view.tsx(9)",
+    "src/components/shell.tsx(15)"
+   ],
+   "robots": [
+    "src/components/settings-view.tsx(2)",
+    "src/components/job-panel.tsx(2)",
+    "src/lib/settings.ts(1)",
+    "engine/tests/acceptance.py(4)"
+   ],
+   "rate_limit": [
+    "src/components/settings-view.tsx(3)",
+    "src/lib/settings.ts(3)",
+    "engine/tests/acceptance.py(7)",
+    "engine/roozaneh/spider.py(6)"
+   ],
+   "bertina": [
+    "src/components/sites-view.tsx(2)",
+    "src/db/schema.ts(1)",
+    "tools/build_seed.py(2)",
+    "engine/tests/acceptance.py(5)"
+   ],
+   "pause_resume": [
+    "src/components/job-panel.tsx(7)",
+    "src/lib/types.ts(2)",
+    "src/lib/actions.ts(6)",
+    "src/db/schema.ts(2)"
+   ],
+   "ssrf_ip_checks": [
+    "src/components/network-view.tsx(1)",
+    "tools/build_seed.py(1)",
+    "engine/roozaneh/classify.py(2)",
+    "engine/roozaneh/gateway.py(5)"
+   ],
+   "katana": [
+    "src/components/network-view.tsx(2)",
+    "engine/roozaneh/discover.py(4)",
+    "engine/roozaneh/gateway.py(2)",
+    "engine/roozaneh/extract.py(1)"
+   ],
+   "httpx_bin": [
+    "src/components/network-view.tsx(2)",
+    "engine/roozaneh/discover.py(4)",
+    "engine/roozaneh/gateway.py(2)",
+    "engine/roozaneh/verify.py(10)"
+   ],
+   "playwright": [
+    "src/components/network-view.tsx(1)",
+    "engine/roozaneh/__main__.py(1)",
+    "engine/roozaneh/browser.py(9)",
+    "engine/roozaneh/discover.py(1)"
+   ],
+   "scrapy": [
+    "src/components/network-view.tsx(1)",
+    "src/db/schema.ts(1)",
+    "engine/roozaneh/schema.sql(1)",
+    "engine/roozaneh/gateway.py(2)"
+   ],
+   "check_history": [
+    "src/lib/queries.ts(4)",
+    "src/db/schema.ts(2)",
+    "engine/tests/acceptance.py(2)",
+    "engine/roozaneh/schema.sql(2)"
+   ],
+   "user_overrides": [
+    "src/lib/queries.ts(3)",
+    "src/lib/actions.ts(15)",
+    "src/db/schema.ts(2)",
+    "engine/tests/acceptance.py(3)"
+   ],
+   "fts5": [
+    "src/lib/text.ts(1)",
+    "src/db/schema.ts(1)",
+    "engine/roozaneh/schema.sql(2)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)",
+    "engine/tests/mocks.py(1)"
+   ],
+   "arabic_yeh_kaf": [
+    "tools/build_seed.py(2)",
+    "engine/roozaneh/text.py(2)"
+   ],
+   "filter_range": [
+    "engine/tests/acceptance.py(1)",
+    "engine/tests/mocks.py(4)",
+    "engine/roozaneh/resolver.py(1)",
+    "engine/roozaneh/gateway.py(2)"
+   ],
+   "iframe_check": [
+    "engine/tests/mocks.py(2)",
+    "engine/roozaneh/classify.py(1)",
+    "engine/roozaneh/extract.py(2)"
+   ],
+   "google_fonts": [
+    "engine/tests/mocks.py(1)"
+   ],
+   "trafilatura": [
+    "engine/roozaneh/extract.py(3)"
+   ],
+   "dnsx": [
+    "engine/roozaneh/verify.py(1)",
+    "engine/roozaneh/tools.py(3)",
+    "bundle/build-bundle.sh(5)"
+   ],
+   "update_check_off": [
+    "engine/roozaneh/tools.py(4)",
+    "bundle/install.sh(1)",
+    "bundle/build-bundle.sh(1)"
+   ],
+   "ahocorasick": [
+    "engine/roozaneh/tagger.py(4)"
+   ],
+   "automaton_persist": [
+    "engine/roozaneh/tagger.py(2)"
+   ]
+  },
+  "loc": {
+   "py": 3803,
+   "ts": 2426,
+   "sh": 219,
+   "test_loc": 608
+  },
+  "data_files": [],
+  "license_files": []
+ },
+ "S-claude-opus-5.6-max(3)": {
+  "bertina": 26,
+  "aparat_bale_code": 0,
+  "filter_range": 8,
+  "iframe_check": 10,
+  "foreign_probe_google_cf": 2,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 10,
+  "robots": 42,
+  "rate_limit": 14,
+  "rtl": 2,
+  "lang_fa": 2,
+  "google_fonts": 0,
+  "fts5": 3,
+  "pg_fulltext": 0,
+  "ahocorasick": 8,
+  "automaton_persist": 3,
+  "katana": 23,
+  "httpx_bin": 27,
+  "dnsx": 12,
+  "playwright": 25,
+  "trafilatura": 3,
+  "scrapy": 0,
+  "zwnj_norm": 388,
+  "arabic_yeh_kaf": 9,
+  "pause_resume": 38,
+  "check_history": 13,
+  "user_overrides": 4,
+  "update_check_off": 5,
+  "files": {
+   "zwnj_norm": [
+    "src/components/search-view.tsx(21)",
+    "src/components/saved-page-view.tsx(4)",
+    "src/components/settings-view.tsx(35)",
+    "src/components/sites-view.tsx(23)"
+   ],
+   "robots": [
+    "src/components/settings-view.tsx(2)",
+    "src/components/job-panel.tsx(2)",
+    "src/components/report-view.tsx(1)",
+    "src/lib/types.ts(1)"
+   ],
+   "rate_limit": [
+    "src/components/settings-view.tsx(1)",
+    "engine/rozaneh/config.py(1)",
+    "engine/rozaneh/crawl.py(7)",
+    "engine/rozaneh/tools.py(2)"
+   ],
+   "bertina": [
+    "src/components/job-panel.tsx(2)",
+    "src/lib/types.ts(2)",
+    "engine/rozaneh/config.py(2)",
+    "engine/rozaneh/crawl.py(11)"
+   ],
+   "pause_resume": [
+    "src/components/job-panel.tsx(7)",
+    "src/lib/types.ts(1)",
+    "engine/rozaneh/crawl.py(16)",
+    "engine/rozaneh/tools.py(1)"
+   ],
+   "katana": [
+    "src/components/report-view.tsx(2)",
+    "src/lib/types.ts(1)",
+    "engine/rozaneh/crawl.py(6)",
+    "engine/rozaneh/egress.py(4)"
+   ],
+   "httpx_bin": [
+    "src/components/report-view.tsx(2)",
+    "src/lib/types.ts(1)",
+    "engine/rozaneh/crawl.py(3)",
+    "engine/rozaneh/egress.py(5)"
+   ],
+   "dnsx": [
+    "src/components/report-view.tsx(2)",
+    "src/lib/types.ts(1)",
+    "engine/rozaneh/egress.py(2)",
+    "engine/rozaneh/verify.py(2)"
+   ],
+   "playwright": [
+    "src/lib/types.ts(1)",
+    "engine/rozaneh/browser.py(12)",
+    "engine/rozaneh/config.py(1)",
+    "engine/rozaneh/egress.py(1)"
+   ],
+   "rtl": [
+    "src/app/layout.tsx(1)",
+    "engine/tests/mocknet.py(1)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)",
+    "engine/tests/mocknet.py(1)"
+   ],
+   "fts5": [
+    "engine/rozaneh/fa.py(1)",
+    "engine/rozaneh/db.py(2)"
+   ],
+   "arabic_yeh_kaf": [
+    "engine/rozaneh/fa.py(2)",
+    "engine/tests/mocknet.py(2)",
+    "engine/tests/acceptance.py(5)"
+   ],
+   "filter_range": [
+    "engine/rozaneh/classify.py(1)",
+    "engine/rozaneh/crawl.py(1)",
+    "engine/rozaneh/egress.py(1)",
+    "engine/tests/mocknet.py(4)"
+   ],
+   "iframe_check": [
+    "engine/rozaneh/classify.py(2)",
+    "engine/rozaneh/extract.py(6)",
+    "engine/tests/mocknet.py(2)"
+   ],
+   "check_history": [
+    "engine/rozaneh/search.py(1)",
+    "engine/rozaneh/crawl.py(1)",
+    "engine/rozaneh/indexer.py(1)",
+    "engine/rozaneh/verify.py(4)"
+   ],
+   "ssrf_ip_checks": [
+    "engine/rozaneh/urls.py(1)",
+    "engine/rozaneh/config.py(1)",
+    "engine/rozaneh/egress.py(8)"
+   ],
+   "foreign_probe_google_cf": [
+    "engine/rozaneh/config.py(2)"
+   ],
+   "trafilatura": [
+    "engine/rozaneh/extract.py(3)"
+   ],
+   "user_overrides": [
+    "engine/rozaneh/indexer.py(3)",
+    "engine/rozaneh/db.py(1)"
+   ],
+   "update_check_off": [
+    "engine/rozaneh/tools.py(4)",
+    "bundle/make-bundle.sh(1)"
+   ],
+   "ahocorasick": [
+    "engine/rozaneh/tagger.py(8)"
+   ],
+   "automaton_persist": [
+    "engine/rozaneh/tagger.py(3)"
+   ]
+  },
+  "loc": {
+   "py": 5441,
+   "ts": 2220,
+   "sh": 168,
+   "test_loc": 710
+  },
+  "data_files": [],
+  "license_files": []
+ },
+ "S-claude-opus-5.6-max(4)": {
+  "bertina": 38,
+  "aparat_bale_code": 1,
+  "filter_range": 6,
+  "iframe_check": 6,
+  "foreign_probe_google_cf": 3,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 12,
+  "robots": 36,
+  "rate_limit": 13,
+  "rtl": 2,
+  "lang_fa": 2,
+  "google_fonts": 1,
+  "fts5": 4,
+  "pg_fulltext": 0,
+  "ahocorasick": 9,
+  "automaton_persist": 6,
+  "katana": 23,
+  "httpx_bin": 21,
+  "dnsx": 17,
+  "playwright": 43,
+  "trafilatura": 1,
+  "scrapy": 0,
+  "zwnj_norm": 273,
+  "arabic_yeh_kaf": 20,
+  "pause_resume": 39,
+  "check_history": 9,
+  "user_overrides": 9,
+  "update_check_off": 5,
+  "files": {
+   "zwnj_norm": [
+    "src/components/search-view.tsx(39)",
+    "src/components/settings-view.tsx(30)",
+    "src/components/progress.tsx(12)",
+    "src/components/sites-view.tsx(9)"
+   ],
+   "robots": [
+    "src/components/settings-view.tsx(3)",
+    "src/components/progress.tsx(3)",
+    "src/components/report-view.tsx(1)",
+    "src/lib/types.ts(2)"
+   ],
+   "rate_limit": [
+    "src/components/settings-view.tsx(2)",
+    "src/lib/types.ts(1)",
+    "engine/rozaneh/crawl.py(7)",
+    "engine/rozaneh/engine.py(2)"
+   ],
+   "bertina": [
+    "src/components/progress.tsx(1)",
+    "src/lib/format.ts(1)",
+    "src/lib/types.ts(2)",
+    "engine/rozaneh/crawl.py(15)"
+   ],
+   "pause_resume": [
+    "src/components/progress.tsx(7)",
+    "src/lib/types.ts(1)",
+    "engine/rozaneh/crawl.py(7)",
+    "engine/rozaneh/tools.py(1)"
+   ],
+   "ahocorasick": [
+    "src/components/report-view.tsx(1)",
+    "engine/rozaneh/wheels.py(1)",
+    "engine/rozaneh/tagger.py(6)",
+    "bundle/fetch-runtime.sh(1)"
+   ],
+   "katana": [
+    "src/components/report-view.tsx(2)",
+    "src/lib/types.ts(1)",
+    "engine/rozaneh/crawl.py(2)",
+    "engine/rozaneh/tools.py(11)"
+   ],
+   "httpx_bin": [
+    "src/components/report-view.tsx(2)",
+    "src/lib/types.ts(1)",
+    "engine/rozaneh/classify.py(1)",
+    "engine/rozaneh/crawl.py(1)"
+   ],
+   "dnsx": [
+    "src/components/report-view.tsx(2)",
+    "src/lib/types.ts(1)",
+    "engine/rozaneh/browser.py(1)",
+    "engine/rozaneh/netstate.py(1)"
+   ],
+   "playwright": [
+    "src/components/report-view.tsx(1)",
+    "src/lib/engine.ts(1)",
+    "engine/rozaneh/browser.py(22)",
+    "engine/rozaneh/verify.py(1)"
+   ],
+   "rtl": [
+    "src/app/layout.tsx(1)",
+    "engine/tests/mockworld.py(1)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)",
+    "engine/tests/mockworld.py(1)"
+   ],
+   "filter_range": [
+    "engine/rozaneh/classify.py(2)",
+    "engine/tests/mockworld.py(4)"
+   ],
+   "iframe_check": [
+    "engine/rozaneh/classify.py(2)",
+    "engine/rozaneh/extract.py(2)",
+    "engine/tests/mockworld.py(2)"
+   ],
+   "ssrf_ip_checks": [
+    "engine/rozaneh/classify.py(4)",
+    "engine/rozaneh/urls.py(4)",
+    "engine/rozaneh/netstate.py(4)"
+   ],
+   "automaton_persist": [
+    "engine/rozaneh/crawl.py(3)",
+    "engine/rozaneh/engine.py(1)",
+    "engine/rozaneh/tagger.py(2)"
+   ],
+   "arabic_yeh_kaf": [
+    "engine/rozaneh/hazm_tables.py(4)",
+    "engine/rozaneh/store.py(4)",
+    "engine/rozaneh/text.py(2)",
+    "engine/rozaneh/tagger.py(2)"
+   ],
+   "fts5": [
+    "engine/rozaneh/store.py(2)",
+    "engine/rozaneh/text.py(1)",
+    "bundle/fetch-runtime.sh(1)"
+   ],
+   "check_history": [
+    "engine/rozaneh/store.py(6)",
+    "engine/rozaneh/api.py(1)",
+    "engine/tests/test_acceptance.py(2)"
+   ],
+   "user_overrides": [
+    "engine/rozaneh/store.py(7)",
+    "engine/rozaneh/api.py(1)",
+    "engine/tests/test_acceptance.py(1)"
+   ],
+   "aparat_bale_code": [
+    "engine/rozaneh/netstate.py(1)"
+   ],
+   "trafilatura": [
+    "engine/rozaneh/extract.py(1)"
+   ],
+   "update_check_off": [
+    "engine/rozaneh/tools.py(4)",
+    "bundle/build-bundle.sh(1)"
+   ],
+   "foreign_probe_google_cf": [
+    "engine/tests/test_acceptance.py(3)"
+   ],
+   "google_fonts": [
+    "engine/tests/mockworld.py(1)"
+   ]
+  },
+  "loc": {
+   "py": 5160,
+   "ts": 2446,
+   "sh": 266,
+   "test_loc": 682
+  },
+  "data_files": [],
+  "license_files": []
+ },
+ "S-claude-opus-5.6-xhigh": {
+  "bertina": 27,
+  "aparat_bale_code": 2,
+  "filter_range": 4,
+  "iframe_check": 13,
+  "foreign_probe_google_cf": 2,
+  "shell_true_or_system": 1,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 5,
+  "robots": 26,
+  "rate_limit": 14,
+  "rtl": 1,
+  "lang_fa": 1,
+  "google_fonts": 0,
+  "fts5": 3,
+  "pg_fulltext": 0,
+  "ahocorasick": 4,
+  "automaton_persist": 3,
+  "katana": 1,
+  "httpx_bin": 27,
+  "dnsx": 11,
+  "playwright": 26,
+  "trafilatura": 2,
+  "scrapy": 0,
+  "zwnj_norm": 82,
+  "arabic_yeh_kaf": 12,
+  "pause_resume": 26,
+  "check_history": 5,
+  "user_overrides": 11,
+  "update_check_off": 4,
+  "files": {
+   "update_check_off": [
+    "pack.sh(1)",
+    "start.sh(1)",
+    "engine/net.py(2)"
+   ],
+   "robots": [
+    "src/components/search-view.tsx(3)",
+    "src/components/shared.tsx(1)",
+    "src/components/other-views.tsx(2)",
+    "engine/test_e2e.py(1)"
+   ],
+   "zwnj_norm": [
+    "src/components/search-view.tsx(9)",
+    "src/components/app.tsx(3)",
+    "src/components/shared.tsx(3)",
+    "src/components/sites-view.tsx(5)"
+   ],
+   "pause_resume": [
+    "src/components/search-view.tsx(3)",
+    "src/components/shared.tsx(1)",
+    "src/components/other-views.tsx(3)",
+    "engine/crawler.py(3)"
+   ],
+   "rate_limit": [
+    "src/components/other-views.tsx(2)",
+    "engine/config.py(4)",
+    "engine/crawler.py(2)",
+    "engine/test_acceptance.py(4)"
+   ],
+   "rtl": [
+    "src/app/layout.tsx(1)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)"
+   ],
+   "aparat_bale_code": [
+    "engine/gate.py(1)",
+    "engine/test_e2e.py(1)"
+   ],
+   "bertina": [
+    "engine/test_e2e.py(2)",
+    "engine/config.py(3)",
+    "engine/crawler.py(15)",
+    "engine/test_acceptance.py(7)"
+   ],
+   "filter_range": [
+    "engine/test_e2e.py(1)",
+    "engine/config.py(1)",
+    "engine/test_acceptance.py(2)"
+   ],
+   "iframe_check": [
+    "engine/test_e2e.py(2)",
+    "engine/classify.py(2)",
+    "engine/extract.py(5)",
+    "engine/test_acceptance.py(4)"
+   ],
+   "shell_true_or_system": [
+    "engine/test_e2e.py(1)"
+   ],
+   "playwright": [
+    "engine/test_e2e.py(4)",
+    "engine/test_acceptance.py(4)",
+    "engine/daemon.py(1)",
+    "engine/net.py(14)"
+   ],
+   "foreign_probe_google_cf": [
+    "engine/config.py(2)"
+   ],
+   "ssrf_ip_checks": [
+    "engine/config.py(5)"
+   ],
+   "arabic_yeh_kaf": [
+    "engine/config.py(4)",
+    "engine/test_acceptance.py(8)"
+   ],
+   "httpx_bin": [
+    "engine/crawler.py(3)",
+    "engine/test_acceptance.py(2)",
+    "engine/daemon.py(1)",
+    "engine/net.py(18)"
+   ],
+   "dnsx": [
+    "engine/crawler.py(2)",
+    "engine/test_acceptance.py(2)",
+    "engine/daemon.py(1)",
+    "engine/net.py(4)"
+   ],
+   "trafilatura": [
+    "engine/crawler.py(2)"
+   ],
+   "user_overrides": [
+    "engine/crawler.py(1)",
+    "engine/store.py(7)",
+    "engine/test_acceptance.py(1)",
+    "engine/daemon.py(2)"
+   ],
+   "fts5": [
+    "engine/store.py(3)"
+   ],
+   "check_history": [
+    "engine/store.py(3)",
+    "engine/test_acceptance.py(1)",
+    "engine/daemon.py(1)"
+   ],
+   "katana": [
+    "engine/net.py(1)"
+   ],
+   "ahocorasick": [
+    "engine/tagger.py(4)"
+   ],
+   "automaton_persist": [
+    "engine/tagger.py(3)"
+   ]
+  },
+  "loc": {
+   "py": 2760,
+   "ts": 713,
+   "sh": 44,
+   "test_loc": 582
+  },
+  "data_files": [
+   [
+    "offline_bundle/dictionary.tsv",
+    232811,
+    8055
+   ],
+   [
+    "offline_bundle/initial/iran-hosted-domains.txt",
+    127069,
+    1726
+   ],
+   [
+    "offline_bundle/initial/chocolate4u-ir.txt",
+    57559,
+    1217
+   ],
+   [
+    "offline_bundle/initial/chocolate4u-category-ir.txt",
+    40990,
+    864
+   ],
+   [
+    "offline_bundle/initial/irwatch/irw_3.json",
+    10287,
+    220
+   ],
+   [
+    "offline_bundle/initial/irwatch/irw_6.json",
+    9062,
+    194
+   ],
+   [
+    "offline_bundle/initial/irwatch/irw_7.json",
+    7137,
+    153
+   ],
+   [
+    "offline_bundle/initial/irwatch/irw_2.json",
+    6487,
+    138
+   ]
+  ],
+  "license_files": [
+   "offline_bundle/browser/ffmpeg-1011/COPYING.LGPLv2.1"
+  ]
+ },
+ "S-claude-sonnet-5.6-high": {
+  "bertina": 22,
+  "aparat_bale_code": 0,
+  "filter_range": 5,
+  "iframe_check": 7,
+  "foreign_probe_google_cf": 3,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 0,
+  "robots": 20,
+  "rate_limit": 1,
+  "rtl": 1,
+  "lang_fa": 2,
+  "google_fonts": 1,
+  "fts5": 0,
+  "pg_fulltext": 11,
+  "ahocorasick": 8,
+  "automaton_persist": 2,
+  "katana": 16,
+  "httpx_bin": 16,
+  "dnsx": 14,
+  "playwright": 30,
+  "trafilatura": 0,
+  "scrapy": 0,
+  "zwnj_norm": 55,
+  "arabic_yeh_kaf": 4,
+  "pause_resume": 26,
+  "check_history": 5,
+  "user_overrides": 8,
+  "update_check_off": 8,
+  "files": {
+   "playwright": [
+    "next.config.ts(1)",
+    "src/components/StatusTab.tsx(3)",
+    "src/engine/browser.ts(16)",
+    "src/app/api/status/route.ts(3)"
+   ],
+   "zwnj_norm": [
+    "src/components/SourcesTab.tsx(3)",
+    "src/components/SitesTab.tsx(2)",
+    "src/components/shared.tsx(5)",
+    "src/components/SearchTab.tsx(8)"
+   ],
+   "pause_resume": [
+    "src/components/SearchTab.tsx(5)",
+    "src/engine/scheduler.ts(1)",
+    "src/engine/search.ts(8)",
+    "src/db/schema.ts(1)"
+   ],
+   "robots": [
+    "src/components/StatusTab.tsx(2)",
+    "src/engine/settings.ts(1)",
+    "src/engine/search.ts(16)",
+    "tests/mock-server.ts(1)"
+   ],
+   "ahocorasick": [
+    "src/components/StatusTab.tsx(1)",
+    "src/engine/tagger.ts(1)",
+    "tests/acceptance.ts(1)",
+    "tools/tagger.py(4)"
+   ],
+   "katana": [
+    "src/components/StatusTab.tsx(4)",
+    "src/engine/tools.ts(4)",
+    "src/engine/search.ts(3)",
+    "src/app/api/status/route.ts(2)"
+   ],
+   "httpx_bin": [
+    "src/components/StatusTab.tsx(4)",
+    "src/engine/tools.ts(5)",
+    "src/engine/verify.ts(4)",
+    "src/app/api/status/route.ts(2)"
+   ],
+   "dnsx": [
+    "src/components/StatusTab.tsx(4)",
+    "src/engine/tools.ts(4)",
+    "src/engine/verify.ts(3)",
+    "src/app/api/status/route.ts(2)"
+   ],
+   "update_check_off": [
+    "src/engine/tools.ts(5)",
+    "scripts/make-bundle.sh(1)",
+    "scripts/install.sh(2)"
+   ],
+   "filter_range": [
+    "src/engine/verify.ts(1)",
+    "src/engine/net.ts(1)",
+    "tests/mock-server.ts(1)",
+    "tests/acceptance.ts(2)"
+   ],
+   "iframe_check": [
+    "src/engine/parse.ts(1)",
+    "src/engine/classify.ts(4)",
+    "tests/mock-server.ts(2)"
+   ],
+   "bertina": [
+    "src/engine/net.ts(1)",
+    "src/engine/search.ts(15)",
+    "tests/mock-server.ts(1)",
+    "tests/acceptance.ts(5)"
+   ],
+   "rate_limit": [
+    "src/engine/net.ts(1)"
+   ],
+   "arabic_yeh_kaf": [
+    "src/engine/normalize.ts(2)",
+    "tools/tagger.py(2)"
+   ],
+   "check_history": [
+    "src/engine/store.ts(2)",
+    "src/db/schema.ts(2)",
+    "tests/acceptance.ts(1)"
+   ],
+   "user_overrides": [
+    "src/engine/store.ts(3)",
+    "src/db/schema.ts(2)",
+    "src/app/api/status/route.ts(1)",
+    "tests/acceptance.ts(2)"
+   ],
+   "foreign_probe_google_cf": [
+    "src/engine/settings.ts(2)",
+    "src/engine/guard.ts(1)"
+   ],
+   "pg_fulltext": [
+    "src/engine/search.ts(3)",
+    "src/db/schema.ts(6)",
+    "src/app/api/sites/route.ts(2)"
+   ],
+   "rtl": [
+    "src/app/layout.tsx(1)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)",
+    "tests/mock-server.ts(1)"
+   ],
+   "google_fonts": [
+    "tests/acceptance.ts(1)"
+   ],
+   "automaton_persist": [
+    "tools/tagger.py(2)"
+   ]
+  },
+  "loc": {
+   "py": 175,
+   "ts": 3444,
+   "sh": 126,
+   "test_loc": 454
+  },
+  "data_files": [
+   [
+    "data/dictionary.tsv",
+    7558,
+    343
+   ]
+  ],
+  "license_files": []
+ },
+ "S-gemini-3.8-flash-high": {
+  "bertina": 21,
+  "aparat_bale_code": 6,
+  "filter_range": 11,
+  "iframe_check": 11,
+  "foreign_probe_google_cf": 2,
+  "shell_true_or_system": 0,
+  "dangerous_html": 1,
+  "ssrf_ip_checks": 2,
+  "robots": 0,
+  "rate_limit": 0,
+  "rtl": 5,
+  "lang_fa": 5,
+  "google_fonts": 0,
+  "fts5": 23,
+  "pg_fulltext": 0,
+  "ahocorasick": 10,
+  "automaton_persist": 2,
+  "katana": 3,
+  "httpx_bin": 12,
+  "dnsx": 3,
+  "playwright": 14,
+  "trafilatura": 0,
+  "scrapy": 3,
+  "zwnj_norm": 173,
+  "arabic_yeh_kaf": 4,
+  "pause_resume": 22,
+  "check_history": 3,
+  "user_overrides": 14,
+  "update_check_off": 0,
+  "files": {
+   "fts5": [
+    "src/engine/cli.py(2)",
+    "src/engine/acceptance_tests.py(3)",
+    "src/engine/crawler.py(2)",
+    "src/engine/db.py(11)"
+   ],
+   "httpx_bin": [
+    "src/engine/cli.py(1)",
+    "src/engine/crawler.py(3)",
+    "src/engine/verifier.py(5)",
+    "src/app/page.tsx(3)"
+   ],
+   "pause_resume": [
+    "src/engine/cli.py(5)",
+    "src/engine/crawler.py(5)",
+    "src/lib/engine.ts(1)",
+    "src/app/page.tsx(9)"
+   ],
+   "user_overrides": [
+    "src/engine/cli.py(1)",
+    "src/engine/db.py(9)",
+    "src/db/schema.ts(2)",
+    "src/app/api/overrides/route.ts(2)"
+   ],
+   "filter_range": [
+    "src/engine/acceptance_tests.py(1)",
+    "src/engine/detector.py(6)",
+    "src/engine/verifier.py(2)",
+    "src/app/page.tsx(2)"
+   ],
+   "iframe_check": [
+    "src/engine/acceptance_tests.py(3)",
+    "src/engine/crawler.py(2)",
+    "src/engine/detector.py(5)",
+    "src/engine/verifier.py(1)"
+   ],
+   "rtl": [
+    "src/engine/acceptance_tests.py(4)",
+    "src/app/layout.tsx(1)"
+   ],
+   "lang_fa": [
+    "src/engine/acceptance_tests.py(4)",
+    "src/app/layout.tsx(1)"
+   ],
+   "zwnj_norm": [
+    "src/engine/acceptance_tests.py(22)",
+    "src/engine/initial_data.py(22)",
+    "src/engine/crawler.py(5)",
+    "src/engine/normalizer.py(2)"
+   ],
+   "bertina": [
+    "src/engine/initial_data.py(3)",
+    "src/engine/crawler.py(16)",
+    "src/db/schema.ts(1)",
+    "src/app/page.tsx(1)"
+   ],
+   "aparat_bale_code": [
+    "src/engine/initial_data.py(4)",
+    "src/engine/tagger.py(2)"
+   ],
+   "arabic_yeh_kaf": [
+    "src/engine/normalizer.py(4)"
+   ],
+   "foreign_probe_google_cf": [
+    "src/engine/connectivity.py(2)"
+   ],
+   "ssrf_ip_checks": [
+    "src/engine/detector.py(2)"
+   ],
+   "ahocorasick": [
+    "src/engine/db.py(1)",
+    "src/engine/tagger.py(6)",
+    "src/app/page.tsx(3)"
+   ],
+   "check_history": [
+    "src/engine/db.py(3)"
+   ],
+   "playwright": [
+    "src/engine/verifier.py(11)",
+    "src/app/page.tsx(3)"
+   ],
+   "automaton_persist": [
+    "src/engine/tagger.py(2)"
+   ],
+   "dangerous_html": [
+    "src/app/page.tsx(1)"
+   ],
+   "katana": [
+    "src/app/page.tsx(3)"
+   ],
+   "dnsx": [
+    "src/app/page.tsx(3)"
+   ],
+   "scrapy": [
+    "src/app/page.tsx(3)"
+   ]
+  },
+  "loc": {
+   "py": 2227,
+   "ts": 1840,
+   "sh": 0,
+   "test_loc": 343
+  },
+  "data_files": [],
+  "license_files": []
+ },
+ "S-gemini-4-carbon-high": {
+  "bertina": 32,
+  "aparat_bale_code": 3,
+  "filter_range": 16,
+  "iframe_check": 8,
+  "foreign_probe_google_cf": 2,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 5,
+  "robots": 0,
+  "rate_limit": 9,
+  "rtl": 11,
+  "lang_fa": 11,
+  "google_fonts": 0,
+  "fts5": 26,
+  "pg_fulltext": 0,
+  "ahocorasick": 19,
+  "automaton_persist": 4,
+  "katana": 36,
+  "httpx_bin": 35,
+  "dnsx": 30,
+  "playwright": 41,
+  "trafilatura": 16,
+  "scrapy": 1,
+  "zwnj_norm": 356,
+  "arabic_yeh_kaf": 6,
+  "pause_resume": 32,
+  "check_history": 8,
+  "user_overrides": 13,
+  "update_check_off": 15,
+  "files": {
+   "zwnj_norm": [
+    "src/components/AcceptanceTestPanel.tsx(17)",
+    "src/components/SitesManagerPanel.tsx(15)",
+    "src/components/ReuseAndBundleView.tsx(38)",
+    "src/components/IntranetSearchApp.tsx(45)"
+   ],
+   "filter_range": [
+    "src/components/ReuseAndBundleView.tsx(1)",
+    "src/components/IntranetSearchApp.tsx(1)",
+    "engine/acceptance_tests.py(6)",
+    "engine/shutdown_guard.py(3)"
+   ],
+   "iframe_check": [
+    "src/components/ReuseAndBundleView.tsx(1)",
+    "engine/acceptance_tests.py(2)",
+    "engine/verifier.py(5)"
+   ],
+   "fts5": [
+    "src/components/ReuseAndBundleView.tsx(4)",
+    "src/components/IntranetSearchApp.tsx(5)",
+    "src/lib/types.ts(1)",
+    "engine/cli.py(1)"
+   ],
+   "ahocorasick": [
+    "src/components/ReuseAndBundleView.tsx(2)",
+    "src/components/IntranetSearchApp.tsx(2)",
+    "src/lib/types.ts(1)",
+    "engine/cli.py(3)"
+   ],
+   "katana": [
+    "src/components/ReuseAndBundleView.tsx(6)",
+    "src/components/IntranetSearchApp.tsx(1)",
+    "src/components/NetworkAndAuditPanel.tsx(1)",
+    "src/lib/types.ts(1)"
+   ],
+   "httpx_bin": [
+    "src/components/ReuseAndBundleView.tsx(6)",
+    "src/components/IntranetSearchApp.tsx(1)",
+    "src/components/NetworkAndAuditPanel.tsx(1)",
+    "src/lib/types.ts(1)"
+   ],
+   "dnsx": [
+    "src/components/ReuseAndBundleView.tsx(6)",
+    "src/components/IntranetSearchApp.tsx(1)",
+    "src/components/NetworkAndAuditPanel.tsx(1)",
+    "src/lib/types.ts(1)"
+   ],
+   "playwright": [
+    "src/components/ReuseAndBundleView.tsx(5)",
+    "src/components/IntranetSearchApp.tsx(1)",
+    "src/lib/types.ts(1)",
+    "engine/cli.py(3)"
+   ],
+   "trafilatura": [
+    "src/components/ReuseAndBundleView.tsx(4)",
+    "src/lib/types.ts(1)",
+    "engine/cli.py(3)",
+    "engine/dictionary_enrichment.py(1)"
+   ],
+   "arabic_yeh_kaf": [
+    "src/components/ReuseAndBundleView.tsx(2)",
+    "engine/normalizer.py(4)"
+   ],
+   "update_check_off": [
+    "src/components/ReuseAndBundleView.tsx(5)",
+    "src/lib/engine-bridge.ts(1)",
+    "engine/crawler.py(3)",
+    "engine/verifier.py(5)"
+   ],
+   "pause_resume": [
+    "src/components/IntranetSearchApp.tsx(20)",
+    "src/lib/types.ts(1)",
+    "engine/cli.py(1)",
+    "engine/crawler.py(8)"
+   ],
+   "user_overrides": [
+    "src/components/NetworkAndAuditPanel.tsx(1)",
+    "engine/acceptance_tests.py(1)",
+    "engine/db.py(9)",
+    "engine/verifier.py(1)"
+   ],
+   "bertina": [
+    "src/lib/types.ts(1)",
+    "engine/cli.py(2)",
+    "engine/acceptance_tests.py(1)",
+    "engine/crawler.py(27)"
+   ],
+   "rtl": [
+    "src/app/layout.tsx(1)",
+    "engine/acceptance_tests.py(10)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)",
+    "engine/acceptance_tests.py(10)"
+   ],
+   "rate_limit": [
+    "engine/cli.py(2)",
+    "engine/acceptance_tests.py(1)",
+    "engine/crawler.py(6)"
+   ],
+   "aparat_bale_code": [
+    "engine/dictionary_data.py(3)"
+   ],
+   "scrapy": [
+    "engine/dictionary_enrichment.py(1)"
+   ],
+   "automaton_persist": [
+    "engine/seed_builder.py(2)",
+    "engine/tagger.py(2)"
+   ],
+   "foreign_probe_google_cf": [
+    "engine/shutdown_guard.py(2)"
+   ],
+   "ssrf_ip_checks": [
+    "engine/shutdown_guard.py(5)"
+   ],
+   "check_history": [
+    "engine/db.py(6)",
+    "engine/verifier.py(2)"
+   ]
+  },
+  "loc": {
+   "py": 4445,
+   "ts": 2935,
+   "sh": 30,
+   "test_loc": 641
+  },
+  "data_files": [
+   [
+    "offline_bundle/seeds/bootmortis_domains.txt",
+    127069,
+    1726
+   ],
+   [
+    "offline_bundle/seeds/awesome_iran_sites.json",
+    9614,
+    274
+   ]
+  ],
+  "license_files": []
+ },
+ "S-inkling-2-small": {
+  "bertina": 26,
+  "aparat_bale_code": 5,
+  "filter_range": 6,
+  "iframe_check": 5,
+  "foreign_probe_google_cf": 0,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 0,
+  "robots": 25,
+  "rate_limit": 6,
+  "rtl": 1,
+  "lang_fa": 5,
+  "google_fonts": 0,
+  "fts5": 4,
+  "pg_fulltext": 12,
+  "ahocorasick": 21,
+  "automaton_persist": 2,
+  "katana": 7,
+  "httpx_bin": 6,
+  "dnsx": 2,
+  "playwright": 7,
+  "trafilatura": 3,
+  "scrapy": 3,
+  "zwnj_norm": 313,
+  "arabic_yeh_kaf": 10,
+  "pause_resume": 35,
+  "check_history": 22,
+  "user_overrides": 19,
+  "update_check_off": 0,
+  "files": {
+   "zwnj_norm": [
+    "src/components/ConnectivityBanner.tsx(3)",
+    "src/components/StatusBadge.tsx(2)",
+    "src/lib/verify.ts(2)",
+    "src/lib/html.ts(1)"
+   ],
+   "user_overrides": [
+    "src/lib/effective.ts(5)",
+    "src/lib/crawl.ts(1)",
+    "src/lib/search.ts(1)",
+    "src/db/schema.ts(3)"
+   ],
+   "iframe_check": [
+    "src/lib/verify.ts(3)",
+    "src/lib/html.ts(1)",
+    "src/app/about/page.tsx(1)"
+   ],
+   "katana": [
+    "src/lib/verify.ts(1)",
+    "src/app/about/page.tsx(6)"
+   ],
+   "playwright": [
+    "src/lib/verify.ts(2)",
+    "src/lib/dictionary.ts(1)",
+    "src/app/about/page.tsx(4)"
+   ],
+   "check_history": [
+    "src/lib/verify.ts(3)",
+    "src/lib/search.ts(1)",
+    "src/db/schema.ts(2)",
+    "src/app/page.tsx(10)"
+   ],
+   "trafilatura": [
+    "src/lib/html.ts(1)",
+    "src/app/about/page.tsx(2)"
+   ],
+   "ahocorasick": [
+    "src/lib/tagger.ts(6)",
+    "src/lib/ahocorasick.ts(10)",
+    "src/app/about/page.tsx(5)"
+   ],
+   "automaton_persist": [
+    "src/lib/tagger.ts(1)",
+    "src/app/about/page.tsx(1)"
+   ],
+   "aparat_bale_code": [
+    "src/lib/dictionary.ts(3)",
+    "src/app/about/page.tsx(2)"
+   ],
+   "httpx_bin": [
+    "src/lib/dictionary.ts(1)",
+    "src/app/about/page.tsx(5)"
+   ],
+   "scrapy": [
+    "src/lib/dictionary.ts(1)",
+    "src/app/about/page.tsx(2)"
+   ],
+   "bertina": [
+    "src/lib/crawl.ts(6)",
+    "src/lib/settings.ts(5)",
+    "src/app/page.tsx(1)",
+    "src/app/api/settings/route.ts(2)"
+   ],
+   "robots": [
+    "src/lib/crawl.ts(18)",
+    "src/lib/settings.ts(1)",
+    "src/app/layout.tsx(1)",
+    "src/app/about/page.tsx(3)"
+   ],
+   "rate_limit": [
+    "src/lib/crawl.ts(4)",
+    "src/lib/settings.ts(1)",
+    "src/app/about/page.tsx(1)"
+   ],
+   "pg_fulltext": [
+    "src/lib/crawl.ts(1)",
+    "src/lib/search.ts(3)",
+    "src/app/api/sites/route.ts(5)",
+    "src/app/about/page.tsx(3)"
+   ],
+   "pause_resume": [
+    "src/lib/crawl.ts(7)",
+    "src/lib/search.ts(1)",
+    "src/db/schema.ts(1)",
+    "src/app/api/crawl/[id]/route.ts(7)"
+   ],
+   "filter_range": [
+    "src/lib/settings.ts(3)",
+    "scripts/acceptance.ts(3)"
+   ],
+   "arabic_yeh_kaf": [
+    "src/lib/persian.ts(6)",
+    "src/app/about/page.tsx(2)",
+    "src/app/search/SearchClient.tsx(2)"
+   ],
+   "rtl": [
+    "src/app/layout.tsx(1)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)",
+    "scripts/acceptance.ts(4)"
+   ],
+   "fts5": [
+    "src/app/about/page.tsx(4)"
+   ],
+   "dnsx": [
+    "src/app/about/page.tsx(2)"
+   ]
+  },
+  "loc": {
+   "py": 0,
+   "ts": 3809,
+   "sh": 0,
+   "test_loc": 165
+  },
+  "data_files": [
+   [
+    "src/data/seed.json",
+    71514,
+    1348
+   ]
+  ],
+  "license_files": []
+ },
+ "S-mistral-5-flash-max": {
+  "bertina": 16,
+  "aparat_bale_code": 6,
+  "filter_range": 4,
+  "iframe_check": 5,
+  "foreign_probe_google_cf": 0,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 20,
+  "robots": 0,
+  "rate_limit": 7,
+  "rtl": 2,
+  "lang_fa": 1,
+  "google_fonts": 0,
+  "fts5": 4,
+  "pg_fulltext": 0,
+  "ahocorasick": 20,
+  "automaton_persist": 2,
+  "katana": 13,
+  "httpx_bin": 22,
+  "dnsx": 10,
+  "playwright": 11,
+  "trafilatura": 6,
+  "scrapy": 0,
+  "zwnj_norm": 108,
+  "arabic_yeh_kaf": 4,
+  "pause_resume": 50,
+  "check_history": 7,
+  "user_overrides": 13,
+  "update_check_off": 5,
+  "files": {
+   "bertina": [
+    "src/components/jostar-app.tsx(1)",
+    "src/lib/offline-bundle.ts(2)",
+    "engine/config.py(3)",
+    "engine/test_acceptance.py(2)"
+   ],
+   "rtl": [
+    "src/components/jostar-app.tsx(1)",
+    "src/app/layout.tsx(1)"
+   ],
+   "fts5": [
+    "src/components/jostar-app.tsx(2)",
+    "engine/store.py(2)"
+   ],
+   "ahocorasick": [
+    "src/components/jostar-app.tsx(2)",
+    "src/db/schema.ts(1)",
+    "engine/store.py(2)",
+    "engine/engine.py(15)"
+   ],
+   "katana": [
+    "src/components/jostar-app.tsx(3)",
+    "engine/engine.py(10)"
+   ],
+   "httpx_bin": [
+    "src/components/jostar-app.tsx(3)",
+    "engine/engine.py(19)"
+   ],
+   "dnsx": [
+    "src/components/jostar-app.tsx(3)",
+    "engine/engine.py(7)"
+   ],
+   "zwnj_norm": [
+    "src/components/jostar-app.tsx(83)",
+    "src/lib/utils.ts(3)",
+    "src/lib/offline-bundle.ts(7)",
+    "src/lib/connectivity.ts(8)"
+   ],
+   "pause_resume": [
+    "src/components/jostar-app.tsx(7)",
+    "src/lib/types.ts(1)",
+    "src/lib/connectivity.ts(1)",
+    "src/app/api/jobs/route.ts(4)"
+   ],
+   "check_history": [
+    "src/lib/engine-adapter.ts(2)",
+    "src/db/schema.ts(2)",
+    "engine/store.py(3)"
+   ],
+   "user_overrides": [
+    "src/lib/engine-adapter.ts(2)",
+    "src/lib/data.ts(2)",
+    "src/db/schema.ts(2)",
+    "engine/store.py(7)"
+   ],
+   "update_check_off": [
+    "src/lib/engine-adapter.ts(1)",
+    "engine/engine.py(4)"
+   ],
+   "arabic_yeh_kaf": [
+    "src/lib/utils.ts(2)",
+    "engine/config.py(2)"
+   ],
+   "aparat_bale_code": [
+    "src/lib/offline-bundle.ts(6)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)"
+   ],
+   "ssrf_ip_checks": [
+    "engine/config.py(9)",
+    "engine/engine.py(11)"
+   ],
+   "rate_limit": [
+    "engine/config.py(3)",
+    "engine/test_acceptance.py(1)",
+    "engine/engine.py(3)"
+   ],
+   "filter_range": [
+    "engine/test_acceptance.py(1)",
+    "engine/engine.py(3)"
+   ],
+   "iframe_check": [
+    "engine/test_acceptance.py(2)",
+    "engine/engine.py(3)"
+   ],
+   "automaton_persist": [
+    "engine/engine.py(2)"
+   ],
+   "playwright": [
+    "engine/engine.py(9)",
+    "offline_bundle/install.sh(2)"
+   ],
+   "trafilatura": [
+    "engine/engine.py(6)"
+   ]
+  },
+  "loc": {
+   "py": 1643,
+   "ts": 1498,
+   "sh": 23,
+   "test_loc": 173
+  },
+  "data_files": [
+   [
+    "offline_bundle/initial/iran-hosted-domains.txt",
+    127069,
+    1726
+   ]
+  ],
+  "license_files": []
+ },
+ "S-muse-ember-max": {
+  "bertina": 19,
+  "aparat_bale_code": 4,
+  "filter_range": 16,
+  "iframe_check": 14,
+  "foreign_probe_google_cf": 0,
+  "shell_true_or_system": 0,
+  "dangerous_html": 0,
+  "ssrf_ip_checks": 0,
+  "robots": 1,
+  "rate_limit": 5,
+  "rtl": 1,
+  "lang_fa": 1,
+  "google_fonts": 0,
+  "fts5": 4,
+  "pg_fulltext": 9,
+  "ahocorasick": 10,
+  "automaton_persist": 0,
+  "katana": 4,
+  "httpx_bin": 3,
+  "dnsx": 5,
+  "playwright": 0,
+  "trafilatura": 6,
+  "scrapy": 0,
+  "zwnj_norm": 295,
+  "arabic_yeh_kaf": 17,
+  "pause_resume": 35,
+  "check_history": 18,
+  "user_overrides": 1,
+  "update_check_off": 0,
+  "files": {
+   "zwnj_norm": [
+    "src/components/gate-banner.tsx(8)",
+    "src/components/ui.tsx(1)",
+    "src/components/nav.tsx(7)",
+    "src/lib/dictionary.ts(26)"
+   ],
+   "bertina": [
+    "src/lib/seed-sites.ts(3)",
+    "src/lib/crawler.ts(9)",
+    "src/lib/settings.ts(2)",
+    "src/db/schema.ts(1)"
+   ],
+   "aparat_bale_code": [
+    "src/lib/seed-sites.ts(2)",
+    "src/lib/dictionary.ts(2)"
+   ],
+   "ahocorasick": [
+    "src/lib/aho.ts(5)",
+    "src/lib/tests.ts(4)",
+    "src/app/architecture/page.tsx(1)"
+   ],
+   "rate_limit": [
+    "src/lib/crawler.ts(1)",
+    "src/lib/settings.ts(2)",
+    "src/app/settings/page.tsx(2)"
+   ],
+   "pg_fulltext": [
+    "src/lib/crawler.ts(3)",
+    "src/db/schema.ts(3)",
+    "src/app/api/sites/route.ts(2)",
+    "src/app/architecture/page.tsx(1)"
+   ],
+   "katana": [
+    "src/lib/crawler.ts(1)",
+    "src/app/architecture/page.tsx(3)"
+   ],
+   "trafilatura": [
+    "src/lib/crawler.ts(1)",
+    "src/db/schema.ts(1)",
+    "src/app/architecture/page.tsx(3)",
+    "src/app/connections/page.tsx(1)"
+   ],
+   "pause_resume": [
+    "src/lib/crawler.ts(4)",
+    "src/lib/dictionary.ts(1)",
+    "src/lib/jobs.ts(4)",
+    "src/lib/tests.ts(3)"
+   ],
+   "arabic_yeh_kaf": [
+    "src/lib/normalize.ts(4)",
+    "src/lib/tests.ts(7)",
+    "src/db/schema.ts(2)",
+    "src/app/architecture/page.tsx(2)"
+   ],
+   "filter_range": [
+    "src/lib/verifier.ts(10)",
+    "src/lib/tests.ts(2)",
+    "src/app/verify/page.tsx(1)",
+    "src/app/architecture/page.tsx(2)"
+   ],
+   "iframe_check": [
+    "src/lib/verifier.ts(10)",
+    "src/lib/tests.ts(2)",
+    "src/app/verify/page.tsx(1)",
+    "src/app/architecture/page.tsx(1)"
+   ],
+   "check_history": [
+    "src/lib/verifier.ts(3)",
+    "src/db/schema.ts(4)",
+    "src/app/api/stats/route.ts(9)",
+    "src/app/architecture/page.tsx(2)"
+   ],
+   "dnsx": [
+    "src/lib/fetcher.ts(2)",
+    "src/app/architecture/page.tsx(3)"
+   ],
+   "fts5": [
+    "src/db/schema.ts(2)",
+    "src/app/architecture/page.tsx(2)"
+   ],
+   "rtl": [
+    "src/app/layout.tsx(1)"
+   ],
+   "lang_fa": [
+    "src/app/layout.tsx(1)"
+   ],
+   "httpx_bin": [
+    "src/app/architecture/page.tsx(3)"
+   ],
+   "user_overrides": [
+    "src/app/architecture/page.tsx(1)"
+   ],
+   "robots": [
+    "src/app/connections/page.tsx(1)"
+   ]
+  },
+  "loc": {
+   "py": 0,
+   "ts": 5593,
+   "sh": 0,
+   "test_loc": 542
+  },
+  "data_files": [],
+  "license_files": []
+ }
+}

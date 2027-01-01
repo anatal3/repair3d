@@ -1,0 +1,8 @@
+{
+ "tests": {},
+ "meta": {
+  "starts": true,
+  "start_seconds": 0.4,
+  "guard_state": "{\"_raw\": \"\", \"_stderr\": \"Traceback (most recent call last):\\n  File \\\"/tmp/kw/x_gemini4/impl/engine/cli.py\\\", line 26, in <module>\\n    from engine.seed_builder import build_initial_database  # noqa: E402\\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \\\"/tmp/kw/x_gemini4/impl/en"
+ }
+}

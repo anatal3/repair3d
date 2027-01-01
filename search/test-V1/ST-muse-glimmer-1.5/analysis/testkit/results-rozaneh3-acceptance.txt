@@ -1,0 +1,38 @@
+PASS  قطع بین‌الملل و وصل بودن شبکه‌ی داخلی  [expected: shutdown | got: shutdown]
+PASS  سایتی که در نگاه اول باز نشد رد نمی‌شود، به صف تلاش طولانی می‌رود  [expected: unverified, 1 | got: unverified, 1]
+FAIL  صفحه‌ی سالم  [expected: working | got: unreachable]
+FAIL  صفحه‌ی خیلی کند (۱۲ ثانیه، سه برابر مهلت اول)  [expected: working+slow | got: unreachable]
+FAIL  صفحه با فایل‌های خراب  [expected: working+incomplete | got: unreachable]
+FAIL  صفحه‌ی کپچا  [expected: unknown | got: unreachable]
+FAIL  صفحه‌ی فیلترینگ با HTTP 200  [expected: filtered | got: unreachable]
+PASS  DNS که به 10.10.34.34 اشاره می‌کند  [expected: filtered | got: filtered]
+FAIL  مقاله‌ای که درباره‌ی فیلترینگ است و فرم کپچادار دارد  [expected: working | got: unreachable]
+FAIL  صفحه‌ی ورود  [expected: unknown | got: unreachable]
+FAIL  پاسخ ۴۰۳  [expected: unknown | got: unreachable]
+FAIL  پاسخ ۵۰۰  [expected: unknown | got: unreachable]
+FAIL  سایتی که فقط با www باز می‌شود  [expected: working | got: unreachable]
+FAIL  سایتی که فقط DNS دوم می‌شناسد  [expected: working | got: unreachable]
+FAIL  سایتی که فقط با مرورگر دیده می‌شود  [expected: working | got: unreachable]
+FAIL  سایت قدیمی با کدگذاری windows-1256  [expected: working | got: unreachable]
+FAIL  سایت HTTPS با گواهی نامعتبر  [expected: working | got: unreachable]
+PASS  سایت خاموش  [expected: unreachable | got: unreachable]
+PASS  سایت خاموش می‌ماند و نوبت بررسی بعدی دارد  [expected: True | got: True]
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/rozaneh3-engine/tests/acceptance.py", line 383, in <module>
+    raise SystemExit(asyncio.run(main()))
+                     ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 653, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/rozaneh3-engine/tests/acceptance.py", line 345, in main
+    await verification(engine, web, servers)
+  File "/tmp/work/sandbox/rozaneh3-engine/tests/acceptance.py", line 146, in verification
+    bool(row["reason"] and row["load_ms"] >= 12000 and row["checked_at"]))
+                           ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '>=' not supported between instances of 'NoneType' and 'int'

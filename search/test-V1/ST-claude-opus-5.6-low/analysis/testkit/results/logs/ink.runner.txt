@@ -1,0 +1,46 @@
+   0.8 started 0.8 [200, {'ok': True}]
+   9.0 add salem 201 {"site": {"id": 10217, "url": "https://salem-lab.ir/", "domain": "salem-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "statu
+   9.0 add captcha 201 {"site": {"id": 10221, "url": "https://captcha-lab.ir/", "domain": "captcha-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "s
+   9.0 add naghes 201 {"site": {"id": 10220, "url": "https://naghes-lab.ir/", "domain": "naghes-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "sta
+   9.1 add mamnoo 201 {"site": {"id": 10222, "url": "https://mamnoo-lab.ir/", "domain": "mamnoo-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "sta
+  14.1 add dnsfilter 201 {"site": {"id": 10225, "url": "https://dnsfilter-lab.ir/", "domain": "dnsfilter-lab.ir", "name": null, "description": null, "category": "user", "source": "user"
+  14.1 add filter 201 {"site": {"id": 10224, "url": "https://filter-lab.ir/", "domain": "filter-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "sta
+  14.1 add khata 201 {"site": {"id": 10223, "url": "https://khata-lab.ir/", "domain": "khata-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "statu
+  14.2 add onlyhttp 201 {"site": {"id": 10226, "url": "https://onlyhttp-lab.ir/", "domain": "onlyhttp-lab.ir", "name": null, "description": null, "category": "user", "source": "user", 
+  19.2 add badcert 201 {"site": {"id": 10227, "url": "https://badcert-lab.ir/", "domain": "badcert-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "s
+  19.2 add splitdns 201 {"site": {"id": 10229, "url": "https://splitdns-lab.ir/", "domain": "splitdns-lab.ir", "name": null, "description": null, "category": "user", "source": "user", 
+  19.2 add wwwonly 201 {"site": {"id": 10228, "url": "https://wwwonly-lab.ir/", "domain": "wwwonly-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "s
+  19.5 add khabar 201 {"site": {"id": 10230, "url": "https://khabar-lab.ir/", "domain": "khabar-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "sta
+  24.3 add jsapp 201 {"site": {"id": 10231, "url": "https://jsapp-lab.ir/", "domain": "jsapp-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "statu
+  24.4 add refused 201 {"site": {"id": 10232, "url": "https://refused-lab.ir/", "domain": "refused-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "s
+  45.0 add kond 201 {"site": {"id": 10219, "url": "https://kond-lab.ir/", "domain": "kond-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "status"
+  45.0 add kheylikond 201 {"site": {"id": 10218, "url": "https://kheylikond-lab.ir/", "domain": "kheylikond-lab.ir", "name": null, "description": null, "category": "user", "source": "use
+  60.3 add mute 201 {"site": {"id": 10233, "url": "https://mute-lab.ir/", "domain": "mute-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "status"
+  61.9 add dead 201 {"site": {"id": 10234, "url": "https://dead-lab.ir/", "domain": "dead-lab.ir", "name": null, "description": null, "category": "user", "source": "user", "status"
+  61.9 status salem working 
+  61.9 status kond unreachable هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها
+  61.9 status kheylikond unreachable هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها
+  61.9 status naghes working 
+  61.9 status captcha unknown کپچا/پادبات — محتوا قابل خواندن نیست
+  61.9 status mamnoo unknown HTTP 403 — دسترسی محدود/نیازمند ورود
+  61.9 status khata unknown خطای سرور HTTP 502
+  61.9 status filter filtered صفحهٔ فیلترینگ (fingerprint:10.10.34.) — HTTP 200
+  61.9 status dnsfilter filtered آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100
+  61.9 status onlyhttp working 
+  61.9 status badcert working 
+  61.9 status wwwonly unreachable DNS هیچ جوابی نداد (همهٔ resolverهای داخلی)
+  61.9 status splitdns filtered آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100
+  61.9 status khabar working 
+  61.9 status jsapp working ناقص/بدون‌عنوان (incomplete)
+  61.9 status refused unreachable هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها
+  61.9 status mute unreachable هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها
+  61.9 status dead unreachable هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها
+  62.0 start pytorch 1 {"jobId": 1}
+  62.0 job pytorch running {"job": {"id": 1, "term": "pytorch", "status": "running", "maxDepth": 8, "maxPages": 300, "pagesCrawled": 0, "pagesMatched": 0, "message": "در صف اجرا…", "log": ["14:19:44 برتینا: 2 پیوند استخراج شد", "14:19:44 شروع خزش «pytorch» — 19 مبدأ"], "startedAt": "202
+ 273.4 start fa 2 {"jobId": 2}
+ 273.4 job کتابخانه ملی running {"job": {"id": 2, "term": "کتابخانه ملی", "status": "running", "maxDepth": 8, "maxPages": 300, "pagesCrawled": 0, "pagesMatched": 0, "message": "در صف اجرا…", "log": ["14:23:15 برتینا: 2 پیوند استخراج شد", "14:23:15 شروع خزش «کتابخانه ملی» — 19 مبدأ"], "starte
+ 356.7 start zz 3 {"jobId": 3}
+ 368.3 pause 200 {"ok": true, "status": "paused"}
+ 380.3 paused state paused fetched 5 requests while paused 1
+ 390.0 resume 200 {"ok": true, "status": "running"}
+ 522.4 finished {'starts': True, 'verify:salem': True, 'verify:kond': False, 'verify:kheylikond': False, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'veri

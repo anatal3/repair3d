@@ -1,0 +1,131 @@
+{
+  "timestamp": "2027-01-01 13:26:40",
+  "all_passed": true,
+  "isolated_db": "/tmp/test_acceptance_intranet.db",
+  "tests": [
+    {
+      "id": "T1_HEALTHY_PAGE",
+      "name": "صفحه سالم و استاندارد (Healthy Page)",
+      "expected": "working",
+      "actual": "working",
+      "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+      "passed": true
+    },
+    {
+      "id": "T2_SLOW_PAGE",
+      "name": "صفحه بسیار کند با تأخیر شبکه (Slow Page)",
+      "expected": "working (با برچسب slow)",
+      "actual": "working (['slow'])",
+      "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+      "passed": true
+    },
+    {
+      "id": "T3_BROKEN_ASSETS",
+      "name": "صفحه با استایل یا تصاویر ناقص (Broken Assets)",
+      "expected": "working (با برچسب incomplete)",
+      "actual": "working (['incomplete'])",
+      "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+      "passed": true
+    },
+    {
+      "id": "T4_CAPTCHA_PAGE",
+      "name": "صفحه چالش کپچا و ضد ربات (CAPTCHA Page)",
+      "expected": "unknown",
+      "actual": "unknown",
+      "reason": "شناسایی سامانه کپچا یا بررسی امنیتی ضد ربات",
+      "passed": true
+    },
+    {
+      "id": "T5_FILTERED_PAGE",
+      "name": "صفحه پالایش ملی حتی با کد HTTP 200 (Filtered Page)",
+      "expected": "filtered",
+      "actual": "filtered",
+      "reason": "آی‌فریم پالایش پیوندها در صفحه یافت شد",
+      "passed": true
+    },
+    {
+      "id": "T6_DEEP_SEARCH_PYTORCH",
+      "name": "خزش ۴ لایه در عمق و یافتن آدرس دقیق صفحه pytorch",
+      "expected": "http://127.0.0.1:19823/depth/4/packages/pytorch/index.html",
+      "actual": "http://127.0.0.1:19823/depth/4/packages/pytorch/index.html",
+      "scanned_count": 5,
+      "passed": true
+    },
+    {
+      "id": "T7_ISOLATION_GUARANTEE",
+      "name": "تضمین عدم ورود داده‌های آزمون به پایگاه داده اصلی (Zero Leakage)",
+      "expected": "عدم وجود داده‌های آزمایشی در پایگاه اصلی",
+      "actual": "مستقل و تفکیک شده در /tmp",
+      "passed": true
+    }
+  ],
+  "outgoing_connections": [
+    {
+      "timestamp": "13:26:51",
+      "client": "127.0.0.1",
+      "path": "/healthy",
+      "destination": "127.0.0.1:19823"
+    },
+    {
+      "timestamp": "13:27:01",
+      "client": "127.0.0.1",
+      "path": "/slow",
+      "destination": "127.0.0.1:19823"
+    },
+    {
+      "timestamp": "13:27:14",
+      "client": "127.0.0.1",
+      "path": "/broken-assets",
+      "destination": "127.0.0.1:19823"
+    },
+    {
+      "timestamp": "13:27:25",
+      "client": "127.0.0.1",
+      "path": "/captcha",
+      "destination": "127.0.0.1:19823"
+    },
+    {
+      "timestamp": "13:27:35",
+      "client": "127.0.0.1",
+      "path": "/filtered",
+      "destination": "127.0.0.1:19823"
+    },
+    {
+      "timestamp": "13:27:35",
+      "client": "127.0.0.1",
+      "path": "/depth/0",
+      "destination": "127.0.0.1:19823"
+    },
+    {
+      "timestamp": "13:27:36",
+      "client": "127.0.0.1",
+      "path": "/depth/1",
+      "destination": "127.0.0.1:19823"
+    },
+    {
+      "timestamp": "13:27:36",
+      "client": "127.0.0.1",
+      "path": "/depth/2",
+      "destination": "127.0.0.1:19823"
+    },
+    {
+      "timestamp": "13:27:36",
+      "client": "127.0.0.1",
+      "path": "/depth/3",
+      "destination": "127.0.0.1:19823"
+    },
+    {
+      "timestamp": "13:27:36",
+      "client": "127.0.0.1",
+      "path": "/depth/4/packages/pytorch/index.html",
+      "destination": "127.0.0.1:19823"
+    }
+  ],
+  "limitations_report": [
+    "۱. تنها محتوای عمومی وب ایندکس می‌شود؛ گذر از دیوارهای ورود (Login) یا حل کپچا طبق قانون انجام نمی‌شود.",
+    "۲. در صورت فعال بودن اتصال به اینترنت بین‌الملل، عملیات ضبط و خزش بلافاصله به دلایل ایمنی متوقف می‌گردد.",
+    "۳. دی‌ان‌اس فقط از طریق کارسازهای داخلی (Shecan, Electro, 403, Local) پرس‌وجو می‌شود و هیچ ارتباط خارجی برقرار نمی‌گردد.",
+    "۴. صفحات تحت حفاظت Cloudflare Turnstile یا ArvanCloud DDoS Guard در دسته 'نامشخص (Unknown)' قرار می‌گیرند.",
+    "۵. هیچ فایل دانلودی (exe, deb, zip, iso) اجرا نخواهد شد؛ فقط مسیرها و متون صفحات وب ذخیره می‌گردند."
+  ]
+}

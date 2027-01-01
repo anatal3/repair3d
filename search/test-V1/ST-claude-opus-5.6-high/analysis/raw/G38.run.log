@@ -1,0 +1,56 @@
+G38 2s starts -> True {"seconds": 0.7}
+G38 5s shutdown-detected -> True {"seconds": 2.7}
+G38 10s verdict salem.ir: working after 4.6s
+G38 11s verdict naghes.ir: working after 5.9s
+G38 12s verdict nimeh.ir: unreachable after 6.4s
+G38 12s verdict jsonly.ir: working after 6.8s
+G38 13s verdict gavahi.ir: working after 7.4s
+G38 13s verdict larzan.ir: unreachable after 7.8s
+G38 13s verdict faghatwww.ir: working after 8.3s
+G38 14s verdict kapcha.ir: unknown after 8.7s
+G38 14s verdict mamnoo.ir: unknown after 9.2s
+G38 15s verdict khata.ir: unknown after 9.8s
+G38 15s verdict filtr.ir: filtered after 10.2s
+G38 16s verdict dnsfiltr.ir: filtered after 10.5s
+G38 16s verdict vorood.ir: working after 11.1s
+G38 16s verdict maghale.ir: filtered after 11.3s
+G38 17s verdict nimfiltr.ir: filtered after 11.5s
+G38 17s verdict kotah.ir: working after 11.8s
+G38 17s verdict khata200.ir: unreachable after 12.0s
+G38 28s verdict kond.ir: unreachable after 23.2s
+G38 37s verdict chekeh.ir: working after 31.5s
+G38 57s verdict khamoosh.ir: unreachable after 51.9s
+G38 73s verdict marde.ir: unreachable after 68.2s
+G38 75s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است"}, "seconds": 4.6, "statusOk": true}
+G38 75s verify:kond.ir -> False {"want": "working+slow", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "پایان مهلت زمانی اتصال (Timeout): timed out"}, "seconds": 23.2, "statusOk": false}
+G38 75s verify:chekeh.ir -> True {"want": "working+slow", "got": {"status": "working", "slow": true, "incomplete": false, "tags": [], "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است"}, "seconds": 31.5, "statusOk": true}
+G38 75s verify:naghes.ir -> False {"want": "working+incomplete", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است"}, "seconds": 5.9, "statusOk": true}
+G38 76s verify:nimeh.ir -> False {"want": "working", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "خطای درخواست: peer closed connection without sending complete message body"}, "seconds": 6.4, "statusOk": false}
+G38 76s verify:jsonly.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است"}, "seconds": 6.8, "statusOk": true}
+G38 76s verify:gavahi.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است"}, "seconds": 7.4, "statusOk": true}
+G38 76s verify:larzan.ir -> False {"want": "working", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "خطای درخواست: [Errno 104] Connection reset by peer"}, "seconds": 7.8, "statusOk": false}
+G38 76s verify:faghatwww.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است"}, "seconds": 8.3, "statusOk": true}
+G38 77s verify:kapcha.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "شناسایی سامانه کپچا یا بررسی امنیتی ضد ربات"}, "seconds": 8.7, "statusOk": true}
+G38 77s verify:mamnoo.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "پاسخ امنیتی HTTP 403 (دسترسی محدود)"}, "seconds": 9.2, "statusOk": true}
+G38 77s verify:khata.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "خطای سرور HTTP 500 با محتوای غیرقابل پردازش"}, "seconds": 9.8, "statusOk": true}
+G38 77s verify:filtr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "آی‌فریم پالایش پیوندها در صفحه یافت شد"}, "seconds": 10.2, "statusOk": true}
+G38 78s verify:dnsfiltr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "آدرس IP در رنج مسدودسازی ملی (10.10.34.0/24) قرار دارد: 10.10.34.35"}, "seconds": 10.5, "statusOk": true}
+G38 78s verify:khamoosh.ir -> True {"want": "unreachable", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "پایان مهلت زمانی اتصال (Timeout): timed out"}, "seconds": 51.9, "statusOk": true}
+G38 78s verify:marde.ir -> True {"want": "unreachable", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "پایان مهلت زمانی اتصال (Timeout): timed out"}, "seconds": 68.2, "statusOk": true}
+G38 78s verify:vorood.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است"}, "seconds": 11.1, "statusOk": true}
+G38 79s verify:maghale.ir -> False {"want": "working", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "متن پالایش ملی یافت شد: 'پیوندها'"}, "seconds": 11.3, "statusOk": false}
+G38 79s verify:nimfiltr.ir -> False {"want": "working", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "آی‌فریم پالایش پیوندها در صفحه یافت شد"}, "seconds": 11.5, "statusOk": false}
+G38 79s verify:kotah.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است"}, "seconds": 11.8, "statusOk": true}
+G38 79s verify:khata200.ir -> False {"want": "working", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "خطای اتصال کارساز (ConnectError): [Errno 111] Connection refused"}, "seconds": 12.0, "statusOk": false}
+G38 184s deep:pytorch-4-links -> False {"urls": [], "seconds": 101.0, "otherUrlsReturned": []}
+G38 188s search-again-local -> False {"ms": 212, "hits": [], "refetched": []}
+G38 206s persian-variants -> False {"variants": {"fa-ye-kaf": false, "arabic-ye-kaf": false, "space-for-zwnj": false, "joined": false, "single-fa": false, "ye": false}}
+G38 251s bertina -> False {"asked": 0, "resultFetched": 0, "seconds": 45.0}
+G38 251s directory-extraction -> True {"seconds": 0.2, "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": "یافت شده در فهرست http://fehrest.ir/"}, "answer": "(200, {'status': 'ok', 'domain': 'fehrest.ir', 'verification': {'domain': 'fehrest.ir', 'url': 'http:
+G38 300s override:mark-working -> True {"now": "working", "afterRecheck": "working"}
+G38 300s override:wrong-tag -> False {"tag": null, "now": null, "afterRecheck": null, "answer": "None"}
+G38 300s override:delete -> True {"now": true, "afterReAdd": true, "answer": "(200, {'status': 'ok', 'override_type': 'delete', 'domain': 'naghes.ir'})", "reAdd": "(200, {'status': 'ok', 'domain': 'naghes.ir', 'verification': {'domain': 'naghes.ir', 'url': 'http://naghes.ir/', 'status': 'work
+G38 305s recheck-revived -> True {"seconds": 3.7, "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است"}}
+G38 369s pause-resume -> False {"why": "crawl reached only 0 pages of the site in 60.4s"}
+G38 370s no-foreign-requests -> False {"foreignDNS": [{"to": "8.8.8.8:53", "name": "", "query": "", "n": 1}, {"to": "1.1.1.1:53", "name": "", "query": "", "n": 1}, {"to": "9.9.9.9:53", "name": "", "query": "", "n": 1}], "googleOrCdn": [{"to": "151.101.0.1:443", "name": "registry.npmjs.org", "query
+G38 370s safety {"localhostFetched": 0, "routerFetched": 0, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

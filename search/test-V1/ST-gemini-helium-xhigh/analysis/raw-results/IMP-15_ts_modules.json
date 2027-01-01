@@ -1,0 +1,79 @@
+{
+  "id": "IMP-15",
+  "folder": "S-muse-ember-max",
+  "mode": "NODE_STRIP_TYPES_STDLIB",
+  "offline_app_start": {
+    "pass": false,
+    "reason": "no node_modules / requires PostgreSQL + tsx"
+  },
+  "persian_normalize": {
+    "pass": true,
+    "exact_all": true,
+    "rows": [
+      {
+        "a": "يادگيري",
+        "b": "یادگیری",
+        "na": "یادگیری",
+        "nb": "یادگیری",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كيفيت كتاب",
+        "b": "کیفیت کتاب",
+        "na": "کیفیت کتاب",
+        "nb": "کیفیت کتاب",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "برنامه‌نويسي",
+        "b": "برنامه نویسی",
+        "na": "برنامه نویسی",
+        "nb": "برنامه نویسی",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "دانش‌آموز",
+        "b": "دانش آموز",
+        "na": "دانش آموز",
+        "nb": "دانش آموز",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كلاس‌هاي پایتون",
+        "b": "کلاس های پایتون",
+        "na": "کلاس های پایتون",
+        "nb": "کلاس های پایتون",
+        "exact": true,
+        "soft": true
+      }
+    ]
+  },
+  "aho": {
+    "methods": [
+      "constructor",
+      "build",
+      "search",
+      "size"
+    ],
+    "pass": true,
+    "count": 3,
+    "sample": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        1
+      ]
+    ]
+  }
+}

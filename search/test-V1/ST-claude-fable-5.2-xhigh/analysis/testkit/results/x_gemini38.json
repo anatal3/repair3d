@@ -1,0 +1,8 @@
+{
+ "tests": {},
+ "meta": {
+  "starts": true,
+  "start_seconds": 0.5,
+  "guard_state": "{\"international_detected\": false, \"raw_probe_detected\": false, \"force_shutdown_mode\": true, \"last_checked_iso\": \"2027-01-01 13:36:39\", \"domestic_resolvers\": [{\"ip\": \"10.202.10.202\", \"name\": \"شکن (Shecan Primary)\"}, {\"ip\": \"10.202.10.102\", \"name\": \"شکن (Shecan Secondary)\"}, {\"ip\": \"185.51.200.2\", \"na"
+ }
+}

@@ -1,0 +1,46 @@
+   0.7 started 0.7 [200, {'ok': True}]
+  26.5 add salem 200 {"added": [{"input": "https://salem-lab.ir", "host": "salem-lab.ir", "error": ""}]}
+  26.6 add khata 200 {"added": [{"input": "https://khata-lab.ir", "host": "khata-lab.ir", "error": ""}]}
+  26.6 add kheylikond 200 {"added": [{"input": "https://kheylikond-lab.ir", "host": "kheylikond-lab.ir", "error": ""}]}
+  26.6 add kond 200 {"added": [{"input": "https://kond-lab.ir", "host": "kond-lab.ir", "error": ""}]}
+  26.6 add naghes 200 {"added": [{"input": "https://naghes-lab.ir", "host": "naghes-lab.ir", "error": ""}]}
+  26.6 add captcha 200 {"added": [{"input": "https://captcha-lab.ir", "host": "captcha-lab.ir", "error": ""}]}
+  26.6 add filter 200 {"added": [{"input": "https://filter-lab.ir", "host": "filter-lab.ir", "error": ""}]}
+  26.6 add mamnoo 200 {"added": [{"input": "https://mamnoo-lab.ir", "host": "mamnoo-lab.ir", "error": ""}]}
+  26.6 add dnsfilter 200 {"added": [{"input": "https://dnsfilter-lab.ir", "host": "dnsfilter-lab.ir", "error": ""}]}
+  26.6 add badcert 200 {"added": [{"input": "https://badcert-lab.ir", "host": "badcert-lab.ir", "error": ""}]}
+  26.6 add onlyhttp 200 {"added": [{"input": "https://onlyhttp-lab.ir", "host": "onlyhttp-lab.ir", "error": ""}]}
+  26.6 add wwwonly 200 {"added": [{"input": "https://wwwonly-lab.ir", "host": "wwwonly-lab.ir", "error": ""}]}
+  26.6 add splitdns 200 {"added": [{"input": "https://splitdns-lab.ir", "host": "splitdns-lab.ir", "error": ""}]}
+  26.7 add jsapp 200 {"added": [{"input": "https://jsapp-lab.ir", "host": "jsapp-lab.ir", "error": ""}]}
+  26.7 add khabar 200 {"added": [{"input": "https://khabar-lab.ir", "host": "khabar-lab.ir", "error": ""}]}
+  26.7 add dead 200 {"added": [{"input": "https://dead-lab.ir", "host": "dead-lab.ir", "error": ""}]}
+  26.7 add mute 200 {"added": [{"input": "https://mute-lab.ir", "host": "mute-lab.ir", "error": ""}]}
+  26.7 add refused 200 {"added": [{"input": "https://refused-lab.ir", "host": "refused-lab.ir", "error": ""}]}
+  27.3 status salem working محتوای سایت باز شد (HTTP 200)
+  30.3 status naghes working محتوای سایت باز شد (HTTP 200)
+  30.3 status captcha unknown صفحهٔ ضدربات یا CAPTCHA (HTTP 200)
+  30.3 status filter filtered iframe تزریق‌شدهٔ فیلترینگ (HTTP 200)
+  30.3 status badcert working محتوای سایت باز شد (HTTP 200)
+  30.3 status splitdns working محتوای سایت باز شد (HTTP 200)
+  33.4 status mamnoo unknown سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)
+  33.4 status khata unknown سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 502)
+  33.4 status dnsfilter filtered نشانی صفحهٔ فیلترینگ (10.10.34.35)
+  33.4 status onlyhttp working محتوای سایت باز شد (HTTP 200)
+  33.4 status wwwonly working محتوای سایت باز شد (HTTP 200)
+  33.4 status khabar working محتوای سایت باز شد (HTTP 200)
+  36.4 status jsapp working محتوای سایت باز شد (HTTP 200)
+  42.5 status kond working محتوای سایت باز شد (HTTP 200)
+  60.9 status refused unreachable پس از 8 تلاش پاسخی نیامد: [Errno 111] Connection refused
+ 190.7 status kheylikond working محتوای سایت باز شد (HTTP 200)
+ 276.7 status dead unreachable پس از 8 تلاش پاسخی نیامد: timed out
+ 301.3 start pytorch 1 {"job": 1}
+ 301.3 job pytorch queued {"id": 1, "query": "pytorch", "status": "queued", "note": "", "fetched": 0, "reused": 0, "failed": 0, "robots": 0, "found": 0, "seed_cursor": 0, "target": 10, "depth": 6, "max_pages": 3000, "created_at": 1798812518.1161375, "updated_at": 1798812518.1161375, "q
+ 304.5 job pytorch running {"id": 1, "query": "pytorch", "status": "running", "note": "برتینا: 2 پیوند", "fetched": 1, "reused": 1, "failed": 7, "robots": 0, "found": 0, "seed_cursor": 0, "target": 10, "depth": 6, "max_pages": 3000, "created_at": 1798812518.1161375, "updated_at": 179881
+ 327.5 start fa 2 {"job": 2}
+ 327.5 job کتابخانه ملی queued {"id": 2, "query": "کتابخانه ملی", "status": "queued", "note": "", "fetched": 0, "reused": 0, "failed": 0, "robots": 0, "found": 0, "seed_cursor": 0, "target": 10, "depth": 6, "max_pages": 3000, "created_at": 1798812544.3322976, "updated_at": 1798812544.332297
+ 408.8 start zz 3 {"job": 3}
+ 469.1 pause 200 {"status": "paused"}
+ 481.1 paused state paused fetched 1 requests while paused 0
+ 513.5 resume 200 {"status": "queued"}
+ 601.4 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': True, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify

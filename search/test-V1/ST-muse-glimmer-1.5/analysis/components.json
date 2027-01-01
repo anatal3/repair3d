@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "repo": "https://github.com/anatal3/repair3d",
+    "commit": "fcbb80b (search-v1)",
+    "scope": "search/ — 15 subfolders, one model attempt each. Folder names deliberately ignored for scoring.",
+    "evidence_levels": "VERIFIED = executed in sandbox copy; READ = inspected code; CLAIMED = README/own-report only.",
+    "full_app_runs": "No Next.js app was installed/built/started for any folder (needs npm install + PostgreSQL + bundled Go binaries/Chromium). Engine-level runs only.",
+    "licenses_note": "No LICENSE file exists in any implementation except vendored pyahocorasick dist-info (MIT) in two folders. Reused-code licences are cited inside source comments where present (e.g. crawl4ai Apache-2.0 patterns, hazm MIT tables). No upstream licence was verified from the sandbox beyond those comments."
+  },
+  "components": [
+    {
+      "id": "fable-5.2-max:classify-gate",
+      "source_folder": "S-claude-fable-5.2-max",
+      "paths": ["engine/engine.py:Engine.classify (l.97-862)", "engine/engine.py:_probe/evaluate_gate (l.714-895)", "engine/config.py"],
+      "component": "A. verification engine + B. shutdown gate",
+      "score": 5,
+      "dependencies": ["python3.10+", "sqlite3 (stdlib)", "pyahocorasick (optional, fallback present)", "dnspython (fallback transport)", "playwright (optional headless)", "dnsx/httpx/katana binaries (optional, stdlib fallback)"],
+      "license": "unknown (no LICENSE file); upstream: ProjectDiscovery tools MIT",
+      "extraction": "standalone",
+      "evidence": "VERIFIED",
+      "evidence_detail": "46/46 own acceptance tests passed in sandbox (test_acceptance.py, full-tree rerun). Covers slow, broken-assets, captcha, filter-200, pytorch 4-deep, DNS-filtered, gate blocks, delete, mark-working, wrong-tag, pause/resume, page-limit."
+    },
+    {
+      "id": "fable-5.2-max:store",
+      "source_folder": "S-claude-fable-5.2-max",
+      "paths": ["engine/store.py"],
+      "component": "G. database schema, FTS5, user overrides",
+      "score": 5,
+      "dependencies": ["sqlite3 stdlib"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "standalone",
+      "evidence": "VERIFIED",
+      "evidence_detail": "Spec-exact tables sites/pages/links/check_history/tags/user_overrides + pages_fts (trigram fallback to unicode61), crawl_jobs/crawl_queue, outgoing_connections audit. Overrides enforced in queries (NOT_DELETED, manual_working). Exercised by 46/46 acceptance run."
+    },
+    {
+      "id": "fable-5.2-max:tagger",
+      "source_folder": "S-claude-fable-5.2-max",
+      "paths": ["engine/engine.py:Tagger (l.385-478)", "engine/dictionary.txt"],
+      "component": "F. tagging, dictionary, Persian normalization",
+      "score": 4,
+      "dependencies": ["pyahocorasick (optional)", "engine/dictionary.txt (548 terms)"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "standalone",
+      "evidence": "VERIFIED",
+      "evidence_detail": "Persisted automaton on disk with sha256 meta, _no_pickle guard (STORE_INTS only). Whole-word bounded matches. Weakness: shipped dictionary only 548 terms, far below 'very large'."
+    },
+    {
+      "id": "fable-5.2-max:bertina-crawl",
+      "source_folder": "S-claude-fable-5.2-max",
+      "paths": ["engine/engine.py", "src/components/jostar-app.tsx"],
+      "component": "C. deep crawler + D. Bertina adapter",
+      "score": 4,
+      "dependencies": ["engine/store.py (queue)", "katana binary (optional)"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "needs-adapter",
+      "evidence": "VERIFIED",
+      "evidence_detail": "Queue-backed pause/resume, depth/page limits, exact section URL via pick_section. Bertina URL in config.py:19, used via Engine fetch path. Acceptance covers 4-deep pytorch and pause/resume."
+    },
+    {
+      "id": "fable-5.2-high:classify",
+      "source_folder": "S-claude-fable-5.2-high",
+      "paths": ["engine/roozaneh/classify.py", "engine/roozaneh/extract.py", "engine/roozaneh/text.py"],
+      "component": "A. verification engine (classification core)",
+      "score": 5,
+      "dependencies": ["lxml", "w3lib"],
+      "license": "unknown (no LICENSE file); challenge patterns adapted from crawl4ai Apache-2.0 (cited in classify.py:6-9)",
+      "extraction": "standalone",
+      "evidence": "VERIFIED",
+      "evidence_detail": "Shared classify harness: 7/7 (healthy, captcha, filter iframe, filter-minimal, 403, empty, login). Size-gated challenge/filter rules avoid false 'dead' on rich pages."
+    },
+    {
+      "id": "fable-5.2-high:guard",
+      "source_folder": "S-claude-fable-5.2-high",
+      "paths": ["engine/roozaneh/guard.py", "engine/roozaneh/resolver.py"],
+      "component": "B. filtering and shutdown detection",
+      "score": 5,
+      "dependencies": ["certifi", "aiodns/asyncio"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "standalone",
+      "evidence": "READ",
+      "evidence_detail": "TLS-cert anchors (no HTTP request), 192.0.2.1 intercept diagnostic, domestic-DNS health, 90 s freshness, confirm(since) re-probe. Not executed (needs bundled runtime)."
+    },
+    {
+      "id": "fable-5.2-high:tagger",
+      "source_folder": "S-claude-fable-5.2-high",
+      "paths": ["engine/roozaneh/tagger.py", "engine/roozaneh/chars.json", "tools/build_dictionary.py"],
+      "component": "F. tagging, dictionary, Persian normalization",
+      "score": 4,
+      "dependencies": ["pyahocorasick", "engine/seed/dictionary.tsv.gz (NOT shipped — must be built by tools/build_dictionary.py)"],
+      "license": "unknown; chars.json from hazm TRANSLATION_SRC/DST (MIT, cited in text.py:3-6)",
+      "extraction": "needs-adapter",
+      "evidence": "READ",
+      "evidence_detail": "Automaton persisted via ahocorasick.save + marshal meta (safer than pickle). Single hazm char table shared by Python and TS. Gap: seed dictionary.tsv.gz absent from folder."
+    },
+    {
+      "id": "fable-5.2-high:db",
+      "source_folder": "S-claude-fable-5.2-high",
+      "paths": ["engine/roozaneh/schema.sql", "engine/roozaneh/store.py"],
+      "component": "G. database schema, FTS5, user overrides",
+      "score": 5,
+      "dependencies": ["sqlite3 stdlib"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "standalone",
+      "evidence": "READ",
+      "evidence_detail": "pages_fts + links_fts (unicode61 remove_diacritics 2), joined half-space column, check_history, user_overrides, site_urls. Cleanest FTS design of the 15."
+    },
+    {
+      "id": "opus-5.6-max2:engine",
+      "source_folder": "S-claude-opus-5.6-max(2)",
+      "paths": ["engine/roozaneh/ (identical to S-claude-fable-5.2-high except discover.py, text.py, defaults.json, schema.sql)"],
+      "component": "A/B/C/D/E/F/G (whole Python engine)",
+      "score": 5,
+      "dependencies": ["same as S-claude-fable-5.2-high"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "standalone",
+      "evidence": "VERIFIED",
+      "evidence_detail": "76.6% byte-identical to S-claude-fable-5.2-high (49 files). classify.py identical -> 7/7 harness result carries over. discover.py LACKS written() plain-text URL extraction and directory-family handling present in fable-5.2-high."
+    },
+    {
+      "id": "opus-5.6:engine",
+      "source_folder": "S-claude-opus-5.6",
+      "paths": ["src/engine/verify.ts", "src/engine/classify.ts", "src/engine/search.ts", "src/engine/store.ts", "src/engine/net.ts", "src/engine/guard.ts", "src/engine/browser.ts", "src/engine/tools.ts"],
+      "component": "A. verification + C. deep crawler + D. Bertina + G. (PostgreSQL/tsvector)",
+      "score": 5,
+      "dependencies": ["cheerio", "playwright-core", "robots-parser", "tsx", "PostgreSQL + Drizzle", "optional httpx/dnsx/katana binaries"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "needs-adapter",
+      "evidence": "READ",
+      "evidence_detail": "Best-first DB frontier, ts_rank section hits, Bertina+render fallback, networkDown guard (records nothing when own network is down). Not executed: needs Postgres + npm install. PostgreSQL/tsvector is NOT the spec's SQLite/FTS5."
+    },
+    {
+      "id": "opus-5.6:dictionary",
+      "source_folder": "S-claude-opus-5.6",
+      "paths": ["data/dictionary.tsv (7558 terms)", "tools/build_dictionary.py", "tools/tagger.py"],
+      "component": "F. dictionary data (largest shipped)",
+      "score": 4,
+      "dependencies": ["pyahocorasick (pickle load)"],
+      "license": "unknown (no LICENSE file) — do not redistribute without checking provenance",
+      "extraction": "standalone",
+      "evidence": "READ",
+      "evidence_detail": "7,558-term TSV, identical copy in S-claude-sonnet-5.6-high. Only implementation with a dictionary at spec scale. tagger.py uses pickle.loads (risk if automaton file untrusted)."
+    },
+    {
+      "id": "xhigh:gate-classify",
+      "source_folder": "S-claude-opus-5.6-xhigh",
+      "paths": ["engine/gate.py", "engine/classify.py", "engine/config.py"],
+      "component": "A. verification + B. shutdown gate",
+      "score": 5,
+      "dependencies": ["stdlib only (ssl/socket)"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "standalone",
+      "evidence": "VERIFIED",
+      "evidence_detail": "classify harness 7/7. Gate: 6 hardcoded-IP TLS canaries, NEEDED=2 (whitelist-proof), no Google/DNS. Own acceptance 28/31 (3 failures = missing Chromium/dnsx/httpx binaries in sandbox, not logic)."
+    },
+    {
+      "id": "xhigh:installer",
+      "source_folder": "S-claude-opus-5.6-xhigh",
+      "paths": ["install.sh", "start.sh", "pack.sh", "offline_bundle/SHA256SUMS"],
+      "component": "J. offline bundle and installer",
+      "score": 5,
+      "dependencies": ["bundled Node tarball + pip wheels (--no-index)"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "standalone",
+      "evidence": "READ",
+      "evidence_detail": "No-root, no-network install, sha256 verification, Python 3.10-3.14 check. Best installer of the 15. Not executed."
+    },
+    {
+      "id": "peyda:engine",
+      "source_folder": "S-claude-opus-5.6-max",
+      "paths": ["engine/peyda/classify.py", "engine/peyda/verify.py", "engine/peyda/db.py", "engine/peyda/spider.py"],
+      "component": "A. verification + G. FTS5 store + C. crawler",
+      "score": 4,
+      "dependencies": ["lxml", "sqlite3 stdlib", "optional PD binaries / Chromium"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "standalone",
+      "evidence": "VERIFIED",
+      "evidence_detail": "Classify harness 6/7: empty-200 wrongly returns 'working' (classify.py judge falls through when via != browser). db.py has pages_fts/links_fts/sites_fts + queue + egress audit. Dictionary only 213 terms (core.tsv)."
+    },
+    {
+      "id": "gemini-3.8:detector-acceptance",
+      "source_folder": "S-gemini-3.8-flash-high",
+      "paths": ["src/engine/detector.py", "src/engine/db.py", "src/engine/acceptance_tests.py"],
+      "component": "A. filtering detection + G. FTS5 store",
+      "score": 4,
+      "dependencies": ["sqlite3 stdlib", "httpx/dnspython (verifier)", "playwright (verifier)"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "standalone",
+      "evidence": "VERIFIED",
+      "evidence_detail": "Detector harness 7/7; own acceptance 7/7 (healthy, slow, broken-assets, captcha, filtered, pytorch 4-deep, isolation). BUT connectivity.py has force_shutdown_mode bypass (default True) -> gate score 1. UI uses dangerouslySetInnerHTML on snippets (XSS)."
+    },
+    {
+      "id": "gemini-4:engine",
+      "source_folder": "S-gemini-4-carbon-high",
+      "paths": ["engine/verifier.py", "engine/crawler.py", "engine/db.py", "engine/shutdown_guard.py"],
+      "component": "A. verification + C. crawler + G. FTS5 store + B. shutdown guard",
+      "score": 4,
+      "dependencies": ["sqlite3 stdlib", "httpx/dnspython/playwright (verifier)", "offline_bundle/pylibs (33 MB vendored)"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "needs-adapter",
+      "evidence": "READ",
+      "evidence_detail": "Largest Python engine (verifier 914 lines, db.py 1258 lines). Pause/resume via crawl_jobs status + step_budget. Shutdown guard uses bare TCP sentinels (weaker than TLS-cert anchors). Not executed."
+    },
+    {
+      "id": "inkling:verify-ui",
+      "source_folder": "S-inkling-2-small",
+      "paths": ["src/lib/verify.ts", "src/lib/effective.ts", "src/lib/crawl.ts", "src/data/seed.json"],
+      "component": "A. verification + I. UI + E. seed data",
+      "score": 4,
+      "dependencies": ["PostgreSQL + Drizzle", "tsx"],
+      "license": "unknown (no LICENSE file)",
+      "extraction": "needs-adapter",
+      "evidence": "READ",
+      "evidence_detail": "effectiveStatus() gives mark-working precedence cleanly. Seed: 71,513-line seed.json. Gate probes HTTP fetch only (no TLS-cert proof). PostgreSQL, not SQLite/FTS5."
+    },
+    {
+      "id": "fable-5.1:ts-engine",
+      "source_folder": "S-claude-fable-5.1-max",
+      "paths": ["src/lib/verify/checker.ts", "src/lib/verify/classify.ts", "src/lib/crawl/engine.ts", "src/lib/sources/index.ts", "src/lib/net/tools.ts"],
+      "component": "A. verification + C. crawler + D. Bertina (pure TypeScript)",
+      "score": 4,
+      "dependencies": ["cheerio", "PostgreSQL + Drizzle", "optional httpx/dnsx/katana/Chromium via execFile"],
+      "license": "unknown (no LICENSE file); tool licences cited in tools.ts (MIT)",
+      "extraction": "needs-adapter",
+      "evidence": "READ",
+      "evidence_detail": "Multi-resolver DNS pinning, RANK best-wins, Bertina streaming-parse + Chromium fallback, DB frontier pause/resume, section hits. Dictionary only 494 terms total (fa 309 + en 185). PostgreSQL, no FTS5."
+    }
+  ],
+  "duplicates": [
+    {
+      "pair": ["S-claude-fable-5.2-high", "S-claude-opus-5.6-max(2)"],
+      "identical_content_jaccard": 0.7656,
+      "identical_files": 49,
+      "path_overlap": 0.9844,
+      "verdict": "Near-identical. Treat as ONE implementation for assembly; fable-5.2-high is the better copy (written() plain-text URLs, directory handling, joined() half-space variant)."
+    },
+    {
+      "pair": ["S-claude-opus-5.6", "S-claude-sonnet-5.6-high"],
+      "identical_content_jaccard": 0.7381,
+      "identical_files": 31,
+      "path_overlap": 1.0,
+      "verdict": "Near-identical. opus-5.6 is the better copy: networkDown guard (verify.ts) and inconclusive-record skip (store.ts) were dropped in sonnet."
+    },
+    {
+      "pair": ["S-claude-fable-5.2-max", "S-mistral-5-flash-max"],
+      "identical_content_jaccard": 0.1667,
+      "verdict": "Same family, different size: mistral engine.py 46,847 B vs fable 86,156 B; mistral ships only 6 acceptance tests (all pass). fable-5.2-max is the superset."
+    },
+    {
+      "pair": ["S-claude-opus-5.6-max", "S-claude-opus-5.6-max(3)", "S-claude-opus-5.6-max(4)"],
+      "verdict": "Same lineage (peyda -> rozaneh). (3) and (4) share db/schema concepts but rozaneh modules differ throughout; (4) refactors to api.py unix socket + store.py. (3) has the only shipped acceptance.json (62/62, CLAIMED)."
+    }
+  ],
+  "missing_everywhere": [
+    "Aparat download / Bale support: 0 of 15 implement it (only dictionary mentions; inkling explicitly refuses yt-dlp).",
+    "No implementation bundles a complete offline runtime that was demonstrated to start here; only fable-5.2-max, xhigh and gemini-4 ship sizeable offline_bundle contents.",
+    "No implementation uses Jev (correct per spec) — ideas only, no dependency.",
+    "No heavyweight local AI model in any implementation (correct per spec).",
+    "PostgreSQL-based folders (fable-5.1, opus-5.6, sonnet, inkling, muse) do not meet the spec's SQLite+FTS5 requirement; they use tsvector/pg_search instead."
+  ]
+}

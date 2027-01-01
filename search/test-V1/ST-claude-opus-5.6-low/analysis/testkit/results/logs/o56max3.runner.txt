@@ -1,0 +1,44 @@
+   0.8 started 0.8 [200, {'ok': True, 'engine': 'starting'}]
+  10.9 add salem 200 {"added": ["https://salem-lab.ir/"], "skipped": []}
+  10.9 add kond 200 {"added": ["https://kond-lab.ir/"], "skipped": []}
+  10.9 add naghes 200 {"added": ["https://naghes-lab.ir/"], "skipped": []}
+  10.9 add dnsfilter 200 {"added": ["https://dnsfilter-lab.ir/"], "skipped": []}
+  10.9 add khata 200 {"added": ["https://khata-lab.ir/"], "skipped": []}
+  10.9 add kheylikond 200 {"added": ["https://kheylikond-lab.ir/"], "skipped": []}
+  10.9 add filter 200 {"added": ["https://filter-lab.ir/"], "skipped": []}
+  10.9 add captcha 200 {"added": ["https://captcha-lab.ir/"], "skipped": []}
+  11.0 add mamnoo 200 {"added": ["https://mamnoo-lab.ir/"], "skipped": []}
+  11.0 add onlyhttp 200 {"added": ["https://onlyhttp-lab.ir/"], "skipped": []}
+  11.0 add badcert 200 {"added": ["https://badcert-lab.ir/"], "skipped": []}
+  11.0 add wwwonly 200 {"added": ["https://wwwonly-lab.ir/"], "skipped": []}
+  11.0 add splitdns 200 {"added": ["https://splitdns-lab.ir/"], "skipped": []}
+  11.0 add khabar 200 {"added": ["https://khabar-lab.ir/"], "skipped": []}
+  11.0 add jsapp 200 {"added": ["https://jsapp-lab.ir/"], "skipped": []}
+  11.0 add refused 200 {"added": ["https://refused-lab.ir/"], "skipped": []}
+  11.0 add mute 200 {"added": ["https://mute-lab.ir/"], "skipped": []}
+  11.0 add dead 200 {"added": ["https://dead-lab.ir/"], "skipped": []}
+  50.2 status salem working محتوای سایت باز شد
+  50.2 status naghes working سایت باز شد، بخشی از آن ناقص است
+  50.2 status onlyhttp working محتوای سایت باز شد
+  50.2 status badcert working محتوای سایت باز شد
+  50.2 status splitdns working محتوای سایت باز شد
+  50.2 status khabar working محتوای سایت باز شد
+ 176.5 status captcha unknown سایت کپچا یا بررسی ضدربات نشان داد
+ 182.5 status mamnoo unknown سرور دسترسی را رد کرد (۴۰۳)
+ 194.5 status khata unknown سرور خطای داخلی داد
+ 197.5 status kond working محتوای سایت باز شد
+ 200.6 status filter filtered صفحه‌ی فیلترینگ به‌جای سایت برگشت
+ 215.6 status dnsfilter filtered نشانی سایت به صفحه‌ی فیلترینگ اشاره می‌کند
+ 218.6 status jsapp working سایت با مرورگر باز شد
+ 221.6 status wwwonly working محتوای سایت باز شد
+ 224.6 status refused unreachable با همه‌ی روش‌ها هیچ پاسخی نرسید
+ 239.7 status kheylikond working محتوای سایت باز شد
+ 302.8 start pytorch 1 {"id": 1}
+ 302.9 job pytorch running {"id": 1, "term": "pytorch", "state": "running", "phase": "bertina", "note": "", "options": {"max_depth": 8, "max_pages_per_search": 3000, "max_pages_per_site": 400, "stop_after_hits": 25}, "counters": {"from_index": 0}, "queue": 0, "sites": 0, "found": 0, "ho
+ 387.6 start fa 2 {"id": 2}
+ 387.6 job کتابخانه ملی running {"id": 2, "term": "کتابخانه ملی", "state": "running", "phase": "bertina", "note": "", "options": {"max_depth": 8, "max_pages_per_search": 3000, "max_pages_per_site": 400, "stop_after_hits": 25}, "counters": {"from_index": 0}, "queue": 16, "sites": 0, "found": 
+ 408.2 start zz 3 {"id": 3}
+ 409.5 pause 200 {"ok": true}
+ 421.5 paused state paused fetched 6 requests while paused 0
+ 432.9 resume 200 {"ok": true}
+ 520.2 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': True, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify

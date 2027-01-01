@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+body { background: #f7f8f6; color: #1d2724; font-family: Vazirmatn, Tahoma, "Noto Sans Arabic", "Segoe UI", sans-serif; line-height: 1.9; }
+.tabs { position: sticky; top: 0; z-index: 1; display: flex; gap: 1.75rem; padding: 0 clamp(1rem, 4vw, 3rem); background: #17483f; }
+.tabs a { padding: .8rem 0; color: #cfe3dd; border-bottom: 3px solid transparent; }
+.tabs a:hover { color: #fff; }
+.tabs a[aria-current] { color: #fff; border-color: #f0b44c; }
+.tabs a:focus-visible, .doc a:focus-visible { outline: 2px solid #f0b44c; outline-offset: 3px; }
+main { padding: 2rem clamp(1rem, 4vw, 3rem) 5rem; }
+.doc > * { max-width: 78ch; }
+.doc > .scroll { max-width: 100%; }
+.doc h1 { font-size: 1.8rem; font-weight: 700; line-height: 1.5; margin-bottom: 1rem; }
+.doc h2 { font-size: 1.35rem; font-weight: 700; margin: 2.75rem 0 .75rem; color: #17483f; }
+.doc h3 { font-size: 1.08rem; font-weight: 700; margin: 2rem 0 .5rem; }
+.doc p, .doc ul, .doc ol { margin: .75rem 0; }
+.doc ul { list-style: disc; padding-inline-start: 1.4rem; }
+.doc ol { list-style: decimal; padding-inline-start: 1.6rem; }
+.doc li { margin: .3rem 0; }
+.doc a { color: #17614f; text-decoration: underline; }
+.doc code { direction: ltr; unicode-bidi: isolate; font-size: .84em; background: #e7ece8; padding: .1em .35em; border-radius: 3px; overflow-wrap: anywhere; }
+.doc code.path { display: block; margin-bottom: .2rem; }
+.doc pre { direction: ltr; text-align: left; overflow-x: auto; background: #e7ece8; padding: 1rem; line-height: 1.6; }
+.doc pre code { padding: 0; background: none; }
+.scroll { overflow-x: auto; margin: 1rem 0; }
+.doc table { border-collapse: collapse; font-size: .88rem; background: #fff; }
+.doc th, .doc td { border: 1px solid #d9e0db; padding: .4rem .65rem; text-align: start; vertical-align: top; line-height: 1.7; }
+.doc th { background: #e7ece8; font-weight: 700; white-space: nowrap; }

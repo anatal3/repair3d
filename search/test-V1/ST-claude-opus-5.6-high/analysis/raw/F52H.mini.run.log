@@ -1,0 +1,15 @@
+F52H 2s starts -> True {"seconds": 1.5}
+F52H 10s shutdown-detected -> True {"seconds": 8.1}
+F52H 17s verdict salem.ir: working after 7.5s
+F52H 24s verdict filtr.ir: filtered after 14.2s
+F52H 34s verdict larzan.ir: working after 24.0s
+F52H 40s verdict faghatwww.ir: working after 30.5s
+F52H 142s no verdict after add, pressing check-now: ['nimeh.ir']
+F52H 152s verdict nimeh.ir: working after 142.1s
+F52H 152s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["salem", "ایران"], "reason": "محتوای سایت باز شد"}, "seconds": 7.5, "statusOk": true}
+F52H 152s verify:filtr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "قاب (iframe) صفحهٔ فیلترینگ تزریق شده"}, "seconds": 14.2, "statusOk": true}
+F52H 152s verify:larzan.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["ایران"], "reason": "محتوای سایت باز شد"}, "seconds": 24.0, "statusOk": true}
+F52H 152s verify:faghatwww.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["ایران"], "reason": "محتوای سایت باز شد"}, "seconds": 30.5, "statusOk": true}
+F52H 152s verify:nimeh.ir -> True {"want": "working", "got": {"status": "working", "slow": true, "incomplete": true, "tags": ["ایران"], "reason": "محتوای سایت باز شد"}, "seconds": 142.1, "statusOk": true}
+F52H 152s no-foreign-requests -> True {"foreignDNS": [], "googleOrCdn": [], "googleNamesAskedFromDomesticDNS": {}}
+F52H 152s safety {"localhostFetched": 0, "routerFetched": 0, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

@@ -1,0 +1,17 @@
+PASS  صفحه سالم  expected=working  actual=working
+PASS  صفحه بسیار کند  expected=working+slow  actual=working+slow
+PASS  صفحه با دارایی‌های خراب  expected=working+incomplete  actual=working+incomplete
+PASS  صفحه کپچا  expected=unknown  actual=unknown
+PASS  صفحه فیلترینگ با HTTP 200  expected=filtered  actual=filtered
+PASS  IP مسدود در پاسخ DNS  expected=filtered  actual=filtered
+PASS  صفحه ورود  expected=unknown  actual=unknown
+PASS  سایت دسترس‌ناپذیر  expected=unreachable  actual=unreachable
+PASS  pytorch چهار لینک عمیق‌تر  expected=https://deep.ir/repo/pytorch  actual=https://deep.ir/repo/pytorch
+PASS  احترام به سقف عمق  expected=not-found-in-N-pages  actual=not-found-in-2-pages
+PASS  نرمال‌سازی فارسی (ي/ك/نیم‌فاصله)  expected=پایتون و می خواهم کتاب  actual=پایتون و می خواهم کتاب
+PASS  برچسب‌گذاری Aho-Corasick  expected=پایتون+خرید+تخفیف  actual=آموزش+پایتون+خرید+تخفیف
+PASS  سرکوب برچسب اشتباه  expected=بدون پایتون  actual=پایتون حذف شد
+PASS  سایت حذف‌شده هرگز برنمی‌گردد  expected=0 نتیجه  actual=0 نتیجه
+PASS  ایندکس همه‌چیز حین خزش  expected=برچسب‌ها ثبت شد  actual=5 برچسب
+
+15/15 passed

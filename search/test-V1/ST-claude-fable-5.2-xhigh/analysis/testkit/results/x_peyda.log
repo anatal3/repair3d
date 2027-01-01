@@ -1,0 +1,2 @@
+mock sites up on port 80; log=/tmp/kw/x_peyda/mock.jsonl; slow=12.0s
+fakenet ready (resolv.conf bind rc=0); running: python3 /app/analysis/testkit/kit.py /app/analysis/testkit/adapters/peyda.py /tmp/kw/x_peyda/impl /app/analysis/testkit/results/x_peyda.json

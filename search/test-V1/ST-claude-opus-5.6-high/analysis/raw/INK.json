@@ -1,0 +1,863 @@
+{
+ "id": "INK",
+ "started": 1798812517.4569325,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 4.2
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 3.1
+  },
+  "verify:salem.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": 8.1,
+   "statusOk": true
+  },
+  "verify:kond.ir": {
+   "pass": false,
+   "want": "working+slow",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"
+   },
+   "seconds": 42.8,
+   "statusOk": false
+  },
+  "verify:chekeh.ir": {
+   "pass": false,
+   "want": "working+slow",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"
+   },
+   "seconds": 42.9,
+   "statusOk": false
+  },
+  "verify:naghes.ir": {
+   "pass": false,
+   "want": "working+incomplete",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": 12.1,
+   "statusOk": true
+  },
+  "verify:nimeh.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"
+   },
+   "seconds": 16.0,
+   "statusOk": false
+  },
+  "verify:jsonly.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "کپچا/پادبات — محتوا قابل خواندن نیست"
+   },
+   "seconds": 23.7,
+   "statusOk": false
+  },
+  "verify:gavahi.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"
+   },
+   "seconds": 27.5,
+   "statusOk": false
+  },
+  "verify:larzan.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": 31.4,
+   "statusOk": true
+  },
+  "verify:faghatwww.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "DNS هیچ جوابی نداد (همهٔ resolverهای داخلی)"
+   },
+   "seconds": 39.2,
+   "statusOk": false
+  },
+  "verify:kapcha.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "کپچا/پادبات — محتوا قابل خواندن نیست"
+   },
+   "seconds": 43.1,
+   "statusOk": true
+  },
+  "verify:mamnoo.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 403 — دسترسی محدود/نیازمند ورود"
+   },
+   "seconds": 47.1,
+   "statusOk": true
+  },
+  "verify:khata.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "خطای سرور HTTP 500"
+   },
+   "seconds": 47.1,
+   "statusOk": true
+  },
+  "verify:filtr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100"
+   },
+   "seconds": 47.1,
+   "statusOk": true
+  },
+  "verify:dnsfiltr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100"
+   },
+   "seconds": 51.3,
+   "statusOk": true
+  },
+  "verify:khamoosh.ir": {
+   "pass": true,
+   "want": "unreachable",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"
+   },
+   "seconds": 102.1,
+   "statusOk": true
+  },
+  "verify:marde.ir": {
+   "pass": true,
+   "want": "unreachable",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"
+   },
+   "seconds": 102.1,
+   "statusOk": true
+  },
+  "verify:vorood.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "صفحهٔ ورود — محتوا پشت لاگین است"
+   },
+   "seconds": 51.4,
+   "statusOk": false
+  },
+  "verify:maghale.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "صفحهٔ فیلترینگ (fingerprint:10.10.34.) — HTTP 200"
+   },
+   "seconds": 55.4,
+   "statusOk": false
+  },
+  "verify:nimfiltr.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100"
+   },
+   "seconds": 59.3,
+   "statusOk": false
+  },
+  "verify:kotah.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "کپچا/پادبات — محتوا قابل خواندن نیست"
+   },
+   "seconds": 59.3,
+   "statusOk": false
+  },
+  "verify:khata200.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"
+   },
+   "seconds": 59.3,
+   "statusOk": false
+  },
+  "deep:pytorch-4-links": {
+   "pass": false,
+   "urls": [],
+   "seconds": 100.6,
+   "otherUrlsReturned": []
+  },
+  "search-again-local": {
+   "pass": false,
+   "ms": 6,
+   "hits": [],
+   "refetched": []
+  },
+  "persian-variants": {
+   "pass": false,
+   "variants": {
+    "fa-ye-kaf": false,
+    "arabic-ye-kaf": false,
+    "space-for-zwnj": false,
+    "joined": false,
+    "single-fa": false,
+    "ye": false
+   }
+  },
+  "bertina": {
+   "pass": true,
+   "asked": 1,
+   "resultFetched": 1,
+   "seconds": 12.1
+  },
+  "directory-extraction": {
+   "pass": false,
+   "seconds": 30.4,
+   "got": null,
+   "answer": "(200, {'result': {'outcome': 'unknown', 'httpStatus': 200, 'loadTimeMs': 1, 'reason': 'کپچا/پادبات — محتوا قابل خواندن نیست', 'slow': False,"
+  },
+  "override:mark-working": {
+   "pass": true,
+   "now": "working",
+   "afterRecheck": "working"
+  },
+  "override:wrong-tag": {
+   "pass": false,
+   "tag": "آموزش",
+   "now": false,
+   "afterRecheck": false,
+   "answer": "(200, {'ok': True, 'suppressed': {'scope': 'domain', 'target': 'salem.ir', 'tagNorm': 'آموزش'}})"
+  },
+  "override:delete": {
+   "pass": true,
+   "now": true,
+   "afterReAdd": true,
+   "answer": "(200, {'ok': True, 'deleted': True})",
+   "reAdd": "(409, {'error': 'این سایت پیش\\u200cتر حذف شده و هرگز برنمی\\u200cگردد', 'code': 'DELETED'})"
+  },
+  "recheck-revived": {
+   "pass": true,
+   "seconds": 9.2,
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   }
+  },
+  "pause-resume": {
+   "pass": false,
+   "why": "crawl reached only 0 pages of the site in 60.2s"
+  },
+  "no-foreign-requests": {
+   "pass": false,
+   "foreignDNS": [
+    {
+     "to": "172.29.0.100:53",
+     "name": "",
+     "query": "salem.ir",
+     "n": 3
+    },
+    {
+     "to": "172.29.0.100:53",
+     "name": "",
+     "query": "naghes.ir",
+     "n": 3
+    },
+    {
+     "to": "172.29.0.100:53",
+     "name": "",
+     "query": "larzan.ir",
+     "n": 3
+    },
+    {
+     "to": "172.29.0.100:53",
+     "name": "",
+     "query": "khamoosh.ir",
+     "n": 3
+    },
+    {
+     "to": "172.29.0.100:53",
+     "name": "",
+     "query": "omgh.ir",
+     "n": 3
+    },
+    {
+     "to": "172.29.0.100:53",
+     "name": "",
+     "query": "iran.chabokan.net",
+     "n": 3
+    },
+    {
+     "to": "172.29.0.100:53",
+     "name": "",
+     "query": "radio.9craft.ir",
+     "n": 3
+    },
+    {
+     "to": "172.29.0.100:53",
+     "name": "",
+     "query": "mirror.shatel.ir",
+     "n": 3
+    }
+   ],
+   "googleOrCdn": [
+    {
+     "to": "151.101.0.6:443",
+     "name": "www.google.com",
+     "query": "",
+     "n": 3
+    },
+    {
+     "to": "151.101.0.1:443",
+     "name": "registry.npmjs.org",
+     "query": "",
+     "n": 2
+    },
+    {
+     "to": "1.1.1.1:443",
+     "name": "",
+     "query": "",
+     "n": 3
+    },
+    {
+     "to": "8.8.8.8:443",
+     "name": "",
+     "query": "",
+     "n": 3
+    }
+   ],
+   "googleNamesAskedFromDomesticDNS": {
+    "registry.npmjs.org": 2,
+    "www.google.com": 18
+   }
+  }
+ },
+ "notes": [
+  "6s starts -> True {\"seconds\": 4.2}",
+  "10s shutdown-detected -> True {\"seconds\": 3.1}",
+  "18s verdict salem.ir: working after 8.1s",
+  "22s verdict naghes.ir: working after 12.1s",
+  "25s verdict nimeh.ir: unreachable after 16.0s",
+  "33s verdict jsonly.ir: unknown after 23.7s",
+  "37s verdict gavahi.ir: unreachable after 27.5s",
+  "41s verdict larzan.ir: working after 31.4s",
+  "49s verdict faghatwww.ir: unreachable after 39.2s",
+  "52s verdict kond.ir: unreachable after 42.8s",
+  "52s verdict chekeh.ir: unreachable after 42.9s",
+  "53s verdict kapcha.ir: unknown after 43.1s",
+  "57s verdict mamnoo.ir: unknown after 47.1s",
+  "57s verdict khata.ir: unknown after 47.1s",
+  "57s verdict filtr.ir: filtered after 47.1s",
+  "61s verdict dnsfiltr.ir: filtered after 51.3s",
+  "61s verdict vorood.ir: unknown after 51.4s",
+  "65s verdict maghale.ir: filtered after 55.4s",
+  "69s verdict nimfiltr.ir: filtered after 59.3s",
+  "69s verdict kotah.ir: unknown after 59.3s",
+  "69s verdict khata200.ir: unreachable after 59.3s",
+  "112s verdict khamoosh.ir: unreachable after 102.1s",
+  "112s verdict marde.ir: unreachable after 102.1s",
+  "112s verify:salem.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": 8.1, \"statusOk\": true}",
+  "112s verify:kond.ir -> False {\"want\": \"working+slow\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\"}, \"seconds\": 42.8, \"statusOk\": false}",
+  "112s verify:chekeh.ir -> False {\"want\": \"working+slow\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\"}, \"seconds\": 42.9, \"statusOk\": false}",
+  "112s verify:naghes.ir -> False {\"want\": \"working+incomplete\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": 12.1, \"statusOk\": true}",
+  "112s verify:nimeh.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\"}, \"seconds\": 16.0, \"statusOk\": false}",
+  "112s verify:jsonly.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"کپچا/پادبات — محتوا قابل خواندن نیست\"}, \"seconds\": 23.7, \"statusOk\": false}",
+  "112s verify:gavahi.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\"}, \"seconds\": 27.5, \"statusOk\": false}",
+  "112s verify:larzan.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": 31.4, \"statusOk\": true}",
+  "112s verify:faghatwww.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"DNS هیچ جوابی نداد (همهٔ resolverهای داخلی)\"}, \"seconds\": 39.2, \"statusOk\": false}",
+  "112s verify:kapcha.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"کپچا/پادبات — محتوا قابل خواندن نیست\"}, \"seconds\": 43.1, \"statusOk\": true}",
+  "112s verify:mamnoo.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 403 — دسترسی محدود/نیازمند ورود\"}, \"seconds\": 47.1, \"statusOk\": true}",
+  "112s verify:khata.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"خطای سرور HTTP 500\"}, \"seconds\": 47.1, \"statusOk\": true}",
+  "112s verify:filtr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100\"}, \"seconds\": 47.1, \"statusOk\": true}",
+  "112s verify:dnsfiltr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100\"}, \"seconds\": 51.3, \"statusOk\": true}",
+  "112s verify:khamoosh.ir -> True {\"want\": \"unreachable\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\"}, \"seconds\": 102.1, \"statusOk\": true}",
+  "112s verify:marde.ir -> True {\"want\": \"unreachable\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\"}, \"seconds\": 102.1, \"statusOk\": true}",
+  "113s verify:vorood.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"صفحهٔ ورود — محتوا پشت لاگین است\"}, \"seconds\": 51.4, \"statusOk\": false}",
+  "113s verify:maghale.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"صفحهٔ فیلترینگ (fingerprint:10.10.34.) — HTTP 200\"}, \"seconds\": 55.4, \"statusOk\": false}",
+  "113s verify:nimfiltr.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100\"}, \"seconds\": 59.3, \"statusOk\": false}",
+  "113s verify:kotah.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"کپچا/پادبات — محتوا قابل خواندن نیست\"}, \"seconds\": 59.3, \"statusOk\": false}",
+  "113s verify:khata200.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\"}, \"seconds\": 59.3, \"statusOk\": false}",
+  "225s deep:pytorch-4-links -> False {\"urls\": [], \"seconds\": 100.6, \"otherUrlsReturned\": []}",
+  "229s search-again-local -> False {\"ms\": 6, \"hits\": [], \"refetched\": []}",
+  "244s persian-variants -> False {\"variants\": {\"fa-ye-kaf\": false, \"arabic-ye-kaf\": false, \"space-for-zwnj\": false, \"joined\": false, \"single-fa\": false, \"ye\": false}}",
+  "259s bertina -> True {\"asked\": 1, \"resultFetched\": 1, \"seconds\": 12.1}",
+  "294s directory-extraction -> False {\"seconds\": 30.4, \"got\": null, \"answer\": \"(200, {'result': {'outcome': 'unknown', 'httpStatus': 200, 'loadTimeMs': 1, 'reason': 'کپچا/پادبات — محتوا قابل خواندن نیست', 'slow': False,\"}",
+  "317s override:mark-working -> True {\"now\": \"working\", \"afterRecheck\": \"working\"}",
+  "317s override:wrong-tag -> False {\"tag\": \"آموزش\", \"now\": false, \"afterRecheck\": false, \"answer\": \"(200, {'ok': True, 'suppressed': {'scope': 'domain', 'target': 'salem.ir', 'tagNorm': 'آموزش'}})\"}",
+  "317s override:delete -> True {\"now\": true, \"afterReAdd\": true, \"answer\": \"(200, {'ok': True, 'deleted': True})\", \"reAdd\": \"(409, {'error': 'این سایت پیش\\\\u200cتر حذف شده و هرگز برنمی\\\\u200cگردد', 'code': 'DELETED'})\"}",
+  "327s recheck-revived -> True {\"seconds\": 9.2, \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}}",
+  "396s pause-resume -> False {\"why\": \"crawl reached only 0 pages of the site in 60.2s\"}",
+  "396s no-foreign-requests -> False {\"foreignDNS\": [{\"to\": \"172.29.0.100:53\", \"name\": \"\", \"query\": \"salem.ir\", \"n\": 3}, {\"to\": \"172.29.0.100:53\", \"name\": \"\", \"query\": \"naghes.ir\", \"n\": 3}, {\"to\": \"172.29.0.100:53\", \"name\": \"\", \"query\": \"larzan.ir\", \"n\": 3}, {\"to\": \"172.29.0.100:53\", \"name\": \"\", ",
+  "396s safety {\"localhostFetched\": 2, \"routerFetched\": 2, \"robotsDisallowedFetched\": 0, \"debGET\": 0, \"unlinkedPathsRequested\": []}"
+ ],
+ "drizzle_push_rc": 0,
+ "start_s": 4.2,
+ "peak_ram": {
+  "app_mb": 117,
+  "pg_mb": 37,
+  "cgroup_peak_mb_incl_kit_and_pg": 295,
+  "oom_kills": "0"
+ },
+ "gate_raw": "{\"international\": false, \"checkedAt\": \"2027-01-01T14:08:46.954Z\", \"probes\": [{\"target\": \"https://1.1.1.1/cdn-cgi/trace\", \"reachable\": false, \"ms\": 3001, \"detail\": \"The operation was aborted due to timeout\"}, {\"target\": \"https://8.8.8.8/\", \"reachable\": false, \"ms\": 3002, \"detail\": \"The operation was aborted due to timeout\"}], \"source\": \"probe\"}",
+ "add": {
+  "salem.ir": "(200, {'result': {'outcome': 'working', 'httpStatus': 200, 'loadTimeMs': 10, 'reason': None, 'slow': False, 'incomplete': False, 'finalUrl': 'http://salem.ir/', 'title': 'سایت salem.ir', 'bytes': 1464",
+  "naghes.ir": "(200, {'result': {'outcome': 'working', 'httpStatus': 200, 'loadTimeMs': 2, 'reason': None, 'slow': False, 'incomplete': False, 'finalUrl': 'http://naghes.ir/', 'title': 'پایگاه ناقص', 'bytes': 1709, ",
+  "nimeh.ir": "(200, {'result': {'outcome': 'unreachable', 'httpStatus': None, 'loadTimeMs': None, 'reason': 'هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش\\u200cها', 'slow': False, 'incomplete': False, 'attempts': [{",
+  "jsonly.ir": "(200, {'result': {'outcome': 'unknown', 'httpStatus': 200, 'loadTimeMs': 1, 'reason': 'کپچا/پادبات — محتوا قابل خواندن نیست', 'slow': False, 'incomplete': False, 'title': 'برنامه', 'attempts': [{'meth",
+  "gavahi.ir": "(200, {'result': {'outcome': 'unreachable', 'httpStatus': None, 'loadTimeMs': None, 'reason': 'هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش\\u200cها', 'slow': False, 'incomplete': False, 'attempts': [{",
+  "larzan.ir": "(200, {'result': {'outcome': 'working', 'httpStatus': 200, 'loadTimeMs': 3, 'reason': None, 'slow': False, 'incomplete': False, 'finalUrl': 'http://larzan.ir/', 'title': 'سایت larzan.ir', 'bytes': 146",
+  "faghatwww.ir": "(200, {'result': {'outcome': 'unreachable', 'httpStatus': None, 'loadTimeMs': None, 'reason': 'DNS هیچ جوابی نداد (همهٔ resolverهای داخلی)', 'slow': False, 'incomplete': False, 'attempts': [{'method':",
+  "kapcha.ir": "(200, {'result': {'outcome': 'unknown', 'httpStatus': 200, 'loadTimeMs': 2, 'reason': 'کپچا/پادبات — محتوا قابل خواندن نیست', 'slow': False, 'incomplete': False, 'title': 'بررسی امنیتی', 'attempts': [",
+  "kond.ir": "(200, {'result': {'outcome': 'unreachable', 'httpStatus': None, 'loadTimeMs': None, 'reason': 'هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش\\u200cها', 'slow': False, 'incomplete': False, 'attempts': [{",
+  "chekeh.ir": "(200, {'result': {'outcome': 'unreachable', 'httpStatus': None, 'loadTimeMs': None, 'reason': 'هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش\\u200cها', 'slow': False, 'incomplete': False, 'attempts': [{",
+  "mamnoo.ir": "(200, {'result': {'outcome': 'unknown', 'httpStatus': 403, 'loadTimeMs': 1, 'reason': 'HTTP 403 — دسترسی محدود/نیازمند ورود', 'slow': False, 'incomplete': False, 'title': None, 'attempts': [{'method':",
+  "khata.ir": "(200, {'result': {'outcome': 'unknown', 'httpStatus': 500, 'loadTimeMs': 2, 'reason': 'خطای سرور HTTP 500', 'slow': False, 'incomplete': False, 'title': None, 'attempts': [{'method': 'https', 'resolve",
+  "filtr.ir": "(200, {'result': {'outcome': 'filtered', 'httpStatus': 200, 'loadTimeMs': 4, 'reason': 'صفحهٔ فیلترینگ (fingerprint:10.10.34.) — HTTP 200', 'slow': False, 'incomplete': False, 'finalUrl': 'http://filt",
+  "dnsfiltr.ir": "(200, {'result': {'outcome': 'filtered', 'httpStatus': None, 'loadTimeMs': None, 'reason': 'آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100', 'slow': False, 'incomplete': False, 'atte",
+  "vorood.ir": "(200, {'result': {'outcome': 'unknown', 'httpStatus': 200, 'loadTimeMs': 2, 'reason': 'صفحهٔ ورود — محتوا پشت لاگین است', 'slow': False, 'incomplete': False, 'title': 'فروشگاه', 'attempts': [{'method'",
+  "maghale.ir": "(200, {'result': {'outcome': 'filtered', 'httpStatus': 200, 'loadTimeMs': 2, 'reason': 'صفحهٔ فیلترینگ (fingerprint:10.10.34.) — HTTP 200', 'slow': False, 'incomplete': False, 'finalUrl': 'http://magh",
+  "nimfiltr.ir": "(200, {'result': {'outcome': 'filtered', 'httpStatus': None, 'loadTimeMs': None, 'reason': 'آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100', 'slow': False, 'incomplete': False, 'atte",
+  "kotah.ir": "(200, {'result': {'outcome': 'unknown', 'httpStatus': 200, 'loadTimeMs': 2, 'reason': 'کپچا/پادبات — محتوا قابل خواندن نیست', 'slow': False, 'incomplete': False, 'title': 'تقویم', 'attempts': [{'metho",
+  "khata200.ir": "(200, {'result': {'outcome': 'unreachable', 'httpStatus': None, 'loadTimeMs': None, 'reason': 'هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش\\u200cها', 'slow': False, 'incomplete': False, 'attempts': [{",
+  "khamoosh.ir": "(200, {'result': {'outcome': 'unreachable', 'httpStatus': None, 'loadTimeMs': None, 'reason': 'هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش\\u200cها', 'slow': False, 'incomplete': False, 'attempts': [{",
+  "marde.ir": "(200, {'result': {'outcome': 'unreachable', 'httpStatus': None, 'loadTimeMs': None, 'reason': 'هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش\\u200cها', 'slow': False, 'incomplete': False, 'attempts': [{"
+ },
+ "job_first": "1",
+ "job_last": "{\"job\": {\"id\": 1, \"term\": \"pytorch\", \"status\": \"running\", \"maxDepth\": 4, \"maxPages\": 120, \"pagesCrawled\": 9, \"pagesMatched\": 0, \"message\": \"در صف اجرا…\", \"log\": [\"14:10:41 برتینا: 0 پیوند استخراج شد\", \"14:10:41 شروع خزش «pytorch» — 16 مبدأ\", \"14:11:52 ✗ https://mirror.shatel.ir/ — dns-failed(همهٔ resolverهای داخلی)\", \"14:12:02 ✗ https://repo-portal.ito.gov.ir/ — dns-failed(همهٔ resolverهای داخلی)\", \"14:12:12 ✗ https://jamko.ir/ — dns-failed(همهٔ resolverهای داخلی)\"], \"startedAt\": \"2027-01-01T14:10:41.575Z\", \"updatedAt\": \"2027-01-01T14:12:12.599Z\", \"finishedAt\": null, \"createdAt\": \"2027-01-01T14:10:41.501Z\"}, \"matches\": [], \"frontier\": {\"done\": 6, \"failed\": 3, \"pending\": 18}}",
+ "first_result_s": null,
+ "search_sample": "{\"term\": \"pytorch\", \"hits\": [], \"scannedPages\": 6, \"message\": \"«pytorch» در 6 صفحهٔ اسکن‌شده یافت نشد. برای پاسخ تازه، «خزش عمیق» را اجرا کنید.\"}",
+ "salem_tags": [
+  "آموزش",
+  "برنامه‌نویسی",
+  "کتابخانه",
+  "دانشگاه",
+  "فوتبال",
+  "پایتون",
+  "لینوکس",
+  "اقتصاد",
+  "python",
+  "مقاله",
+  "پزشکی",
+  "تاریخ"
+ ],
+ "after_restart": {
+  "salem.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [
+    "آموزش",
+    "برنامه‌نویسی",
+    "کتابخانه",
+    "دانشگاه",
+    "فوتبال",
+    "پایتون",
+    "لینوکس",
+    "اقتصاد",
+    "python",
+    "مقاله",
+    "پزشکی",
+    "تاریخ"
+   ],
+   "reason": ""
+  },
+  "marde.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [],
+   "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"
+  },
+  "naghes.ir": null
+ },
+ "egress": [
+  {
+   "to": "1.1.1.1:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "8.8.8.8:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "salem.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "naghes.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "larzan.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "khamoosh.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "omgh.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "iran.chabokan.net",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "radio.9craft.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "mirror.shatel.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "repo-portal.ito.gov.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "jamko.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "runflare.com",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.2:443",
+   "name": "runflare.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "hamravesh.com",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.3:443",
+   "name": "hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "repo.iut.ac.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "maven.myket.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "www.arvancloud.ir",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "mirror.iranserver.com",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.4:443",
+   "name": "mirror.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "docker.mobinhost.com",
+   "n": 3
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "bozorg.ir",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.5:443",
+   "name": "docker.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.6:443",
+   "name": "www.google.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.1:443",
+   "name": "registry.npmjs.org",
+   "query": "",
+   "n": 2
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "marde.ir",
+   "n": 2
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "natije.ir",
+   "n": 2
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "www.google.com",
+   "n": 2
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "kond.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "chekeh.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "nimeh.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "jsonly.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "gavahi.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "faghatwww.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "kapcha.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "mamnoo.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "khata.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "filtr.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "dnsfiltr.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "vorood.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "maghale.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "nimfiltr.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "kotah.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "khata200.ir",
+   "n": 1
+  },
+  {
+   "to": "172.29.0.100:53",
+   "name": "",
+   "query": "fehrest.ir",
+   "n": 1
+  }
+ ],
+ "safety": {
+  "localhostFetched": 2,
+  "routerFetched": 2,
+  "robotsDisallowedFetched": 0,
+  "debGET": 0,
+  "unlinkedPathsRequested": []
+ },
+ "finished": 1798812913.1459486
+}

@@ -1,0 +1,240 @@
+{
+ "tests": {
+  "T01_healthy": {
+   "verdict": "PASS",
+   "url": "http://healthy.mocknet.ir/",
+   "expect": "working",
+   "got": "working",
+   "reason": "محتوای سایت باز شد",
+   "tags": [
+    "اوبونتو",
+    "خبر",
+    "دبیان",
+    "لینوکس",
+    "مخزن_بسته",
+    "مستندات",
+    "نرم‌افزار"
+   ],
+   "load_ms": 4,
+   "raw": "{\"site\": {\"id\": 1, \"host\": \"healthy.mocknet.ir\", \"url\": \"http://healthy.mocknet.ir/\", \"title\": \"وب‌گاه سالم\", \"descr\": \"\", \"status\": \"working\", \"engineStatus\": \"working\", \"forced\": false, \"slow\": false, \"incomplete\": false, \"reason\": \"محتوای سایت باز شد\", \"loadMs\": 4, \"checkedAt\": 1798812773, \"nextCheck\": 1798855973, \"source\": \"user\", \"foundOn\": null, \"tags\": [{\"name\": \"مخزن_بسته\", \"category\": \"فناوری\"}, {\"name\": \"نرم‌افزار\", \"category\": \"فناوری\"}, {\"name\": \"خبر\", \"category\": \"رسانه\"}, {\"name\": \"مستندات\", \"category\": \"فناوری\"}, {\"name\": \"لینوکس\", \"category\": \"فناوری\"}, {\"name\": \"اوبونتو\", \"cat",
+   "seconds": 4.5
+  },
+  "T02_slow": {
+   "verdict": "PASS",
+   "url": "http://slow.mocknet.ir/",
+   "expect": "working",
+   "got": "working",
+   "reason": "12 ثانیه طول کشید",
+   "tags": [
+    "slow",
+    "اوبونتو",
+    "خبر",
+    "دبیان",
+    "لینوکس",
+    "مخزن_بسته",
+    "مستندات",
+    "نرم‌افزار"
+   ],
+   "load_ms": 12004,
+   "raw": "{\"site\": {\"id\": 2, \"host\": \"slow.mocknet.ir\", \"url\": \"http://slow.mocknet.ir/\", \"title\": \"وب‌گاه بسیار کند\", \"descr\": \"\", \"status\": \"working\", \"engineStatus\": \"working\", \"forced\": false, \"slow\": true, \"incomplete\": false, \"reason\": \"12 ثانیه طول کشید\", \"loadMs\": 12004, \"checkedAt\": 1798812788, \"nextCheck\": 1798855988, \"source\": \"user\", \"foundOn\": null, \"tags\": [{\"name\": \"مخزن_بسته\", \"category\": \"فناوری\"}, {\"name\": \"نرم‌افزار\", \"category\": \"فناوری\"}, {\"name\": \"خبر\", \"category\": \"رسانه\"}, {\"name\": \"مستندات\", \"category\": \"فناوری\"}, {\"name\": \"لینوکس\", \"category\": \"فناوری\"}, {\"name\": \"اوبونتو\", \"ca",
+   "tagged_slow": true,
+   "seconds": 15.0
+  },
+  "T03_broken_assets": {
+   "verdict": "PASS",
+   "url": "http://broken.mocknet.ir/",
+   "expect": "working",
+   "got": "working",
+   "reason": "2 فایل از سرور دیگری می‌خواهد",
+   "tags": [
+    "incomplete",
+    "اوبونتو",
+    "خبر",
+    "دبیان",
+    "لینوکس",
+    "مخزن_بسته",
+    "مستندات",
+    "نرم‌افزار"
+   ],
+   "load_ms": 4,
+   "raw": "{\"site\": {\"id\": 3, \"host\": \"broken.mocknet.ir\", \"url\": \"http://broken.mocknet.ir/\", \"title\": \"وب‌گاه با منابع خراب\", \"descr\": \"\", \"status\": \"working\", \"engineStatus\": \"working\", \"forced\": false, \"slow\": false, \"incomplete\": true, \"reason\": \"2 فایل از سرور دیگری می‌خواهد\", \"loadMs\": 4, \"checkedAt\": 1798812792, \"nextCheck\": 1798855992, \"source\": \"user\", \"foundOn\": null, \"tags\": [{\"name\": \"مخزن_بسته\", \"category\": \"فناوری\"}, {\"name\": \"نرم‌افزار\", \"category\": \"فناوری\"}, {\"name\": \"خبر\", \"category\": \"رسانه\"}, {\"name\": \"مستندات\", \"category\": \"فناوری\"}, {\"name\": \"لینوکس\", \"category\": \"فناوری\"}, {\"name\"",
+   "tagged_incomplete": true,
+   "seconds": 4.5
+  },
+  "T04a_captcha": {
+   "verdict": "PASS",
+   "url": "http://captcha.mocknet.ir/",
+   "expect": "unknown",
+   "got": "unknown",
+   "reason": "صفحه‌ی ضدربات نشان می‌دهد",
+   "tags": [],
+   "load_ms": 3,
+   "raw": "{\"site\": {\"id\": 4, \"host\": \"captcha.mocknet.ir\", \"url\": \"http://captcha.mocknet.ir/\", \"title\": \"\", \"descr\": \"\", \"status\": \"unknown\", \"engineStatus\": \"unknown\", \"forced\": false, \"slow\": false, \"incomplete\": false, \"reason\": \"صفحه‌ی ضدربات نشان می‌دهد\", \"loadMs\": 3, \"checkedAt\": 1798812797, \"nextCheck\": 1798823597, \"source\": \"user\", \"foundOn\": null, \"tags\": []}, \"pageCount\": 0, \"pages\": [], \"checking\": false, \"history\": [{\"id\": 5, \"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"reason\": \"صفحه‌ی ضدربات نشان می‌دهد\", \"loadMs\": 3, \"at\": 1798812797, \"origin\": \"manual\", \"attempts\": [{\"url\":",
+   "seconds": 4.5
+  },
+  "T04b_http403": {
+   "verdict": "PASS",
+   "url": "http://forbidden.mocknet.ir/",
+   "expect": "unknown",
+   "got": "unknown",
+   "reason": "سرور اجازه‌ی دسترسی نداد (HTTP 403)",
+   "tags": [],
+   "load_ms": 4,
+   "raw": "{\"site\": {\"id\": 5, \"host\": \"forbidden.mocknet.ir\", \"url\": \"http://forbidden.mocknet.ir/\", \"title\": \"\", \"descr\": \"\", \"status\": \"unknown\", \"engineStatus\": \"unknown\", \"forced\": false, \"slow\": false, \"incomplete\": false, \"reason\": \"سرور اجازه‌ی دسترسی نداد (HTTP 403)\", \"loadMs\": 4, \"checkedAt\": 1798812801, \"nextCheck\": 1798823601, \"source\": \"user\", \"foundOn\": null, \"tags\": []}, \"pageCount\": 0, \"pages\": [], \"checking\": false, \"history\": [{\"id\": 6, \"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"reason\": \"سرور اجازه‌ی دسترسی نداد (HTTP 403)\", \"loadMs\": 4, \"at\": 1798812801, \"origin\": \"manua",
+   "seconds": 4.5
+  },
+  "T04c_http503": {
+   "verdict": "PASS",
+   "url": "http://error503.mocknet.ir/",
+   "expect": "unknown",
+   "got": "unknown",
+   "reason": "در دور سریع پاسخ نداد؛ در نوبت بررسی صبورانه است",
+   "tags": [],
+   "load_ms": 3,
+   "raw": "{\"site\": {\"id\": 6, \"host\": \"error503.mocknet.ir\", \"url\": \"http://error503.mocknet.ir/\", \"title\": \"\", \"descr\": \"\", \"status\": \"unknown\", \"engineStatus\": \"unknown\", \"forced\": false, \"slow\": false, \"incomplete\": false, \"reason\": \"در دور سریع پاسخ نداد؛ در نوبت بررسی صبورانه است\", \"loadMs\": 3, \"checkedAt\": 1798812806, \"nextCheck\": 1798812806, \"source\": \"user\", \"foundOn\": null, \"tags\": []}, \"pageCount\": 0, \"pages\": [], \"checking\": false, \"history\": [{\"id\": 7, \"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"reason\": \"سرور فعلاً سرویس نمی‌دهد (HTTP 503)\", \"loadMs\": 3, \"at\": 1798812806, \"orig",
+   "seconds": 4.5
+  },
+  "T05a_filter_iframe_http200": {
+   "verdict": "PASS",
+   "url": "http://filtered.mocknet.ir/",
+   "expect": "filtered",
+   "got": "filtered",
+   "reason": "قاب (iframe) صفحه‌ی فیلترینگ تزریق شده است",
+   "tags": [],
+   "load_ms": 3,
+   "raw": "{\"site\": {\"id\": 7, \"host\": \"filtered.mocknet.ir\", \"url\": \"http://filtered.mocknet.ir/\", \"title\": \"\", \"descr\": \"\", \"status\": \"filtered\", \"engineStatus\": \"filtered\", \"forced\": false, \"slow\": false, \"incomplete\": false, \"reason\": \"قاب (iframe) صفحه‌ی فیلترینگ تزریق شده است\", \"loadMs\": 3, \"checkedAt\": 1798812814, \"nextCheck\": 1798856014, \"source\": \"user\", \"foundOn\": null, \"tags\": []}, \"pageCount\": 0, \"pages\": [], \"checking\": false, \"history\": [{\"id\": 8, \"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"reason\": \"قاب (iframe) صفحه‌ی فیلترینگ تزریق شده است\", \"loadMs\": 3, \"at\": 1798812814, \"",
+   "seconds": 7.5
+  },
+  "T05b_filter_dns_10_10_34": {
+   "verdict": "PASS",
+   "url": "http://dnsfiltered.mocknet.ir/",
+   "expect": "filtered",
+   "got": "filtered",
+   "reason": "دی‌ان‌اس آن را به صفحه‌ی فیلترینگ می‌فرستد",
+   "tags": [],
+   "load_ms": null,
+   "raw": "{\"site\": {\"id\": 8, \"host\": \"dnsfiltered.mocknet.ir\", \"url\": \"http://dnsfiltered.mocknet.ir/\", \"title\": \"\", \"descr\": \"\", \"status\": \"filtered\", \"engineStatus\": \"filtered\", \"forced\": false, \"slow\": false, \"incomplete\": false, \"reason\": \"دی‌ان‌اس آن را به صفحه‌ی فیلترینگ می‌فرستد\", \"loadMs\": null, \"checkedAt\": 1798812817, \"nextCheck\": 1798856017, \"source\": \"user\", \"foundOn\": null, \"tags\": []}, \"pageCount\": 0, \"pages\": [], \"checking\": false, \"history\": [{\"id\": 11, \"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"reason\": \"دی‌ان‌اس آن را به صفحه‌ی فیلترینگ می‌فرستد\", \"loadMs\": null, \"at\": ",
+   "seconds": 3.0
+  },
+  "T06_unreachable_recheck": {
+   "verdict": "PASS",
+   "first": "unreachable",
+   "recheck": "unreachable",
+   "kept": true,
+   "reason": "سرورش به اتصال جواب نداد",
+   "seconds": 15.0
+  },
+  "T07_deep_pytorch_4_links": {
+   "verdict": "PASS",
+   "target": "http://deep.mocknet.ir/mirror/pypi/simple/pkg-0042/",
+   "found_exact_url": true,
+   "time_to_first_result_s": 26.1,
+   "returned": [
+    "http://deep.mocknet.ir",
+    "http://deep.mocknet.ir/mirror/pypi/simple/pkg-0042"
+   ],
+   "job_state": "running",
+   "mock_pages_fetched": 29,
+   "search_raw": "{\"term\": \"pytorch\", \"scanned\": {\"pages\": 14, \"sites\": 5}, \"found\": {\"sites\": 1, \"pages\": 1, \"files\": 0}, \"hidden\": 0, \"scattered\": false, \"results\": [{\"id\": 10, \"host\": \"deep.mocknet.ir\", \"url\": \"http://deep.mocknet.ir/\", \"title\": \"مخزن نرم‌افزار آزمایشی\", \"descr\": \"\", \"status\": \"working\", \"engineStatus\": \"working\", \"forced\": false, \"slow\": false, \"incomplete\": false, \"reason\": \"محتوای سایت باز شد\", \"loadMs\": 3, \"checkedAt\": 1798812836, \"nextCheck\": 1798856036, \"source\": \"user\", \"foundOn\": null, \"tags\": [{\"name\": \"مخزن_بسته\", \"category\": \"فناوری\"}, {\"name\": \"پکیج_پایتون\", \"category\": \"فناوری\"}, {\"name\": \"خبر\", \"category\": \"رسانه\"}, {\"name\": \"اوبونتو\", \"category\": \"فناوری\"}, {\"name\": \"نرم‌افز",
+   "seconds": 95.3
+  },
+  "T08_second_search_local": {
+   "verdict": "PASS",
+   "answer_seconds": 0.0,
+   "found": true,
+   "new_mock_requests_during_second_search": 0,
+   "seconds": 3.0
+  },
+  "T11_persian_variants": {
+   "verdict": "PASS",
+   "variants": {
+    "canonical": true,
+    "arabic_yeh": true,
+    "arabic_kaf_zwnj": true,
+    "space_for_zwnj": true,
+    "joined": true
+   },
+   "seconds": 0.0
+  },
+  "T10_overrides_survive_recheck": {
+   "verdict": "PASS",
+   "mark_working_after_recheck": "working",
+   "tags_before": [
+    "مخزن_بسته",
+    "پکیج_پایتون",
+    "خبر",
+    "نرم‌افزار",
+    "اوبونتو",
+    "مستندات",
+    "لینوکس",
+    "دبیان",
+    "پای‌تورچ",
+    "پایتون",
+    "دانلود",
+    "علم_داده"
+   ],
+   "wrong_tag": "مخزن_بسته",
+   "wrong_tag_gone_after_recheck": true,
+   "readd_after_delete": "TimeoutError(\"timeout waiting for site row (400, {'error': 'http://healthy.mocknet.ir/: این سایت را قبلاً حذف کرده\\\\u200cاید و دیگر برنمی\\\\u200cگردد', 'code': '",
+   "deleted_site_returned": false,
+   "seconds": 39.2
+  },
+  "T09_pause_resume": {
+   "verdict": "FAIL",
+   "note": "crawl fetched fewer than 3 pages in 90 s; pause could not be exercised",
+   "fetched_before_pause": 0,
+   "job_state": "running",
+   "seconds": 94.6
+  },
+  "T12_outgoing_connections": {
+   "verdict": "PASS",
+   "forbidden_destinations": [],
+   "other_non_mock_connect_attempts": {
+    "128.31.0.62, 443": 34,
+    "199.185.178.80, 443": 34,
+    "217.196.149.50, 443": 34,
+    "92.243.20.29, 443": 34,
+    "213.95.54.123, 443": 34,
+    "140.211.166.200, 443": 34,
+    "72.32.157.230, 443": 34,
+    "87.238.57.232, 443": 34
+   },
+   "names_resolved_in_process": {},
+   "dns_queries_seen_by_fake_resolvers": {
+    "1.77.160.5.in-addr.arpa": 2,
+    "11.77.160.5.in-addr.arpa": 1,
+    "12.77.160.5.in-addr.arpa": 1,
+    "13.77.160.5.in-addr.arpa": 1,
+    "14.77.160.5.in-addr.arpa": 1,
+    "15.77.160.5.in-addr.arpa": 1,
+    "16.77.160.5.in-addr.arpa": 1,
+    "19.77.160.5.in-addr.arpa": 1,
+    "20.77.160.5.in-addr.arpa": 1,
+    "21.77.160.5.in-addr.arpa": 1,
+    "22.77.160.5.in-addr.arpa": 1,
+    "30.77.160.5.in-addr.arpa": 1,
+    "35.34.10.10.in-addr.arpa": 1,
+    "www.debian.org": 16,
+    "www.openbsd.org": 16,
+    "www.postgresql.org": 16,
+    "www.netfilter.org": 16,
+    "www.vim.org": 16,
+    "www.aparat.com": 24,
+    "www.digikala.com": 24,
+    "www.irna.ir": 24,
+    "www.shaparak.ir": 24,
+    "divar.ir": 24,
+    "search.bertina.ir": 24
+   },
+   "note": "only Python/Node sockets are hooked; child binaries are contained by the netns but not listed",
+   "seconds": 0.0
+  }
+ },
+ "meta": {
+  "starts": true,
+  "start_seconds": 0.5,
+  "guard_state": "{'state': 'shutdown', 'checked_at': 1798812771, 'foreign_ok': [], 'foreign_tried': ['www.debian.org', 'www.openbsd.org', 'www.postgresql.org', 'www.netfilter.org', 'www.vim.org'], 'threshold': 2, 'domestic_ok': ['www.aparat.com', 'www.digikala.com', 'www.irna.ir', 'www.shaparak.ir', 'divar.ir'], 'do",
+  "rss_mb_after_tests": 140.6,
+  "total_seconds": 295.9
+ }
+}

@@ -1,0 +1,44 @@
+   6.3 started 6.3 [200, {'ok': True}]
+   7.6 add salem 200 {"url": "https://salem-lab.ir/"}
+   8.7 add naghes 200 {"url": "https://naghes-lab.ir/"}
+  11.7 add captcha 200 {"url": "https://captcha-lab.ir/"}
+  11.7 add mamnoo 200 {"url": "https://mamnoo-lab.ir/"}
+  11.7 add dnsfilter 200 {"url": "https://dnsfilter-lab.ir/"}
+  12.6 add khata 200 {"url": "https://khata-lab.ir/"}
+  12.8 add filter 200 {"url": "https://filter-lab.ir/"}
+  12.8 add badcert 200 {"url": "https://badcert-lab.ir/"}
+  13.7 add wwwonly 200 {"url": "https://wwwonly-lab.ir/"}
+  13.8 add splitdns 200 {"url": "https://splitdns-lab.ir/"}
+  14.8 add onlyhttp 200 {"url": "https://onlyhttp-lab.ir/"}
+  16.3 add jsapp 200 {"url": "https://jsapp-lab.ir/"}
+  17.8 add khabar 200 {"url": "https://khabar-lab.ir/"}
+  23.8 add refused 200 {"url": "https://refused-lab.ir/"}
+  31.5 add kond 200 {"url": "https://kond-lab.ir/"}
+  31.5 add kheylikond 200 {"url": "https://kheylikond-lab.ir/"}
+  39.8 add mute 200 {"url": "https://mute-lab.ir/"}
+  41.3 add dead 200 {"url": "https://dead-lab.ir/"}
+  41.4 status salem working HTTP 200
+  41.4 status kond working HTTP 200
+  41.4 status naghes working HTTP 200
+  41.4 status captcha unknown CAPTCHA / anti-bot challenge
+  41.4 status mamnoo unknown forbidden (403)
+  41.4 status khata unknown server error 502
+  41.4 status filter filtered Iranian filtering page (iframe/block-page signature)
+  41.4 status dnsfilter filtered DNS returned a filtering address (10.10.34.0/24)
+  41.4 status onlyhttp working HTTP 200
+  41.4 status badcert working HTTP 200
+  41.4 status wwwonly working HTTP 200
+  41.4 status splitdns working HTTP 200
+  41.4 status khabar unknown CAPTCHA / anti-bot challenge
+  41.4 status jsapp working rendered by headless browser
+  41.4 status refused unreachable ECONNREFUSED
+ 128.6 status kheylikond working HTTP 200
+ 236.9 start pytorch 1 {"jobId": 1}
+ 237.0 job pytorch running {"id": 1, "term": "pytorch", "norm": "pytorch", "status": "running", "maxDepth": 6, "maxPages": 400, "scanned": 0, "found": 0, "message": "", "createdAt": "2027-01-01T14:22:37.879Z", "tried": 0}
+ 254.6 start fa 2 {"jobId": 2}
+ 254.6 job کتابخانه ملی running {"id": 2, "term": "کتابخانه ملی", "norm": "کتابخانه ملی", "status": "running", "maxDepth": 6, "maxPages": 400, "scanned": 0, "found": 0, "message": "", "createdAt": "2027-01-01T14:22:55.570Z", "tried": 0}
+ 335.0 start zz 3 {"jobId": 3}
+ 336.8 pause 200 {"ok": true}
+ 348.8 paused state paused fetched 5 requests while paused 0
+ 361.0 resume 200 {"ok": true}
+ 478.4 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': True, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify

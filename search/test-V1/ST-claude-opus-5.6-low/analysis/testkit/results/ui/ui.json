@@ -1,0 +1,93 @@
+{
+ "f51max": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "Vazirmatn, Vazir, IRANSans, \"Noto Sans Arabic\", \"DejaVu Sans",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "f52high": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "text, \"text Fallback\", Tahoma, sans-serif",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "f52max": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "Tahoma, \"Segoe UI\", Arial, sans-serif",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "o56": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "Vazirmatn, \"Noto Sans Arabic\", Tahoma, sans-serif",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "o56max": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "vazirmatn, \"vazirmatn Fallback\", \"Noto Sans Arabic\", Tahoma,",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "o56max3": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "\"Vazirmatn Variable\", Vazirmatn, Tahoma, sans-serif",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "o56max4": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "vazirmatn, \"vazirmatn Fallback\", Tahoma, sans-serif",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "o56xhigh": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "vazirmatn, \"vazirmatn Fallback\", Tahoma, sans-serif",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "g38": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "system-ui, -apple-system, Vazirmatn, Sahel, Tahoma, \"Segoe U",
+  "external": [],
+  "mobile_overflow_px": 187
+ },
+ "g4": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "VazirmatnLocal, Tahoma, \"DejaVu Sans\", sans-serif",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "ink": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "Vazirmatn, \"Noto Sans Arabic\", \"Noto Naskh Arabic\", Tahoma, ",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "mis": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "Tahoma, \"Segoe UI\", Arial, sans-serif",
+  "external": [],
+  "mobile_overflow_px": 0
+ },
+ "muse": {
+  "dir": "rtl",
+  "lang": "fa",
+  "font": "Tahoma, \"Noto Sans Arabic\", \"Segoe UI\", Vazirmatn, sans-seri",
+  "external": [],
+  "mobile_overflow_px": 126
+ }
+}

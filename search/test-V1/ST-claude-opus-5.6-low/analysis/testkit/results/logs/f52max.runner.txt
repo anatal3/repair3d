@@ -1,0 +1,46 @@
+   0.7 started 0.7 [200, {'ok': True}]
+   8.6 add mamnoo 200 {"ok": true, "id": 127140, "url": "https://mamnoo-lab.ir/"}
+   8.9 add khata 200 {"ok": true, "id": 127141, "url": "https://khata-lab.ir/"}
+   9.0 add naghes 200 {"ok": true, "id": 127142, "url": "https://naghes-lab.ir/"}
+   9.3 add filter 200 {"ok": true, "id": 127143, "url": "https://filter-lab.ir/"}
+   9.8 add captcha 200 {"ok": true, "id": 127144, "url": "https://captcha-lab.ir/"}
+   9.9 add dnsfilter 200 {"ok": true, "id": 127145, "url": "https://dnsfilter-lab.ir/"}
+  10.3 add onlyhttp 200 {"ok": true, "id": 127146, "url": "https://onlyhttp-lab.ir/"}
+  10.5 add badcert 200 {"ok": true, "id": 127148, "url": "https://badcert-lab.ir/"}
+  10.5 add kheylikond 200 {"ok": true, "id": 127147, "url": "https://kheylikond-lab.ir/"}
+  10.7 add salem 200 {"ok": true, "id": 127149, "url": "https://salem-lab.ir/"}
+  10.8 add kond 200 {"ok": true, "id": 127150, "url": "https://kond-lab.ir/"}
+  11.2 add splitdns 200 {"ok": true, "id": 127151, "url": "https://splitdns-lab.ir/"}
+  11.5 add mute 200 {"ok": true, "id": 127152, "url": "https://mute-lab.ir/"}
+  12.0 add wwwonly 200 {"ok": true, "id": 127154, "url": "https://wwwonly-lab.ir/"}
+  12.0 add refused 200 {"ok": true, "id": 127153, "url": "https://refused-lab.ir/"}
+  12.1 add jsapp 200 {"ok": true, "id": 127155, "url": "https://jsapp-lab.ir/"}
+  12.4 add dead 200 {"ok": true, "id": 127156, "url": "https://dead-lab.ir/"}
+  13.1 add khabar 200 {"ok": true, "id": 127157, "url": "https://khabar-lab.ir/"}
+  18.6 status salem working محتوای خود سایت خوانده شد (HTTP 200، 671 نویسه، 0.07s)
+  18.6 status badcert working محتوای خود سایت خوانده شد (HTTP 200، 688 نویسه، 0.14s)
+  18.6 status splitdns working محتوای خود سایت خوانده شد (HTTP 200، 690 نویسه، 0.04s)
+  23.0 status filter filtered iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)
+  23.0 status khabar working محتوای خود سایت خوانده شد (HTTP 200، 812 نویسه، 0.05s)
+  23.0 status jsapp working سرور خودِ سایت پاسخ داد (HTTP 200) ولی متن صفحه با JavaScript ساخته می‌شود (headless-unavailable: Page.goto: net::ERR_CERT_AUTHORITY_INVALID
+  26.2 status naghes working محتوای خود سایت خوانده شد (HTTP 200، 657 نویسه، 0.14s)؛ 2 دارایی روی میزبان خارجی است (بررسی نشد)؛ 3 از 3 دارایی همان سایت بار نشد
+  26.2 status captcha unknown صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود
+  26.2 status mamnoo unknown سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)
+  26.2 status khata unknown سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 502)
+  26.2 status dnsfilter filtered پاسخ DNS در محدودهٔ فیلترینگ: 10.10.34.35
+  26.2 status wwwonly working محتوای خود سایت خوانده شد (HTTP 200، 688 نویسه، 0.12s)
+  32.6 status kond working محتوای خود سایت خوانده شد (HTTP 200، 656 نویسه، 14.11s)
+  35.8 status onlyhttp working محتوای خود سایت خوانده شد (HTTP 200، 690 نویسه، 0.01s)
+  55.1 status refused unreachable 443 chain="connection refused"
+ 194.0 status dead unreachable 443 chain="context deadline exceeded"
+ 290.6 status kheylikond unreachable context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+ 293.8 status mute unreachable context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+ 298.2 start pytorch 1 {"ok": true, "jobId": 1, "seeds": 93}
+ 298.4 job pytorch running {"id": 1, "query": "pytorch", "status": "running", "depthLimit": 4, "pageLimit": 100, "pagesScanned": 0, "foundCount": 0, "message": "در حال خزش…", "complete": false, "createdAt": "2027-01-01T14:07:46+00:00", "updatedAt": "2027-01-01T14:07:46+00:00"}
+ 510.0 start fa 2 {"ok": true, "jobId": 2, "seeds": 94}
+ 510.1 job کتابخانه ملی running {"id": 2, "query": "کتابخانه ملی", "status": "running", "depthLimit": 4, "pageLimit": 100, "pagesScanned": 0, "foundCount": 0, "message": "در حال خزش…", "complete": false, "createdAt": "2027-01-01T14:11:18+00:00", "updatedAt": "2027-01-01T14:11:18+00:00"}
+ 591.2 start zz 2 {"ok": false, "error": "خزش «کتابخانه ملی» هنوز در حال اجراست؛ برای رعایت نرخ درخواست، هم‌زمان فقط یک خزش اجرا می‌شود.", "jobId": 2}
+ 651.5 pause 200 {"ok": true, "job": {"id": 2, "query": "کتابخانه ملی", "status": "done", "depthLimit": 4, "pageLimit": 100, "pagesScanned": 32, "foundCount": 0, "message": "در 
+ 663.6 paused state done fetched 3 requests while paused 0
+ 736.1 resume 400 {"ok": false, "error": "این خزش کامل شده است."}
+ 769.4 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': False, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verif

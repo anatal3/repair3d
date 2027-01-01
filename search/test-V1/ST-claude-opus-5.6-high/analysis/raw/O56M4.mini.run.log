@@ -1,0 +1,14 @@
+O56M4 1s starts -> True {"seconds": 0.6}
+O56M4 27s shutdown-detected -> True {"seconds": 26.3}
+O56M4 48s verdict salem.ir: working after 21.0s
+O56M4 48s verdict filtr.ir: filtered after 21.1s
+O56M4 159s no verdict after add, pressing check-now: ['larzan.ir', 'faghatwww.ir', 'nimeh.ir']
+O56M4 164s verdict larzan.ir: working after 137.0s
+O56M4 164s verdict faghatwww.ir: working after 137.2s
+O56M4 201s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["برنامه_نویسی", "دانشگاه", "فوتبال", "لینوکس", "پایتون", "کتابخانه", "salem", "آموزش", "مقاله", "پزشکی"], "reason": "محتوای خود سایت باز شد"}, "seconds": 21.0, "statu
+O56M4 201s verify:filtr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "قاب (iframe) صفحهٔ فیلترینگ در پاسخ تزریق شده است (HTTP 200)"}, "seconds": 21.1, "statusOk": true}
+O56M4 201s verify:larzan.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["برنامه_نویسی", "دانشگاه", "فوتبال", "لینوکس", "پایتون", "کتابخانه", "آموزش", "اقتصاد", "مقاله", "پزشکی"], "reason": "محتوای خود سایت باز شد"}, "seconds": 137.0, "sta
+O56M4 201s verify:faghatwww.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["برنامه_نویسی", "دانشگاه", "فوتبال", "لینوکس", "پایتون", "کتابخانه", "آموزش", "اقتصاد", "مقاله", "پزشکی"], "reason": "محتوای خود سایت باز شد"}, "seconds": 137.2, "sta
+O56M4 201s verify:nimeh.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M4 201s no-foreign-requests -> True {"foreignDNS": [], "googleOrCdn": [], "googleNamesAskedFromDomesticDNS": {}}
+O56M4 202s safety {"localhostFetched": 0, "routerFetched": 0, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

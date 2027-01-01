@@ -1,0 +1,9 @@
+{
+ "name": "f51max",
+ "add_http": 423,
+ "add_answer": "{\"error\": \"locked\", \"message\": \"اتصال بین‌الملل شناسایی شد. این برنامه فقط در زمان قطعی اینترنت بین‌الملل کار می‌کند و اکنون چیزی ثبت نمی‌کند.\", \"connectivity\": {\"mode\": \"international\", \"checkedAt\": \"2027-01-01T13:57:53.903Z\", \"details\": [{\"target\": \"1.1.1.1:443\", \"reachable\": true, \"ms\": 2}, {\"tar",
+ "stored": false,
+ "row": "null",
+ "crawl_answer": "{\"error\": \"locked\", \"message\": \"اتصال بین‌الملل شناسایی شد. این برنامه فقط در زمان قطعی اینترنت بین‌الملل کار می‌کند و اکنون چیزی ثبت نمی‌کند.\", \"connectivity\": {\"mode\": \"international\", \"checkedAt\": ",
+ "pass": true
+}

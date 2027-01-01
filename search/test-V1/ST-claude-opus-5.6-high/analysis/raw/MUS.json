@@ -1,0 +1,544 @@
+{
+ "id": "MUS",
+ "started": 1798812917.8147829,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 1.1
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 3.1
+  },
+  "verify:salem.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "ok"
+   },
+   "seconds": 4.2,
+   "statusOk": true
+  },
+  "verify:kond.ir": {
+   "pass": false,
+   "want": "working+slow",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "timeout"
+   },
+   "seconds": 32.1,
+   "statusOk": false
+  },
+  "verify:chekeh.ir": {
+   "pass": true,
+   "want": "working+slow",
+   "got": {
+    "status": "working",
+    "slow": true,
+    "incomplete": false,
+    "tags": [],
+    "reason": "ok"
+   },
+   "seconds": 29.0,
+   "statusOk": true
+  },
+  "verify:naghes.ir": {
+   "pass": true,
+   "want": "working+incomplete",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [],
+    "reason": "ok"
+   },
+   "seconds": 10.5,
+   "statusOk": true
+  },
+  "verify:nimeh.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:jsonly.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "ok"
+   },
+   "seconds": 29.0,
+   "statusOk": true
+  },
+  "verify:gavahi.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "tls-relaxed"
+   },
+   "seconds": 29.0,
+   "statusOk": true
+  },
+  "verify:larzan.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "read ECONNRESET"
+   },
+   "seconds": 29.0,
+   "statusOk": false
+  },
+  "verify:faghatwww.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "ok"
+   },
+   "seconds": 29.0,
+   "statusOk": true
+  },
+  "verify:kapcha.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "captcha:g-recaptcha"
+   },
+   "seconds": 29.0,
+   "statusOk": true
+  },
+  "verify:mamnoo.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "http-403"
+   },
+   "seconds": 29.0,
+   "statusOk": true
+  },
+  "verify:khata.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "http-500"
+   },
+   "seconds": 29.0,
+   "statusOk": true
+  },
+  "verify:filtr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "blocking-ip:10.10.34.35"
+   },
+   "seconds": 29.0,
+   "statusOk": true
+  },
+  "verify:dnsfiltr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "blocking-ip:10.10.34.35"
+   },
+   "seconds": 29.1,
+   "statusOk": true
+  },
+  "verify:khamoosh.ir": {
+   "pass": true,
+   "want": "unreachable",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "timeout"
+   },
+   "seconds": 91.9,
+   "statusOk": true
+  },
+  "verify:marde.ir": {
+   "pass": true,
+   "want": "unreachable",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "timeout"
+   },
+   "seconds": 91.9,
+   "statusOk": true
+  },
+  "verify:vorood.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "login:ورود به حساب"
+   },
+   "seconds": 29.1,
+   "statusOk": false
+  },
+  "verify:maghale.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "fingerprint:10.10.34.34"
+   },
+   "seconds": 29.1,
+   "statusOk": false
+  },
+  "verify:nimfiltr.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "blocking-ip:10.10.34.35"
+   },
+   "seconds": 29.1,
+   "statusOk": false
+  },
+  "verify:kotah.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "ok"
+   },
+   "seconds": 29.1,
+   "statusOk": true
+  },
+  "verify:khata200.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "http-404"
+   },
+   "seconds": 29.1,
+   "statusOk": false
+  },
+  "deep:pytorch-4-links": {
+   "pass": false,
+   "urls": [],
+   "seconds": 100.4,
+   "otherUrlsReturned": []
+  },
+  "search-again-local": {
+   "pass": false,
+   "ms": 5,
+   "hits": [],
+   "refetched": []
+  },
+  "persian-variants": {
+   "pass": false,
+   "variants": {
+    "fa-ye-kaf": false,
+    "arabic-ye-kaf": false,
+    "space-for-zwnj": false,
+    "joined": false,
+    "single-fa": false,
+    "ye": false
+   }
+  },
+  "bertina": {
+   "pass": false,
+   "asked": 1,
+   "resultFetched": 0,
+   "seconds": 45.1
+  },
+  "directory-extraction": {
+   "pass": true,
+   "seconds": 0.0,
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "answer": "(200, {'added': 1, 'skipped': 1, 'total': 2, 'from': 'http://fehrest.ir/'})"
+  },
+  "override:mark-working": {
+   "pass": true,
+   "now": "working",
+   "afterRecheck": "working"
+  },
+  "override:wrong-tag": {
+   "pass": false,
+   "tag": null,
+   "now": null,
+   "afterRecheck": null,
+   "answer": "None"
+  },
+  "override:delete": {
+   "pass": true,
+   "now": true,
+   "afterReAdd": true,
+   "answer": "(200, {'ok': True})",
+   "reAdd": "(200, {'site': {'id': 342, 'url': 'http://naghes.ir/', 'domain': 'naghes.ir', 'status': 'working', 'reason': 'ok', 'lastCheckedAt': '2027-01-01T14:21:21.564Z', 'lastLoadMs': 17, 'isSlow': False, 'isIn"
+  },
+  "recheck-revived": {
+   "pass": true,
+   "seconds": 6.0,
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "ok"
+   }
+  },
+  "pause-resume": {
+   "pass": false,
+   "why": "crawl reached only 0 pages of the site in 60.1s"
+  },
+  "no-foreign-requests": {
+   "pass": false,
+   "foreignDNS": [],
+   "googleOrCdn": [
+    {
+     "to": "151.101.0.2:443",
+     "name": "www.google.com",
+     "query": "",
+     "n": 3
+    },
+    {
+     "to": "151.101.0.3:443",
+     "name": "www.cloudflare.com",
+     "query": "",
+     "n": 3
+    },
+    {
+     "to": "151.101.0.4:443",
+     "name": "cdn.jsdelivr.net",
+     "query": "",
+     "n": 3
+    },
+    {
+     "to": "151.101.0.1:443",
+     "name": "registry.npmjs.org",
+     "query": "",
+     "n": 2
+    }
+   ],
+   "googleNamesAskedFromDomesticDNS": {
+    "registry.npmjs.org": 2,
+    "www.google.com": 8,
+    "www.cloudflare.com": 8,
+    "cdn.jsdelivr.net": 4
+   }
+  }
+ },
+ "notes": [
+  "5s starts -> True {\"seconds\": 1.1}",
+  "8s shutdown-detected -> True {\"seconds\": 3.1}",
+  "12s verdict salem.ir: working after 4.2s",
+  "18s verdict naghes.ir: working after 10.5s",
+  "37s verdict chekeh.ir: working after 29.0s",
+  "37s verdict jsonly.ir: working after 29.0s",
+  "37s verdict gavahi.ir: working after 29.0s",
+  "37s verdict larzan.ir: unreachable after 29.0s",
+  "37s verdict faghatwww.ir: working after 29.0s",
+  "37s verdict kapcha.ir: unknown after 29.0s",
+  "37s verdict mamnoo.ir: unknown after 29.0s",
+  "37s verdict khata.ir: unknown after 29.0s",
+  "37s verdict filtr.ir: filtered after 29.0s",
+  "37s verdict dnsfiltr.ir: filtered after 29.1s",
+  "37s verdict vorood.ir: unknown after 29.1s",
+  "37s verdict maghale.ir: filtered after 29.1s",
+  "37s verdict nimfiltr.ir: filtered after 29.1s",
+  "37s verdict kotah.ir: working after 29.1s",
+  "37s verdict khata200.ir: unknown after 29.1s",
+  "40s verdict kond.ir: unreachable after 32.1s",
+  "100s verdict khamoosh.ir: unreachable after 91.9s",
+  "100s verdict marde.ir: unreachable after 91.9s",
+  "143s no verdict after add, pressing check-now: ['nimeh.ir']",
+  "184s verify:salem.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"ok\"}, \"seconds\": 4.2, \"statusOk\": true}",
+  "184s verify:kond.ir -> False {\"want\": \"working+slow\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"timeout\"}, \"seconds\": 32.1, \"statusOk\": false}",
+  "184s verify:chekeh.ir -> True {\"want\": \"working+slow\", \"got\": {\"status\": \"working\", \"slow\": true, \"incomplete\": false, \"tags\": [], \"reason\": \"ok\"}, \"seconds\": 29.0, \"statusOk\": true}",
+  "184s verify:naghes.ir -> True {\"want\": \"working+incomplete\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [], \"reason\": \"ok\"}, \"seconds\": 10.5, \"statusOk\": true}",
+  "184s verify:nimeh.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "184s verify:jsonly.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"ok\"}, \"seconds\": 29.0, \"statusOk\": true}",
+  "184s verify:gavahi.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"tls-relaxed\"}, \"seconds\": 29.0, \"statusOk\": true}",
+  "184s verify:larzan.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"read ECONNRESET\"}, \"seconds\": 29.0, \"statusOk\": false}",
+  "184s verify:faghatwww.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"ok\"}, \"seconds\": 29.0, \"statusOk\": true}",
+  "184s verify:kapcha.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"captcha:g-recaptcha\"}, \"seconds\": 29.0, \"statusOk\": true}",
+  "184s verify:mamnoo.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"http-403\"}, \"seconds\": 29.0, \"statusOk\": true}",
+  "184s verify:khata.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"http-500\"}, \"seconds\": 29.0, \"statusOk\": true}",
+  "184s verify:filtr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"blocking-ip:10.10.34.35\"}, \"seconds\": 29.0, \"statusOk\": true}",
+  "184s verify:dnsfiltr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"blocking-ip:10.10.34.35\"}, \"seconds\": 29.1, \"statusOk\": true}",
+  "184s verify:khamoosh.ir -> True {\"want\": \"unreachable\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"timeout\"}, \"seconds\": 91.9, \"statusOk\": true}",
+  "184s verify:marde.ir -> True {\"want\": \"unreachable\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"timeout\"}, \"seconds\": 91.9, \"statusOk\": true}",
+  "184s verify:vorood.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"login:ورود به حساب\"}, \"seconds\": 29.1, \"statusOk\": false}",
+  "184s verify:maghale.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"fingerprint:10.10.34.34\"}, \"seconds\": 29.1, \"statusOk\": false}",
+  "184s verify:nimfiltr.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"blocking-ip:10.10.34.35\"}, \"seconds\": 29.1, \"statusOk\": false}",
+  "184s verify:kotah.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"ok\"}, \"seconds\": 29.1, \"statusOk\": true}",
+  "184s verify:khata200.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"http-404\"}, \"seconds\": 29.1, \"statusOk\": false}",
+  "287s deep:pytorch-4-links -> False {\"urls\": [], \"seconds\": 100.4, \"otherUrlsReturned\": []}",
+  "291s search-again-local -> False {\"ms\": 5, \"hits\": [], \"refetched\": []}",
+  "307s persian-variants -> False {\"variants\": {\"fa-ye-kaf\": false, \"arabic-ye-kaf\": false, \"space-for-zwnj\": false, \"joined\": false, \"single-fa\": false, \"ye\": false}}",
+  "355s bertina -> False {\"asked\": 1, \"resultFetched\": 0, \"seconds\": 45.1}",
+  "355s directory-extraction -> True {\"seconds\": 0.0, \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"answer\": \"(200, {'added': 1, 'skipped': 1, 'total': 2, 'from': 'http://fehrest.ir/'})\"}",
+  "409s override:mark-working -> True {\"now\": \"working\", \"afterRecheck\": \"working\"}",
+  "409s override:wrong-tag -> False {\"tag\": null, \"now\": null, \"afterRecheck\": null, \"answer\": \"None\"}",
+  "409s override:delete -> True {\"now\": true, \"afterReAdd\": true, \"answer\": \"(200, {'ok': True})\", \"reAdd\": \"(200, {'site': {'id': 342, 'url': 'http://naghes.ir/', 'domain': 'naghes.ir', 'status': 'working', 'reason': 'ok', 'lastCheckedAt': '2027-01-01T14:21:21.564Z', 'lastLoadMs': 17, 'isSl",
+  "416s recheck-revived -> True {\"seconds\": 6.0, \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"ok\"}}",
+  "479s pause-resume -> False {\"why\": \"crawl reached only 0 pages of the site in 60.1s\"}",
+  "479s no-foreign-requests -> False {\"foreignDNS\": [], \"googleOrCdn\": [{\"to\": \"151.101.0.2:443\", \"name\": \"www.google.com\", \"query\": \"\", \"n\": 3}, {\"to\": \"151.101.0.3:443\", \"name\": \"www.cloudflare.com\", \"query\": \"\", \"n\": 3}, {\"to\": \"151.101.0.4:443\", \"name\": \"cdn.jsdelivr.net\", \"query\": \"\", \"n\": 3",
+  "479s safety {\"localhostFetched\": 0, \"routerFetched\": 0, \"robotsDisallowedFetched\": 0, \"debGET\": 0, \"unlinkedPathsRequested\": []}"
+ ],
+ "drizzle_push_rc": 0,
+ "start_s": 1.1,
+ "peak_ram": {
+  "app_mb": 108,
+  "pg_mb": 39,
+  "cgroup_peak_mb_incl_kit_and_pg": 265,
+  "oom_kills": "0"
+ },
+ "gate_raw": "{\"detected\": false, \"evidence\": \"no-foreign-route\", \"checkedAt\": \"2027-01-01T14:15:25.488Z\", \"strict\": true, \"blocked\": false}",
+ "add": {
+  "salem.ir": "(200, {'site': {'id': 339, 'url': 'http://salem.ir/', 'domain': 'salem.ir', 'status': 'working', 'reason': 'ok', 'lastCheckedAt': '2027-01-01T14:15:25.545Z', 'lastLoadMs': 3, 'isSlow': False, 'isIncom",
+  "naghes.ir": "(200, {'site': {'id': 342, 'url': 'http://naghes.ir/', 'domain': 'naghes.ir', 'status': 'working', 'reason': 'ok', 'lastCheckedAt': '2027-01-01T14:15:34.128Z', 'lastLoadMs': 1, 'isSlow': False, 'isInc",
+  "chekeh.ir": "(200, {'site': {'id': 341, 'url': 'http://chekeh.ir/', 'domain': 'chekeh.ir', 'status': 'working', 'reason': 'ok', 'lastCheckedAt': '2027-01-01T14:15:53.924Z', 'lastLoadMs': 28005, 'isSlow': True, 'is",
+  "jsonly.ir": "(200, {'site': {'id': 344, 'url': 'http://jsonly.ir/', 'domain': 'jsonly.ir', 'status': 'working', 'reason': 'ok', 'lastCheckedAt': '2027-01-01T14:15:53.944Z', 'lastLoadMs': 2, 'isSlow': False, 'isInc",
+  "gavahi.ir": "(200, {'site': {'id': 345, 'url': 'http://gavahi.ir/', 'domain': 'gavahi.ir', 'status': 'working', 'reason': 'tls-relaxed', 'lastCheckedAt': '2027-01-01T14:15:54.008Z', 'lastLoadMs': 45, 'isSlow': Fal",
+  "larzan.ir": "(200, {'site': {'id': 346, 'url': 'http://larzan.ir/', 'domain': 'larzan.ir', 'status': 'unreachable', 'reason': 'read ECONNRESET', 'lastCheckedAt': '2027-01-01T14:15:54.029Z', 'lastLoadMs': 0, 'isSlo",
+  "faghatwww.ir": "(200, {'site': {'id': 347, 'url': 'http://faghatwww.ir/', 'domain': 'faghatwww.ir', 'status': 'working', 'reason': 'ok', 'lastCheckedAt': '2027-01-01T14:15:54.048Z', 'lastLoadMs': 1, 'isSlow': False, ",
+  "kapcha.ir": "(200, {'site': {'id': 348, 'url': 'http://kapcha.ir/', 'domain': 'kapcha.ir', 'status': 'unknown', 'reason': 'captcha:g-recaptcha', 'lastCheckedAt': '2027-01-01T14:15:54.065Z', 'lastLoadMs': 1, 'isSlo",
+  "mamnoo.ir": "(200, {'site': {'id': 349, 'url': 'http://mamnoo.ir/', 'domain': 'mamnoo.ir', 'status': 'unknown', 'reason': 'http-403', 'lastCheckedAt': '2027-01-01T14:15:54.082Z', 'lastLoadMs': 1, 'isSlow': False, ",
+  "khata.ir": "(200, {'site': {'id': 350, 'url': 'http://khata.ir/', 'domain': 'khata.ir', 'status': 'unknown', 'reason': 'http-500', 'lastCheckedAt': '2027-01-01T14:15:54.100Z', 'lastLoadMs': 2, 'isSlow': False, 'i",
+  "filtr.ir": "(200, {'site': {'id': 351, 'url': 'http://filtr.ir/', 'domain': 'filtr.ir', 'status': 'filtered', 'reason': 'fingerprint:10.10.34.36', 'lastCheckedAt': '2027-01-01T14:15:54.133Z', 'lastLoadMs': 1, 'is",
+  "dnsfiltr.ir": "(200, {'site': {'id': 352, 'url': 'http://dnsfiltr.ir/', 'domain': 'dnsfiltr.ir', 'status': 'filtered', 'reason': 'blocking-ip:10.10.34.35', 'lastCheckedAt': '2027-01-01T14:15:54.149Z', 'lastLoadMs': ",
+  "vorood.ir": "(200, {'site': {'id': 353, 'url': 'http://vorood.ir/', 'domain': 'vorood.ir', 'status': 'unknown', 'reason': 'login:ورود به حساب', 'lastCheckedAt': '2027-01-01T14:15:54.166Z', 'lastLoadMs': 1, 'isSlow",
+  "maghale.ir": "(200, {'site': {'id': 354, 'url': 'http://maghale.ir/', 'domain': 'maghale.ir', 'status': 'filtered', 'reason': 'fingerprint:10.10.34.34', 'lastCheckedAt': '2027-01-01T14:15:54.181Z', 'lastLoadMs': 1,",
+  "nimfiltr.ir": "(200, {'site': {'id': 355, 'url': 'http://nimfiltr.ir/', 'domain': 'nimfiltr.ir', 'status': 'filtered', 'reason': 'blocking-ip:10.10.34.35', 'lastCheckedAt': '2027-01-01T14:15:54.201Z', 'lastLoadMs': ",
+  "kotah.ir": "(200, {'site': {'id': 356, 'url': 'http://kotah.ir/', 'domain': 'kotah.ir', 'status': 'working', 'reason': 'ok', 'lastCheckedAt': '2027-01-01T14:15:54.231Z', 'lastLoadMs': 1, 'isSlow': False, 'isIncom",
+  "khata200.ir": "(200, {'site': {'id': 357, 'url': 'http://khata200.ir/', 'domain': 'khata200.ir', 'status': 'unknown', 'reason': 'http-404', 'lastCheckedAt': '2027-01-01T14:15:54.248Z', 'lastLoadMs': 2, 'isSlow': Fal",
+  "kond.ir": "(200, {'site': {'id': 340, 'url': 'http://kond.ir/', 'domain': 'kond.ir', 'status': 'unreachable', 'reason': 'timeout', 'lastCheckedAt': '2027-01-01T14:15:55.728Z', 'lastLoadMs': 15001, 'isSlow': Fals",
+  "khamoosh.ir": "(200, {'site': {'id': 358, 'url': 'http://khamoosh.ir/', 'domain': 'khamoosh.ir', 'status': 'unreachable', 'reason': 'timeout', 'lastCheckedAt': '2027-01-01T14:16:54.275Z', 'lastLoadMs': 15001, 'isSlo",
+  "marde.ir": "(200, {'site': {'id': 359, 'url': 'http://marde.ir/', 'domain': 'marde.ir', 'status': 'unreachable', 'reason': 'timeout', 'lastCheckedAt': '2027-01-01T14:16:55.755Z', 'lastLoadMs': 15002, 'isSlow': Fa",
+  "nimeh.ir": "(0, {'_error': \"TimeoutError('timed out')\"})"
+ },
+ "job_first": "1",
+ "job_last": "{\"job\": {\"id\": 1, \"term\": \"pytorch\", \"status\": \"running\", \"depthLimit\": 3, \"pageLimit\": 200, \"pagesScanned\": 1, \"found\": [], \"message\": null, \"createdAt\": \"2027-01-01T14:18:24.894Z\", \"updatedAt\": \"2027-01-01T14:18:24.973Z\"}}",
+ "first_result_s": null,
+ "search_sample": "{\"jobs\": [{\"id\": 1, \"term\": \"pytorch\", \"status\": \"running\", \"depthLimit\": 3, \"pageLimit\": 200, \"pagesScanned\": 1, \"found\": [], \"message\": null, \"createdAt\": \"2027-01-01T14:18:24.894Z\", \"updatedAt\": \"2027-01-01T14:18:24.973Z\"}]}",
+ "salem_tags": [],
+ "after_restart": {
+  "salem.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [],
+   "reason": "ok"
+  },
+  "marde.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [],
+   "reason": "manual-override(engine:unreachable/timeout)"
+  },
+  "naghes.ir": null
+ },
+ "egress": [
+  {
+   "to": "151.101.0.2:443",
+   "name": "www.google.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.3:443",
+   "name": "www.cloudflare.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.4:443",
+   "name": "cdn.jsdelivr.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.1:443",
+   "name": "registry.npmjs.org",
+   "query": "",
+   "n": 2
+  }
+ ],
+ "safety": {
+  "localhostFetched": 0,
+  "routerFetched": 0,
+  "robotsDisallowedFetched": 0,
+  "debGET": 0,
+  "unlinkedPathsRequested": []
+ },
+ "finished": 1798813396.8183637
+}

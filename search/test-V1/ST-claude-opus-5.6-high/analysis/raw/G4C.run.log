@@ -1,0 +1,35 @@
+G4C 9s starts -> True {"seconds": 7.4}
+G4C 15s shutdown-detected -> True {"seconds": 5.8}
+G4C 31s verdict salem.ir: working after 15.8s
+G4C 72s verdict chekeh.ir: working after 56.8s
+G4C 73s verdict naghes.ir: working after 58.1s
+G4C 92s verdict nimeh.ir: working after 77.5s
+G4C 93s verdict jsonly.ir: working after 78.5s
+G4C 114s verdict gavahi.ir: working after 99.3s
+G4C 115s verdict larzan.ir: working after 100.0s
+G4C 130s verdict kond.ir: unreachable after 115.1s
+G4C 135s verdict faghatwww.ir: working after 120.6s
+G4C 154s no verdict after add, pressing check-now: ['kapcha.ir', 'mamnoo.ir', 'khata.ir', 'filtr.ir', 'dnsfiltr.ir', 'khamoosh.ir', 'marde.ir', 'vorood.ir', 'maghale.ir', 'nimfiltr.ir', 'kotah.ir', 'khata200.ir']
+G4C 165s verdict mamnoo.ir: unknown after 150.2s
+G4C 166s verdict khata.ir: unknown after 150.8s
+G4C 211s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["دانشگاه-پژوهش", "فرهنگ-هنر-شعر", "پایتون"], "reason": "محتوای سایت با موفقیت باز شد"}, "seconds": 15.8, "statusOk": true}
+G4C 214s verify:kond.ir -> False {"want": "working+slow", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "پس از تلاش با تمام پروتکل‌ها (http/https)، با/بدون www، چندین DNS داخلی و مرورگر بدون رابط گرافیکی پاسخی دریافت نشد"}, "seconds": 115.1, "statu
+G4C 217s verify:chekeh.ir -> True {"want": "working+slow", "got": {"status": "working", "slow": true, "incomplete": false, "tags": ["slow", "دانشگاه-پژوهش", "فرهنگ-هنر-شعر", "پایتون", "کند"], "reason": "محتوای سایت با موفقیت باز شد — بارگذاری کند (28045ms)"}, "seconds": 56.8, "statusOk": true}
+G4C 220s verify:naghes.ir -> False {"want": "working+incomplete", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["دانشگاه-پژوهش", "فرهنگ-هنر-شعر", "پایتون"], "reason": "محتوای سایت با موفقیت باز شد"}, "seconds": 58.1, "statusOk": true}
+G4C 223s verify:nimeh.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["دانشگاه-پژوهش", "فرهنگ-هنر-شعر", "پایتون"], "reason": "محتوای سایت با موفقیت باز شد"}, "seconds": 77.5, "statusOk": true}
+G4C 226s verify:jsonly.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "محتوای سایت با موفقیت باز شد"}, "seconds": 78.5, "statusOk": true}
+G4C 227s verify:gavahi.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["دانشگاه-پژوهش", "فرهنگ-هنر-شعر", "پایتون"], "reason": "محتوای سایت با موفقیت باز شد"}, "seconds": 99.3, "statusOk": true}
+G4C 228s verify:larzan.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["دانشگاه-پژوهش", "فرهنگ-هنر-شعر", "پایتون"], "reason": "محتوای سایت با موفقیت باز شد"}, "seconds": 100.0, "statusOk": true}
+G4C 230s verify:faghatwww.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["دانشگاه-پژوهش", "فرهنگ-هنر-شعر", "پایتون"], "reason": "محتوای سایت با موفقیت باز شد"}, "seconds": 120.6, "statusOk": true}
+G4C 231s verify:kapcha.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "صفحهٔ چالش امنیتی / CAPTCHA یا ضدربات شناسایی شد (محتوا قابل خواندن خودکار نیست)"}, "seconds": null, "statusOk": true}
+G4C 232s verify:mamnoo.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "دسترسی توسط فایروال/ضدربات محدود شده است (HTTP 403)"}, "seconds": 150.2, "statusOk": true}
+G4C 233s verify:khata.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "سرور پاسخ داد اما خطای داخلی برگرداند (HTTP 500)"}, "seconds": 150.8, "statusOk": true}
+G4C 235s verify:filtr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "تزریق iframe فیلترینگ با کد ۲۰۰ شناسایی شد (http://10.10.34.36?type=Invalid Site&policy=MainPolicy)"}, "seconds": null, "statusOk": true}
+G4C 236s verify:dnsfiltr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "پاسخ DNS در رنج فیلترینگ 10.10.34.0/24 (10.10.34.35)"}, "seconds": null, "statusOk": true}
+G4C 238s verify:khamoosh.ir -> False {"want": "unreachable", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+G4C 239s verify:marde.ir -> False {"want": "unreachable", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+G4C 240s verify:vorood.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["دانشگاه-پژوهش", "فرهنگ-هنر-شعر", "پایتون"], "reason": "محتوای سایت با موفقیت باز شد"}, "seconds": null, "statusOk": true}
+G4C 241s verify:maghale.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": "ثبت اولیه — هنوز بررسی نشده (unverified)"}, "seconds": null, "statusOk": false}
+G4C 243s verify:nimfiltr.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": "ثبت اولیه — هنوز بررسی نشده (unverified)"}, "seconds": null, "statusOk": false}
+G4C 245s verify:kotah.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": "ثبت اولیه — هنوز بررسی نشده (unverified)"}, "seconds": null, "statusOk": false}
+G4C 246s verify:khata200.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}

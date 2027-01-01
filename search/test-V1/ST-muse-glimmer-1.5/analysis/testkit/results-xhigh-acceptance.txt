@@ -1,0 +1,555 @@
+EEE..E.EEEEEEFE..EFFEFFF.FEE..F
+======================================================================
+ERROR: test_01_healthy_working (__main__.Acceptance.test_01_healthy_working)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 175, in test_01_healthy_working
+    def test_01_healthy_working(self): self.assertEqual(self.check("healthy")[1]["status"], "working")
+                                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 168, in check
+    r = a.engine.verify(host)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_02_very_slow_working (__main__.Acceptance.test_02_very_slow_working)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 178, in test_02_very_slow_working
+    r = self.check("slow")[1]
+        ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 168, in check
+    r = a.engine.verify(host)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_03_broken_assets_working (__main__.Acceptance.test_03_broken_assets_working)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 182, in test_03_broken_assets_working
+    r = self.check("broken")[1]
+        ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 168, in check
+    r = a.engine.verify(host)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_06_pytorch_four_links_deep (__main__.Acceptance.test_06_pytorch_four_links_deep)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 194, in test_06_pytorch_four_links_deep
+    self.assertEqual(r[0]["url"], f"http://deep.jtest.ir:{self.port}/a/b/c/x17/")
+                     ~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_10_recaptcha_widget_on_healthy_page (__main__.Acceptance.test_10_recaptcha_widget_on_healthy_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 206, in test_10_recaptcha_widget_on_healthy_page
+    def test_10_recaptcha_widget_on_healthy_page(self): self.assertEqual(self.check("widget")[1]["status"], "working")
+                                                                         ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 168, in check
+    r = a.engine.verify(host)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_11_article_about_filtering (__main__.Acceptance.test_11_article_about_filtering)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 207, in test_11_article_about_filtering
+    def test_11_article_about_filtering(self): self.assertEqual(self.check("phrase")[1]["status"], "working")
+                                                                ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 168, in check
+    r = a.engine.verify(host)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_12_bad_certificate (__main__.Acceptance.test_12_bad_certificate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 208, in test_12_bad_certificate
+    def test_12_bad_certificate(self): self.assertEqual(self.check("healthy", self.tls.server_port, "https")[1]["status"], "working")
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 168, in check
+    r = a.engine.verify(host)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_13_wrong_scheme_listed (__main__.Acceptance.test_13_wrong_scheme_listed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 209, in test_13_wrong_scheme_listed
+    def test_13_wrong_scheme_listed(self): self.assertEqual(self.check("healthy", scheme="https")[1]["status"], "working")
+                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 168, in check
+    r = a.engine.verify(host)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_14_only_www_exists (__main__.Acceptance.test_14_only_www_exists)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 210, in test_14_only_www_exists
+    def test_14_only_www_exists(self): self.assertEqual(self.check("wwwonly")[1]["status"], "working")
+                                                        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 168, in check
+    r = a.engine.verify(host)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_15_connection_cut_midway (__main__.Acceptance.test_15_connection_cut_midway)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 213, in test_15_connection_cut_midway
+    r = self.check("cut")[1]
+        ^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 168, in check
+    r = a.engine.verify(host)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_17_dead_resolver_then_good_one (__main__.Acceptance.test_17_dead_resolver_then_good_one)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 226, in test_17_dead_resolver_then_good_one
+    self.assertEqual(a.engine.verify(h)["status"], "working"); dead.close()
+                     ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_20_silent_site_kept_and_rechecked (__main__.Acceptance.test_20_silent_site_kept_and_rechecked)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 240, in test_20_silent_site_kept_and_rechecked
+    self.assertEqual(a.engine.verify("healthy.jtest.ir")["status"], "working")
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_30_package_folder_and_file (__main__.Acceptance.test_30_package_folder_and_file)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 264, in test_30_package_folder_and_file
+    self.assertEqual(r[0]["url"], f"http://mirror.jtest.ir:{self.port}/simple/libzarrin/")
+                     ~^^^
+IndexError: list index out of range
+
+======================================================================
+ERROR: test_40_persian_forms_match (__main__.Acceptance.test_40_persian_forms_match)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 311, in test_40_persian_forms_match
+    a, r = self.check("cp1256")
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 168, in check
+    r = a.engine.verify(host)
+        ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 104, in verify
+    self.index(f, page)
+  File "/tmp/work/sandbox/xhigh/crawler.py", line 138, in index
+    tags = self.tagger.tags(page.title, " . ".join(dict.fromkeys(s[1] for s in page.sections if s[1]))[:5000], main if len(main) > 200 else page.text)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+ERROR: test_41_tags_whole_words_only (__main__.Acceptance.test_41_tags_whole_words_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 319, in test_41_tags_whole_words_only
+    self.assertNotIn("AI", [t for t, _ in TAGGER.tags("email maintenance", "", "email maintain")])
+                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 63, in tags
+    for (kind, tag), n in self.count(source).items():
+                          ^^^^^^^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 52, in count
+    for end, (kind, tag, size) in self.ready().iter(text):
+                                  ^^^^^^^^^^^^
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 43, in ready
+    build(self.source, self.path)
+  File "/tmp/work/sandbox/xhigh/tagger.py", line 18, in build
+    for line in source.read_text("utf-8").splitlines():
+                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1059, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/work/sandbox/offline_bundle/dictionary.tsv'
+
+======================================================================
+FAIL: test_16_javascript_only_site_in_chromium (__main__.Acceptance.test_16_javascript_only_site_in_chromium)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 218, in test_16_javascript_only_site_in_chromium
+    self.assertEqual(r["status"], "working", r); self.assertEqual(r["attempts"][-1]["tool"], "chromium")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unknown' != 'working'
+- unknown
++ working
+ : {'host': 'jsonly.jtest.ir', 'status': 'unknown', 'reason': 'صفحه بدون متن است و به جاوااسکریپت نیاز دارد', 'flags': [], 'loadMs': 2, 'attempts': [{'url': 'http://jsonly.jtest.ir:38841/', 'tool': 'python-httpx', 'ip': '127.0.0.1', 'http': 200, 'seconds': 0.0, 'result': 'unknown', 'reason': 'صفحه بدون متن است و به جاوااسکریپت نیاز دارد'}, {'url': 'http://www.jsonly.jtest.ir:38841/', 'tool': 'python-httpx', 'ip': '127.0.0.1', 'http': 200, 'seconds': 0.0, 'result': 'unknown', 'reason': 'صفحه بدون متن است و به جاوااسکریپت نیاز دارد'}, {'url': 'https://jsonly.jtest.ir:38841/', 'tool': 'python-httpx', 'ip': '127.0.0.1', 'http': 0, 'seconds': 0.0, 'result': 'noanswer', 'reason': '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)'}, {'url': 'https://www.jsonly.jtest.ir:38841/', 'tool': 'python-httpx', 'ip': '127.0.0.1', 'http': 0, 'seconds': 0.0, 'result': 'noanswer', 'reason': '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)'}, {'url': 'http://jsonly.jtest.ir:38841/', 'tool': 'chromium', 'ip': '', 'http': 0, 'seconds': 0.0, 'result': 'noanswer', 'reason': 'مرورگر headless در دسترس نیست: در بسته نیست'}]}
+
+======================================================================
+FAIL: test_21_batch_with_real_dnsx_and_httpx (__main__.Acceptance.test_21_batch_with_real_dnsx_and_httpx)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 247, in test_21_batch_with_real_dnsx_and_httpx
+    self.assertEqual(sorted(rest), ["captcha.jtest.ir", "dnsfiltered.jtest.ir", "nx.jtest.ir"])
+AssertionError: Lists differ: ['cap[30 chars]test.ir', 'healthy.jtest.ir', 'nx.jtest.ir', 'phrase.jtest.ir'] != ['cap[30 chars]test.ir', 'nx.jtest.ir']
+
+First differing element 2:
+'healthy.jtest.ir'
+'nx.jtest.ir'
+
+First list contains 2 additional elements.
+First extra element 3:
+'nx.jtest.ir'
+
++ ['captcha.jtest.ir', 'dnsfiltered.jtest.ir', 'nx.jtest.ir']
+- ['captcha.jtest.ir',
+-  'dnsfiltered.jtest.ir',
+-  'healthy.jtest.ir',
+-  'nx.jtest.ir',
+-  'phrase.jtest.ir']
+
+======================================================================
+FAIL: test_22_link_created_by_script_is_followed (__main__.Acceptance.test_22_link_created_by_script_is_followed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 254, in test_22_link_created_by_script_is_followed
+    self.assertEqual([x["url"] for x in a.search({"q": "ghalyan"})["results"]], [f"http://pdjs.jtest.ir:{self.port}/only/in/script"])
+AssertionError: Lists differ: [] != ['http://pdjs.jtest.ir:38841/only/in/script']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'http://pdjs.jtest.ir:38841/only/in/script'
+
+- []
++ ['http://pdjs.jtest.ir:38841/only/in/script']
+
+======================================================================
+FAIL: test_31_endless_site_terminates (__main__.Acceptance.test_31_endless_site_terminates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 274, in test_31_endless_site_terminates
+    self.assertEqual(s["results"], []); self.assertGreater(s["pagesInIndex"], 0)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 not greater than 0
+
+======================================================================
+FAIL: test_32_pause_restart_resume (__main__.Acceptance.test_32_pause_restart_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 288, in test_32_pause_restart_resume
+    self.assertTrue(b.search({"q": "pytorch"})["results"])
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_33_bertina_links_used_but_not_its_own_page (__main__.Acceptance.test_33_bertina_links_used_but_not_its_own_page)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 295, in test_33_bertina_links_used_but_not_its_own_page
+    self.assertEqual([x["host"] for x in a.search({"q": "kharchang"})["results"]], ["frombertina.jtest.ir"])
+AssertionError: Lists differ: [] != ['frombertina.jtest.ir']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'frombertina.jtest.ir'
+
+- []
++ ['frombertina.jtest.ir']
+
+======================================================================
+FAIL: test_35_search_more_continues (__main__.Acceptance.test_35_search_more_continues)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 300, in test_35_search_more_continues
+    job = a.engine.start_search("balang"); self.assertEqual(a.engine.run_job(job), "found")
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'done' != 'found'
+- done
++ found
+
+
+======================================================================
+FAIL: test_44_policy_blocks_foreign_and_private (__main__.Acceptance.test_44_policy_blocks_foreign_and_private)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh/test_acceptance.py", line 361, in test_44_policy_blocks_foreign_and_private
+    self.assertEqual(p.check("https://unknown-site.com/")[0], "iran-ip-only"); self.assertFalse(p.ip_ok("unknown-site.com", "93.184.216.34", "iran-ip-only")); self.assertTrue(p.ip_ok("unknown-site.com", "2.144.0.9", "iran-ip-only"))
+                                                                                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 31 tests in 19.019s
+
+FAILED (failures=8, errors=15)
+{"ok": false, "passed": 8, "total": 31}

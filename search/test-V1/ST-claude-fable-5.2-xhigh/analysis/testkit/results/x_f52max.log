@@ -1,0 +1,31 @@
+mock sites up on port 80; log=/tmp/kw/x_f52max/mock.jsonl; slow=12.0s
+fakenet ready (resolv.conf bind rc=0); running: python3 /app/analysis/testkit/kit.py /app/analysis/testkit/adapters/jostar_cli.py /tmp/kw/x_f52max/impl /app/analysis/testkit/results/x_f52max.json
+INIT {"ok": true, "tagger": {"mode": "pyahocorasick (built and persisted to disk)", "terms": 544}, "stats": {"working": 0, "unknown": 0, "unreachable": 0, "filtered": 0, "unverified": 127139, "total": 127139, "pages": 0, "links": 0, "deleted": 0}, "fts": "trigram"}
+GUARD {"ok": true, "gate": {"state": "shutdown", "canWrite": true, "message": "قطعی بین‌المللی تأیید شد: منابع داخلی در دسترس‌اند و هیچ نشانگر خارجی پاسخ نداد.", "checkedAt": 1798810603.1580052, "checkedAtIso": "2027-01-01T13:36:43+00:00", "probes": [{"kind": "canary", "target": "tls://185.15.59.224:443#w
+HELP [--depth DEPTH]
+                 [--page-limit PAGE_LIMIT] [--result-limit RESULT_LIMIT]
+                 [--rate-limit RATE_LIMIT]
+                 {init,gate,dashboard,add,check,site,search,crawl-start,crawl-run,job,pause,resume,override,recheck-due,report}
+                 ...
+
+Jostar local shutdown-only engine
+
+positional arguments:
+  {init,gate,dashboard,add,check,site,search,crawl-start,crawl-run,job,pause,resume,override,recheck-due,report}
+
+options:
+  -h, --help            show this help message and exit
+  --db DB
+  --timeout TIMEOUT
+  --retries RETRIES
+  --slow-threshold SLOW_THRESHOLD
+  --depth DEPTH
+  --page-limit PAGE_LIMIT
+  --result-limit RESULT_LIMIT
+  --rate-limit RATE_LIMIT
+ 
+GATE {"ok": true, "gate": {"state": "shutdown", "canWrite": true, "message": "قطعی بین‌المللی تأیید شد: منابع داخلی در دسترس‌اند و هیچ نشانگر خارجی پاسخ نداد.", "checkedAt": 1798810603.5234494, "checkedAtIso": "2027-01-01T13:36:43+00:00", "probes": [{"kind": "canary", "target": "tls://185.15.59.224:443#www.wikipedia.org", "ok": false, "ambiguous": false, "detail": "tcp-failed 185.15.59.224:443 (OSError)", "ms": 4}, {"kind": "canary", "target": "tls://208.80.154.224:443#www.wikipedia.org", "ok": false, "ambiguous": false, "detail": "tcp-failed 208.80.154.224:443 (OSError)", "ms": 3}, {"kind": "canar
+ADD {"ok": true, "id": 127140, "url": "http://healthy.mocknet.ir/"}
+CHECK {'status': 'working', 'tags': [], 'reason': 'محتوای خود سایت خوانده شد (HTTP 200، 1309 نویسه، 0.00s)', 'ms': None, 'raw': '{"ok": true, "url": "http://healthy.mocknet.ir/", "status": "working", "engineStatus": "working", "reason": "محتوای خود سایت خوانده شد (HTTP 200، 1309 نویسه، 0.00s)", "flags": [], "loadTime": 0.003, "attempts": [{"url": "http://healthy.mocknet.ir/", "status": "working", "reason": "محتوای خود سایت خوانده شد (HTTP 200، 1309 نویسه، 0.00s)", "httpStatus": 200, "loadTime": 0.003, "resolver": "178.22.122.100", "transport": "projectdiscovery-httpx"}]}'}
+SEARCH {"ok": true, "query": "مخزن", "results": [{"id": 1, "url": "http://healthy.mocknet.ir/", "exactUrl": "http://healthy.mocknet.ir/", "title": "وب‌گاه سالم", "domain": "healthy.mocknet.ir", "section": null, "snippet": "… حه بخشی از یک وب گاه آزمایشی داخلی است. در این وب گاه اطلاعات عمومی درباره خدمات میزبانی، مخزن نرم افزار، اخبار فناوری و راهنمای نصب بسته ها ارائه شده است. محتوا فقط برای آزمون خودکار ساخته شده و هیچ داده واقعی در آن نیست. این صفحه بخشی از یک وب گاه آزمایشی داخلی  …", "matchIn": "body", "depth": 0, "status": "working", "flags": [], "loadTime": 0.002645445, "crawledAt": "2027-01-01T13:36:44+00:00", "siteId": 127140, "tags": ["data", "exam", "news", "package", "repository", "service", "software", "technology"]}], "hiddenUnavailable": 0, "indexedPages": 1, "message": "در 1 صفحه از 1 سایت یافت شد (از میان 1 صفحهٔ ذخیره‌شده).", "lastJob": null}
+SITE {"ok": true, "site": {"id": 127140, "url": "http://healthy.mocknet.ir/", "domain": "healthy.mocknet.ir", "title": "وب‌گاه سالم", "status": "working", "reason": "محتوای خود سایت خوانده شد (HTTP 200، 1309 نویسه، 0.00s)", "flags": [], "loadTime": 0.002645445, "lastCheckedAt": "2027-01-01T13:36:45+00:00", "nextCheckAt": "2027-01-02T13:36:45+00:00", "source": "user", "manualWorking": false, "checking": false, "tags": ["data", "exam", "news", "package", "repository", "service", "software", "technology"]}, "history": [{"attempted_url": "http://healthy.mocknet.ir/", "status": "working", "reason": "محتوای خود سایت خوانده شد (HTTP 200، 1309 نویسه، 0.00s)", "http_status": 200, "load_time": 0.002645445,

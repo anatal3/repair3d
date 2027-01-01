@@ -1,0 +1,9 @@
+{
+ "name": "ink",
+ "add_http": 423,
+ "add_answer": "{\"error\": \"اتصال به اینترنت بین‌المللی شناسایی شد — طبق قانون ابزار، هیچ داده‌ای ثبت نمی‌شود.\", \"code\": \"INTERNATIONAL_CONNECTIVITY\"}",
+ "stored": false,
+ "row": "null",
+ "crawl_answer": "{\"error\": \"اتصال به اینترنت بین‌المللی شناسایی شد — طبق قانون ابزار، هیچ داده‌ای ثبت نمی‌شود.\", \"code\": \"INTERNATIONAL_CONNECTIVITY\"}",
+ "pass": true
+}

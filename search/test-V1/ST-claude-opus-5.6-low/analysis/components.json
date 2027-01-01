@@ -1,0 +1,371 @@
+{
+ "repository": "https://github.com/anatal3/repair3d",
+ "commit": "fcbb80b45457632eab8fe743f249dba37b71d338",
+ "base": "S-claude-opus-5.6-max(4)",
+ "runner_up": "S-claude-opus-5.6-max",
+ "evidence_levels": {
+  "VERIFIED": "ran it",
+  "READ": "inspected code only",
+  "CLAIMED": "README only"
+ },
+ "parts": [
+  {
+   "component": "A",
+   "name": "موتور راستی‌آزمایی",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "engine/rozaneh/verify.py",
+    "engine/rozaneh/classify.py",
+    "engine/rozaneh/browser.py",
+    "engine/rozaneh/tools.py"
+   ],
+   "score": 5,
+   "role": "base",
+   "extraction": "tightly coupled",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "httpx 1.13.1",
+    "dnsx 1.3.1",
+    "playwright",
+    "chromium headless shell"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": "mute-lab still had no verdict after 300 s; it was not called dead"
+  },
+  {
+   "component": "A",
+   "name": "موتور راستی‌آزمایی",
+   "source_folder": "S-claude-opus-5.6-max",
+   "paths": [
+    "engine/peyda/verify.py",
+    "engine/peyda/classify.py"
+   ],
+   "score": 5,
+   "role": "runner-up",
+   "extraction": "needs adapter",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "httpx",
+    "playwright",
+    "local egress proxy"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": "all 18 verdicts right within 285 s; peak memory 1784 MB"
+  },
+  {
+   "component": "B",
+   "name": "تشخیص قطعی با دست‌دهی TLS و حد نصاب",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "engine/rozaneh/netstate.py"
+   ],
+   "score": 5,
+   "role": "base",
+   "extraction": "standalone",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "python stdlib"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": "refused to record with real internet up"
+  },
+  {
+   "component": "B",
+   "name": "نگهبان با تأیید دوباره پیش از ثبت",
+   "source_folder": "S-claude-fable-5.2-high",
+   "paths": [
+    "engine/roozaneh/guard.py"
+   ],
+   "score": 5,
+   "role": "runner-up",
+   "extraction": "needs adapter",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "certifi",
+    "dnspython"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": ""
+  },
+  {
+   "component": "C",
+   "name": "خزنده، صف و ادامه",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "engine/rozaneh/crawl.py"
+   ],
+   "score": 4,
+   "role": "base",
+   "extraction": "tightly coupled",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "httpx",
+    "katana",
+    "playwright"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": ""
+  },
+  {
+   "component": "C",
+   "name": "خزنده‌ی Scrapy",
+   "source_folder": "S-claude-fable-5.2-high",
+   "paths": [
+    "engine/roozaneh/spider.py"
+   ],
+   "score": 5,
+   "role": "runner-up",
+   "extraction": "needs adapter",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "Scrapy",
+    "Twisted",
+    "scrapy-playwright"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": "good, but adds the whole Scrapy/Twisted stack"
+  },
+  {
+   "component": "D",
+   "name": "آداپتور برتینا",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "engine/rozaneh/engine.py:329",
+    "engine/rozaneh/crawl.py:300"
+   ],
+   "score": 4,
+   "role": "base",
+   "extraction": "tightly coupled",
+   "evidence": "VERIFIED (mock only)",
+   "dependencies": [
+    "httpx",
+    "playwright"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": "real search.bertina.ir was unreachable from the sandbox"
+  },
+  {
+   "component": "D",
+   "name": "آداپتور برتینا و هر سایت جستجوی دیگر",
+   "source_folder": "S-claude-fable-5.2-high",
+   "paths": [
+    "engine/roozaneh/discover.py:102"
+   ],
+   "score": 4,
+   "role": "runner-up",
+   "extraction": "needs adapter",
+   "evidence": "VERIFIED (mock only)",
+   "dependencies": [
+    "httpx",
+    "playwright",
+    "katana"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": ""
+  },
+  {
+   "component": "E",
+   "name": "ساخت پایگاه اولیه",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "tools/build_seed.py",
+    "data/seed/ir-cidr.txt",
+    "data/seed/chabokan-links.txt"
+   ],
+   "score": 5,
+   "role": "base",
+   "extraction": "standalone",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "python stdlib"
+   ],
+   "license": "no licence file in the folder; ask the owner; data: bootmortis MIT, Mirava Apache-2.0, chocolate4u GPL-3.0",
+   "note": "127,347 entries built from live lists"
+  },
+  {
+   "component": "E",
+   "name": "ساخت پایگاه اولیه با منابع بیشتر",
+   "source_folder": "S-claude-opus-5.6-max(3)",
+   "paths": [
+    "engine/tools/build_seed.py"
+   ],
+   "score": 5,
+   "role": "runner-up",
+   "extraction": "needs adapter",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "PyYAML"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": "135,542 entries"
+  },
+  {
+   "component": "F",
+   "name": "نرمال‌سازی فارسی و برچسب‌زن",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "engine/rozaneh/text.py",
+    "engine/rozaneh/hazm_tables.py",
+    "engine/rozaneh/tagger.py",
+    "data/dictionary/topics.txt",
+    "tools/build_dictionary.py"
+   ],
+   "score": 4,
+   "role": "base",
+   "extraction": "standalone",
+   "evidence": "VERIFIED (matching); CLAIMED (720,000-term dictionary)",
+   "dependencies": [
+    "pyahocorasick"
+   ],
+   "license": "no licence file in the folder; ask the owner; hazm tables MIT",
+   "note": "terms.tsv.gz is missing from the repository and must be rebuilt"
+  },
+  {
+   "component": "F",
+   "name": "واژه‌نامه‌ی موجود در مخزن",
+   "source_folder": "S-claude-opus-5.6-xhigh",
+   "paths": [
+    "offline_bundle/dictionary.tsv"
+   ],
+   "score": 4,
+   "role": "fallback data",
+   "extraction": "standalone",
+   "evidence": "READ",
+   "dependencies": [],
+   "license": "mixed sources; check before redistribution",
+   "note": "232,811 lines, the only large dictionary that survived the upload"
+  },
+  {
+   "component": "G",
+   "name": "پایگاه SQLite و تصمیم‌های دائمی کاربر",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "engine/rozaneh/store.py"
+   ],
+   "score": 5,
+   "role": "base",
+   "extraction": "tightly coupled",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "SQLite FTS5"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": ""
+  },
+  {
+   "component": "H",
+   "name": "جستجو و رتبه‌بندی",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "engine/rozaneh/store.py:565",
+    "engine/rozaneh/text.py:114"
+   ],
+   "score": 5,
+   "role": "base",
+   "extraction": "tightly coupled",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "SQLite FTS5"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": ""
+  },
+  {
+   "component": "I",
+   "name": "رابط فارسی",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "src/components",
+    "src/app",
+    "src/lib"
+   ],
+   "score": 5,
+   "role": "base",
+   "extraction": "tightly coupled",
+   "evidence": "VERIFIED (renders, RTL); READ (interactions)",
+   "dependencies": [
+    "Next.js",
+    "React"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": "Vazirmatn.woff2 is missing from the repository"
+  },
+  {
+   "component": "J",
+   "name": "بسته و نصب‌کننده",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "bundle/build-bundle.sh",
+    "bundle/fetch-runtime.sh",
+    "bundle/install.sh",
+    "bundle/rozaneh"
+   ],
+   "score": 4,
+   "role": "base",
+   "extraction": "standalone",
+   "evidence": "READ",
+   "dependencies": [
+    "bash",
+    "curl (before the shutdown)"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": ""
+  },
+  {
+   "component": "J",
+   "name": "کتابخانه‌های کرومیوم و پروفایل AppArmor",
+   "source_folder": "S-claude-opus-5.6-max(3)",
+   "paths": [
+    "bundle/make-bundle.sh:53",
+    "engine/rozaneh/browser.py:94",
+    "bundle/apparmor-rozaneh"
+   ],
+   "score": 5,
+   "role": "graft",
+   "extraction": "needs adapter",
+   "evidence": "READ",
+   "dependencies": [
+    "ldd"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": ""
+  },
+  {
+   "component": "L",
+   "name": "درگاه خروجی واحد",
+   "source_folder": "S-claude-opus-5.6-max",
+   "paths": [
+    "engine/peyda/egress.py",
+    "engine/peyda/resolver.py"
+   ],
+   "score": 5,
+   "role": "optional graft",
+   "extraction": "needs adapter",
+   "evidence": "VERIFIED",
+   "dependencies": [
+    "dnspython"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": "only if step 8 of the plan shows a leak"
+  },
+  {
+   "component": "M",
+   "name": "آزمون‌های خود پایه",
+   "source_folder": "S-claude-opus-5.6-max(4)",
+   "paths": [
+    "engine/tests/test_acceptance.py",
+    "engine/tests/mockworld.py",
+    "engine/tests/run.sh"
+   ],
+   "score": 4,
+   "role": "base",
+   "extraction": "tightly coupled",
+   "evidence": "READ",
+   "dependencies": [
+    "python stdlib"
+   ],
+   "license": "no licence file in the folder; ask the owner",
+   "note": ""
+  }
+ ]
+}

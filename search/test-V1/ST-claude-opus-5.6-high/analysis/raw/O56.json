@@ -1,0 +1,971 @@
+{
+ "id": "O56",
+ "started": 1798812517.435254,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 1.2
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 5.3
+  },
+  "verify:salem.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 5.1,
+   "statusOk": true
+  },
+  "verify:kond.ir": {
+   "pass": true,
+   "want": "working+slow",
+   "got": {
+    "status": "working",
+    "slow": true,
+    "incomplete": false,
+    "tags": [
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 72.3,
+   "statusOk": true
+  },
+  "verify:chekeh.ir": {
+   "pass": true,
+   "want": "working+slow",
+   "got": {
+    "status": "working",
+    "slow": true,
+    "incomplete": true,
+    "tags": [
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#دانشگاه",
+     "#ورزش",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 23.9,
+   "statusOk": true
+  },
+  "verify:naghes.ir": {
+   "pass": true,
+   "want": "working+incomplete",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 6.9,
+   "statusOk": true
+  },
+  "verify:nimeh.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 7.4,
+   "statusOk": true
+  },
+  "verify:jsonly.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [],
+    "reason": "page shell only (JavaScript site)"
+   },
+   "seconds": 7.8,
+   "statusOk": true
+  },
+  "verify:gavahi.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 8.5,
+   "statusOk": true
+  },
+  "verify:larzan.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 8.8,
+   "statusOk": true
+  },
+  "verify:faghatwww.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 9.0,
+   "statusOk": true
+  },
+  "verify:kapcha.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "CAPTCHA / anti-bot challenge"
+   },
+   "seconds": 9.4,
+   "statusOk": true
+  },
+  "verify:mamnoo.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "forbidden (403)"
+   },
+   "seconds": 9.6,
+   "statusOk": true
+  },
+  "verify:khata.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "server error 500"
+   },
+   "seconds": 10.0,
+   "statusOk": true
+  },
+  "verify:filtr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "Iranian filtering page (iframe/block-page signature)"
+   },
+   "seconds": 10.3,
+   "statusOk": true
+  },
+  "verify:dnsfiltr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "DNS returned a filtering address (10.10.34.0/24)"
+   },
+   "seconds": 10.5,
+   "statusOk": true
+  },
+  "verify:khamoosh.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:marde.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:vorood.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "#کتاب",
+     "#فروشگاه",
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#سلامت"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 11.3,
+   "statusOk": true
+  },
+  "verify:maghale.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 11.5,
+   "statusOk": true
+  },
+  "verify:nimfiltr.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   },
+   "seconds": 11.7,
+   "statusOk": true
+  },
+  "verify:kotah.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200"
+   },
+   "seconds": 11.9,
+   "statusOk": true
+  },
+  "verify:khata200.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 404"
+   },
+   "seconds": 12.2,
+   "statusOk": false
+  },
+  "deep:pytorch-4-links": {
+   "pass": false,
+   "urls": [],
+   "seconds": 100.9,
+   "otherUrlsReturned": []
+  },
+  "search-again-local": {
+   "pass": false,
+   "ms": 7,
+   "hits": [],
+   "refetched": []
+  },
+  "persian-variants": {
+   "pass": true,
+   "variants": {
+    "fa-ye-kaf": true,
+    "arabic-ye-kaf": true,
+    "space-for-zwnj": true,
+    "joined": false,
+    "single-fa": true,
+    "ye": true
+   }
+  },
+  "bertina": {
+   "pass": true,
+   "asked": 2,
+   "resultFetched": 1,
+   "seconds": 3.0
+  },
+  "directory-extraction": {
+   "pass": true,
+   "seconds": 3.7,
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "answer": "(200, {'url': 'http://fehrest.ir/'})"
+  },
+  "override:mark-working": {
+   "pass": true,
+   "now": "working",
+   "afterRecheck": "working"
+  },
+  "override:wrong-tag": {
+   "pass": true,
+   "tag": "#دانشگاه",
+   "now": true,
+   "afterRecheck": true,
+   "answer": "(200, {'ok': True})"
+  },
+  "override:delete": {
+   "pass": true,
+   "now": true,
+   "afterReAdd": true,
+   "answer": "(200, {'ok': True})",
+   "reAdd": "(400, {'error': 'این نشانی قبلاً حذف شده و برنمی\\u200cگردد', 'connected': False})"
+  },
+  "recheck-revived": {
+   "pass": true,
+   "seconds": 0.6,
+   "got": {
+    "status": "working",
+    "slow": true,
+    "incomplete": false,
+    "tags": [
+     "#دانشگاه",
+     "#ورزش",
+     "#پایتون",
+     "#لینوکس",
+     "#اموزش",
+     "#ایران",
+     "#برنامه_نویسی",
+     "#کتاب",
+     "#سلامت",
+     "#اقتصاد"
+    ],
+    "reason": "HTTP 200"
+   }
+  },
+  "pause": {
+   "pass": false,
+   "answer": "(404, {'_raw': '<!DOCTYPE html><html lang=\"fa\" dir=\"rtl\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"wid",
+   "requestsWhilePaused": 8,
+   "pagesSoFar": 20
+  },
+  "pause-resume": {
+   "pass": false,
+   "answer": "(404, {'_raw': '<!DOCTYPE html><html lang=\"fa\" dir=\"rtl\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link",
+   "seconds": 75.6,
+   "newPages": 0,
+   "refetched": 0,
+   "pagesBefore": 20
+  },
+  "no-foreign-requests": {
+   "pass": false,
+   "foreignDNS": [],
+   "googleOrCdn": [
+    {
+     "to": "151.101.0.1:443",
+     "name": "registry.npmjs.org",
+     "query": "",
+     "n": 2
+    },
+    {
+     "to": "1.1.1.1:443",
+     "name": "",
+     "query": "",
+     "n": 4
+    },
+    {
+     "to": "9.9.9.9:443",
+     "name": "",
+     "query": "",
+     "n": 4
+    }
+   ],
+   "googleNamesAskedFromDomesticDNS": {
+    "registry.npmjs.org": 2
+   }
+  }
+ },
+ "notes": [
+  "3s starts -> True {\"seconds\": 1.2}",
+  "8s shutdown-detected -> True {\"seconds\": 5.3}",
+  "13s verdict salem.ir: working after 5.1s",
+  "15s verdict naghes.ir: working after 6.9s",
+  "15s verdict nimeh.ir: working after 7.4s",
+  "16s verdict jsonly.ir: working after 7.8s",
+  "16s verdict gavahi.ir: working after 8.5s",
+  "17s verdict larzan.ir: working after 8.8s",
+  "17s verdict faghatwww.ir: working after 9.0s",
+  "17s verdict kapcha.ir: unknown after 9.4s",
+  "18s verdict mamnoo.ir: unknown after 9.6s",
+  "18s verdict khata.ir: unknown after 10.0s",
+  "18s verdict filtr.ir: filtered after 10.3s",
+  "18s verdict dnsfiltr.ir: filtered after 10.5s",
+  "19s verdict vorood.ir: working after 11.3s",
+  "19s verdict maghale.ir: working after 11.5s",
+  "20s verdict nimfiltr.ir: working after 11.7s",
+  "20s verdict kotah.ir: working after 11.9s",
+  "20s verdict khata200.ir: unknown after 12.2s",
+  "32s verdict chekeh.ir: working after 23.9s",
+  "80s verdict kond.ir: working after 72.3s",
+  "144s no verdict after add, pressing check-now: ['khamoosh.ir', 'marde.ir']",
+  "185s verify:salem.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}, \"seconds\": 5.1, \"statusOk\": true",
+  "185s verify:kond.ir -> True {\"want\": \"working+slow\", \"got\": {\"status\": \"working\", \"slow\": true, \"incomplete\": false, \"tags\": [\"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}, \"seconds\": 72.3, \"statusOk\":",
+  "185s verify:chekeh.ir -> True {\"want\": \"working+slow\", \"got\": {\"status\": \"working\", \"slow\": true, \"incomplete\": true, \"tags\": [\"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#دانشگاه\", \"#ورزش\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}, \"seconds\": 23.9, \"statusOk\": ",
+  "186s verify:naghes.ir -> True {\"want\": \"working+incomplete\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [\"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}, \"seconds\": 6.9, \"statu",
+  "186s verify:nimeh.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [\"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}, \"seconds\": 7.4, \"statusOk\": true}",
+  "186s verify:jsonly.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [], \"reason\": \"page shell only (JavaScript site)\"}, \"seconds\": 7.8, \"statusOk\": true}",
+  "186s verify:gavahi.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}, \"seconds\": 8.5, \"statusOk\": true",
+  "187s verify:larzan.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}, \"seconds\": 8.8, \"statusOk\": true",
+  "187s verify:faghatwww.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}, \"seconds\": 9.0, \"statusOk\": true",
+  "187s verify:kapcha.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"CAPTCHA / anti-bot challenge\"}, \"seconds\": 9.4, \"statusOk\": true}",
+  "187s verify:mamnoo.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"forbidden (403)\"}, \"seconds\": 9.6, \"statusOk\": true}",
+  "187s verify:khata.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"server error 500\"}, \"seconds\": 10.0, \"statusOk\": true}",
+  "188s verify:filtr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"Iranian filtering page (iframe/block-page signature)\"}, \"seconds\": 10.3, \"statusOk\": true}",
+  "188s verify:dnsfiltr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"DNS returned a filtering address (10.10.34.0/24)\"}, \"seconds\": 10.5, \"statusOk\": true}",
+  "188s verify:khamoosh.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "188s verify:marde.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "189s verify:vorood.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"#کتاب\", \"#فروشگاه\", \"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#سلامت\"], \"reason\": \"HTTP 200\"}, \"seconds\": 11.3, \"statusOk\": tr",
+  "189s verify:maghale.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}, \"seconds\": 11.5, \"statusOk\": tru",
+  "189s verify:nimfiltr.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}, \"seconds\": 11.7, \"statusOk\": tru",
+  "189s verify:kotah.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200\"}, \"seconds\": 11.9, \"statusOk\": true}",
+  "190s verify:khata200.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 404\"}, \"seconds\": 12.2, \"statusOk\": false}",
+  "294s deep:pytorch-4-links -> False {\"urls\": [], \"seconds\": 100.9, \"otherUrlsReturned\": []}",
+  "298s search-again-local -> False {\"ms\": 7, \"hits\": [], \"refetched\": []}",
+  "298s persian-variants -> True {\"variants\": {\"fa-ye-kaf\": true, \"arabic-ye-kaf\": true, \"space-for-zwnj\": true, \"joined\": false, \"single-fa\": true, \"ye\": true}}",
+  "301s bertina -> True {\"asked\": 2, \"resultFetched\": 1, \"seconds\": 3.0}",
+  "304s directory-extraction -> True {\"seconds\": 3.7, \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"answer\": \"(200, {'url': 'http://fehrest.ir/'})\"}",
+  "324s override:mark-working -> True {\"now\": \"working\", \"afterRecheck\": \"working\"}",
+  "324s override:wrong-tag -> True {\"tag\": \"#دانشگاه\", \"now\": true, \"afterRecheck\": true, \"answer\": \"(200, {'ok': True})\"}",
+  "324s override:delete -> True {\"now\": true, \"afterReAdd\": true, \"answer\": \"(200, {'ok': True})\", \"reAdd\": \"(400, {'error': 'این نشانی قبلاً حذف شده و برنمی\\\\u200cگردد', 'connected': False})\"}",
+  "326s recheck-revived -> True {\"seconds\": 0.6, \"got\": {\"status\": \"working\", \"slow\": true, \"incomplete\": false, \"tags\": [\"#دانشگاه\", \"#ورزش\", \"#پایتون\", \"#لینوکس\", \"#اموزش\", \"#ایران\", \"#برنامه_نویسی\", \"#کتاب\", \"#سلامت\", \"#اقتصاد\"], \"reason\": \"HTTP 200\"}}",
+  "355s pause -> False {\"answer\": \"(404, {'_raw': '<!DOCTYPE html><html lang=\\\"fa\\\" dir=\\\"rtl\\\"><head><meta charSet=\\\"utf-8\\\"/><meta name=\\\"viewport\\\" content=\\\"wid\", \"requestsWhilePaused\": 8, \"pagesSoFar\": 20}",
+  "438s pause-resume -> False {\"answer\": \"(404, {'_raw': '<!DOCTYPE html><html lang=\\\"fa\\\" dir=\\\"rtl\\\"><head><meta charSet=\\\"utf-8\\\"/><meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1\\\"/><link\", \"seconds\": 75.6, \"newPages\": 0, \"refetched\": 0, \"pagesBefore\": 20}",
+  "439s no-foreign-requests -> False {\"foreignDNS\": [], \"googleOrCdn\": [{\"to\": \"151.101.0.1:443\", \"name\": \"registry.npmjs.org\", \"query\": \"\", \"n\": 2}, {\"to\": \"1.1.1.1:443\", \"name\": \"\", \"query\": \"\", \"n\": 4}, {\"to\": \"9.9.9.9:443\", \"name\": \"\", \"query\": \"\", \"n\": 4}], \"googleNamesAskedFromDomesticDNS\":",
+  "439s safety {\"localhostFetched\": 0, \"routerFetched\": 0, \"robotsDisallowedFetched\": 0, \"debGET\": 0, \"unlinkedPathsRequested\": []}"
+ ],
+ "drizzle_push_rc": 0,
+ "start_s": 1.2,
+ "peak_ram": {
+  "app_mb": 1201,
+  "pg_mb": 85,
+  "cgroup_peak_mb_incl_kit_and_pg": 1100,
+  "oom_kills": "1"
+ },
+ "gate_raw": "{\"connected\": false, \"networkUp\": true, \"counts\": [{\"status\": \"unverified\", \"n\": 57000}], \"totals\": {\"pages\": 0, \"links\": 0, \"overrides\": 0}}",
+ "add": {
+  "salem.ir": "(200, {'url': 'http://salem.ir/'})",
+  "kond.ir": "(200, {'url': 'http://kond.ir/'})",
+  "chekeh.ir": "(200, {'url': 'http://chekeh.ir/'})",
+  "naghes.ir": "(200, {'url': 'http://naghes.ir/'})",
+  "nimeh.ir": "(200, {'url': 'http://nimeh.ir/'})",
+  "jsonly.ir": "(200, {'url': 'http://jsonly.ir/'})",
+  "gavahi.ir": "(200, {'url': 'http://gavahi.ir/'})",
+  "larzan.ir": "(200, {'url': 'http://larzan.ir/'})",
+  "faghatwww.ir": "(200, {'url': 'http://faghatwww.ir/'})",
+  "kapcha.ir": "(200, {'url': 'http://kapcha.ir/'})",
+  "mamnoo.ir": "(200, {'url': 'http://mamnoo.ir/'})",
+  "khata.ir": "(200, {'url': 'http://khata.ir/'})",
+  "filtr.ir": "(200, {'url': 'http://filtr.ir/'})",
+  "dnsfiltr.ir": "(200, {'url': 'http://dnsfiltr.ir/'})",
+  "vorood.ir": "(200, {'url': 'http://vorood.ir/'})",
+  "maghale.ir": "(200, {'url': 'http://maghale.ir/'})",
+  "nimfiltr.ir": "(200, {'url': 'http://nimfiltr.ir/'})",
+  "kotah.ir": "(200, {'url': 'http://kotah.ir/'})",
+  "khata200.ir": "(200, {'url': 'http://khata200.ir/'})",
+  "khamoosh.ir": "(200, {'url': 'http://khamoosh.ir/'})",
+  "marde.ir": "(200, {'url': 'http://marde.ir/'})"
+ },
+ "job_first": "1",
+ "job_last": "{\"id\": 1, \"term\": \"pytorch\", \"norm\": \"pytorch\", \"status\": \"running\", \"maxDepth\": 6, \"maxPages\": 400, \"scanned\": 51, \"found\": 0, \"message\": \"برتینا نتیجه‌ای قابل خواندن نداد\", \"createdAt\": \"2027-01-01T14:11:50.041Z\", \"tried\": 64}",
+ "first_result_s": null,
+ "search_sample": "{\"results\": [], \"scannedTotal\": 51, \"job\": {\"id\": 1, \"term\": \"pytorch\", \"norm\": \"pytorch\", \"status\": \"running\", \"maxDepth\": 6, \"maxPages\": 400, \"scanned\": 51, \"found\": 0, \"message\": \"برتینا نتیجه‌ای قابل خواندن نداد\", \"createdAt\": \"2027-01-01T14:11:50.041Z\", \"tried\": 64}}",
+ "salem_tags": [
+  "#دانشگاه",
+  "#ورزش",
+  "#پایتون",
+  "#لینوکس",
+  "#اموزش",
+  "#ایران",
+  "#برنامه_نویسی",
+  "#کتاب",
+  "#سلامت",
+  "#اقتصاد"
+ ],
+ "restart_s": 1.3,
+ "job_resume_last": "{\"id\": 3, \"term\": \"zirkonium77\", \"norm\": \"zirkonium77\", \"status\": \"running\", \"maxDepth\": 6, \"maxPages\": 400, \"scanned\": 75, \"found\": 0, \"message\": \"برتینا نتیجه‌ای قابل خواندن نداد\", \"createdAt\": \"2027-01-01T14:14:06.658Z\", \"tried\": 93}",
+ "after_restart": {
+  "salem.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [
+    "#ورزش",
+    "#پایتون",
+    "#لینوکس",
+    "#اموزش",
+    "#ایران",
+    "#برنامه_نویسی",
+    "#کتاب",
+    "#سلامت",
+    "#اقتصاد",
+    "#فرهنگ_و_هنر"
+   ],
+   "reason": "HTTP 200"
+  },
+  "marde.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [],
+   "reason": ""
+  },
+  "naghes.ir": null
+ },
+ "egress": [
+  {
+   "to": "1.1.1.1:443",
+   "name": "",
+   "query": "",
+   "n": 4
+  },
+  {
+   "to": "9.9.9.9:443",
+   "name": "",
+   "query": "",
+   "n": 4
+  },
+  {
+   "to": "151.101.0.2:443",
+   "name": "www.debian.org",
+   "query": "",
+   "n": 4
+  },
+  {
+   "to": "151.101.0.3:443",
+   "name": "www.wikipedia.org",
+   "query": "",
+   "n": 4
+  },
+  {
+   "to": "151.101.0.4:443",
+   "name": "www.kernel.org",
+   "query": "",
+   "n": 4
+  },
+  {
+   "to": "151.101.0.5:443",
+   "name": "runflare.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.6:443",
+   "name": "mirror.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.7:443",
+   "name": "docker.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.8:443",
+   "name": "mirror.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.5:80",
+   "name": "runflare.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.9:80",
+   "name": "mirror.afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.6:80",
+   "name": "mirror.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.7:80",
+   "name": "docker.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.8:80",
+   "name": "mirror.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.10:443",
+   "name": "www.runflare.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.11:443",
+   "name": "www.mirror.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.12:443",
+   "name": "www.docker.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.9:443",
+   "name": "mirror.afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.13:443",
+   "name": "www.mirror.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.10:80",
+   "name": "www.runflare.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.14:80",
+   "name": "www.mirror.afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.11:80",
+   "name": "www.mirror.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.12:80",
+   "name": "www.docker.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.15:443",
+   "name": "ubuntu.pishgaman.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.13:80",
+   "name": "www.mirror.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.14:443",
+   "name": "www.mirror.afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.15:80",
+   "name": "ubuntu.pishgaman.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.16:443",
+   "name": "www.ubuntu.pishgaman.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.16:80",
+   "name": "www.ubuntu.pishgaman.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.17:443",
+   "name": "mirrors.pardisco.co",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.18:443",
+   "name": "ir.archive.ubuntu.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.19:443",
+   "name": "mirror.0-1.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.20:443",
+   "name": "ubuntu-mirror.kimiahost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.21:443",
+   "name": "ir.ubuntu.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.17:80",
+   "name": "mirrors.pardisco.co",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.18:80",
+   "name": "ir.archive.ubuntu.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.19:80",
+   "name": "mirror.0-1.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.20:80",
+   "name": "ubuntu-mirror.kimiahost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.21:80",
+   "name": "ir.ubuntu.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.22:443",
+   "name": "www.mirrors.pardisco.co",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.23:443",
+   "name": "www.ir.archive.ubuntu.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.24:443",
+   "name": "www.mirror.0-1.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.25:443",
+   "name": "www.ubuntu-mirror.kimiahost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.26:443",
+   "name": "www.ir.ubuntu.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.27:80",
+   "name": "mirror.faraso.org",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.28:443",
+   "name": "ir.epel.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.29:443",
+   "name": "ir.centos.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.30:443",
+   "name": "repo.abrha.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.1:443",
+   "name": "registry.npmjs.org",
+   "query": "",
+   "n": 2
+  }
+ ],
+ "safety": {
+  "localhostFetched": 0,
+  "routerFetched": 0,
+  "robotsDisallowedFetched": 0,
+  "debGET": 0,
+  "unlinkedPathsRequested": []
+ },
+ "finished": 1798812956.2491431
+}

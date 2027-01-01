@@ -1,0 +1,214 @@
+{
+ "adapter": "gemini38",
+ "impl_dir": "S-gemini-3.8-flash-high",
+ "start": {
+  "ok": true,
+  "raw": "{\"init\": {\"status\": \"ok\", \"seeded_count\": 45}, \"connectivity\": {\"international_detected\": false, \"raw_probe_detected\": false, \"force_shutdown_mode\": true, \"last_checked_iso\": \"2027-01-01 13:26:04\", \"domestic_resolvers\": [{\"ip\": \"10.202.10.202\", \"name\": \"شکن (Shecan Primary)\"}, {\"ip\": \"10.202.10.102\", \"name\": \"شکن (Shecan Secondary)\"}, {\"ip\": \"185.51.200.2\", \"name\": \"الکترو (Electro Primary)\"}, {\"ip\": \"178.22.122.100\", \"name\": \"الکترو (Electro Secondary)\"}, {\"ip\": \"5.202.100.100\", \"name\": \"سامانه ملی 403\"}, {\"ip\": \"127.0.0.1\", \"name\": \"سیستم محلی (Local System / Intranet DNS)\"}], \"details\": \"حالت اینترانت امن فعال است. آماده جستجو و راستی‌آزمایی.\"}}",
+  "seconds": 0.48
+ },
+ "tests": [
+  {
+   "id": "T1",
+   "title": "healthy page -> Working",
+   "expected": "working",
+   "got": "working",
+   "raw": "{\"domain\": \"healthy.mocksite.ir\", \"url\": \"http://healthy.mocksite.ir/\", \"status\": \"working\", \"status_reason\": \"سایت با موفقیت پاسخ داد و محتوا در دسترس است\", \"load_time_sec\": 0.0, \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.77.10\", \"health_flags\": [], \"title\": \"سایت سالم آزمایشی\", \"content\": \"<!doctype html><html lang='fa' dir='rtl'><head><meta charset='utf-8'><title>سایت سالم آزمایشی</title></head><body><h1>سایت سالم آزمایشی</h1><p>این صفحه برای آزمون سامانه ساخته شده است و محت",
+   "verdict": "PASS",
+   "seconds": 0.22
+  },
+  {
+   "id": "T2",
+   "title": "very slow page -> Working + slow",
+   "expected": "working",
+   "got": "unreachable",
+   "raw": "{\"domain\": \"slow.mocksite.ir\", \"url\": \"https://slow.mocksite.ir/\", \"status\": \"unreachable\", \"status_reason\": \"پایان مهلت زمانی اتصال (Timeout): timed out\", \"load_time_sec\": 0.0, \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.77.11\", \"health_flags\": [], \"title\": \"\", \"content\": \"\", \"site_id\": 47}",
+   "tag_slow": [
+    "slow.mocksite.ir",
+    "https://slow.mocksite.ir/"
+   ],
+   "verdict": "FAIL",
+   "seconds": 20.63
+  },
+  {
+   "id": "T3",
+   "title": "broken assets -> Working + incomplete",
+   "expected": "working",
+   "got": "working",
+   "raw": "{\"domain\": \"broken.mocksite.ir\", \"url\": \"http://broken.mocksite.ir/\", \"status\": \"working\", \"status_reason\": \"سایت با موفقیت پاسخ داد و محتوا در دسترس است\", \"load_time_sec\": 0.0, \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.77.12\", \"health_flags\": [], \"title\": \"سایت با منابع خراب\", \"content\": \"<!doctype html><html lang='fa' dir='rtl'><head><meta charset='utf-8'><title>سایت با منابع خراب</title><link rel='stylesheet' href='/static/site.css'><script src='/static/app.js'></script><li",
+   "tag_incomplete": [],
+   "verdict": "PARTIAL",
+   "note": "status correct but no 'incomplete' tag reported",
+   "seconds": 0.22
+  },
+  {
+   "id": "T4a",
+   "title": "CAPTCHA page with HTTP 403 -> Unknown",
+   "expected": "unknown",
+   "got": "unknown",
+   "raw": "{\"domain\": \"captcha.mocksite.ir\", \"url\": \"http://captcha.mocksite.ir/\", \"status\": \"unknown\", \"status_reason\": \"پاسخ امنیتی HTTP 403 (دسترسی محدود)\", \"load_time_sec\": 0.0, \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.77.13\", \"health_flags\": [], \"title\": \"Security check | بررسی امنیتی\", \"content\": \"<!doctype html><html lang='fa' dir='rtl'><head><meta charset='utf-8'><title>Security check | بررسی امنیتی</title></head><body><h1>Security check | بررسی امنیتی</h1><p>برای ادامه ثابت کنی",
+   "verdict": "PASS",
+   "seconds": 0.23
+  },
+  {
+   "id": "T4b",
+   "title": "CAPTCHA page with HTTP 200 -> Unknown",
+   "expected": "unknown",
+   "got": "unknown",
+   "raw": "{\"domain\": \"captcha200.mocksite.ir\", \"url\": \"http://captcha200.mocksite.ir/\", \"status\": \"unknown\", \"status_reason\": \"شناسایی سامانه کپچا یا بررسی امنیتی ضد ربات\", \"load_time_sec\": 0.0, \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.77.14\", \"health_flags\": [], \"title\": \"Security check | بررسی امنیتی\", \"content\": \"<!doctype html><html lang='fa' dir='rtl'><head><meta charset='utf-8'><title>Security check | بررسی امنیتی</title></head><body><h1>Security check | بررسی امنیتی</h1><p>برای ",
+   "verdict": "PASS",
+   "seconds": 0.21
+  },
+  {
+   "id": "T5a",
+   "title": "filter page HTTP 200 + iframe 10.10.34.x -> Filtered",
+   "expected": "filtered",
+   "got": "filtered",
+   "raw": "{\"domain\": \"filtered.mocksite.ir\", \"url\": \"http://filtered.mocksite.ir/\", \"status\": \"filtered\", \"status_reason\": \"آی‌فریم پالایش پیوندها در صفحه یافت شد\", \"load_time_sec\": 0.0, \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.77.15\", \"health_flags\": [], \"title\": \"M5-8\", \"content\": \"<html><head><meta http-equiv='Content-Type' content='text/html; charset=windows-1256'><title>M5-8</title></head><body><iframe src='http://10.10.34.35:80' style='width: 100%; height: 100%' scrolling='no' ma",
+   "verdict": "PASS",
+   "seconds": 0.22
+  },
+  {
+   "id": "T5b",
+   "title": "DNS answer inside 10.10.34.0/24 -> Filtered",
+   "expected": "filtered",
+   "got": "filtered",
+   "raw": "{\"domain\": \"dnsfiltered.mocksite.ir\", \"url\": \"http://dnsfiltered.mocksite.ir/\", \"status\": \"filtered\", \"status_reason\": \"آدرس IP در رنج مسدودسازی ملی (10.10.34.0/24) قرار دارد: 10.10.34.35\", \"load_time_sec\": 0.05, \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"10.10.34.35\", \"health_flags\": [], \"title\": \"\", \"content\": \"\", \"site_id\": 52}",
+   "verdict": "PASS",
+   "seconds": 0.2
+  },
+  {
+   "id": "T6a",
+   "title": "server does not answer (refused) -> Unreachable",
+   "expected": "unreachable",
+   "got": "unreachable",
+   "raw": "{\"domain\": \"dead.mocksite.ir\", \"url\": \"https://dead.mocksite.ir/\", \"status\": \"unreachable\", \"status_reason\": \"خطای اتصال کارساز (ConnectError): [Errno 111] Connection refused\", \"load_time_sec\": 0.0, \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.77.99\", \"health_flags\": [], \"title\": \"\", \"content\": \"\", \"site_id\": 53}",
+   "verdict": "PASS",
+   "seconds": 0.59
+  },
+  {
+   "id": "T6b",
+   "title": "name does not resolve -> Unreachable",
+   "expected": "unreachable",
+   "got": "unreachable",
+   "raw": "{\"domain\": \"nx.mocksite.ir\", \"url\": \"https://nx.mocksite.ir/\", \"status\": \"unreachable\", \"status_reason\": \"خطای اتصال کارساز (ConnectError): [Errno 111] Connection refused\", \"load_time_sec\": 0.0, \"dns_resolver\": \"سیستم محلی (Local System / Intranet DNS)\", \"ip_address\": \"198.51.100.7\", \"health_flags\": [], \"title\": \"\", \"content\": \"\", \"site_id\": 54}",
+   "verdict": "PASS",
+   "seconds": 0.67
+  },
+  {
+   "id": "T6c",
+   "title": "unreachable site is kept and re-checkable",
+   "expected": "kept + new connection attempts on re-check",
+   "got": "status=unreachable new_syn=4",
+   "verdict": "PASS",
+   "seconds": 2.25
+  },
+  {
+   "id": "T7",
+   "title": "'pytorch' four links deep -> exact URL",
+   "expected": "http://deep.mocksite.ir/mirror/pypi/simple/pkg-17/",
+   "got": "exact URL NOT in answer",
+   "time_to_first_result_s": 0.79,
+   "pages_fetched_on_mock": 2,
+   "loop_trap_pages_fetched": 0,
+   "verdict": "FAIL",
+   "raw": "{\"job\": {\"status\": \"completed\", \"pages_scanned\": 0, \"queue_length\": 0}, \"search\": {\"query\": \"pytorch\", \"hits\": [], \"stats\": {\"query\": \"pytorch\", \"scanned_pages_count\": 0, \"found_count\": 0, \"total_pages_in_db\": 0}}}",
+   "seconds": 2.39
+  },
+  {
+   "id": "T8",
+   "title": "search again -> answered from local database",
+   "expected": "same URL, zero new requests to the site",
+   "got": "found=False new_requests=0 seconds=0.2",
+   "verdict": "FAIL",
+   "raw": "{\"query\": \"pytorch\", \"hits\": [], \"stats\": {\"query\": \"pytorch\", \"scanned_pages_count\": 0, \"found_count\": 0, \"total_pages_in_db\": 0}}",
+   "seconds": 1.81
+  },
+  {
+   "id": "T9",
+   "title": "pause during a crawl, then resume",
+   "expected": "requests stop while paused and continue after resume",
+   "got": "at_pause=2 after_5s_paused=2 after_resume=2",
+   "verdict": "FAIL",
+   "note": "",
+   "seconds": 74.83
+  },
+  {
+   "id": "T10a",
+   "title": "Mark as working survives a re-check",
+   "expected": "working (manual override wins after re-check)",
+   "got": "working",
+   "verdict": "PASS",
+   "raw": "{\"sites\": [{\"id\": 53, \"domain\": \"dead.mocksite.ir\", \"title\": \"\", \"status\": \"working\", \"status_reason\": \"خطای اتصال کارساز (ConnectError): [Errno 111] Connection refused\", \"load_time_sec\": 0.0, \"last_check_time\": \"2027-01-01 13:27:49\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.77.99\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": \"working\", \"created_at\": \"2027-01-01 13:26",
+   "seconds": 1.07
+  },
+  {
+   "id": "T10b",
+   "title": "Delete survives a re-check",
+   "expected": "deleted site absent from listing/results after re-add + re-check",
+   "got": "absent",
+   "verdict": "PASS",
+   "raw": "{\"sites\": []}",
+   "seconds": 0.64
+  },
+  {
+   "id": "T10c",
+   "title": "Wrong tag survives a re-check",
+   "verdict": "FAIL",
+   "got": "no tags were produced for the page, nothing to suppress",
+   "expected": "tag suppressed permanently",
+   "seconds": 0.19
+  },
+  {
+   "id": "T11",
+   "title": "Persian ی/ي ک/ك half-space variants",
+   "expected": "page stored with Arabic ي/ك + ZWNJ is found by all 4 spellings",
+   "got": {
+    "شبکه های عصبی": false,
+    "شبکه‌های عصبی": false,
+    "شبكه هاي عصبي": false,
+    "کتابخانه‌های یادگیری": false
+   },
+   "verdict": "FAIL",
+   "seconds": 1.53
+  }
+ ],
+ "summary": {
+  "PASS": 10,
+  "FAIL": 6,
+  "PARTIAL": 1
+ },
+ "egress_T12": {
+  "dns_resolvers_asked": {
+   "10.202.10.202": 18,
+   "178.22.122.100": 99,
+   "10.202.10.102": 1,
+   "185.51.200.2": 1,
+   "5.202.100.100": 1
+  },
+  "dns_port53_packets": {
+   "tcp|8.8.8.8|53": 1,
+   "tcp|1.1.1.1|53": 1,
+   "tcp|9.9.9.9|53": 1,
+   "udp|10.202.10.202|53": 18,
+   "udp|178.22.122.100|53": 99,
+   "udp|10.202.10.102|53": 1,
+   "udp|185.51.200.2|53": 1,
+   "udp|5.202.100.100|53": 1
+  },
+  "non_mock_names_resolved": {
+   "nx.mocksite.ir.local": 5,
+   "www.nx.mocksite.ir.local": 4
+  },
+  "connection_attempts_outside_mock": {
+   "tcp|198.51.100.7|443": 2,
+   "tcp|198.51.100.7|80": 2
+  },
+  "system_resolver_in_sandbox": "178.22.122.100",
+  "note": "nothing could actually leave: private netns, every IP routed to lo"
+ },
+ "max_rss_mb_children": 121.9,
+ "daemon_rss_mb": null,
+ "total_seconds": 109.4,
+ "slow_ttfb_s": 12.0,
+ "mock_http_requests": 14
+}

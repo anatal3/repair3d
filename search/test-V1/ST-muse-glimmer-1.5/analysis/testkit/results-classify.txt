@@ -1,0 +1,40 @@
+
+=== roozaneh classify.judge ===
+  [PASS] healthy: got='working' expected='working'
+  [PASS] captcha: got='unknown' expected='unknown'
+  [PASS] filter-iframe: got='filtered' expected='filtered'
+  [PASS] filter-minimal: got='filtered' expected='filtered'
+  [PASS] forbidden-403: got='unknown' expected='unknown'
+  [PASS] empty-200: got='unknown' expected='unknown'
+  [PASS] login-wall: got='unknown' expected='unknown'
+  normalize ZWNJ-collapse: False | Arabic->Persian yeh/kaf: True
+
+=== xhigh classify.classify ===
+  [PASS] healthy: got='working' expected='working'
+  [PASS] captcha: got='unknown' expected='unknown'
+  [PASS] filter-iframe: got='filtered' expected='filtered'
+  [PASS] filter-minimal: got='filtered' expected='filtered'
+  [PASS] forbidden-403: got='unknown' expected='unknown'
+  [PASS] empty-200: got='unknown' expected='unknown'
+  [PASS] login-wall: got='unknown' expected='unknown'
+  normalize ZWNJ-collapse: False | Arabic->Persian: True
+
+=== peyda classify.judge ===
+  [PASS] healthy: got='working' expected='working'
+  [PASS] captcha: got='unknown' expected='unknown'
+  [PASS] filter-iframe: got='filtered' expected='filtered'
+  [PASS] filter-minimal: got='filtered' expected='filtered'
+  [PASS] forbidden-403: got='unknown' expected='unknown'
+  [FAIL] empty-200: got='working' expected='unknown'
+  [PASS] login-wall: got='unknown' expected='unknown'
+
+=== gemini-3.8 detector ===
+  [PASS] healthy: got='working' expected='working'
+  [PASS] captcha: got='unknown' expected='unknown'
+  [PASS] filter-iframe: got='filtered' expected='filtered'
+  [PASS] filter-minimal: got='filtered' expected='filtered'
+  [PASS] forbidden-403: got='unknown' expected='unknown'
+  [PASS] empty-200: got='unknown' expected='unknown'
+  [PASS] login-wall: got='unknown' expected='unknown'
+
+DONE

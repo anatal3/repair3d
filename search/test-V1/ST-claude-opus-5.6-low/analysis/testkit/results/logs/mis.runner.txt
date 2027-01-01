@@ -1,0 +1,28 @@
+   0.9 started 0.9 [200, {'ok': True}]
+ 121.1 add kheylikond 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 121.1 add kond 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 121.3 add mamnoo 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 121.3 add captcha 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 121.3 add naghes 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 121.3 add salem 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 241.2 add filter 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 241.2 add khata 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 241.6 add badcert 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 241.6 add wwwonly 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 241.6 add onlyhttp 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 241.6 add dnsfilter 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 361.3 add khabar 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 361.3 add splitdns 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 361.8 add refused 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 361.8 add jsapp 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 361.8 add mute 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 361.8 add dead 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 361.8 start pytorch 1 {}
+ 361.8 job pytorch running {}
+ 362.8 job pytorch done {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "2027-01-01T14:33:29.412Z", "message": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.",
+ 391.4 start fa 1 {}
+ 391.4 job کتابخانه ملی running {}
+ 392.4 job کتابخانه ملی done {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "2027-01-01T14:33:51.934Z", "message": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.",
+ 413.9 start zz 1 {}
+ 474.0 pause 403 {"ok": false, "error": "قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.", "connectivity": {"state": "unknown", "canWrite": false, "checkedAt": "20
+ 486.0 paused state done fetched 0 requests while paused 0

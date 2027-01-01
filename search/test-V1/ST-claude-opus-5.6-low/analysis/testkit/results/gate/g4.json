@@ -1,0 +1,9 @@
+{
+ "name": "g4",
+ "add_http": 200,
+ "add_answer": "{\"ok\": false, \"blocked_by_shutdown_guard\": true, \"network\": {\"international_connected\": true, \"shutdown_confirmed\": false, \"recording_allowed\": false, \"reachable_sentinels\": [\"RIPE-NCC-Amsterdam (TCP:443) (193.0.6.139:443)\"], \"warning_fa\": \"هشدار جدی: اتصال اینترنت بین‌الملل برقرار است! این موتور جس",
+ "stored": false,
+ "row": "null",
+ "crawl_answer": "{\"ok\": false, \"blocked_by_shutdown_guard\": true, \"network\": {\"international_connected\": true, \"shutdown_confirmed\": false, \"recording_allowed\": false, \"reachable_sentinels\": [\"RIPE-NCC-Amsterdam (TCP:",
+ "pass": true
+}

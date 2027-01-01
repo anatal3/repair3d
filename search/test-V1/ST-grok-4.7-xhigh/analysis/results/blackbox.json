@@ -1,0 +1,4509 @@
+{
+  "mockBase": "http://127.0.0.1:43893",
+  "blackhole": 34675,
+  "closedPort": 35873,
+  "mockRequests": [
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/healthy-more",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/d0",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/d1",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/d2",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/d3",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "analysis-testkit"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/missing.css",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/missing.png",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/missing.js",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/d0",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/robots.txt",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/healthy-more",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/chain",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/d1",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/d2",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/d3",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "JostarLocalIndex/1.0 (personal shutdown-time index; public pages only; honors ro"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/missing.css",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/d0",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/healthy-more",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/incomplete",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/captcha",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/forbidden",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/filtered",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/article",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/d0",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/d1",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/d2",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/d3",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/pkg/pytorch",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/fa",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/healthy",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/healthy-more",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    },
+    {
+      "path": "/slow",
+      "host": "127.0.0.1:43893",
+      "ua": "Jostar/1.0 (public-content reader)"
+    }
+  ],
+  "searchRoot": "/tmp/repair3d/search",
+  "results": [
+    {
+      "impl": "S-claude-fable-5.2-high",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "slow-html-only",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "judge() has no elapsed argument; slow tag is not decided here",
+          "elapsed": null
+        },
+        {
+          "name": "incomplete-html-only",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "asset failures are not visible to judge() without a fetcher",
+          "elapsed": null
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "صفحهٔ راستی‌آزمایی (CAPTCHA)؛ محتوا خوانده نشد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "صفحهٔ راستی‌آزمایی (دیوار امنیتی)؛ محتوا خوانده نشد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "قاب (iframe) صفحهٔ فیلترینگ تزریق شده",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "no-status",
+          "expected": "unreachable",
+          "got": "unknown",
+          "flags": [],
+          "reason": "پاسخ ناموفق (0)",
+          "ok": false,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "status 0 is not unreachable in this function; verify.py decides that",
+          "elapsed": null
+        }
+      ],
+      "notes": [
+        "Persian normalize variants: کتاب خانه | کتابخانه | کتاب خانه | کتاب خانه",
+        "equal=False"
+      ],
+      "outgoing": [
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        }
+      ],
+      "error": null,
+      "ram_kb": 30924,
+      "seconds": 3.242,
+      "persian_equal": false
+    },
+    {
+      "impl": "S-claude-opus-5.6-max(2)",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "slow-html-only",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "judge() has no elapsed argument; slow tag is not decided here",
+          "elapsed": null
+        },
+        {
+          "name": "incomplete-html-only",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "asset failures are not visible to judge() without a fetcher",
+          "elapsed": null
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "صفحهٔ راستی‌آزمایی (CAPTCHA)؛ محتوا خوانده نشد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "صفحهٔ راستی‌آزمایی (دیوار امنیتی)؛ محتوا خوانده نشد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "قاب (iframe) صفحهٔ فیلترینگ تزریق شده",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "no-status",
+          "expected": "unreachable",
+          "got": "unknown",
+          "flags": [],
+          "reason": "پاسخ ناموفق (0)",
+          "ok": false,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "status 0 is not unreachable in this function; verify.py decides that",
+          "elapsed": null
+        }
+      ],
+      "notes": [
+        "Persian normalize variants: کتاب خانه | کتابخانه | کتاب خانه | کتاب خانه",
+        "equal=False"
+      ],
+      "outgoing": [
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        }
+      ],
+      "error": null,
+      "ram_kb": 30888,
+      "seconds": 3.433,
+      "persian_equal": false
+    },
+    {
+      "impl": "S-claude-opus-5.6-max",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [
+            "slow"
+          ],
+          "reason": "9 ثانیه طول کشید",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "load_ms injected; page itself was fetched quickly by the kit",
+          "elapsed": null
+        },
+        {
+          "name": "incomplete",
+          "expected": "working+incomplete",
+          "got": "working",
+          "flags": [
+            "incomplete"
+          ],
+          "reason": "پوسته‌ی سایت باز شد؛ محتوایش با جاوااسکریپت ساخته می‌شود",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "failed_assets injected; judge does not fetch assets",
+          "elapsed": null
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "صفحه‌ی ضدربات نشان می‌دهد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "سرور اجازه‌ی دسترسی نداد (HTTP 403)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "قاب (iframe) صفحه‌ی فیلترینگ تزریق شده است",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "no-answer",
+          "expected": "unreachable",
+          "got": "unreachable",
+          "flags": [],
+          "reason": "timeout",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        }
+      ],
+      "notes": [
+        "slow/incomplete flags require the caller to pass timings or asset failures"
+      ],
+      "outgoing": [
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        }
+      ],
+      "error": null,
+      "ram_kb": 41140,
+      "seconds": 3.329
+    },
+    {
+      "impl": "S-claude-opus-5.6-max(3)",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "ok",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [
+            "slow"
+          ],
+          "reason": "ok",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "ms injected",
+          "elapsed": null
+        },
+        {
+          "name": "incomplete",
+          "expected": "working+incomplete",
+          "got": "working",
+          "flags": [
+            "incomplete"
+          ],
+          "reason": "ok_partial",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "broken_assets injected",
+          "elapsed": null
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "captcha",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "http_403",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "filter_page",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "working",
+          "flags": [],
+          "reason": "ok",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        }
+      ],
+      "notes": [],
+      "outgoing": [
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        }
+      ],
+      "error": null,
+      "ram_kb": 45676,
+      "seconds": 3.38
+    },
+    {
+      "impl": "S-claude-opus-5.6-max(4)",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای خود سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای خود سایت باز شد",
+          "ok": false,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "judge() stores no slow flag; ms is recorded but not turned into a tag here",
+          "elapsed": null
+        },
+        {
+          "name": "incomplete-html-only",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای خود سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "no incomplete flag in this judge()",
+          "elapsed": null
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "صفحهٔ ضدربات نمایش داده شد؛ محتوا خوانده نشد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "سرور پاسخ داد ولی اجازهٔ خواندن نداد (HTTP 403)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "قاب (iframe) صفحهٔ فیلترینگ در پاسخ تزریق شده است (HTTP 200)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای خود سایت باز شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "no-answer",
+          "expected": "unreachable",
+          "got": "unreachable",
+          "flags": [],
+          "reason": "timeout",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        }
+      ],
+      "notes": [
+        "kind content/shell mapped to working"
+      ],
+      "outgoing": [
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        }
+      ],
+      "error": null,
+      "ram_kb": 29024,
+      "seconds": 3.239
+    },
+    {
+      "impl": "S-claude-opus-5.6-xhigh",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد (HTTP 200)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [
+            "slow"
+          ],
+          "reason": "محتوای سایت باز شد (HTTP 200)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "seconds injected",
+          "elapsed": null
+        },
+        {
+          "name": "incomplete",
+          "expected": "working+incomplete",
+          "got": "working",
+          "flags": [
+            "incomplete"
+          ],
+          "reason": "محتوای سایت باز شد (HTTP 200)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "partial flag injected; HTML alone does not mark incomplete",
+          "elapsed": null
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [
+            "challenge"
+          ],
+          "reason": "صفحهٔ ضدربات یا CAPTCHA (HTTP 200)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "iframe تزریق‌شدهٔ فیلترینگ (HTTP 200)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای سایت باز شد (HTTP 200)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "no-answer",
+          "expected": "unreachable",
+          "got": "unreachable",
+          "flags": [],
+          "reason": "timeout",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        }
+      ],
+      "notes": [
+        "noanswer mapped to unreachable"
+      ],
+      "outgoing": [
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        }
+      ],
+      "error": null,
+      "ram_kb": 30940,
+      "seconds": 3.236
+    },
+    {
+      "impl": "S-gemini-3.8-flash-high",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "detector rules",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [
+            "slow"
+          ],
+          "reason": "detector rules",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "elapsed injected; detector threshold is 2.5s",
+          "elapsed": null
+        },
+        {
+          "name": "incomplete",
+          "expected": "working+incomplete",
+          "got": "working",
+          "flags": [
+            "incomplete"
+          ],
+          "reason": "detector rules",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "page contains the literal markers broken-asset and asset-error",
+          "elapsed": null
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "شناسایی سامانه کپچا یا بررسی امنیتی ضد ربات",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "پاسخ امنیتی HTTP 403 (دسترسی محدود)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "آی‌فریم پالایش پیوندها در صفحه یافت شد",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "متن پالایش ملی یافت شد: '10.10.34.'",
+          "ok": false,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        }
+      ],
+      "notes": [
+        "Combined detector.py functions the same way verifier.py does after a response exists. Did not call verify_site_sync: it queries domestic DNS resolvers before fetching."
+      ],
+      "outgoing": [
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        }
+      ],
+      "error": null,
+      "ram_kb": 23748,
+      "seconds": 3.215
+    },
+    {
+      "impl": "S-gemini-4-carbon-high",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "no filter/unknown gate",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "slow-html-only",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "no filter/unknown gate",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "these two functions do not receive elapsed time",
+          "elapsed": null
+        },
+        {
+          "name": "incomplete-html-only",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "no filter/unknown gate",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "incomplete is decided later in SiteVerifier, not here",
+          "elapsed": null
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "صفحهٔ چالش امنیتی / CAPTCHA یا ضدربات شناسایی شد (محتوا قابل خواندن خودکار نیست)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "دسترسی توسط فایروال/ضدربات محدود شده است (HTTP 403)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "تزریق iframe فیلترینگ با کد ۲۰۰ شناسایی شد (http://10.10.34.36/?type=Invalid%20Site&policy=MainPolicy)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "امضای صفحهٔ فیلترینگ ایران در محتوای پاسخ شناسایی شد (حتی با HTTP 200)",
+          "ok": false,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "",
+          "elapsed": null
+        }
+      ],
+      "notes": [
+        "Persian variants: کتاب‌خانه | کتابخانه | کتاب خانه",
+        "equal=False"
+      ],
+      "outgoing": [
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        }
+      ],
+      "error": null,
+      "ram_kb": 47424,
+      "seconds": 3.422,
+      "persian_equal": false
+    },
+    {
+      "impl": "S-claude-fable-5.2-max",
+      "evidence": "VERIFIED-E2E",
+      "cases": [
+        {
+          "name": "/healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای خود سایت خوانده شد (HTTP 200، 179 نویسه، 0.00s)",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.108
+        },
+        {
+          "name": "/slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [
+            "slow"
+          ],
+          "reason": "محتوای خود سایت خوانده شد (HTTP 200، 102 نویسه، 3.20s)",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 3.209
+        },
+        {
+          "name": "/incomplete",
+          "expected": "working+incomplete",
+          "got": "working",
+          "flags": [
+            "incomplete"
+          ],
+          "reason": "محتوای خود سایت خوانده شد (HTTP 200، 114 نویسه، 0.00s)؛ 3 از 3 دارایی همان سایت بار نشد",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.011
+        },
+        {
+          "name": "/captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.049
+        },
+        {
+          "name": "/forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.045
+        },
+        {
+          "name": "/filtered",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.048
+        },
+        {
+          "name": "/article",
+          "expected": "working-not-filtered",
+          "got": "working",
+          "flags": [],
+          "reason": "محتوای خود سایت خوانده شد (HTTP 200، 3474 نویسه، 0.00s)",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.014
+        },
+        {
+          "name": "blackhole",
+          "expected": "unreachable",
+          "got": "unreachable",
+          "flags": [],
+          "reason": "TimeoutError: timed out",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 8.048
+        },
+        {
+          "name": "pytorch-4-deep",
+          "expected": "exact url",
+          "got": [
+            "http://127.0.0.1:43893/pkg/pytorch",
+            "http://127.0.0.1:43893/fa"
+          ],
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "elapsed": 12.085,
+          "note": "job={'ok': True, 'jobId': 1, 'seeds': 9} ran_keys=['ok', 'job', 'results', 'hiddenUnavailable', 'indexedPages', 'queue', 'skipped'] "
+        },
+        {
+          "name": "search-again-local",
+          "expected": "local index hit",
+          "got": [
+            "http://127.0.0.1:43893/pkg/pytorch",
+            "http://127.0.0.1:43893/fa"
+          ],
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "elapsed": 0.0,
+          "note": "store.search_pages, no network required"
+        },
+        {
+          "name": "mark-working-survives-recheck",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "تأیید دستی شما برقرار است (آخرین نتیجهٔ موتور: unknown — سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403))",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "wrong-tag-stored",
+          "ok": true,
+          "got": [
+            {
+              "action": "wrong-tag",
+              "url": "http://127.0.0.1:43893/healthy",
+              "domain": null,
+              "tag": "pytorch",
+              "created_at": "2027-01-01T13:34:17+00:00"
+            },
+            {
+              "action": "manual-working",
+              "url": "http://127.0.0.1:43893/forbidden",
+              "domain": null,
+              "tag": null,
+              "created_at": "2027-01-01T13:34:17+00:00"
+            }
+          ],
+          "evidence": "VERIFIED-E2E"
+        },
+        {
+          "name": "delete-stored",
+          "ok": true,
+          "got": {
+            "hosts": [
+              "127.0.0.1"
+            ],
+            "urls": []
+          },
+          "evidence": "VERIFIED-E2E",
+          "note": "domain-wide delete of 127.0.0.1 would also hide the mock host"
+        },
+        {
+          "name": "no-google-connect",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "got": [
+            {
+              "op": "getaddrinfo",
+              "host": "127.0.0.1",
+              "port": 35873
+            },
+            {
+              "op": "connect",
+              "host": "127.0.0.1",
+              "port": 35873
+            },
+            {
+              "op": "getaddrinfo",
+              "host": "127.0.0.1",
+              "port": 43893
+            },
+            {
+              "op": "connect",
+              "host": "127.0.0.1",
+              "port": 43893
+            },
+            {
+              "op": "getaddrinfo",
+              "host": "127.0.0.1",
+              "port": 35873
+            },
+            {
+              "op": "connect",
+              "host": "127.0.0.1",
+              "port": 35873
+            },
+            {
+              "op": "getaddrinfo",
+              "host": "127.0.0.1",
+              "port": 43893
+            },
+            {
+              "op": "connect",
+              "host": "127.0.0.1",
+              "port": 43893
+            }
+          ],
+          "note": "foreign log rows in store: 1"
+        }
+      ],
+      "notes": [
+        "E2E uses harness=True and allow_loopback=True so the engine may open 127.0.0.1. Gate canaries are a closed loopback port; domestic control is the mock server.",
+        "gate={\"state\": \"shutdown\", \"canWrite\": true, \"message\": \"قطعی بین‌المللی تأیید شد: منابع داخلی در دسترس‌اند و هیچ نشانگر خارجی پاسخ نداد.\"}",
+        "google fetch result error=policy:google-family-blocked",
+        "connects after google attempt: []",
+        "store.outgoing count=117"
+      ],
+      "outgoing": [
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 35873
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        }
+      ],
+      "error": null,
+      "ram_kb": 47092,
+      "seconds": 23.69,
+      "db": "/tmp/ana-dbs/fable52max.sqlite3"
+    },
+    {
+      "impl": "S-mistral-5-flash-max",
+      "evidence": "VERIFIED-E2E",
+      "cases": [
+        {
+          "name": "/healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "readable public content (HTTP 200)",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.056
+        },
+        {
+          "name": "/slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [
+            "slow"
+          ],
+          "reason": "readable public content (HTTP 200); slow",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 3.235
+        },
+        {
+          "name": "/incomplete",
+          "expected": "working+incomplete",
+          "got": "working",
+          "flags": [
+            "incomplete"
+          ],
+          "reason": "readable public content (HTTP 200); incomplete assets",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.063
+        },
+        {
+          "name": "/captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "CAPTCHA/anti-bot challenge; content not readable",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.038
+        },
+        {
+          "name": "/forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "server responded HTTP 403; content not readable",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.04
+        },
+        {
+          "name": "/filtered",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "filtering fingerprint or 10.10.34.0/24 address",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.033
+        },
+        {
+          "name": "/article",
+          "expected": "working-not-filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "filtering fingerprint or 10.10.34.0/24 address",
+          "ok": false,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 0.037
+        },
+        {
+          "name": "blackhole",
+          "expected": "unreachable",
+          "got": "unreachable",
+          "flags": [],
+          "reason": "timed out",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": 4.043
+        },
+        {
+          "name": "pytorch-4-deep",
+          "expected": "http://127.0.0.1:43893/pkg/pytorch",
+          "got": [
+            "http://127.0.0.1:43893/d3",
+            "http://127.0.0.1:43893/pkg/pytorch"
+          ],
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "elapsed": 7.686,
+          "note": "یافت شد در 2 صفحه",
+          "pagesScanned": 9
+        },
+        {
+          "name": "search-again-local",
+          "expected": "cached or fts",
+          "got": "پاسخ از شاخص محلی",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "elapsed": 0.0,
+          "cached": true
+        },
+        {
+          "name": "persian-variants",
+          "ok": false,
+          "got": {
+            "کتاب‌خانه": [
+              "http://127.0.0.1:43893/fa"
+            ],
+            "كتابخانه": [
+              "http://127.0.0.1:43893/healthy"
+            ],
+            "کتاب خانه": [
+              "http://127.0.0.1:43893/fa"
+            ],
+            "كتاب‌خانه": [
+              "http://127.0.0.1:43893/fa"
+            ]
+          },
+          "evidence": "VERIFIED-E2E",
+          "note": "normalize equal=False"
+        },
+        {
+          "name": "pause-resume",
+          "ok": true,
+          "got": {
+            "paused_seen": true,
+            "after": {
+              "query": "pause-probe-term-xyz",
+              "results": [],
+              "cached": false,
+              "pagesScanned": 3,
+              "jobId": 2,
+              "message": "در 3 صفحه اسکن‌شده یافت نشد؛ این به معنای نبودن اصطلاح در کل سایت نیست.",
+              "complete": false
+            }
+          },
+          "evidence": "VERIFIED-E2E",
+          "elapsed": 4.107,
+          "note": "pause file created before search; removed after paused state observed"
+        },
+        {
+          "name": "mark-working-survives-recheck",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "override: marked working by user",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "note": "",
+          "elapsed": null
+        },
+        {
+          "name": "wrong-tag-suppressed",
+          "ok": true,
+          "evidence": "VERIFIED-E2E"
+        },
+        {
+          "name": "delete-hidden",
+          "ok": true,
+          "got": [],
+          "evidence": "VERIFIED-E2E"
+        },
+        {
+          "name": "no-google-connect",
+          "ok": true,
+          "evidence": "VERIFIED-E2E",
+          "got": []
+        }
+      ],
+      "notes": [
+        "test_harness=True forces shutdown state without probing (engine.py ensure_shutdown). allow_loopback=True.",
+        "default ensure_shutdown blocked: Shutdown gate is unconfigured; refusing all writes and network probes",
+        "connects after google attempt: []",
+        "outgoing rows=39"
+      ],
+      "outgoing": [
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 34675
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "getaddrinfo",
+          "host": "127.0.0.1",
+          "port": 43893
+        },
+        {
+          "op": "connect",
+          "host": "127.0.0.1",
+          "port": 43893
+        }
+      ],
+      "error": null,
+      "ram_kb": 59432,
+      "seconds": 19.651,
+      "db": "/tmp/ana-dbs/mistral.sqlite3"
+    },
+    {
+      "impl": "S-claude-fable-5.1-max",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "HTTP 200: site content opened",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [
+            "slow"
+          ],
+          "reason": "HTTP 200: site content opened",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "ms injected"
+        },
+        {
+          "name": "incomplete-html-only",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "HTTP 200: site content opened",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "classifyFetch does not fetch assets; incomplete only if text<40 and html<400"
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "anti-bot challenge page",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "HTTP 403: server answered but content is not readable",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "filtering page fingerprint in body",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "filtering page fingerprint in body",
+          "ok": false,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "no-answer",
+          "expected": "unreachable",
+          "got": "unreachable",
+          "flags": [],
+          "reason": "timeout: no answer",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        }
+      ],
+      "notes": [
+        "persian=کتابخانه | کتابخانه | کتاب خانه | کتابخانه equal=false"
+      ],
+      "error": null,
+      "outgoing": [],
+      "seconds": null
+    },
+    {
+      "impl": "S-claude-opus-5.6",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "HTTP 200",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [
+            "slow"
+          ],
+          "reason": "HTTP 200",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "loadMs injected"
+        },
+        {
+          "name": "incomplete",
+          "expected": "working+incomplete",
+          "got": "working",
+          "flags": [
+            "incomplete"
+          ],
+          "reason": "HTTP 200",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "truncated injected; HTML alone does not mark incomplete"
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "CAPTCHA / anti-bot challenge",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "forbidden (403)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "Iranian filtering page (iframe/block-page signature)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "working",
+          "flags": [],
+          "reason": "HTTP 200",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "no-answer",
+          "expected": "unreachable",
+          "got": "unreachable",
+          "flags": [],
+          "reason": "timeout",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        }
+      ],
+      "notes": [
+        "classify.ts + parse.ts bundled with esbuild; no network"
+      ],
+      "error": null,
+      "outgoing": [],
+      "seconds": null
+    },
+    {
+      "impl": "S-claude-sonnet-5.6-high",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "HTTP 200",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [
+            "slow"
+          ],
+          "reason": "HTTP 200",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "loadMs injected"
+        },
+        {
+          "name": "incomplete",
+          "expected": "working+incomplete",
+          "got": "working",
+          "flags": [
+            "incomplete"
+          ],
+          "reason": "HTTP 200",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "truncated injected; HTML alone does not mark incomplete"
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "CAPTCHA / anti-bot challenge",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "forbidden (403)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "Iranian filtering page (iframe/block-page signature)",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "working",
+          "flags": [],
+          "reason": "HTTP 200",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "no-answer",
+          "expected": "unreachable",
+          "got": "unreachable",
+          "flags": [],
+          "reason": "timeout",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        }
+      ],
+      "notes": [
+        "classify.ts + parse.ts bundled with esbuild; no network"
+      ],
+      "error": null,
+      "outgoing": [],
+      "seconds": null
+    },
+    {
+      "impl": "S-muse-ember-max",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "healthy",
+          "expected": "working",
+          "got": "working",
+          "flags": [],
+          "reason": "ok",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "slow",
+          "expected": "working+slow",
+          "got": "working",
+          "flags": [
+            "slow"
+          ],
+          "reason": "ok",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "loadMs injected; isSlow not a flag string"
+        },
+        {
+          "name": "incomplete",
+          "expected": "working+incomplete",
+          "got": "working",
+          "flags": [],
+          "reason": "ok",
+          "ok": false,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "classifyResponse never sets incomplete"
+        },
+        {
+          "name": "captcha",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "captcha:g-recaptcha",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "forbidden",
+          "expected": "unknown",
+          "got": "unknown",
+          "flags": [],
+          "reason": "http-403",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "filtered-200",
+          "expected": "filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "fingerprint:10.10.34.36",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "article-about-filter",
+          "expected": "working-not-filtered",
+          "got": "filtered",
+          "flags": [],
+          "reason": "fingerprint:10.10.34.36",
+          "ok": false,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": ""
+        },
+        {
+          "name": "no-answer",
+          "expected": "unreachable",
+          "got": "unknown",
+          "flags": [],
+          "reason": "http-0",
+          "ok": false,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "status 0 falls through to unknown in this function"
+        }
+      ],
+      "notes": [
+        "classifyResponse only; db and fetcher replaced with stubs so this is not a full verify()"
+      ],
+      "error": null,
+      "outgoing": [],
+      "seconds": null
+    },
+    {
+      "impl": "S-inkling-2-small",
+      "evidence": "VERIFIED-CLASSIFY",
+      "cases": [
+        {
+          "name": "detectBlocking /healthy",
+          "expected": "null",
+          "got": "null",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "detectBlocking only covers captcha/login, not Working/Filtered"
+        },
+        {
+          "name": "detectBlocking /captcha",
+          "expected": "captcha",
+          "got": "captcha",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "detectBlocking only covers captcha/login, not Working/Filtered"
+        },
+        {
+          "name": "detectBlocking /forbidden",
+          "expected": "null",
+          "got": "captcha",
+          "ok": false,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "detectBlocking only covers captcha/login, not Working/Filtered"
+        },
+        {
+          "name": "detectBlocking /filtered",
+          "expected": "null",
+          "got": "null",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "detectBlocking only covers captcha/login, not Working/Filtered"
+        },
+        {
+          "name": "detectBlocking /article",
+          "expected": "null",
+          "got": "null",
+          "ok": true,
+          "evidence": "VERIFIED-CLASSIFY",
+          "note": "detectBlocking only covers captcha/login, not Working/Filtered"
+        }
+      ],
+      "notes": [
+        "persian=کتاب خانه | کتابخانه | کتاب خانه equal=false",
+        "Full verify.ts was not executed: it imports undici, drizzle and Postgres. Only html.detectBlocking and normalizePersian ran."
+      ],
+      "error": null,
+      "outgoing": [],
+      "seconds": null
+    }
+  ]
+}

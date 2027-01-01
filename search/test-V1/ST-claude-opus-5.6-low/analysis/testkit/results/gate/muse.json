@@ -1,0 +1,9 @@
+{
+ "name": "muse",
+ "add_http": 409,
+ "add_answer": "{\"error\": \"intl-detected\", \"message\": \"اتصال بین‌المللی شناسایی شد؛ ثبت متوقف است\"}",
+ "stored": false,
+ "row": "null",
+ "crawl_answer": "{\"error\": \"intl-detected\", \"message\": \"اتصال بین‌المللی شناسایی شد؛ ثبت متوقف است\"}",
+ "pass": true
+}

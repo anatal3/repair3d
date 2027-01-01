@@ -1,0 +1,563 @@
+{
+ "id": "O56X",
+ "started": 1798813856.967452,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 1.0
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 29.6
+  },
+  "verify:salem.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "university",
+     "programming",
+     "library",
+     "Python",
+     "Linux",
+     "Iran",
+     "football",
+     "poetry"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 5.4,
+   "statusOk": true
+  },
+  "verify:kond.ir": {
+   "pass": true,
+   "want": "working+slow",
+   "got": {
+    "status": "working",
+    "slow": true,
+    "incomplete": false,
+    "tags": [
+     "university",
+     "programming",
+     "library",
+     "Python",
+     "Linux",
+     "Iran",
+     "football",
+     "poetry"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 27.7,
+   "statusOk": true
+  },
+  "verify:chekeh.ir": {
+   "pass": true,
+   "want": "working+slow",
+   "got": {
+    "status": "working",
+    "slow": true,
+    "incomplete": false,
+    "tags": [
+     "university",
+     "programming",
+     "library",
+     "Python",
+     "Linux",
+     "Iran",
+     "football",
+     "poetry"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 31.9,
+   "statusOk": true
+  },
+  "verify:naghes.ir": {
+   "pass": true,
+   "want": "working+incomplete",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [
+     "university",
+     "programming",
+     "library",
+     "Python",
+     "Linux",
+     "Iran",
+     "football",
+     "poetry"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 5.8,
+   "statusOk": true
+  },
+  "verify:nimeh.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [
+     "university",
+     "programming",
+     "library",
+     "Python",
+     "Linux",
+     "Iran",
+     "football",
+     "poetry"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 6.1,
+   "statusOk": true
+  },
+  "verify:jsonly.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "خدمات_دانشجویی",
+     "سامانه",
+     "دانشجویی"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 11.3,
+   "statusOk": true
+  },
+  "verify:gavahi.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "university",
+     "programming",
+     "library",
+     "Python",
+     "Linux",
+     "Iran",
+     "football",
+     "poetry"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 6.6,
+   "statusOk": true
+  },
+  "verify:larzan.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "university",
+     "programming",
+     "library",
+     "Python",
+     "Linux",
+     "Iran",
+     "football",
+     "poetry"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 11.4,
+   "statusOk": true
+  },
+  "verify:faghatwww.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "university",
+     "programming",
+     "library",
+     "Python",
+     "Linux",
+     "Iran",
+     "football",
+     "poetry"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 7.0,
+   "statusOk": true
+  },
+  "verify:kapcha.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "صفحهٔ ضدربات یا CAPTCHA (HTTP 200)"
+   },
+   "seconds": 11.5,
+   "statusOk": true
+  },
+  "verify:mamnoo.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)"
+   },
+   "seconds": 11.6,
+   "statusOk": true
+  },
+  "verify:khata.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 500)"
+   },
+   "seconds": 11.6,
+   "statusOk": true
+  },
+  "verify:filtr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "iframe تزریق‌شدهٔ فیلترینگ (HTTP 200)"
+   },
+   "seconds": 11.7,
+   "statusOk": true
+  },
+  "verify:dnsfiltr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "نشانی صفحهٔ فیلترینگ (10.10.34.35)"
+   },
+   "seconds": 11.8,
+   "statusOk": true
+  },
+  "verify:khamoosh.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:marde.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:vorood.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "football",
+     "book",
+     "programming",
+     "poetry",
+     "medical",
+     "library",
+     "history",
+     "education"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 7.8,
+   "statusOk": true
+  },
+  "verify:maghale.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "football",
+     "programming",
+     "poetry",
+     "news",
+     "medical",
+     "library",
+     "history",
+     "education"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 12.0,
+   "statusOk": true
+  },
+  "verify:nimfiltr.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "university",
+     "programming",
+     "library",
+     "Python",
+     "Linux",
+     "Iran",
+     "football",
+     "poetry"
+    ],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 12.0,
+   "statusOk": true
+  },
+  "verify:kotah.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "محتوای سایت باز شد (HTTP 200)"
+   },
+   "seconds": 12.1,
+   "statusOk": true
+  },
+  "verify:khata200.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [
+     "library",
+     "football",
+     "university",
+     "programming",
+     "poetry",
+     "medical",
+     "history",
+     "education"
+    ],
+    "reason": "محتوای سایت با کد HTTP 404 باز شد"
+   },
+   "seconds": 12.2,
+   "statusOk": true
+  },
+  "deep:pytorch-4-links": {
+   "pass": false,
+   "urls": [],
+   "seconds": 100.6,
+   "otherUrlsReturned": []
+  },
+  "search-again-local": {
+   "pass": false,
+   "ms": 40,
+   "hits": [],
+   "refetched": []
+  },
+  "persian-variants": {
+   "pass": false,
+   "variants": {
+    "fa-ye-kaf": false,
+    "arabic-ye-kaf": false,
+    "space-for-zwnj": false,
+    "joined": false,
+    "single-fa": false,
+    "ye": false
+   }
+  },
+  "bertina": {
+   "pass": false,
+   "asked": 0,
+   "resultFetched": 0,
+   "seconds": 46.3
+  },
+  "directory-extraction": {
+   "pass": false,
+   "seconds": 30.6,
+   "got": null,
+   "answer": "(200, {'added': [{'input': 'http://fehrest.ir/', 'host': 'fehrest.ir', 'error': ''}]})"
+  },
+  "override:mark-working": {
+   "pass": false,
+   "now": "unreachable",
+   "afterRecheck": "unreachable"
+  },
+  "override:wrong-tag": {
+   "pass": false,
+   "tag": "university",
+   "now": false,
+   "afterRecheck": false,
+   "answer": "(400, {'error': 'invalid override'})"
+  },
+  "override:delete": {
+   "pass": true,
+   "now": true,
+   "afterReAdd": true,
+   "answer": "(200, {'ok': True})",
+   "reAdd": "(200, {'added': [{'input': 'http://naghes.ir/', 'host': '', 'error': 'deleted by user'}]})"
+  },
+  "recheck-revived": {
+   "pass": false,
+   "seconds": 45.7,
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "پس از 8 تلاش پاسخی نیامد: timed out"
+   }
+  }
+ },
+ "notes": [
+  "7s starts -> True {\"seconds\": 1.0}",
+  "37s shutdown-detected -> True {\"seconds\": 29.6}",
+  "42s verdict salem.ir: working after 5.4s",
+  "43s verdict naghes.ir: working after 5.8s",
+  "43s verdict nimeh.ir: working after 6.1s",
+  "43s verdict gavahi.ir: working after 6.6s",
+  "44s verdict faghatwww.ir: working after 7.0s",
+  "45s verdict vorood.ir: working after 7.8s",
+  "48s verdict jsonly.ir: working after 11.3s",
+  "48s verdict larzan.ir: working after 11.4s",
+  "48s verdict kapcha.ir: unknown after 11.5s",
+  "48s verdict mamnoo.ir: unknown after 11.6s",
+  "49s verdict khata.ir: unknown after 11.6s",
+  "49s verdict filtr.ir: filtered after 11.7s",
+  "49s verdict dnsfiltr.ir: filtered after 11.8s",
+  "49s verdict maghale.ir: working after 12.0s",
+  "49s verdict nimfiltr.ir: working after 12.0s",
+  "49s verdict kotah.ir: working after 12.1s",
+  "49s verdict khata200.ir: working after 12.2s",
+  "65s verdict kond.ir: working after 27.7s",
+  "69s verdict chekeh.ir: working after 31.9s",
+  "174s no verdict after add, pressing check-now: ['khamoosh.ir', 'marde.ir']",
+  "216s verify:salem.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"university\", \"programming\", \"library\", \"Python\", \"Linux\", \"Iran\", \"football\", \"poetry\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 5.4, \"statusOk\": true",
+  "216s verify:kond.ir -> True {\"want\": \"working+slow\", \"got\": {\"status\": \"working\", \"slow\": true, \"incomplete\": false, \"tags\": [\"university\", \"programming\", \"library\", \"Python\", \"Linux\", \"Iran\", \"football\", \"poetry\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 27.7, \"statusOk\":",
+  "216s verify:chekeh.ir -> True {\"want\": \"working+slow\", \"got\": {\"status\": \"working\", \"slow\": true, \"incomplete\": false, \"tags\": [\"university\", \"programming\", \"library\", \"Python\", \"Linux\", \"Iran\", \"football\", \"poetry\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 31.9, \"statusOk\":",
+  "216s verify:naghes.ir -> True {\"want\": \"working+incomplete\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [\"university\", \"programming\", \"library\", \"Python\", \"Linux\", \"Iran\", \"football\", \"poetry\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 5.8, \"statu",
+  "216s verify:nimeh.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [\"university\", \"programming\", \"library\", \"Python\", \"Linux\", \"Iran\", \"football\", \"poetry\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 6.1, \"statusOk\": true}",
+  "216s verify:jsonly.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"خدمات_دانشجویی\", \"سامانه\", \"دانشجویی\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 11.3, \"statusOk\": true}",
+  "217s verify:gavahi.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"university\", \"programming\", \"library\", \"Python\", \"Linux\", \"Iran\", \"football\", \"poetry\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 6.6, \"statusOk\": true",
+  "217s verify:larzan.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"university\", \"programming\", \"library\", \"Python\", \"Linux\", \"Iran\", \"football\", \"poetry\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 11.4, \"statusOk\": tru",
+  "217s verify:faghatwww.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"university\", \"programming\", \"library\", \"Python\", \"Linux\", \"Iran\", \"football\", \"poetry\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 7.0, \"statusOk\": true",
+  "217s verify:kapcha.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"صفحهٔ ضدربات یا CAPTCHA (HTTP 200)\"}, \"seconds\": 11.5, \"statusOk\": true}",
+  "217s verify:mamnoo.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)\"}, \"seconds\": 11.6, \"statusOk\": true}",
+  "217s verify:khata.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 500)\"}, \"seconds\": 11.6, \"statusOk\": true}",
+  "217s verify:filtr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"iframe تزریق‌شدهٔ فیلترینگ (HTTP 200)\"}, \"seconds\": 11.7, \"statusOk\": true}",
+  "217s verify:dnsfiltr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"نشانی صفحهٔ فیلترینگ (10.10.34.35)\"}, \"seconds\": 11.8, \"statusOk\": true}",
+  "217s verify:khamoosh.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "217s verify:marde.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "217s verify:vorood.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"football\", \"book\", \"programming\", \"poetry\", \"medical\", \"library\", \"history\", \"education\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 7.8, \"statusOk\": tr",
+  "217s verify:maghale.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"football\", \"programming\", \"poetry\", \"news\", \"medical\", \"library\", \"history\", \"education\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 12.0, \"statusOk\": t",
+  "217s verify:nimfiltr.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"university\", \"programming\", \"library\", \"Python\", \"Linux\", \"Iran\", \"football\", \"poetry\"], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 12.0, \"statusOk\": tru",
+  "217s verify:kotah.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"محتوای سایت باز شد (HTTP 200)\"}, \"seconds\": 12.1, \"statusOk\": true}",
+  "217s verify:khata200.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [\"library\", \"football\", \"university\", \"programming\", \"poetry\", \"medical\", \"history\", \"education\"], \"reason\": \"محتوای سایت با کد HTTP 404 باز شد\"}, \"seconds\": 12.2, \"sta",
+  "321s deep:pytorch-4-links -> False {\"urls\": [], \"seconds\": 100.6, \"otherUrlsReturned\": []}",
+  "325s search-again-local -> False {\"ms\": 40, \"hits\": [], \"refetched\": []}",
+  "340s persian-variants -> False {\"variants\": {\"fa-ye-kaf\": false, \"arabic-ye-kaf\": false, \"space-for-zwnj\": false, \"joined\": false, \"single-fa\": false, \"ye\": false}}",
+  "387s bertina -> False {\"asked\": 0, \"resultFetched\": 0, \"seconds\": 46.3}",
+  "417s directory-extraction -> False {\"seconds\": 30.6, \"got\": null, \"answer\": \"(200, {'added': [{'input': 'http://fehrest.ir/', 'host': 'fehrest.ir', 'error': ''}]})\"}",
+  "464s override:mark-working -> False {\"now\": \"unreachable\", \"afterRecheck\": \"unreachable\"}",
+  "464s override:wrong-tag -> False {\"tag\": \"university\", \"now\": false, \"afterRecheck\": false, \"answer\": \"(400, {'error': 'invalid override'})\"}",
+  "464s override:delete -> True {\"now\": true, \"afterReAdd\": true, \"answer\": \"(200, {'ok': True})\", \"reAdd\": \"(200, {'added': [{'input': 'http://naghes.ir/', 'host': '', 'error': 'deleted by user'}]})\"}",
+  "511s recheck-revived -> False {\"seconds\": 45.7, \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"پس از 8 تلاش پاسخی نیامد: timed out\"}}"
+ ],
+ "start_s": 1.0,
+ "peak_ram": {
+  "app_mb": 816,
+  "pg_mb": 33,
+  "cgroup_peak_mb_incl_kit_and_pg": 1345,
+  "oom_kills": "0"
+ },
+ "gate_raw": "{\"state\": \"shutdown\", \"message\": \"اینترنت بین‌المللی قطع است و شبکهٔ داخلی کار می‌کند.\", \"canWrite\": true, \"checkedAt\": 1798813892.7047496, \"probes\": [{\"role\": \"international\", \"host\": \"www.wikipedia.org\", \"address\": \"185.15.59.224\", \"result\": \"timed out\"}, {\"role\": \"international\", \"host\": \"www.wikipedia.org\", \"address\": \"208.80.154.224\", \"result\": \"timed out\"}, {\"role\": \"international\", \"host\": \"www.wikipedia.org\", \"address\": \"151.101.0.6\", \"result\": \"timed out\"}, {\"role\": \"international\", \"host\": \"www.debian.org\", \"address\": \"130.89.148.77\", \"result\": \"timed out\"}, {\"role\": \"international\", \"host\": \"www.debian.org\", \"address\": \"128.31.0.62\", \"result\": \"timed out\"}, {\"role\": \"international\", \"host\": \"www.debian.org\", \"address\": \"151.101.0.1\", \"result\": \"timed out\"}, {\"role\": \"international\", \"host\": \"archive.org\", \"address\": \"207.241.224.2\", \"result\": \"timed out\"}, {\"role\": \"internatio",
+ "add": {
+  "salem.ir": "(200, {'added': [{'input': 'http://salem.ir/', 'host': 'salem.ir', 'error': ''}]})",
+  "kond.ir": "(200, {'added': [{'input': 'http://kond.ir/', 'host': 'kond.ir', 'error': ''}]})",
+  "chekeh.ir": "(200, {'added': [{'input': 'http://chekeh.ir/', 'host': 'chekeh.ir', 'error': ''}]})",
+  "naghes.ir": "(200, {'added': [{'input': 'http://naghes.ir/', 'host': 'naghes.ir', 'error': ''}]})",
+  "nimeh.ir": "(200, {'added': [{'input': 'http://nimeh.ir/', 'host': 'nimeh.ir', 'error': ''}]})",
+  "jsonly.ir": "(200, {'added': [{'input': 'http://jsonly.ir/', 'host': 'jsonly.ir', 'error': ''}]})",
+  "gavahi.ir": "(200, {'added': [{'input': 'http://gavahi.ir/', 'host': 'gavahi.ir', 'error': ''}]})",
+  "larzan.ir": "(200, {'added': [{'input': 'http://larzan.ir/', 'host': 'larzan.ir', 'error': ''}]})",
+  "faghatwww.ir": "(200, {'added': [{'input': 'http://faghatwww.ir/', 'host': 'faghatwww.ir', 'error': ''}]})",
+  "kapcha.ir": "(200, {'added': [{'input': 'http://kapcha.ir/', 'host': 'kapcha.ir', 'error': ''}]})",
+  "mamnoo.ir": "(200, {'added': [{'input': 'http://mamnoo.ir/', 'host': 'mamnoo.ir', 'error': ''}]})",
+  "khata.ir": "(200, {'added': [{'input': 'http://khata.ir/', 'host': 'khata.ir', 'error': ''}]})",
+  "vorood.ir": "(200, {'added': [{'input': 'http://vorood.ir/', 'host': 'vorood.ir', 'error': ''}]})",
+  "filtr.ir": "(200, {'added': [{'input': 'http://filtr.ir/', 'host': 'filtr.ir', 'error': ''}]})",
+  "dnsfiltr.ir": "(200, {'added': [{'input': 'http://dnsfiltr.ir/', 'host': 'dnsfiltr.ir', 'error': ''}]})",
+  "maghale.ir": "(200, {'added': [{'input': 'http://maghale.ir/', 'host': 'maghale.ir', 'error': ''}]})",
+  "nimfiltr.ir": "(200, {'added': [{'input': 'http://nimfiltr.ir/', 'host': 'nimfiltr.ir', 'error': ''}]})",
+  "kotah.ir": "(200, {'added': [{'input': 'http://kotah.ir/', 'host': 'kotah.ir', 'error': ''}]})",
+  "khamoosh.ir": "(200, {'added': [{'input': 'http://khamoosh.ir/', 'host': 'khamoosh.ir', 'error': ''}]})",
+  "khata200.ir": "(200, {'added': [{'input': 'http://khata200.ir/', 'host': 'khata200.ir', 'error': ''}]})",
+  "marde.ir": "(200, {'added': [{'input': 'http://marde.ir/', 'host': 'marde.ir', 'error': ''}]})"
+ },
+ "job_first": "1",
+ "job_last": "{\"id\": 1, \"query\": \"pytorch\", \"status\": \"running\", \"note\": \"برتینا نتیجه‌ای نداد (HTTP 200)\", \"fetched\": 0, \"reused\": 0, \"failed\": 49, \"robots\": 0, \"found\": 0, \"seed_cursor\": 0, \"target\": 10, \"depth\": 6, \"max_pages\": 3000, \"created_at\": 1798814077.1737566, \"updated_at\": 1798814175.0655396, \"queued\": 40}",
+ "first_result_s": null,
+ "search_sample": "{\"query\": \"pytorch\", \"results\": [], \"sites\": [], \"pagesInIndex\": 17, \"sitesInIndex\": 17, \"job\": {\"id\": 1, \"query\": \"pytorch\", \"status\": \"running\", \"note\": \"برتینا نتیجه‌ای نداد (HTTP 200)\", \"fetched\": 0, \"reused\": 0, \"failed\": 49, \"robots\": 0, \"found\": 0, \"seed_cursor\": 0, \"target\": 10, \"depth\": 6, \"max_pages\": 3000, \"created_at\": 1798814077.1737566, \"updated_at\": 1798814181.0693758}}",
+ "salem_tags": [
+  "university",
+  "programming",
+  "library",
+  "Python",
+  "Linux",
+  "Iran",
+  "football",
+  "poetry"
+ ]
+}

@@ -1,0 +1,97 @@
+......FF......F.FF...........FF......F.FF.....
+======================================================================
+FAIL: test_07_dns_answer_in_filtering_range_is_filtered (test_acceptance.AcceptanceTests.test_07_dns_answer_in_filtering_range_is_filtered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/fable-max-engine/test_acceptance.py", line 223, in test_07_dns_answer_in_filtering_range_is_filtered
+    self.assertEqual(result["status"], "filtered", result)
+AssertionError: 'unreachable' != 'filtered'
+- unreachable
++ filtered
+ : {'ok': True, 'url': 'http://filtered.mock.test:40629/healthy', 'status': 'unreachable', 'engineStatus': 'unreachable', 'reason': 'dns-no-answer', 'flags': [], 'loadTime': None, 'attempts': [{'url': 'http://filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'http://filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'http://www.filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'http://www.filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'https://filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'https://filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'https://www.filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'https://www.filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'http://filtered.mock.test:40629/healthy', 'status': 'skipped', 'reason': "headless-unavailable: No module named 'playwright'", 'httpStatus': 0, 'loadTime': 0, 'resolver': '-', 'transport': 'playwright-headless-chromium'}]}
+
+======================================================================
+FAIL: test_08_second_domestic_resolver_rescues_the_site (test_acceptance.AcceptanceTests.test_08_second_domestic_resolver_rescues_the_site)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/fable-max-engine/test_acceptance.py", line 228, in test_08_second_domestic_resolver_rescues_the_site
+    self.assertEqual(result["status"], "working", result)
+AssertionError: 'unreachable' != 'working'
+- unreachable
++ working
+ : {'ok': True, 'url': 'http://second.mock.test:40629/healthy', 'status': 'unreachable', 'engineStatus': 'unreachable', 'reason': 'dns-no-answer', 'flags': [], 'loadTime': None, 'attempts': [{'url': 'http://second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'http://second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'http://www.second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'http://www.second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'https://second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'https://second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'https://www.second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'https://www.second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'http://second.mock.test:40629/healthy', 'status': 'skipped', 'reason': "headless-unavailable: No module named 'playwright'", 'httpStatus': 0, 'loadTime': 0, 'resolver': '-', 'transport': 'playwright-headless-chromium'}]}
+
+======================================================================
+FAIL: test_15_deleted_site_never_returns (test_acceptance.AcceptanceTests.test_15_deleted_site_never_returns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/fable-max-engine/test_acceptance.py", line 292, in test_15_deleted_site_never_returns
+    self.assertTrue(self.crawl(engine, "pytorch")["results"])
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_17_tags_are_whole_words_and_wrong_tag_is_permanent (test_acceptance.AcceptanceTests.test_17_tags_are_whole_words_and_wrong_tag_is_permanent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/fable-max-engine/test_acceptance.py", line 318, in test_17_tags_are_whole_words_and_wrong_tag_is_permanent
+    self.assertIn("Python", tags, tags)
+AssertionError: 'Python' not found in [] : []
+
+======================================================================
+FAIL: test_18_automaton_is_persisted_and_reloaded (test_acceptance.AcceptanceTests.test_18_automaton_is_persisted_and_reloaded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/fable-max-engine/test_acceptance.py", line 330, in test_18_automaton_is_persisted_and_reloaded
+    self.assertIn("pyahocorasick", first.tagger.mode, first.tagger.mode)
+AssertionError: 'pyahocorasick' not found in 'empty dictionary' : empty dictionary
+
+======================================================================
+FAIL: test_07_dns_answer_in_filtering_range_is_filtered (test_acceptance.FallbackTransportTests.test_07_dns_answer_in_filtering_range_is_filtered)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/fable-max-engine/test_acceptance.py", line 223, in test_07_dns_answer_in_filtering_range_is_filtered
+    self.assertEqual(result["status"], "filtered", result)
+AssertionError: 'unreachable' != 'filtered'
+- unreachable
++ filtered
+ : {'ok': True, 'url': 'http://filtered.mock.test:40629/healthy', 'status': 'unreachable', 'engineStatus': 'unreachable', 'reason': 'dns-no-answer', 'flags': [], 'loadTime': None, 'attempts': [{'url': 'http://filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'http://filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'http://www.filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'http://www.filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'https://filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'https://filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'https://www.filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'https://www.filtered.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'http://filtered.mock.test:40629/healthy', 'status': 'skipped', 'reason': "headless-unavailable: No module named 'playwright'", 'httpStatus': 0, 'loadTime': 0, 'resolver': '-', 'transport': 'playwright-headless-chromium'}]}
+
+======================================================================
+FAIL: test_08_second_domestic_resolver_rescues_the_site (test_acceptance.FallbackTransportTests.test_08_second_domestic_resolver_rescues_the_site)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/fable-max-engine/test_acceptance.py", line 228, in test_08_second_domestic_resolver_rescues_the_site
+    self.assertEqual(result["status"], "working", result)
+AssertionError: 'unreachable' != 'working'
+- unreachable
++ working
+ : {'ok': True, 'url': 'http://second.mock.test:40629/healthy', 'status': 'unreachable', 'engineStatus': 'unreachable', 'reason': 'dns-no-answer', 'flags': [], 'loadTime': None, 'attempts': [{'url': 'http://second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'http://second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'http://www.second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'http://www.second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'https://second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'https://second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'https://www.second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:41730', 'transport': 'dns'}, {'url': 'https://www.second.mock.test:40629/healthy', 'status': 'unreachable', 'reason': 'dns-no-answer', 'httpStatus': 0, 'loadTime': 0.0, 'resolver': '127.0.0.1:56679', 'transport': 'dns'}, {'url': 'http://second.mock.test:40629/healthy', 'status': 'skipped', 'reason': "headless-unavailable: No module named 'playwright'", 'httpStatus': 0, 'loadTime': 0, 'resolver': '-', 'transport': 'playwright-headless-chromium'}]}
+
+======================================================================
+FAIL: test_15_deleted_site_never_returns (test_acceptance.FallbackTransportTests.test_15_deleted_site_never_returns)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/fable-max-engine/test_acceptance.py", line 292, in test_15_deleted_site_never_returns
+    self.assertTrue(self.crawl(engine, "pytorch")["results"])
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_17_tags_are_whole_words_and_wrong_tag_is_permanent (test_acceptance.FallbackTransportTests.test_17_tags_are_whole_words_and_wrong_tag_is_permanent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/fable-max-engine/test_acceptance.py", line 318, in test_17_tags_are_whole_words_and_wrong_tag_is_permanent
+    self.assertIn("Python", tags, tags)
+AssertionError: 'Python' not found in [] : []
+
+======================================================================
+FAIL: test_18_automaton_is_persisted_and_reloaded (test_acceptance.FallbackTransportTests.test_18_automaton_is_persisted_and_reloaded)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/fable-max-engine/test_acceptance.py", line 330, in test_18_automaton_is_persisted_and_reloaded
+    self.assertIn("pyahocorasick", first.tagger.mode, first.tagger.mode)
+AssertionError: 'pyahocorasick' not found in 'empty dictionary' : empty dictionary
+
+----------------------------------------------------------------------
+Ran 46 tests in 7.591s
+
+FAILED (failures=10)

@@ -1,0 +1,36 @@
+mock sites up on port 80; log=/tmp/kw/x_mistral/mock.jsonl; slow=12.0s
+fakenet ready (resolv.conf bind rc=0); running: python3 /app/analysis/testkit/kit.py /app/analysis/testkit/adapters/jostar_cli.py /tmp/kw/x_mistral/impl /app/analysis/testkit/results/x_mistral.json
+INIT {"ok": true, "automaton": "var/dictionary.automaton", "stats": {"working": 0, "unknown": 0, "unreachable": 0, "filtered": 0, "unverified": 0, "total": 0, "pages": 0}, "tagger": "pyahocorasick-persisted"}
+GUARD {"outgoing": [], "tools": {"httpx": true, "dnsx": true, "katana": true}, "python": {"httpx": true, "dnspython": true, "pyahocorasick": true, "trafilatura": true, "beautifulsoup4": true}, "tagger": "pyahocorasick-persisted", "limitations": ["DNS blocking heuristics cannot prove reachability; content 
+HELP depth DEPTH_LIMIT] [--page-limit PAGE_LIMIT]
+                 [--rate-limit RATE_LIMIT] [--allow-loopback]
+                 [--pause-file PAUSE_FILE]
+                 {init,sites,add,check,search,override,report,pause,resume}
+                 ...
+
+Jostar local shutdown-only engine
+
+positional arguments:
+  {init,sites,add,check,search,override,report,pause,resume}
+
+options:
+  -h, --help            show this help message and exit
+  --db DB_PATH
+  --dictionary DICTIONARY_PATH
+  --automaton AUTOMATON_PATH
+  --timeout TIMEOUT
+  --retries RETRIES
+  --slow-threshold SLOW_THRESHOLD
+  --depth DEPTH_LIMIT
+  --page-limit PAGE_LIMIT
+  --rate-limit RATE_LIMIT
+  --allow-loopback
+  --pause-file PAUSE_FILE
+ /tmp/pydeps/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+
+GATE {"outgoing": [], "tools": {"httpx": true, "dnsx": true, "katana": true}, "python": {"httpx": true, "dnspython": true, "pyahocorasick": true, "trafilatura": true, "beautifulsoup4": true}, "tagger": "pyahocorasick-persisted", "limitations": ["DNS blocking heuristics cannot prove reachability; content classification is conservative.", "A headless browser is used only if provisioned in the offline bundle; no CAPTCHA solving or login bypass.", "New non-.ir cross-domain links require explicit user allowlisting to prevent foreign connections.", "The stdlib pinned transport is a reported fallback, not
+ADD {"ok": false, "error": "shutdown is inconclusive; failing closed without site or crawl records"}
+CHECK {'status': 'none', 'tags': [], 'reason': None, 'ms': None, 'raw': '{"ok": false, "error": "shutdown is inconclusive; failing closed without site or crawl records"}'}
+SEARCH {"ok": false, "error": "shutdown is inconclusive; failing closed without site or crawl records"}
+SITE {"sites": [], "stats": {"working": 0, "unknown": 0, "unreachable": 0, "filtered": 0, "unverified": 0, "total": 0, "pages": 0}, "jobs": []}

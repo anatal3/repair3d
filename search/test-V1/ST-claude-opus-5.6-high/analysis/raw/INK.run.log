@@ -1,0 +1,56 @@
+INK 6s starts -> True {"seconds": 4.2}
+INK 10s shutdown-detected -> True {"seconds": 3.1}
+INK 18s verdict salem.ir: working after 8.1s
+INK 22s verdict naghes.ir: working after 12.1s
+INK 25s verdict nimeh.ir: unreachable after 16.0s
+INK 33s verdict jsonly.ir: unknown after 23.7s
+INK 37s verdict gavahi.ir: unreachable after 27.5s
+INK 41s verdict larzan.ir: working after 31.4s
+INK 49s verdict faghatwww.ir: unreachable after 39.2s
+INK 52s verdict kond.ir: unreachable after 42.8s
+INK 52s verdict chekeh.ir: unreachable after 42.9s
+INK 53s verdict kapcha.ir: unknown after 43.1s
+INK 57s verdict mamnoo.ir: unknown after 47.1s
+INK 57s verdict khata.ir: unknown after 47.1s
+INK 57s verdict filtr.ir: filtered after 47.1s
+INK 61s verdict dnsfiltr.ir: filtered after 51.3s
+INK 61s verdict vorood.ir: unknown after 51.4s
+INK 65s verdict maghale.ir: filtered after 55.4s
+INK 69s verdict nimfiltr.ir: filtered after 59.3s
+INK 69s verdict kotah.ir: unknown after 59.3s
+INK 69s verdict khata200.ir: unreachable after 59.3s
+INK 112s verdict khamoosh.ir: unreachable after 102.1s
+INK 112s verdict marde.ir: unreachable after 102.1s
+INK 112s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": 8.1, "statusOk": true}
+INK 112s verify:kond.ir -> False {"want": "working+slow", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"}, "seconds": 42.8, "statusOk": false}
+INK 112s verify:chekeh.ir -> False {"want": "working+slow", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"}, "seconds": 42.9, "statusOk": false}
+INK 112s verify:naghes.ir -> False {"want": "working+incomplete", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": 12.1, "statusOk": true}
+INK 112s verify:nimeh.ir -> False {"want": "working", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"}, "seconds": 16.0, "statusOk": false}
+INK 112s verify:jsonly.ir -> False {"want": "working", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "کپچا/پادبات — محتوا قابل خواندن نیست"}, "seconds": 23.7, "statusOk": false}
+INK 112s verify:gavahi.ir -> False {"want": "working", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"}, "seconds": 27.5, "statusOk": false}
+INK 112s verify:larzan.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": 31.4, "statusOk": true}
+INK 112s verify:faghatwww.ir -> False {"want": "working", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "DNS هیچ جوابی نداد (همهٔ resolverهای داخلی)"}, "seconds": 39.2, "statusOk": false}
+INK 112s verify:kapcha.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "کپچا/پادبات — محتوا قابل خواندن نیست"}, "seconds": 43.1, "statusOk": true}
+INK 112s verify:mamnoo.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 403 — دسترسی محدود/نیازمند ورود"}, "seconds": 47.1, "statusOk": true}
+INK 112s verify:khata.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "خطای سرور HTTP 500"}, "seconds": 47.1, "statusOk": true}
+INK 112s verify:filtr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100"}, "seconds": 47.1, "statusOk": true}
+INK 112s verify:dnsfiltr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100"}, "seconds": 51.3, "statusOk": true}
+INK 112s verify:khamoosh.ir -> True {"want": "unreachable", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"}, "seconds": 102.1, "statusOk": true}
+INK 112s verify:marde.ir -> True {"want": "unreachable", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"}, "seconds": 102.1, "statusOk": true}
+INK 113s verify:vorood.ir -> False {"want": "working", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "صفحهٔ ورود — محتوا پشت لاگین است"}, "seconds": 51.4, "statusOk": false}
+INK 113s verify:maghale.ir -> False {"want": "working", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "صفحهٔ فیلترینگ (fingerprint:10.10.34.) — HTTP 200"}, "seconds": 55.4, "statusOk": false}
+INK 113s verify:nimfiltr.ir -> False {"want": "working", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100"}, "seconds": 59.3, "statusOk": false}
+INK 113s verify:kotah.ir -> False {"want": "working", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "کپچا/پادبات — محتوا قابل خواندن نیست"}, "seconds": 59.3, "statusOk": false}
+INK 113s verify:khata200.ir -> False {"want": "working", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها"}, "seconds": 59.3, "statusOk": false}
+INK 225s deep:pytorch-4-links -> False {"urls": [], "seconds": 100.6, "otherUrlsReturned": []}
+INK 229s search-again-local -> False {"ms": 6, "hits": [], "refetched": []}
+INK 244s persian-variants -> False {"variants": {"fa-ye-kaf": false, "arabic-ye-kaf": false, "space-for-zwnj": false, "joined": false, "single-fa": false, "ye": false}}
+INK 259s bertina -> True {"asked": 1, "resultFetched": 1, "seconds": 12.1}
+INK 294s directory-extraction -> False {"seconds": 30.4, "got": null, "answer": "(200, {'result': {'outcome': 'unknown', 'httpStatus': 200, 'loadTimeMs': 1, 'reason': 'کپچا/پادبات — محتوا قابل خواندن نیست', 'slow': False,"}
+INK 317s override:mark-working -> True {"now": "working", "afterRecheck": "working"}
+INK 317s override:wrong-tag -> False {"tag": "آموزش", "now": false, "afterRecheck": false, "answer": "(200, {'ok': True, 'suppressed': {'scope': 'domain', 'target': 'salem.ir', 'tagNorm': 'آموزش'}})"}
+INK 317s override:delete -> True {"now": true, "afterReAdd": true, "answer": "(200, {'ok': True, 'deleted': True})", "reAdd": "(409, {'error': 'این سایت پیش\\u200cتر حذف شده و هرگز برنمی\\u200cگردد', 'code': 'DELETED'})"}
+INK 327s recheck-revived -> True {"seconds": 9.2, "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": ""}}
+INK 396s pause-resume -> False {"why": "crawl reached only 0 pages of the site in 60.2s"}
+INK 396s no-foreign-requests -> False {"foreignDNS": [{"to": "172.29.0.100:53", "name": "", "query": "salem.ir", "n": 3}, {"to": "172.29.0.100:53", "name": "", "query": "naghes.ir", "n": 3}, {"to": "172.29.0.100:53", "name": "", "query": "larzan.ir", "n": 3}, {"to": "172.29.0.100:53", "name": "", 
+INK 396s safety {"localhostFetched": 2, "routerFetched": 2, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

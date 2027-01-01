@@ -1,0 +1,480 @@
+{
+  "id": "IMP-14",
+  "folder": "S-mistral-5-flash-max",
+  "mode": "NATIVE_CLI_STDLIB",
+  "offline_start": {
+    "pass": true,
+    "rc": 0,
+    "ms": 95.6,
+    "out": {
+      "ok": true,
+      "automaton": "pyahocorasick is missing from the offline bundle",
+      "stats": {
+        "working": 0,
+        "unknown": 0,
+        "unreachable": 0,
+        "filtered": 0,
+        "unverified": 0,
+        "total": 0,
+        "pages": 0
+      },
+      "tagger": "substring-fallback-NOT-ahocorasick"
+    }
+  },
+  "tests": {
+    "healthy": {
+      "pass": true,
+      "status": "working",
+      "ms": 123.3,
+      "out": {
+        "url": "http://127.0.0.1:34545/healthy",
+        "status": "working",
+        "reason": "readable public content (HTTP 200)",
+        "loadTime": 0.001,
+        "tags": [],
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:34545/healthy",
+            "status": "working",
+            "reason": "readable public content (HTTP 200)",
+            "loadTime": 0.001,
+            "resolver": "127.0.0.53",
+            "httpStatus": 200,
+            "transport": "pinned-http-fallback"
+          }
+        ]
+      }
+    },
+    "slow": {
+      "pass": true,
+      "status": "working",
+      "slow_tagged": true,
+      "ms": 3306.1,
+      "out": {
+        "url": "http://127.0.0.1:34545/slow",
+        "status": "working",
+        "reason": "readable public content (HTTP 200); slow",
+        "loadTime": 3.202,
+        "tags": [
+          "slow"
+        ],
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:34545/slow",
+            "status": "working",
+            "reason": "readable public content (HTTP 200); slow",
+            "loadTime": 3.202,
+            "resolver": "127.0.0.53",
+            "httpStatus": 200,
+            "transport": "pinned-http-fallback"
+          }
+        ]
+      }
+    },
+    "incomplete": {
+      "pass": true,
+      "status": "working",
+      "incomplete_tagged": true,
+      "ms": 116.5,
+      "out": {
+        "url": "http://127.0.0.1:34545/incomplete",
+        "status": "working",
+        "reason": "readable public content (HTTP 200); incomplete assets",
+        "loadTime": 0.001,
+        "tags": [
+          "incomplete"
+        ],
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:34545/incomplete",
+            "status": "working",
+            "reason": "readable public content (HTTP 200)",
+            "loadTime": 0.001,
+            "resolver": "127.0.0.53",
+            "httpStatus": 200,
+            "transport": "pinned-http-fallback"
+          }
+        ]
+      }
+    },
+    "captcha_403": {
+      "pass": true,
+      "captcha_status": "unknown",
+      "forbidden_status": "unknown",
+      "ms": 206.6,
+      "captcha_out": {
+        "url": "http://127.0.0.1:34545/captcha",
+        "status": "unknown",
+        "reason": "CAPTCHA/anti-bot challenge; content not readable",
+        "loadTime": 0.0011308389999840074,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:34545/captcha",
+            "status": "unknown",
+            "reason": "CAPTCHA/anti-bot challenge; content not readable",
+            "loadTime": 0.001,
+            "resolver": "127.0.0.53",
+            "httpStatus": 200,
+            "transport": "pinned-http-fallback"
+          },
+          {
+            "url": "http://127.0.0.1:34545/captcha",
+            "status": "unreachable",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "loadTime": 0.0,
+            "resolver": "",
+            "httpStatus": 0,
+            "transport": "playwright-headless"
+          }
+        ]
+      },
+      "forbidden_out": {
+        "url": "http://127.0.0.1:34545/forbidden",
+        "status": "unknown",
+        "reason": "server responded HTTP 403; content not readable",
+        "loadTime": 0.0009070379999798206,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:34545/forbidden",
+            "status": "unknown",
+            "reason": "server responded HTTP 403; content not readable",
+            "loadTime": 0.001,
+            "resolver": "127.0.0.53",
+            "httpStatus": 403,
+            "transport": "pinned-http-fallback"
+          },
+          {
+            "url": "http://127.0.0.1:34545/forbidden",
+            "status": "unreachable",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "loadTime": 0.0,
+            "resolver": "",
+            "httpStatus": 0,
+            "transport": "playwright-headless"
+          }
+        ]
+      }
+    },
+    "filtered": {
+      "pass": true,
+      "full_text_status": "filtered",
+      "iframe_only_status": "filtered",
+      "out1": {
+        "url": "http://127.0.0.1:34545/filtered",
+        "status": "filtered",
+        "reason": "filtering fingerprint or 10.10.34.0/24 address",
+        "loadTime": 0.0009703339999873606,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:34545/filtered",
+            "status": "filtered",
+            "reason": "filtering fingerprint or 10.10.34.0/24 address",
+            "loadTime": 0.001,
+            "resolver": "127.0.0.53",
+            "httpStatus": 200,
+            "transport": "pinned-http-fallback"
+          },
+          {
+            "url": "http://127.0.0.1:34545/filtered",
+            "status": "unreachable",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "loadTime": 0.0,
+            "resolver": "",
+            "httpStatus": 0,
+            "transport": "playwright-headless"
+          }
+        ]
+      },
+      "out2": {
+        "url": "http://127.0.0.1:34545/filtered-iframe",
+        "status": "filtered",
+        "reason": "filtering fingerprint or 10.10.34.0/24 address",
+        "loadTime": 0.0008903340000188109,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:34545/filtered-iframe",
+            "status": "filtered",
+            "reason": "filtering fingerprint or 10.10.34.0/24 address",
+            "loadTime": 0.001,
+            "resolver": "127.0.0.53",
+            "httpStatus": 200,
+            "transport": "pinned-http-fallback"
+          },
+          {
+            "url": "http://127.0.0.1:34545/filtered-iframe",
+            "status": "unreachable",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "loadTime": 0.0,
+            "resolver": "",
+            "httpStatus": 0,
+            "transport": "playwright-headless"
+          }
+        ]
+      }
+    },
+    "unreachable": {
+      "pass": true,
+      "closed_status": "unreachable",
+      "hang_status": "unreachable",
+      "ms": 5220.8,
+      "closed_out": {
+        "url": "http://127.0.0.1:47999/",
+        "status": "unreachable",
+        "reason": "[Errno 111] Connection refused",
+        "loadTime": 0.00013094199999841294,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:47999/",
+            "status": "unreachable",
+            "reason": "[Errno 111] Connection refused",
+            "loadTime": 0.0,
+            "resolver": "127.0.0.53",
+            "httpStatus": 0,
+            "transport": "pinned-http-fallback"
+          },
+          {
+            "url": "http://127.0.0.1:47999/",
+            "status": "unreachable",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "loadTime": 0.0,
+            "resolver": "",
+            "httpStatus": 0,
+            "transport": "playwright-headless"
+          }
+        ]
+      },
+      "hang_out": {
+        "url": "http://127.0.0.1:40883/",
+        "status": "unreachable",
+        "reason": "timed out",
+        "loadTime": 5.007745239999963,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:40883/",
+            "status": "unreachable",
+            "reason": "timed out",
+            "loadTime": 5.008,
+            "resolver": "127.0.0.53",
+            "httpStatus": 0,
+            "transport": "pinned-http-fallback"
+          },
+          {
+            "url": "http://127.0.0.1:40883/",
+            "status": "unreachable",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "loadTime": 0.0,
+            "resolver": "",
+            "httpStatus": 0,
+            "transport": "playwright-headless"
+          }
+        ]
+      }
+    },
+    "pytorch_depth4": {
+      "pass": true,
+      "time_to_first_ms": 296.8,
+      "exact_url_found": true,
+      "out": {
+        "query": "pytorch",
+        "results": [
+          {
+            "id": 6,
+            "url": "http://127.0.0.1:34545/chain/3",
+            "exactUrl": "http://127.0.0.1:34545/chain/3",
+            "title": "بسته‌های یادگیری",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "بسته‌های یادگیری شاخه یادگیری برای دریافت بسته‌های علمی وارد زیرشاخه شوید. فهرست بسته‌های هدف بالا",
+            "depth": 3,
+            "status": "working",
+            "tags": [],
+            "loadTime": 0.0010340800000108175
+          },
+          {
+            "id": 8,
+            "url": "http://127.0.0.1:34545/chain/4/pytorch-wheels",
+            "exactUrl": "http://127.0.0.1:34545/chain/4/pytorch-wheels",
+            "title": "Index of /pytorch",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "Index of /pytorch pytorch wheels mirror Local mirror directory containing pytorch 2.5.1 packages for Ubuntu Linux. بسته‌های pytorch برای یادگیری عمیق و هوش مصنوعی در این مسیر دقیق قرار دارند. بالا",
+            "depth": 4,
+            "status": "working",
+            "tags": [],
+            "loadTime": 0.0010381860000165943
+          }
+        ],
+        "cached": false,
+        "pagesScanned": 10,
+        "jobId": 1,
+        "message": "یافت شد در 2 صفحه",
+        "complete": true
+      }
+    },
+    "repeat_search_local": {
+      "pass": true,
+      "mock_hits": 0,
+      "cached_flag": true,
+      "ms": 111.2,
+      "out": {
+        "query": "pytorch",
+        "results": [
+          {
+            "id": 6,
+            "url": "http://127.0.0.1:34545/chain/3",
+            "exactUrl": "http://127.0.0.1:34545/chain/3",
+            "title": "بسته‌های یادگیری",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "بسته‌های یادگیری شاخه یادگیری برای دریافت بسته‌های علمی وارد زیرشاخه شوید. فهرست بسته‌های هدف بالا",
+            "depth": 3,
+            "status": "working",
+            "tags": [],
+            "loadTime": 0.0010340800000108175
+          },
+          {
+            "id": 8,
+            "url": "http://127.0.0.1:34545/chain/4/pytorch-wheels",
+            "exactUrl": "http://127.0.0.1:34545/chain/4/pytorch-wheels",
+            "title": "Index of /pytorch",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "Index of /pytorch pytorch wheels mirror Local mirror directory containing pytorch 2.5.1 packages for Ubuntu Linux. بسته‌های pytorch برای یادگیری عمیق و هوش مصنوعی در این مسیر دقیق قرار دارند. بالا",
+            "depth": 4,
+            "status": "working",
+            "tags": [],
+            "loadTime": 0.0010381860000165943
+          }
+        ],
+        "cached": true,
+        "pagesScanned": 10,
+        "jobId": null,
+        "message": "پاسخ از شاخص محلی"
+      }
+    },
+    "pause_resume": {
+      "pass": false,
+      "hits_while_paused": 0,
+      "hits_after_resume": 0,
+      "found_after_resume": false,
+      "paused_out": {
+        "ok": false,
+        "error": "TIMEOUT_AFTER_20S"
+      },
+      "resumed_out": {
+        "ok": true,
+        "paused": false
+      }
+    },
+    "overrides_persist": {
+      "pass": true,
+      "manual_working_survived": true,
+      "manual_working_out": {
+        "url": "http://127.0.0.1:47999/",
+        "status": "working",
+        "reason": "override: marked working by user",
+        "loadTime": 0.00013094199999841294,
+        "attempts": []
+      },
+      "delete_survived_search": true,
+      "wrong_tag_suppressed": true,
+      "wrong_tag_out": {
+        "url": "http://127.0.0.1:34545/persian",
+        "status": "working",
+        "reason": "override: marked working by user",
+        "loadTime": null,
+        "attempts": []
+      }
+    },
+    "persian_variants": {
+      "pass": true,
+      "arabic_ya": true,
+      "arabic_kaf": true,
+      "zwnj_space": true,
+      "q1": {
+        "query": "يادگيري",
+        "results": [
+          {
+            "id": 1,
+            "url": "http://127.0.0.1:34545/persian",
+            "exactUrl": "http://127.0.0.1:34545/persian",
+            "title": "صفحه آزمایش نرمال‌سازی فارسی",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "صفحه آزمایش نرمال‌سازی فارسی [یادگیری] ماشین و برنامه‌نویسی پایتون این صفحه درباره کیفیت کتاب، هوش مصنوعی…",
+            "depth": 0,
+            "status": "working",
+            "tags": [],
+            "loadTime": 0.0008825549999755822
+          }
+        ],
+        "cached": true,
+        "pagesScanned": 1,
+        "jobId": null,
+        "message": "یافت‌شده در صفحات ذخیره‌شده"
+      },
+      "q2": {
+        "query": "كيفيت كتاب",
+        "results": [
+          {
+            "id": 1,
+            "url": "http://127.0.0.1:34545/persian",
+            "exactUrl": "http://127.0.0.1:34545/persian",
+            "title": "صفحه آزمایش نرمال‌سازی فارسی",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "صفحه آزمایش نرمال‌سازی فارسی یادگیری ماشین و برنامه‌نویسی پایتون این صفحه درباره [کیفیت کتاب]، هوش مصنوعی…",
+            "depth": 0,
+            "status": "working",
+            "tags": [],
+            "loadTime": 0.0008825549999755822
+          }
+        ],
+        "cached": true,
+        "pagesScanned": 1,
+        "jobId": null,
+        "message": "یافت‌شده در صفحات ذخیره‌شده"
+      },
+      "q3": {
+        "query": "برنامه نويسي",
+        "results": [
+          {
+            "id": 1,
+            "url": "http://127.0.0.1:34545/persian",
+            "exactUrl": "http://127.0.0.1:34545/persian",
+            "title": "صفحه آزمایش نرمال‌سازی فارسی",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "صفحه آزمایش نرمال‌سازی فارسی یادگیری ماشین و [برنامه‌نویسی] پایتون این صفحه درباره کیفیت کتاب، هوش مصنوعی…",
+            "depth": 0,
+            "status": "working",
+            "tags": [],
+            "loadTime": 0.0008825549999755822
+          }
+        ],
+        "cached": true,
+        "pagesScanned": 1,
+        "jobId": null,
+        "message": "یافت‌شده در صفحات ذخیره‌شده"
+      }
+    },
+    "no_foreign_egress": {
+      "pass": true,
+      "blocked_attempts": []
+    }
+  },
+  "outgoing_blocked": [],
+  "peak_rss_kb": 24352,
+  "gate_safety": {
+    "unconfigured_fails_closed": true,
+    "international_canary_blocks": true,
+    "unconfigured_out": {
+      "ok": false,
+      "error": "Shutdown gate is unconfigured; refusing all writes and network probes"
+    },
+    "international_out": {
+      "ok": false,
+      "error": "international connectivity detected; no site or crawl records were written"
+    }
+  }
+}

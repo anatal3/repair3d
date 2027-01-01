@@ -1,0 +1,382 @@
+{
+ "name": "g38",
+ "events": [
+  "   0.8 started 0.8 [200, {'ok': True}]",
+  "   1.2 add salem 200 {\"status\": \"ok\", \"domain\": \"salem-lab.ir\", \"verification\": {\"domain\": \"salem-lab.ir\", \"url\": \"https://salem-lab.ir/\", \"status\": \"working\", \"status_reason\": \"سای",
+  "   1.2 add naghes 200 {\"status\": \"ok\", \"domain\": \"naghes-lab.ir\", \"verification\": {\"domain\": \"naghes-lab.ir\", \"url\": \"https://naghes-lab.ir/\", \"status\": \"working\", \"status_reason\": \"",
+  "   1.2 add captcha 200 {\"status\": \"ok\", \"domain\": \"captcha-lab.ir\", \"verification\": {\"domain\": \"captcha-lab.ir\", \"url\": \"https://captcha-lab.ir/\", \"status\": \"unknown\", \"status_reason\"",
+  "   1.2 add mamnoo 200 {\"status\": \"ok\", \"domain\": \"mamnoo-lab.ir\", \"verification\": {\"domain\": \"mamnoo-lab.ir\", \"url\": \"https://mamnoo-lab.ir/\", \"status\": \"unknown\", \"status_reason\": \"",
+  "   1.4 add onlyhttp 200 {\"status\": \"ok\", \"domain\": \"onlyhttp-lab.ir\", \"verification\": {\"domain\": \"onlyhttp-lab.ir\", \"url\": \"http://onlyhttp-lab.ir/\", \"status\": \"working\", \"status_reaso",
+  "   1.4 add dnsfilter 200 {\"status\": \"ok\", \"domain\": \"dnsfilter-lab.ir\", \"verification\": {\"domain\": \"dnsfilter-lab.ir\", \"url\": \"https://dnsfilter-lab.ir\", \"status\": \"filtered\", \"status_r",
+  "   1.4 add khata 200 {\"status\": \"ok\", \"domain\": \"khata-lab.ir\", \"verification\": {\"domain\": \"khata-lab.ir\", \"url\": \"https://khata-lab.ir/\", \"status\": \"unknown\", \"status_reason\": \"خطا",
+  "   1.4 add filter 200 {\"status\": \"ok\", \"domain\": \"filter-lab.ir\", \"verification\": {\"domain\": \"filter-lab.ir\", \"url\": \"https://filter-lab.ir/\", \"status\": \"filtered\", \"status_reason\": ",
+  "   1.6 add badcert 200 {\"status\": \"ok\", \"domain\": \"badcert-lab.ir\", \"verification\": {\"domain\": \"badcert-lab.ir\", \"url\": \"https://badcert-lab.ir/\", \"status\": \"working\", \"status_reason\"",
+  "   1.6 add wwwonly 200 {\"status\": \"ok\", \"domain\": \"wwwonly-lab.ir\", \"verification\": {\"domain\": \"wwwonly-lab.ir\", \"url\": \"https://www.wwwonly-lab.ir/\", \"status\": \"working\", \"status_rea",
+  "   1.7 add splitdns 200 {\"status\": \"ok\", \"domain\": \"splitdns-lab.ir\", \"verification\": {\"domain\": \"splitdns-lab.ir\", \"url\": \"https://splitdns-lab.ir/\", \"status\": \"working\", \"status_reas",
+  "   1.7 add khabar 200 {\"status\": \"ok\", \"domain\": \"khabar-lab.ir\", \"verification\": {\"domain\": \"khabar-lab.ir\", \"url\": \"https://khabar-lab.ir/\", \"status\": \"working\", \"status_reason\": \"",
+  "   1.9 add jsapp 200 {\"status\": \"ok\", \"domain\": \"jsapp-lab.ir\", \"verification\": {\"domain\": \"jsapp-lab.ir\", \"url\": \"https://jsapp-lab.ir/\", \"status\": \"working\", \"status_reason\": \"سای",
+  "   2.6 add refused 200 {\"status\": \"ok\", \"domain\": \"refused-lab.ir\", \"verification\": {\"domain\": \"refused-lab.ir\", \"url\": \"https://refused-lab.ir/\", \"status\": \"working\", \"status_reason\"",
+  "  41.7 add kheylikond 200 {\"status\": \"ok\", \"domain\": \"kheylikond-lab.ir\", \"verification\": {\"domain\": \"kheylikond-lab.ir\", \"url\": \"https://kheylikond-lab.ir/\", \"status\": \"working\", \"statu",
+  "  41.7 add kond 200 {\"status\": \"ok\", \"domain\": \"kond-lab.ir\", \"verification\": {\"domain\": \"kond-lab.ir\", \"url\": \"https://kond-lab.ir/\", \"status\": \"working\", \"status_reason\": \"محتوا ",
+  "  42.5 add mute 200 {\"status\": \"ok\", \"domain\": \"mute-lab.ir\", \"verification\": {\"domain\": \"mute-lab.ir\", \"url\": \"https://mute-lab.ir/\", \"status\": \"working\", \"status_reason\": \"محتوا ",
+  " 171.8 add dead 200 {\"status\": \"ok\", \"domain\": \"dead-lab.ir\", \"verification\": {\"domain\": \"dead-lab.ir\", \"url\": \"https://dead-lab.ir/\", \"status\": \"unreachable\", \"status_reason\": \"پا",
+  " 171.9 status kond working محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد",
+  " 171.9 status kheylikond working محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد",
+  " 171.9 status naghes working سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+  " 171.9 status captcha unknown شناسایی سامانه کپچا یا بررسی امنیتی ضد ربات",
+  " 171.9 status mamnoo unknown پاسخ امنیتی HTTP 403 (دسترسی محدود)",
+  " 171.9 status khata unknown خطای سرور HTTP 502 با محتوای غیرقابل پردازش",
+  " 171.9 status filter filtered آی‌فریم پالایش پیوندها در صفحه یافت شد",
+  " 171.9 status dnsfilter filtered آدرس IP در رنج مسدودسازی ملی (10.10.34.0/24) قرار دارد: 10.10.34.35",
+  " 171.9 status onlyhttp working سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+  " 171.9 status badcert working سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+  " 171.9 status wwwonly working سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+  " 171.9 status splitdns working سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+  " 171.9 status khabar working سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+  " 171.9 status jsapp working سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+  " 171.9 status refused working محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد",
+  " 171.9 status mute working محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد",
+  " 171.9 status dead unreachable پایان مهلت زمانی اتصال (Timeout): timed out",
+  " 175.1 status salem working سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+  " 175.3 start pytorch pytorch {\"query\": \"pytorch\", \"status\": \"completed\", \"pages_scanned\": 0, \"pages_found\": 0, \"queue_length\": 0, \"current_url\": \"\", \"exact_hits\": [], \"recent_logs\": [\"[14:29:37] پایان عملیات خزش. تعداد صفحات بررس",
+  " 175.5 job pytorch completed {\"query\": \"pytorch\", \"status\": \"completed\", \"pages_scanned\": 0, \"pages_found\": 0, \"queue_length\": 0, \"current_url\": \"\", \"exact_hits\": [], \"recent_logs\": [\"[14:29:37] پایان عملیات خزش. تعداد صفحات بررسی‌شده: 0، یافته‌ها: 0\"]}",
+  " 206.0 start fa کتابخانه ملی {\"query\": \"کتابخانه ملی\", \"status\": \"completed\", \"pages_scanned\": 0, \"pages_found\": 0, \"queue_length\": 0, \"current_url\": \"\", \"exact_hits\": [], \"recent_logs\": [\"",
+  " 206.3 job کتابخانه ملی completed {\"query\": \"کتابخانه ملی\", \"status\": \"completed\", \"pages_scanned\": 0, \"pages_found\": 0, \"queue_length\": 0, \"current_url\": \"\", \"exact_hits\": [], \"recent_logs\": [\"[14:30:08] پایان عملیات خزش. تعداد صفحات بررسی‌شده: 0، یافته‌ها: 0\"]}",
+  " 230.6 start zz zzqqxx {\"query\": \"zzqqxx\", \"status\": \"completed\", \"pages_scanned\": 0, \"pages_found\": 0, \"queue_length\": 0, \"current_url\": \"\", \"exact_hits\": [], \"recent_logs\": [\"[14:30",
+  " 291.2 pause 200 {\"query\": \"zzqqxx\", \"status\": \"paused\", \"pages_scanned\": 0, \"pages_found\": 0, \"queue_length\": 0, \"current_url\": \"\", \"exact_hits\": [], \"recent_logs\": [\"[14:31:33",
+  " 303.2 paused state ? fetched 0 requests while paused 0",
+  " 309.9 resume 200 {\"query\": \"zzqqxx\", \"status\": \"completed\", \"pages_scanned\": 0, \"pages_found\": 0, \"queue_length\": 0, \"current_url\": \"\", \"exact_hits\": [], \"recent_logs\": [\"[14:31",
+  " 439.9 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': True, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify:wwwonly': True, 'verify:splitdns': True, 'verify:khabar': True, 'verify:jsapp': True, 'verify:refused': False, 'verify:dead': True, 'verify:mute': False, 'tag:slow': False, 'tag:incomplete': False, 'deep:pytorch': False, 'again:local': False, 'persian:variants': False, 'resume': False, 'override:ma"
+ ],
+ "tests": {
+  "starts": {
+   "pass": true
+  },
+  "verify:salem": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:kond": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:kheylikond": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:naghes": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:captcha": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:mamnoo": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:khata": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:filter": {
+   "pass": true,
+   "got": "filtered",
+   "want": "filtered"
+  },
+  "verify:dnsfilter": {
+   "pass": true,
+   "got": "filtered",
+   "want": "filtered"
+  },
+  "verify:onlyhttp": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:badcert": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:wwwonly": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:splitdns": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:khabar": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:jsapp": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:refused": {
+   "pass": false,
+   "got": "working",
+   "want": "unreachable"
+  },
+  "verify:dead": {
+   "pass": true,
+   "got": "unreachable",
+   "want": "unreachable"
+  },
+  "verify:mute": {
+   "pass": false,
+   "got": "working",
+   "want": "unknown|unreachable"
+  },
+  "tag:slow": {
+   "pass": false
+  },
+  "tag:incomplete": {
+   "pass": false
+  },
+  "deep:pytorch": {
+   "pass": false,
+   "seconds": null,
+   "job_state": "completed"
+  },
+  "again:local": {
+   "pass": false,
+   "seconds": 0.19,
+   "new_requests": 0
+  },
+  "persian:variants": {
+   "pass": false,
+   "detail": {
+    "persian+zwnj": false,
+    "arabic letters": false,
+    "space for zwnj": false,
+    "zwnj": false,
+    "plain": false
+   },
+   "crawl_seconds": null
+  },
+  "resume": {
+   "pass": false,
+   "before": 0,
+   "while_paused": 0,
+   "after_new": 0,
+   "refetched": 0,
+   "final_state": "completed",
+   "news_total": 0
+  },
+  "override:mark_working": {
+   "pass": true,
+   "detail": [
+    "working",
+    "{\"id\": 21, \"domain\": \"dead-lab.ir\", \"title\": \"dead-lab.ir\", \"status\": \"working\", \"status_reason\": \"تأیید دستی توسط کاربر (Override)\", \"load_time_sec\": 0, \"last_check_time\": \"2027-01-01 14:29:33\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.99.99\", \"health_flags\": [], \"is_deleted\": 0"
+   ]
+  },
+  "override:delete": {
+   "pass": true,
+   "detail": null
+  },
+  "override:wrong_tag": {
+   "pass": false,
+   "detail": [
+    null,
+    [],
+    "no tag to test"
+   ]
+  },
+  "egress:no_google_or_foreign_dns": {
+   "pass": true,
+   "contacts": []
+  }
+ },
+ "app_start": 1798813602.1794562,
+ "ram_last_mb": 87,
+ "ram_peak_mb": 401,
+ "health": [
+  200,
+  {
+   "ok": true
+  }
+ ],
+ "start_seconds": 0.8,
+ "added_after": 171.0,
+ "sites": {
+  "kond": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد",
+   "raw": "{\"id\": 19, \"domain\": \"kond-lab.ir\", \"title\": \"kond-lab.ir\", \"status\": \"working\", \"status_reason\": \"محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد\", \"load_time_sec\": 0.44, \"last_check_time\": \"2027-01-01 14:27:23\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.12\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:27:23\", \"tags\": []}"
+  },
+  "kheylikond": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد",
+   "raw": "{\"id\": 18, \"domain\": \"kheylikond-lab.ir\", \"title\": \"kheylikond-lab.ir\", \"status\": \"working\", \"status_reason\": \"محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد\", \"load_time_sec\": 0.43, \"last_check_time\": \"2027-01-01 14:27:23\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.25\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:27:23\", \"tags\": []}"
+  },
+  "naghes": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+   "raw": "{\"id\": 1, \"domain\": \"naghes-lab.ir\", \"title\": \"سایت ناقص\", \"status\": \"working\", \"status_reason\": \"سایت با موفقیت پاسخ داد و محتوا در دسترس است\", \"load_time_sec\": 0.07, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.13\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "captcha": {
+   "status": "unknown",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "شناسایی سامانه کپچا یا بررسی امنیتی ضد ربات",
+   "raw": "{\"id\": 3, \"domain\": \"captcha-lab.ir\", \"title\": \"بررسی امنیتی\", \"status\": \"unknown\", \"status_reason\": \"شناسایی سامانه کپچا یا بررسی امنیتی ضد ربات\", \"load_time_sec\": 0.09, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.14\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "mamnoo": {
+   "status": "unknown",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "پاسخ امنیتی HTTP 403 (دسترسی محدود)",
+   "raw": "{\"id\": 5, \"domain\": \"mamnoo-lab.ir\", \"title\": \"403 Forbidden\", \"status\": \"unknown\", \"status_reason\": \"پاسخ امنیتی HTTP 403 (دسترسی محدود)\", \"load_time_sec\": 0.06, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.15\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "khata": {
+   "status": "unknown",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "خطای سرور HTTP 502 با محتوای غیرقابل پردازش",
+   "raw": "{\"id\": 8, \"domain\": \"khata-lab.ir\", \"title\": \"502 Bad Gateway\", \"status\": \"unknown\", \"status_reason\": \"خطای سرور HTTP 502 با محتوای غیرقابل پردازش\", \"load_time_sec\": 0.06, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.24\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "filter": {
+   "status": "filtered",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "آی‌فریم پالایش پیوندها در صفحه یافت شد",
+   "raw": "{\"id\": 9, \"domain\": \"filter-lab.ir\", \"title\": \"M\", \"status\": \"filtered\", \"status_reason\": \"آی‌فریم پالایش پیوندها در صفحه یافت شد\", \"load_time_sec\": 0.06, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.16\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "dnsfilter": {
+   "status": "filtered",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "آدرس IP در رنج مسدودسازی ملی (10.10.34.0/24) قرار دارد: 10.10.34.35",
+   "raw": "{\"id\": 7, \"domain\": \"dnsfilter-lab.ir\", \"title\": \"dnsfilter-lab.ir\", \"status\": \"filtered\", \"status_reason\": \"آدرس IP در رنج مسدودسازی ملی (10.10.34.0/24) قرار دارد: 10.10.34.35\", \"load_time_sec\": 0.05, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"10.10.34.35\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "onlyhttp": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+   "raw": "{\"id\": 6, \"domain\": \"onlyhttp-lab.ir\", \"title\": \"باز onlyhttp-lab.ir\", \"status\": \"working\", \"status_reason\": \"سایت با موفقیت پاسخ داد و محتوا در دسترس است\", \"load_time_sec\": 0, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.20\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "badcert": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+   "raw": "{\"id\": 10, \"domain\": \"badcert-lab.ir\", \"title\": \"باز badcert-lab.ir\", \"status\": \"working\", \"status_reason\": \"سایت با موفقیت پاسخ داد و محتوا در دسترس است\", \"load_time_sec\": 0.06, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.21\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "wwwonly": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+   "raw": "{\"id\": 11, \"domain\": \"wwwonly-lab.ir\", \"title\": \"باز wwwonly-lab.ir\", \"status\": \"working\", \"status_reason\": \"سایت با موفقیت پاسخ داد و محتوا در دسترس است\", \"load_time_sec\": 0.05, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"داخلی (Domestic)\", \"ip_address\": \"\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "splitdns": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+   "raw": "{\"id\": 12, \"domain\": \"splitdns-lab.ir\", \"title\": \"باز splitdns-lab.ir\", \"status\": \"working\", \"status_reason\": \"سایت با موفقیت پاسخ داد و محتوا در دسترس است\", \"load_time_sec\": 0.06, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.23\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "khabar": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+   "raw": "{\"id\": 4, \"domain\": \"khabar-lab.ir\", \"title\": \"خبرگزاری نمونه\", \"status\": \"working\", \"status_reason\": \"سایت با موفقیت پاسخ داد و محتوا در دسترس است\", \"load_time_sec\": 0.06, \"last_check_time\": \"2027-01-01 14:26:43\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.19\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  },
+  "jsapp": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+   "raw": "{\"id\": 16, \"domain\": \"jsapp-lab.ir\", \"title\": \"jsapp-lab.ir\", \"status\": \"working\", \"status_reason\": \"سایت با موفقیت پاسخ داد و محتوا در دسترس است\", \"load_time_sec\": 0.07, \"last_check_time\": \"2027-01-01 14:26:44\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.27\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:44\", \"tags\": []}"
+  },
+  "refused": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد",
+   "raw": "{\"id\": 17, \"domain\": \"refused-lab.ir\", \"title\": \"refused-lab.ir\", \"status\": \"working\", \"status_reason\": \"محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد\", \"load_time_sec\": 0.6, \"last_check_time\": \"2027-01-01 14:26:44\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.200\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:44\", \"tags\": []}"
+  },
+  "mute": {
+   "status": "working",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد",
+   "raw": "{\"id\": 20, \"domain\": \"mute-lab.ir\", \"title\": \"mute-lab.ir\", \"status\": \"working\", \"status_reason\": \"محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد\", \"load_time_sec\": 0.39, \"last_check_time\": \"2027-01-01 14:27:24\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.30\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:27:24\", \"tags\": []}"
+  },
+  "dead": {
+   "status": "unreachable",
+   "after_s": 171.2,
+   "slow": false,
+   "incomplete": false,
+   "reason": "پایان مهلت زمانی اتصال (Timeout): timed out",
+   "raw": "{\"id\": 21, \"domain\": \"dead-lab.ir\", \"title\": \"dead-lab.ir\", \"status\": \"unreachable\", \"status_reason\": \"پایان مهلت زمانی اتصال (Timeout): timed out\", \"load_time_sec\": 0, \"last_check_time\": \"2027-01-01 14:29:33\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.99.99\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:29:33\", \"tags\": []}"
+  },
+  "salem": {
+   "status": "working",
+   "after_s": 174.4,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سایت با موفقیت پاسخ داد و محتوا در دسترس است",
+   "raw": "{\"id\": 2, \"domain\": \"salem-lab.ir\", \"title\": \"سایت سالم\", \"status\": \"working\", \"status_reason\": \"سایت با موفقیت پاسخ داد و محتوا در دسترس است\", \"load_time_sec\": 0.07, \"last_check_time\": \"2027-01-01 14:29:34\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.10.11\", \"health_flags\": [], \"is_deleted\": 0, \"manual_status\": null, \"created_at\": \"2027-01-01 14:26:43\", \"tags\": []}"
+  }
+ },
+ "verify_seconds": 174.4,
+ "pytorch_answer": "{\"query\": \"pytorch\", \"hits\": [], \"stats\": {\"query\": \"pytorch\", \"scanned_pages_count\": 0, \"found_count\": 0, \"total_pages_in_db\": 0}}",
+ "restart": [
+  0.5,
+  true
+ ],
+ "override_detail": {
+  "mark": 200,
+  "delete": 200,
+  "dead_after": [
+   "working",
+   "{\"id\": 21, \"domain\": \"dead-lab.ir\", \"title\": \"dead-lab.ir\", \"status\": \"working\", \"status_reason\": \"تأیید دستی توسط کاربر (Override)\", \"load_time_sec\": 0, \"last_check_time\": \"2027-01-01 14:29:33\", \"dns_resolver\": \"شکن (Shecan Primary)\", \"ip_address\": \"5.160.99.99\", \"health_flags\": [], \"is_deleted\": 0"
+  ],
+  "refused_after": null,
+  "tags_after": []
+ },
+ "foreign": [],
+ "foreign_names_asked": [
+  "wwwonly-lab.ir.local"
+ ]
+}

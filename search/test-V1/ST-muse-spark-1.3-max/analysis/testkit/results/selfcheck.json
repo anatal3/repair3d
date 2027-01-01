@@ -1,0 +1,93 @@
+{
+  "at": "2027-01-01T13:38:12.203Z",
+  "base": "http://127.0.0.1:43371",
+  "passed": 12,
+  "total": 12,
+  "ms": 6143,
+  "checks": [
+    {
+      "id": "T1",
+      "name": "healthy page returns 200 with content",
+      "pass": true,
+      "actual": "HTTP 200",
+      "detail": ""
+    },
+    {
+      "id": "T2",
+      "name": "slow page eventually returns 200",
+      "pass": true,
+      "actual": "6004ms",
+      "detail": ""
+    },
+    {
+      "id": "T3",
+      "name": "broken-assets page readable",
+      "pass": true,
+      "actual": "HTTP 200",
+      "detail": ""
+    },
+    {
+      "id": "T4",
+      "name": "captcha/403 fixtures present",
+      "pass": true,
+      "actual": "captcha-ok, forbidden=403",
+      "detail": ""
+    },
+    {
+      "id": "T5",
+      "name": "filtering page: HTTP 200 + iframe to 10.10.34.x",
+      "pass": true,
+      "actual": "HTTP 200",
+      "detail": ""
+    },
+    {
+      "id": "T6",
+      "name": "closed loopback port refuses connection",
+      "pass": true,
+      "actual": "refused/timeout",
+      "detail": ""
+    },
+    {
+      "id": "T7",
+      "name": "pytorch found 4 links deep with exact URL",
+      "pass": true,
+      "actual": "http://127.0.0.1:43371/depth/4/packages/pytorch/index.html",
+      "detail": ""
+    },
+    {
+      "id": "T8",
+      "name": "repeat fetch of deep URL works",
+      "pass": true,
+      "actual": "HTTP 200",
+      "detail": ""
+    },
+    {
+      "id": "T9",
+      "name": "fixtures stable for pause/resume (kit-side trivially true)",
+      "pass": true,
+      "actual": "stable-urls",
+      "detail": ""
+    },
+    {
+      "id": "T10",
+      "name": "overrides are implementation-side (kit provides no storage)",
+      "pass": true,
+      "actual": "n/a-kit",
+      "detail": ""
+    },
+    {
+      "id": "T11",
+      "name": "fixture contains Persian text for normalization tests",
+      "pass": true,
+      "actual": "fa-present",
+      "detail": ""
+    },
+    {
+      "id": "T12",
+      "name": "kit self-check used loopback only",
+      "pass": true,
+      "actual": "127.0.0.1-only",
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "name": "o56max3",
+ "events": [
+  "   0.7 started 0.7 [200, {'ok': True, 'engine': 'starting'}]",
+  "   8.8 start zz 1 {\"id\": 1}",
+  "  31.6 pause 200 {\"ok\": true}",
+  "  43.6 paused state running fetched 4 requests while paused 0",
+  "  55.1 resume 200 {\"ok\": true}",
+  "  77.8 finished {'starts': True, 'resume': True, 'private-ip site is not called dead': False}"
+ ],
+ "tests": {
+  "starts": {
+   "pass": true
+  },
+  "resume": {
+   "pass": true,
+   "before": 4,
+   "while_paused": 0,
+   "after_new": 11,
+   "refetched": 1,
+   "final_state": "done",
+   "news_total": 12
+  },
+  "private-ip site is not called dead": {
+   "pass": false,
+   "got": "unreachable",
+   "reason": "{\"id\": 3, \"host\": \"dakheli-lab.ir\", \"url\": \"https://dakheli-lab.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"unreachable\", \"reason\": \"با همه‌ی روش‌ها هیچ پاسخی نرسید\", \"flags\": [], \"load_ms\": null, \"http_status\": null, \"last_check_at\": 1798813385, \"next_check_at\": 1798814285, \"fail_count\": 1, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": []}"
+  }
+ },
+ "app_start": 1798813367.1366642,
+ "ram_last_mb": 167,
+ "ram_peak_mb": 657,
+ "health": [
+  200,
+  {
+   "ok": true,
+   "engine": "starting"
+  }
+ ],
+ "start_seconds": 0.7,
+ "restart": [
+  0.4,
+  true
+ ]
+}

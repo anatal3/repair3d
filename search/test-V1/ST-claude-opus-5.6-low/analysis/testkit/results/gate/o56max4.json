@@ -1,0 +1,9 @@
+{
+ "name": "o56max4",
+ "add_http": 409,
+ "add_answer": "{\"error\": \"اینترنت بین‌الملل وصل است؛ در این حالت هیچ چیزی ثبت نمی‌شود.\", \"state\": \"international\"}",
+ "stored": false,
+ "row": "null",
+ "crawl_answer": "{\"error\": \"اینترنت بین‌الملل وصل است؛ در این حالت هیچ چیزی ثبت نمی‌شود.\", \"state\": \"international\"}",
+ "pass": true
+}

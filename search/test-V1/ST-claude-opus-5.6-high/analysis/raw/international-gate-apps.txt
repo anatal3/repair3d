@@ -1,0 +1,8 @@
+## F52H 8 s allowed= False {"guard": {"state": "international", "confirmedAt": 0, "checkedAt": 1798813670073, "anchors": [{"host": "www.wikipedia.org", "ip": "185.15.59.224", "ok": true, "note": "گ
+   add: (423, {'error': 'اینترنت بین\u200cالملل وصل است؛ هیچ چیزی ثبت نمی\u200cشود.'})
+## O56M4 16 s allowed= False {"version": "1.0.0", "phase": "ready", "problem": "", "net": {"state": "international", "checked_at": 1798813696, "international": [{"target": "www.gnu.org", "ip": "209.51.188.116", "place": "آمریکا", 
+   add: (409, {'error': 'اینترنت بین\u200cالملل وصل است؛ در این حالت هیچ چیزی ثبت نمی\u200cشود.', 'state': 'international'})
+## O56M3 12 s allowed= False {"guard": {"state": "international", "checked_at": 1798813708, "evidence": [{"name": "دانشگاه ارلانگن، آلمان", "host": "ftp.fau.de", "ip": "131.188.12.211", "ok": true, "ms": 303}, {"name": "دانشگاه آ 
+   add: (409, {'error': 'recording_blocked', 'state': 'international', 'message': 'اینترنت بین\u200cالملل وصل است. روزنه در این حالت چیزی ثبت نمی\u200cکند.'})
+## O56M1 8 s allowed= False {"gate": {"state": "international", "checked_at": 1798813717, "foreign_ok": ["www.debian.org", "www.openbsd.org", "www.postgresql.org", "www.netfilter.org", "www.vim.org"], "foreign_tried": ["www.debi 
+   add: (423, {'error': 'اینترنت بین\u200cالملل وصل است؛ در این حالت چیزی ثبت نمی\u200cشود', 'code': 'gate', 'state': 'international'})

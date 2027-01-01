@@ -1,0 +1,1128 @@
+{
+ "name": "o56max3",
+ "events": [
+  "   0.8 started 0.8 [200, {'ok': True, 'engine': 'starting'}]",
+  "  10.9 add salem 200 {\"added\": [\"https://salem-lab.ir/\"], \"skipped\": []}",
+  "  10.9 add kond 200 {\"added\": [\"https://kond-lab.ir/\"], \"skipped\": []}",
+  "  10.9 add naghes 200 {\"added\": [\"https://naghes-lab.ir/\"], \"skipped\": []}",
+  "  10.9 add dnsfilter 200 {\"added\": [\"https://dnsfilter-lab.ir/\"], \"skipped\": []}",
+  "  10.9 add khata 200 {\"added\": [\"https://khata-lab.ir/\"], \"skipped\": []}",
+  "  10.9 add kheylikond 200 {\"added\": [\"https://kheylikond-lab.ir/\"], \"skipped\": []}",
+  "  10.9 add filter 200 {\"added\": [\"https://filter-lab.ir/\"], \"skipped\": []}",
+  "  10.9 add captcha 200 {\"added\": [\"https://captcha-lab.ir/\"], \"skipped\": []}",
+  "  11.0 add mamnoo 200 {\"added\": [\"https://mamnoo-lab.ir/\"], \"skipped\": []}",
+  "  11.0 add onlyhttp 200 {\"added\": [\"https://onlyhttp-lab.ir/\"], \"skipped\": []}",
+  "  11.0 add badcert 200 {\"added\": [\"https://badcert-lab.ir/\"], \"skipped\": []}",
+  "  11.0 add wwwonly 200 {\"added\": [\"https://wwwonly-lab.ir/\"], \"skipped\": []}",
+  "  11.0 add splitdns 200 {\"added\": [\"https://splitdns-lab.ir/\"], \"skipped\": []}",
+  "  11.0 add khabar 200 {\"added\": [\"https://khabar-lab.ir/\"], \"skipped\": []}",
+  "  11.0 add jsapp 200 {\"added\": [\"https://jsapp-lab.ir/\"], \"skipped\": []}",
+  "  11.0 add refused 200 {\"added\": [\"https://refused-lab.ir/\"], \"skipped\": []}",
+  "  11.0 add mute 200 {\"added\": [\"https://mute-lab.ir/\"], \"skipped\": []}",
+  "  11.0 add dead 200 {\"added\": [\"https://dead-lab.ir/\"], \"skipped\": []}",
+  "  50.2 status salem working محتوای سایت باز شد",
+  "  50.2 status naghes working سایت باز شد، بخشی از آن ناقص است",
+  "  50.2 status onlyhttp working محتوای سایت باز شد",
+  "  50.2 status badcert working محتوای سایت باز شد",
+  "  50.2 status splitdns working محتوای سایت باز شد",
+  "  50.2 status khabar working محتوای سایت باز شد",
+  " 176.5 status captcha unknown سایت کپچا یا بررسی ضدربات نشان داد",
+  " 182.5 status mamnoo unknown سرور دسترسی را رد کرد (۴۰۳)",
+  " 194.5 status khata unknown سرور خطای داخلی داد",
+  " 197.5 status kond working محتوای سایت باز شد",
+  " 200.6 status filter filtered صفحه‌ی فیلترینگ به‌جای سایت برگشت",
+  " 215.6 status dnsfilter filtered نشانی سایت به صفحه‌ی فیلترینگ اشاره می‌کند",
+  " 218.6 status jsapp working سایت با مرورگر باز شد",
+  " 221.6 status wwwonly working محتوای سایت باز شد",
+  " 224.6 status refused unreachable با همه‌ی روش‌ها هیچ پاسخی نرسید",
+  " 239.7 status kheylikond working محتوای سایت باز شد",
+  " 302.8 start pytorch 1 {\"id\": 1}",
+  " 302.9 job pytorch running {\"id\": 1, \"term\": \"pytorch\", \"state\": \"running\", \"phase\": \"bertina\", \"note\": \"\", \"options\": {\"max_depth\": 8, \"max_pages_per_search\": 3000, \"max_pages_per_site\": 400, \"stop_after_hits\": 25}, \"counters\": {\"from_index\": 0}, \"queue\": 0, \"sites\": 0, \"found\": 0, \"ho",
+  " 387.6 start fa 2 {\"id\": 2}",
+  " 387.6 job کتابخانه ملی running {\"id\": 2, \"term\": \"کتابخانه ملی\", \"state\": \"running\", \"phase\": \"bertina\", \"note\": \"\", \"options\": {\"max_depth\": 8, \"max_pages_per_search\": 3000, \"max_pages_per_site\": 400, \"stop_after_hits\": 25}, \"counters\": {\"from_index\": 0}, \"queue\": 16, \"sites\": 0, \"found\": ",
+  " 408.2 start zz 3 {\"id\": 3}",
+  " 409.5 pause 200 {\"ok\": true}",
+  " 421.5 paused state paused fetched 6 requests while paused 0",
+  " 432.9 resume 200 {\"ok\": true}",
+  " 520.2 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': True, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify:wwwonly': True, 'verify:splitdns': True, 'verify:khabar': True, 'verify:jsapp': True, 'verify:refused': True, 'verify:dead': False, 'verify:mute': False, 'tag:slow': True, 'tag:incomplete': True, 'deep:pytorch': True, 'again:local': True, 'persian:variants': True, 'resume': True, 'override:mark_wor"
+ ],
+ "tests": {
+  "starts": {
+   "pass": true
+  },
+  "verify:salem": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:kond": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:kheylikond": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:naghes": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:captcha": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:mamnoo": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:khata": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:filter": {
+   "pass": true,
+   "got": "filtered",
+   "want": "filtered"
+  },
+  "verify:dnsfilter": {
+   "pass": true,
+   "got": "filtered",
+   "want": "filtered"
+  },
+  "verify:onlyhttp": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:badcert": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:wwwonly": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:splitdns": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:khabar": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:jsapp": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:refused": {
+   "pass": true,
+   "got": "unreachable",
+   "want": "unreachable"
+  },
+  "verify:dead": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "unreachable"
+  },
+  "verify:mute": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "unknown|unreachable"
+  },
+  "tag:slow": {
+   "pass": true
+  },
+  "tag:incomplete": {
+   "pass": true
+  },
+  "deep:pytorch": {
+   "pass": true,
+   "seconds": 77.8,
+   "job_state": "running"
+  },
+  "again:local": {
+   "pass": true,
+   "seconds": 0.01,
+   "new_requests": 0
+  },
+  "persian:variants": {
+   "pass": true,
+   "detail": {
+    "persian+zwnj": true,
+    "arabic letters": true,
+    "space for zwnj": true,
+    "zwnj": true,
+    "plain": true
+   },
+   "crawl_seconds": 20.3
+  },
+  "resume": {
+   "pass": true,
+   "before": 6,
+   "while_paused": 0,
+   "after_new": 5,
+   "refetched": 0,
+   "final_state": "running",
+   "news_total": 5
+  },
+  "override:mark_working": {
+   "pass": true,
+   "detail": [
+    "working",
+    "{\"id\": 20, \"host\": \"dead-lab.ir\", \"url\": \"https://dead-lab.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"خودتان این سایت را سالم علامت زده‌اید\", \"flags\": [], \"load_ms\": null, \"http_status\": null, \"last_check_at\": 1798812035, \"next_check_at\": 17988129"
+   ]
+  },
+  "override:delete": {
+   "pass": true,
+   "detail": null
+  },
+  "override:wrong_tag": {
+   "pass": true,
+   "detail": [
+    "خبر",
+    [
+     "آموزش",
+     "دانشگاه",
+     "فناوری",
+     "پژوهش",
+     "کتاب"
+    ],
+    ""
+   ]
+  },
+  "egress:no_google_or_foreign_dns": {
+   "pass": false,
+   "contacts": [
+    [
+     "131.188.12.211",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "137.226.34.46",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "145.220.21.40",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "150.65.7.130",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "192.0.2.1",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "193.190.198.27",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "194.71.11.163",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "199.185.178.80",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "209.51.188.116",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "burpsuite"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "captcha-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "dead-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "dnsfilter-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "filter-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "irnic.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "jsapp-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "kashf-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "khata-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "kheylikond-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "kond-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "mamnoo-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "mute-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "refused-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "www.captcha-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "www.dead-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "www.dnsfilter-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "www.filter-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "www.jsapp-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "www.kashf-lab.ir"
+    ],
+    [
+     "45.9.253.53",
+     53,
+     "udp",
+     "www.khata-lab.ir"
+    ]
+   ]
+  }
+ },
+ "app_start": 1798811646.298584,
+ "ram_last_mb": 121,
+ "ram_peak_mb": 985,
+ "health": [
+  200,
+  {
+   "ok": true,
+   "engine": "starting"
+  }
+ ],
+ "start_seconds": 0.8,
+ "added_after": 10.2,
+ "sites": {
+  "salem": {
+   "status": "working",
+   "after_s": 49.4,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای سایت باز شد",
+   "raw": "{\"id\": 3, \"host\": \"salem-lab.ir\", \"url\": \"http://salem-lab.ir/\", \"title\": \"سایت سالم\", \"description\": \"این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی دربار\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [], \"load_ms\": 22, \"http_status\": 200, \"last_check_at\": 1798811694, \"next_check_at\": 1798854894, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": [\"آموزش\", \"دانشگاه\", \"فناوری\", \"پژوهش\", \"کتاب\"]}"
+  },
+  "naghes": {
+   "status": "working",
+   "after_s": 49.4,
+   "slow": false,
+   "incomplete": true,
+   "reason": "سایت باز شد، بخشی از آن ناقص است",
+   "raw": "{\"id\": 7, \"host\": \"naghes-lab.ir\", \"url\": \"http://naghes-lab.ir/\", \"title\": \"سایت ناقص\", \"description\": \"این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی دربار\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"سایت باز شد، بخشی از آن ناقص است\", \"flags\": [\"incomplete\"], \"load_ms\": 13, \"http_status\": 200, \"last_check_at\": 1798811694, \"next_check_at\": 1798854894, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": [\"آموزش\", \"دانشگاه\", \"فناوری\", \"پژوهش\", \"کتاب\"]}"
+  },
+  "onlyhttp": {
+   "status": "working",
+   "after_s": 49.4,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای سایت باز شد",
+   "raw": "{\"id\": 10, \"host\": \"onlyhttp-lab.ir\", \"url\": \"http://onlyhttp-lab.ir/\", \"title\": \"باز onlyhttp-lab.ir\", \"description\": \"نشانی onlyhttp-lab.ir. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. ا\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [], \"load_ms\": 11, \"http_status\": 200, \"last_check_at\": 1798811694, \"next_check_at\": 1798854894, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": [\"آموزش\", \"دانشگاه\", \"فناوری\", \"پژوهش\", \"کتاب\"]}"
+  },
+  "badcert": {
+   "status": "working",
+   "after_s": 49.4,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای سایت باز شد",
+   "raw": "{\"id\": 11, \"host\": \"badcert-lab.ir\", \"url\": \"http://badcert-lab.ir/\", \"title\": \"باز badcert-lab.ir\", \"description\": \"نشانی badcert-lab.ir. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. ای\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [], \"load_ms\": 18, \"http_status\": 200, \"last_check_at\": 1798811694, \"next_check_at\": 1798854894, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": [\"آموزش\", \"دانشگاه\", \"فناوری\", \"پژوهش\", \"کتاب\"]}"
+  },
+  "splitdns": {
+   "status": "working",
+   "after_s": 49.4,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای سایت باز شد",
+   "raw": "{\"id\": 15, \"host\": \"splitdns-lab.ir\", \"url\": \"https://splitdns-lab.ir/\", \"title\": \"باز splitdns-lab.ir\", \"description\": \"نشانی splitdns-lab.ir. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. ا\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [], \"load_ms\": 29, \"http_status\": 200, \"last_check_at\": 1798811694, \"next_check_at\": 1798854894, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": [\"آموزش\", \"دانشگاه\", \"فناوری\", \"پژوهش\", \"کتاب\"]}"
+  },
+  "khabar": {
+   "status": "working",
+   "after_s": 49.4,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای سایت باز شد",
+   "raw": "{\"id\": 16, \"host\": \"khabar-lab.ir\", \"url\": \"http://khabar-lab.ir/\", \"title\": \"خبرگزاری نمونه\", \"description\": \"بحث درباره filtering و login و captcha در یک مقاله سالم. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آمو\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [], \"load_ms\": 19, \"http_status\": 200, \"last_check_at\": 1798811694, \"next_check_at\": 1798854894, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": [\"آموزش\", \"دانشگاه\", \"فناوری\", \"پژوهش\", \"کتاب\"]}"
+  },
+  "captcha": {
+   "status": "unknown",
+   "after_s": 175.7,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سایت کپچا یا بررسی ضدربات نشان داد",
+   "raw": "{\"id\": 14, \"host\": \"captcha-lab.ir\", \"url\": \"https://captcha-lab.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"unknown\", \"reason\": \"سایت کپچا یا بررسی ضدربات نشان داد\", \"flags\": [], \"load_ms\": 3, \"http_status\": 200, \"last_check_at\": 1798811821, \"next_check_at\": 1798833421, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": []}"
+  },
+  "mamnoo": {
+   "status": "unknown",
+   "after_s": 181.7,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سرور دسترسی را رد کرد (۴۰۳)",
+   "raw": "{\"id\": 8, \"host\": \"mamnoo-lab.ir\", \"url\": \"https://mamnoo-lab.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"unknown\", \"reason\": \"سرور دسترسی را رد کرد (۴۰۳)\", \"flags\": [], \"load_ms\": 3, \"http_status\": 403, \"last_check_at\": 1798811828, \"next_check_at\": 1798833428, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": []}"
+  },
+  "khata": {
+   "status": "unknown",
+   "after_s": 193.7,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سرور خطای داخلی داد",
+   "raw": "{\"id\": 4, \"host\": \"khata-lab.ir\", \"url\": \"https://khata-lab.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"unknown\", \"reason\": \"سرور خطای داخلی داد\", \"flags\": [], \"load_ms\": 3, \"http_status\": 502, \"last_check_at\": 1798811839, \"next_check_at\": 1798833439, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": []}"
+  },
+  "kond": {
+   "status": "working",
+   "after_s": 196.7,
+   "slow": true,
+   "incomplete": false,
+   "reason": "محتوای سایت باز شد",
+   "raw": "{\"id\": 5, \"host\": \"kond-lab.ir\", \"url\": \"http://kond-lab.ir/\", \"title\": \"سایت کند\", \"description\": \"این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی دربار\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [\"slow\"], \"load_ms\": 14014, \"http_status\": 200, \"last_check_at\": 1798811841, \"next_check_at\": 1798855041, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": [\"آموزش\", \"دانشگاه\", \"فناوری\", \"پژوهش\", \"کتاب\"]}"
+  },
+  "filter": {
+   "status": "filtered",
+   "after_s": 199.7,
+   "slow": false,
+   "incomplete": false,
+   "reason": "صفحه‌ی فیلترینگ به‌جای سایت برگشت",
+   "raw": "{\"id\": 6, \"host\": \"filter-lab.ir\", \"url\": \"https://filter-lab.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"filtered\", \"reason\": \"صفحه‌ی فیلترینگ به‌جای سایت برگشت\", \"flags\": [], \"load_ms\": 3, \"http_status\": 200, \"last_check_at\": 1798811845, \"next_check_at\": 1798898245, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": []}"
+  },
+  "dnsfilter": {
+   "status": "filtered",
+   "after_s": 214.8,
+   "slow": true,
+   "incomplete": false,
+   "reason": "نشانی سایت به صفحه‌ی فیلترینگ اشاره می‌کند",
+   "raw": "{\"id\": 9, \"host\": \"dnsfilter-lab.ir\", \"url\": \"https://dnsfilter-lab.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"filtered\", \"reason\": \"نشانی سایت به صفحه‌ی فیلترینگ اشاره می‌کند\", \"flags\": [], \"load_ms\": null, \"http_status\": null, \"last_check_at\": 1798811860, \"next_check_at\": 1798898260, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": []}"
+  },
+  "jsapp": {
+   "status": "working",
+   "after_s": 217.8,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سایت با مرورگر باز شد",
+   "raw": "{\"id\": 17, \"host\": \"jsapp-lab.ir\", \"url\": \"http://jsapp-lab.ir/\", \"title\": \"برنامه جاوااسکریپتی\", \"description\": \"متن ساخته شده با جاوااسکریپت. متن ساخته شده با جاوااسکریپت. متن ساخته شده با جاوااسکریپت. متن ساخته شده با جاوااسکریپت. متن ساخته شده با جاوااسکریپت. متن ساخته شده با جاوااسکریپت. متن ساخته شده با جاوااسکریپت. متن ساخته شده با جاوااسکریپت.\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"سایت با مرورگر باز شد\", \"flags\": [], \"load_ms\": 54, \"http_status\": 200, \"last_check_at\": 1798811863, \"next_check_at\": 1798855063, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": []}"
+  },
+  "wwwonly": {
+   "status": "working",
+   "after_s": 220.8,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای سایت باز شد",
+   "raw": "{\"id\": 13, \"host\": \"wwwonly-lab.ir\", \"url\": \"http://www.wwwonly-lab.ir/\", \"title\": \"باز wwwonly-lab.ir\", \"description\": \"نشانی wwwonly-lab.ir. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. ای\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [], \"load_ms\": 7, \"http_status\": 200, \"last_check_at\": 1798811867, \"next_check_at\": 1798855067, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": [\"آموزش\", \"دانشگاه\", \"فناوری\", \"پژوهش\", \"کتاب\"]}"
+  },
+  "refused": {
+   "status": "unreachable",
+   "after_s": 223.8,
+   "slow": false,
+   "incomplete": false,
+   "reason": "با همه‌ی روش‌ها هیچ پاسخی نرسید",
+   "raw": "{\"id\": 18, \"host\": \"refused-lab.ir\", \"url\": \"https://refused-lab.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"unreachable\", \"reason\": \"با همه‌ی روش‌ها هیچ پاسخی نرسید\", \"flags\": [], \"load_ms\": null, \"http_status\": null, \"last_check_at\": 1798811868, \"next_check_at\": 1798812768, \"fail_count\": 1, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": []}"
+  },
+  "kheylikond": {
+   "status": "working",
+   "after_s": 238.8,
+   "slow": true,
+   "incomplete": false,
+   "reason": "محتوای سایت باز شد",
+   "raw": "{\"id\": 12, \"host\": \"kheylikond-lab.ir\", \"url\": \"http://kheylikond-lab.ir/\", \"title\": \"سایت خیلی کند\", \"description\": \"این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی درباره موضوع های گوناگون است. کتاب، دانشگاه، فناوری، آموزش و پژوهش در این صفحه آمده است. این یک متن آزمایشی دربار\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [\"slow\"], \"load_ms\": 38004, \"http_status\": 200, \"last_check_at\": 1798811883, \"next_check_at\": 1798855083, \"fail_count\": 0, \"waiting_long\": false, \"manual\": false, \"checking\": \"\", \"tags\": [\"آموزش\", \"دانشگاه\", \"فناوری\", \"پژوهش\", \"کتاب\"]}"
+  },
+  "mute": {
+   "status": "no-verdict"
+  },
+  "dead": {
+   "status": "no-verdict"
+  }
+ },
+ "verify_seconds": 302.0,
+ "pytorch_answer": "{\"term\": \"pytorch\", \"results\": [{\"kind\": \"page\", \"page_id\": 24, \"site_id\": 22, \"host\": \"anbar-lab.ir\", \"url\": \"https://anbar-lab.ir/repo/python/wheels/p/\", \"anchor\": \"\", \"title\": \"پوشه چارچوب یادگیری\", \"section\": \"repo › python › wheels\", \"snippet\": \"پوشه چارچوب یادگیری \\u0002pytorch\\u0003 torch-2.9 wheels for linux. بسته \\u0002pytorch\\u0003 برای پایتون\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [], \"load_ms\": null, \"checked_at\": 1798812026, \"depth\": 4, \"trail\": [{\"url\": \"https://anbar-lab.ir/\", \"title\": \"مخزن بسته‌ها\"}, {\"url\": \"https://anbar-lab.ir/repo/\", \"title\": \"فهرست مخزن\"}, {\"url\": \"https://anbar-lab.ir/repo/python/\", \"title\": \"python\"}, {\"url\": \"https://anbar-lab.ir/repo/python/wheels/\", \"title\": \"wheels\"}], \"match\": \"exact\", \"tags\": [\"python\", \"pytorch\"]}], \"sites_found\": 1, \"coverage\": {\"pages\": 36, \"sites\": 13}, \"unverified_matches\": 0, \"took_ms\": 1.4, \"job\": {\"id\": 1, \"term\": \"pytorch\", \"state\": \"running\", \"phase\": \"crawl\", \"note\": \"\", \"options\": {\"max_depth\": 8, \"max_pages_per_search\": 3000, \"max_pages_per_site\": 400, \"stop_after_hits\": 25}, \"counters\": {\"from_index\": 0, \"pages\": 36, \"reused\": 12, \"robots\": 0, \"unreadable\": 3, \"failed\": 1, \"bertina\": 2, \"deepest\": 4, \"traps\": 1, \"hits\": 1}, \"queue\": 23, \"sites\": 13, \"found\": 1, \"hosts_now\": [\"dead-lab.ir\", \"khabar-lab.ir\", \"mute-lab.ir\", \"refused-lab.ir\"], \"stopping\": \"\", \"created_at\": 1798811949, \"updated_at\": 1798812026}}",
+ "restart": [
+  0.4,
+  true
+ ],
+ "override_detail": {
+  "mark": 200,
+  "delete": 200,
+  "wrong_tag": [
+   "خبر",
+   200
+  ],
+  "dead_after": [
+   "working",
+   "{\"id\": 20, \"host\": \"dead-lab.ir\", \"url\": \"https://dead-lab.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"working\", \"reason\": \"خودتان این سایت را سالم علامت زده‌اید\", \"flags\": [], \"load_ms\": null, \"http_status\": null, \"last_check_at\": 1798812035, \"next_check_at\": 17988129"
+  ],
+  "refused_after": null,
+  "tags_after": [
+   "آموزش",
+   "دانشگاه",
+   "فناوری",
+   "پژوهش",
+   "کتاب"
+  ]
+ },
+ "foreign": [
+  [
+   "131.188.12.211",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "137.226.34.46",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "145.220.21.40",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "150.65.7.130",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "192.0.2.1",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "193.190.198.27",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "194.71.11.163",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "199.185.178.80",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "209.51.188.116",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "burpsuite"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "captcha-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "dead-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "dnsfilter-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "filter-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "irnic.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "jsapp-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "kashf-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "khata-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "kheylikond-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "kond-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "mamnoo-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "mute-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "refused-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.captcha-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.dead-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.dnsfilter-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.filter-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.jsapp-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.kashf-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.khata-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.kheylikond-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.kond-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.mamnoo-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.mute-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.refused-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "www.wwwonly-lab.ir"
+  ],
+  [
+   "45.9.253.53",
+   53,
+   "udp",
+   "wwwonly-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "burpsuite"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "captcha-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "dead-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "dnsfilter-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "filter-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "irnic.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "jsapp-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "kashf-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "khata-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "kheylikond-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "kond-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "mamnoo-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "mute-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "refused-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.captcha-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.dead-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.dnsfilter-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.filter-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.jsapp-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.kashf-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.khata-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.kheylikond-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.kond-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.mamnoo-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.mute-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.refused-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "www.wwwonly-lab.ir"
+  ],
+  [
+   "87.107.110.109",
+   53,
+   "udp",
+   "wwwonly-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "burpsuite"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "captcha-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "dead-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "dnsfilter-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "filter-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "irnic.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "jsapp-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "kashf-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "khata-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "kheylikond-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "kond-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "mamnoo-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "mute-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "refused-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.captcha-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.dead-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.dnsfilter-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.filter-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.jsapp-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.kashf-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.khata-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.kheylikond-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.kond-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.mamnoo-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.mute-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.refused-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "www.wwwonly-lab.ir"
+  ],
+  [
+   "87.107.110.110",
+   53,
+   "udp",
+   "wwwonly-lab.ir"
+  ]
+ ],
+ "foreign_names_asked": [
+  "burpsuite",
+  "iran.chabokan.net"
+ ]
+}

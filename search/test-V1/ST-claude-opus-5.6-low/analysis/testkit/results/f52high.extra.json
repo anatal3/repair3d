@@ -1,0 +1,44 @@
+{
+ "name": "f52high",
+ "events": [
+  "   0.6 started 0.6 [200, {'ok': True}]",
+  "   8.7 start zz 2 {\"id\": 2}",
+  "  22.2 pause 200 {\"ok\": true}",
+  "  34.2 paused state None fetched 8 requests while paused 0",
+  "  45.8 resume 200 {\"ok\": true}",
+  " 256.6 finished {'starts': True, 'resume': True, 'private-ip site is not called dead': True}"
+ ],
+ "tests": {
+  "starts": {
+   "pass": true
+  },
+  "resume": {
+   "pass": true,
+   "before": 8,
+   "while_paused": 0,
+   "after_new": 7,
+   "refetched": 0,
+   "final_state": null,
+   "news_total": 12
+  },
+  "private-ip site is not called dead": {
+   "pass": true,
+   "got": "unverified",
+   "reason": "{\"id\": 3, \"host\": \"dakheli-lab.ir\", \"title\": \"\", \"url\": \"\", \"source\": \"user\", \"status\": \"unverified\", \"reason\": \"نشانی این سایت در شبکهٔ خصوصی است. اگر به آن اعتماد دارید، محدوده‌اش را در تنظیمات مجاز کنید\", \"flags\": [], \"loadMs\": null, \"checkedAt\": null, \"lastOkAt\": null, \"nextCheckAt\": null, \"priority\": 100, \"addedAt\": 1798813456403, \"tags\": []}"
+  }
+ },
+ "app_start": 1798813447.739498,
+ "ram_last_mb": 295,
+ "ram_peak_mb": 921,
+ "health": [
+  200,
+  {
+   "ok": true
+  }
+ ],
+ "start_seconds": 0.6,
+ "restart": [
+  0.5,
+  true
+ ]
+}

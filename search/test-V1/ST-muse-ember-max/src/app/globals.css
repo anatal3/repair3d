@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Vazirmatn", "Tahoma", "Segoe UI", system-ui, sans-serif;
+}
+.mono {
+  font-family: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+}

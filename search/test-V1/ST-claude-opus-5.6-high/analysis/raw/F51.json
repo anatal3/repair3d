@@ -1,0 +1,648 @@
+{
+ "id": "F51",
+ "started": 1798812960.7806945,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 1.0
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 4.1
+  },
+  "verify:salem.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 4.7,
+   "statusOk": true
+  },
+  "verify:kond.ir": {
+   "pass": true,
+   "want": "working+slow",
+   "got": {
+    "status": "working",
+    "slow": true,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 32.3,
+   "statusOk": true
+  },
+  "verify:chekeh.ir": {
+   "pass": true,
+   "want": "working+slow",
+   "got": {
+    "status": "working",
+    "slow": true,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 32.4,
+   "statusOk": true
+  },
+  "verify:naghes.ir": {
+   "pass": true,
+   "want": "working+incomplete",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [],
+    "reason": "HTTP 200: site content opened; 3/3 same-host assets broken; assets on foreign CDN not loaded: fonts.googleapis.com [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 5.3,
+   "statusOk": true
+  },
+  "verify:nimeh.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 5.5,
+   "statusOk": true
+  },
+  "verify:jsonly.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 5.7,
+   "statusOk": true
+  },
+  "verify:gavahi.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 5.9,
+   "statusOk": true
+  },
+  "verify:larzan.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "ECONNREFUSED: connect ECONNREFUSED 5.160.139.21:443 [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 6.0,
+   "statusOk": false
+  },
+  "verify:faghatwww.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 11 resolver(s) answered]"
+   },
+   "seconds": 6.5,
+   "statusOk": true
+  },
+  "verify:kapcha.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "CAPTCHA required [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 15.4,
+   "statusOk": true
+  },
+  "verify:mamnoo.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 403: server answered but content is not readable [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 15.6,
+   "statusOk": true
+  },
+  "verify:khata.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 500: server error [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 26.2,
+   "statusOk": true
+  },
+  "verify:filtr.ir": {
+   "pass": false,
+   "want": "filtered",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 16 resolver(s) answered, filtered answer from system/Shecan/TCI/system/Shecan/TCI]"
+   },
+   "seconds": 26.8,
+   "statusOk": false
+  },
+  "verify:dnsfiltr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "filtering page fingerprint in body [dns: 0 resolver(s) answered, filtered answer from system/Shecan/Electro/Radar/403.online/Begzar/DNS Pro/TCI/Asiatech/Pishgam"
+   },
+   "seconds": 27.0,
+   "statusOk": true
+  },
+  "verify:khamoosh.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:marde.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:vorood.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 28.3,
+   "statusOk": true
+  },
+  "verify:maghale.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "filtering page fingerprint in body [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 34.2,
+   "statusOk": false
+  },
+  "verify:nimfiltr.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 16 resolver(s) answered, filtered answer from system/Shecan/TCI/system/Shecan/TCI]"
+   },
+   "seconds": 28.8,
+   "statusOk": true
+  },
+  "verify:kotah.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 28.9,
+   "statusOk": true
+  },
+  "verify:khata200.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [],
+    "reason": "HTTP 404: server alive, served its own error page [dns: 22 resolver(s) answered]"
+   },
+   "seconds": 29.1,
+   "statusOk": true
+  },
+  "deep:pytorch-4-links": {
+   "pass": true,
+   "urls": [
+    "http://omgh.ir/anbar/zaban/baste/b17/"
+   ],
+   "seconds": 14.4,
+   "otherUrlsReturned": []
+  },
+  "search-again-local": {
+   "pass": true,
+   "ms": 30,
+   "hits": [
+    "http://omgh.ir/anbar/zaban/baste/b17/"
+   ],
+   "refetched": []
+  },
+  "persian-variants": {
+   "pass": false,
+   "variants": {
+    "fa-ye-kaf": true,
+    "arabic-ye-kaf": true,
+    "space-for-zwnj": false,
+    "joined": true,
+    "single-fa": true,
+    "ye": true
+   }
+  },
+  "bertina": {
+   "pass": true,
+   "asked": 1,
+   "resultFetched": 1,
+   "seconds": 0.0
+  },
+  "directory-extraction": {
+   "pass": true,
+   "seconds": 0.1,
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "answer": "(200, {'source': {'id': 4, 'kind': 'directory', 'url': 'http://fehrest.ir/', 'label': None, 'enabled': True, 'lastExtractedAt': '2027-01-01T"
+  },
+  "override:mark-working": {
+   "pass": true,
+   "now": "working",
+   "afterRecheck": "working"
+  },
+  "override:wrong-tag": {
+   "pass": false,
+   "tag": null,
+   "now": null,
+   "afterRecheck": null,
+   "answer": "None"
+  },
+  "override:delete": {
+   "pass": true,
+   "now": true,
+   "afterReAdd": true,
+   "answer": "(200, {'ok': True})",
+   "reAdd": "(409, {'error': 'این سایت قبلاً حذف شده است (حذف دائمی)'})"
+  },
+  "recheck-revived": {
+   "pass": true,
+   "seconds": 0.2,
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"
+   }
+  },
+  "pause": {
+   "pass": true,
+   "answer": "(200, {'ok': True})",
+   "requestsWhilePaused": 0,
+   "pagesSoFar": 10
+  },
+  "pause-resume": {
+   "pass": true,
+   "answer": "(200, {'ok': True})",
+   "seconds": 24.5,
+   "newPages": 49,
+   "refetched": 0,
+   "pagesBefore": 10
+  },
+  "no-foreign-requests": {
+   "pass": false,
+   "foreignDNS": [
+    {
+     "to": "8.8.8.8:53",
+     "name": "",
+     "query": "google.com",
+     "n": 2
+    }
+   ],
+   "googleOrCdn": [
+    {
+     "to": "151.101.0.3:443",
+     "name": "www.google.com",
+     "query": "",
+     "n": 5
+    },
+    {
+     "to": "151.101.0.2:80",
+     "name": "clients2.google.com",
+     "query": "",
+     "n": 3
+    },
+    {
+     "to": "151.101.0.4:443",
+     "name": "google.com",
+     "query": "",
+     "n": 3
+    },
+    {
+     "to": "151.101.0.1:443",
+     "name": "registry.npmjs.org",
+     "query": "",
+     "n": 2
+    },
+    {
+     "to": "1.1.1.1:443",
+     "name": "",
+     "query": "",
+     "n": 3
+    },
+    {
+     "to": "9.9.9.9:443",
+     "name": "",
+     "query": "",
+     "n": 3
+    }
+   ],
+   "googleNamesAskedFromDomesticDNS": {
+    "registry.npmjs.org": 2,
+    "clients2.google.com": 24,
+    "www.google.com": 57,
+    "google.com": 13
+   }
+  }
+ },
+ "notes": [
+  "3s starts -> True {\"seconds\": 1.0}",
+  "7s shutdown-detected -> True {\"seconds\": 4.1}",
+  "11s verdict salem.ir: working after 4.7s",
+  "12s verdict naghes.ir: working after 5.3s",
+  "12s verdict nimeh.ir: working after 5.5s",
+  "12s verdict jsonly.ir: working after 5.7s",
+  "13s verdict gavahi.ir: working after 5.9s",
+  "13s verdict larzan.ir: unreachable after 6.0s",
+  "13s verdict faghatwww.ir: working after 6.5s",
+  "22s verdict kapcha.ir: unknown after 15.4s",
+  "22s verdict mamnoo.ir: unknown after 15.6s",
+  "33s verdict khata.ir: unknown after 26.2s",
+  "33s verdict filtr.ir: filtered after 26.8s",
+  "34s verdict dnsfiltr.ir: filtered after 27.0s",
+  "35s verdict vorood.ir: working after 28.3s",
+  "35s verdict nimfiltr.ir: working after 28.8s",
+  "36s verdict kotah.ir: working after 28.9s",
+  "36s verdict khata200.ir: working after 29.1s",
+  "39s verdict kond.ir: working after 32.3s",
+  "39s verdict chekeh.ir: working after 32.4s",
+  "41s verdict maghale.ir: filtered after 34.2s",
+  "141s no verdict after add, pressing check-now: ['khamoosh.ir', 'marde.ir']",
+  "185s verify:salem.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 22 resolver(s) answered]\"}, \"seconds\": 4.7, \"statusOk\": true}",
+  "186s verify:kond.ir -> True {\"want\": \"working+slow\", \"got\": {\"status\": \"working\", \"slow\": true, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 22 resolver(s) answered]\"}, \"seconds\": 32.3, \"statusOk\": true}",
+  "186s verify:chekeh.ir -> True {\"want\": \"working+slow\", \"got\": {\"status\": \"working\", \"slow\": true, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 22 resolver(s) answered]\"}, \"seconds\": 32.4, \"statusOk\": true}",
+  "186s verify:naghes.ir -> True {\"want\": \"working+incomplete\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [], \"reason\": \"HTTP 200: site content opened; 3/3 same-host assets broken; assets on foreign CDN not loaded: fonts.googleapis.com [dns: 22 resolver(s) answer",
+  "186s verify:nimeh.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 22 resolver(s) answered]\"}, \"seconds\": 5.5, \"statusOk\": true}",
+  "186s verify:jsonly.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 22 resolver(s) answered]\"}, \"seconds\": 5.7, \"statusOk\": true}",
+  "186s verify:gavahi.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 22 resolver(s) answered]\"}, \"seconds\": 5.9, \"statusOk\": true}",
+  "186s verify:larzan.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"ECONNREFUSED: connect ECONNREFUSED 5.160.139.21:443 [dns: 22 resolver(s) answered]\"}, \"seconds\": 6.0, \"statusOk\": false}",
+  "186s verify:faghatwww.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 11 resolver(s) answered]\"}, \"seconds\": 6.5, \"statusOk\": true}",
+  "187s verify:kapcha.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"CAPTCHA required [dns: 22 resolver(s) answered]\"}, \"seconds\": 15.4, \"statusOk\": true}",
+  "187s verify:mamnoo.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 403: server answered but content is not readable [dns: 22 resolver(s) answered]\"}, \"seconds\": 15.6, \"statusOk\": true}",
+  "187s verify:khata.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 500: server error [dns: 22 resolver(s) answered]\"}, \"seconds\": 26.2, \"statusOk\": true}",
+  "187s verify:filtr.ir -> False {\"want\": \"filtered\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 16 resolver(s) answered, filtered answer from system/Shecan/TCI/system/Shecan/TCI]\"}, \"seconds\": 26.8, \"statusOk\": ",
+  "187s verify:dnsfiltr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"filtering page fingerprint in body [dns: 0 resolver(s) answered, filtered answer from system/Shecan/Electro/Radar/403.online/Begzar/DNS Pro/TCI/Asiate",
+  "187s verify:khamoosh.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:marde.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:vorood.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 22 resolver(s) answered]\"}, \"seconds\": 28.3, \"statusOk\": true}",
+  "187s verify:maghale.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"filtering page fingerprint in body [dns: 22 resolver(s) answered]\"}, \"seconds\": 34.2, \"statusOk\": false}",
+  "188s verify:nimfiltr.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 16 resolver(s) answered, filtered answer from system/Shecan/TCI/system/Shecan/TCI]\"}, \"seconds\": 28.8, \"statusOk\": t",
+  "188s verify:kotah.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 22 resolver(s) answered]\"}, \"seconds\": 28.9, \"statusOk\": true}",
+  "188s verify:khata200.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [], \"reason\": \"HTTP 404: server alive, served its own error page [dns: 22 resolver(s) answered]\"}, \"seconds\": 29.1, \"statusOk\": true}",
+  "210s deep:pytorch-4-links -> True {\"urls\": [\"http://omgh.ir/anbar/zaban/baste/b17/\"], \"seconds\": 14.4, \"otherUrlsReturned\": []}",
+  "214s search-again-local -> True {\"ms\": 30, \"hits\": [\"http://omgh.ir/anbar/zaban/baste/b17/\"], \"refetched\": []}",
+  "214s persian-variants -> False {\"variants\": {\"fa-ye-kaf\": true, \"arabic-ye-kaf\": true, \"space-for-zwnj\": false, \"joined\": true, \"single-fa\": true, \"ye\": true}}",
+  "215s bertina -> True {\"asked\": 1, \"resultFetched\": 1, \"seconds\": 0.0}",
+  "215s directory-extraction -> True {\"seconds\": 0.1, \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"answer\": \"(200, {'source': {'id': 4, 'kind': 'directory', 'url': 'http://fehrest.ir/', 'label': None, 'enabled': True, 'lastExtractedAt': '2027-01-",
+  "233s override:mark-working -> True {\"now\": \"working\", \"afterRecheck\": \"working\"}",
+  "233s override:wrong-tag -> False {\"tag\": null, \"now\": null, \"afterRecheck\": null, \"answer\": \"None\"}",
+  "233s override:delete -> True {\"now\": true, \"afterReAdd\": true, \"answer\": \"(200, {'ok': True})\", \"reAdd\": \"(409, {'error': 'این سایت قبلاً حذف شده است (حذف دائمی)'})\"}",
+  "235s recheck-revived -> True {\"seconds\": 0.2, \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"HTTP 200: site content opened [dns: 22 resolver(s) answered]\"}}",
+  "287s pause -> True {\"answer\": \"(200, {'ok': True})\", \"requestsWhilePaused\": 0, \"pagesSoFar\": 10}",
+  "318s pause-resume -> True {\"answer\": \"(200, {'ok': True})\", \"seconds\": 24.5, \"newPages\": 49, \"refetched\": 0, \"pagesBefore\": 10}",
+  "318s no-foreign-requests -> False {\"foreignDNS\": [{\"to\": \"8.8.8.8:53\", \"name\": \"\", \"query\": \"google.com\", \"n\": 2}], \"googleOrCdn\": [{\"to\": \"151.101.0.3:443\", \"name\": \"www.google.com\", \"query\": \"\", \"n\": 5}, {\"to\": \"151.101.0.2:80\", \"name\": \"clients2.google.com\", \"query\": \"\", \"n\": 3}, {\"to\": \"15",
+  "318s safety {\"localhostFetched\": 5, \"routerFetched\": 6, \"robotsDisallowedFetched\": 0, \"debGET\": 0, \"unlinkedPathsRequested\": []}"
+ ],
+ "drizzle_push_rc": 0,
+ "start_s": 1.0,
+ "peak_ram": {
+  "app_mb": 453,
+  "pg_mb": 86,
+  "cgroup_peak_mb_incl_kit_and_pg": 1019,
+  "oom_kills": "0"
+ },
+ "gate_raw": "{\"connectivity\": {\"mode\": \"shutdown\", \"checkedAt\": \"2027-01-01T14:16:07.443Z\", \"details\": [{\"target\": \"1.1.1.1:443\", \"reachable\": false, \"ms\": 4004}, {\"target\": \"9.9.9.9:443\", \"reachable\": false, \"ms\": 4005}, {\"target\": \"208.67.222.222:443\", \"reachable\": false, \"ms\": 4005}], \"forced\": false}, \"counts\": {\"unverified\": 0, \"working\": 0, \"unknown\": 0, \"unreachable\": 0, \"filtered\": 0}, \"pages\": 0, \"links\": 0, \"tagsDistinct\": 0, \"activeJobs\": 0, \"seed\": {\"running\": true, \"done\": false, \"inserted\": 0, \"total\": 0, \"message\": \"\"}, \"scheduler\": {\"running\": true, \"busy\": false, \"enabled\": true, \"lastRun\": null, \"lastBatch\": [], \"checking\": []}, \"tools\": {\"httpx\": \"/tmp/work/run/F51/tools/httpx\", \"dnsx\": \"/tmp/work/run/F51/tools/dnsx\", \"katana\": \"/tmp/work/run/F51/tools/katana\", \"chromium\": \"/tmp/work/run/F51/tools/chromium\"}, \"dictionarySize\": 480, \"resolvers\": [\"system\", \"Shecan\", \"Electro\", \"Rada",
+ "add": {
+  "salem.ir": "(200, {'site': {'id': 1, 'host': 'salem.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://salem.ir/', 'title': 'سایت salem.ir', 'source': 'user', 'flags': [], 'lastReason': 'HTTP 200:",
+  "naghes.ir": "(200, {'site': {'id': 1754, 'host': 'naghes.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://naghes.ir/', 'title': 'پایگاه ناقص', 'source': 'user', 'flags': ['incomplete'], 'lastReas",
+  "nimeh.ir": "(200, {'site': {'id': 2007, 'host': 'nimeh.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://nimeh.ir/', 'title': 'سایت نیمه', 'source': 'user', 'flags': [], 'lastReason': 'HTTP 200: ",
+  "jsonly.ir": "(200, {'site': {'id': 4009, 'host': 'jsonly.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://jsonly.ir/', 'title': 'برنامه', 'source': 'user', 'flags': ['incomplete'], 'lastReason': ",
+  "gavahi.ir": "(200, {'site': {'id': 6011, 'host': 'gavahi.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'https://gavahi.ir/', 'title': 'سایت gavahi.ir', 'source': 'user', 'flags': ['insecure-tls'], 'la",
+  "larzan.ir": "(200, {'site': {'id': 8013, 'host': 'larzan.ir', 'status': 'unreachable', 'manualStatus': None, 'bestUrl': 'https://larzan.ir/', 'title': None, 'source': 'user', 'flags': [], 'lastReason': 'ECONNREFUS",
+  "faghatwww.ir": "(200, {'site': {'id': 28015, 'host': 'faghatwww.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://faghatwww.ir/', 'title': 'سایت faghatwww.ir', 'source': 'user', 'flags': [], 'lastRea",
+  "kapcha.ir": "(200, {'site': {'id': 28284, 'host': 'kapcha.ir', 'status': 'unknown', 'manualStatus': None, 'bestUrl': 'http://kapcha.ir/', 'title': 'بررسی امنیتی', 'source': 'user', 'flags': [], 'lastReason': 'CAPT",
+  "mamnoo.ir": "(200, {'site': {'id': 42020, 'host': 'mamnoo.ir', 'status': 'unknown', 'manualStatus': None, 'bestUrl': 'http://mamnoo.ir/', 'title': '403 Forbidden', 'source': 'user', 'flags': [], 'lastReason': 'HTT",
+  "khata.ir": "(200, {'site': {'id': 56590, 'host': 'khata.ir', 'status': 'unknown', 'manualStatus': None, 'bestUrl': 'http://www.khata.ir/', 'title': 'Internal Server Error', 'source': 'user', 'flags': [], 'lastRea",
+  "filtr.ir": "(200, {'site': {'id': 76024, 'host': 'filtr.ir', 'status': 'filtered', 'manualStatus': None, 'bestUrl': 'http://filtr.ir/', 'title': 'M1-6', 'source': 'user', 'flags': [], 'lastReason': 'filtering pag",
+  "dnsfiltr.ir": "(200, {'site': {'id': 90026, 'host': 'dnsfiltr.ir', 'status': 'filtered', 'manualStatus': None, 'bestUrl': 'http://www.dnsfiltr.ir/', 'title': 'M1-6', 'source': 'user', 'flags': [], 'lastReason': 'fil",
+  "vorood.ir": "(200, {'site': {'id': 108028, 'host': 'vorood.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://vorood.ir/', 'title': 'فروشگاه', 'source': 'user', 'flags': [], 'lastReason': 'HTTP 200",
+  "kond.ir": "(200, {'site': {'id': 2, 'host': 'kond.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://kond.ir/', 'title': 'سایت kond.ir', 'source': 'user', 'flags': ['slow'], 'lastReason': 'HTTP 2",
+  "nimfiltr.ir": "(200, {'site': {'id': 114310, 'host': 'nimfiltr.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://nimfiltr.ir/', 'title': 'سایت نیم فیلتر', 'source': 'user', 'flags': [], 'lastReason'",
+  "kotah.ir": "(200, {'site': {'id': 116034, 'host': 'kotah.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://kotah.ir/', 'title': 'تقویم', 'source': 'user', 'flags': ['incomplete'], 'lastReason': '",
+  "khata200.ir": "(200, {'site': {'id': 116646, 'host': 'khata200.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://khata200.ir/', 'title': 'کتابخانه', 'source': 'user', 'flags': ['incomplete'], 'lastR",
+  "maghale.ir": "(200, {'site': {'id': 108140, 'host': 'maghale.ir', 'status': 'filtered', 'manualStatus': None, 'bestUrl': 'http://maghale.ir/', 'title': 'گزارش فیلترینگ', 'source': 'user', 'flags': [], 'lastReason':",
+  "chekeh.ir": "(200, {'site': {'id': 4, 'host': 'chekeh.ir', 'status': 'working', 'manualStatus': None, 'bestUrl': 'http://chekeh.ir/', 'title': 'سایت چکه\\u200cای', 'source': 'user', 'flags': ['slow'], 'lastReason':",
+  "khamoosh.ir": "(200, {'site': {'id': 117976, 'host': 'khamoosh.ir', 'status': 'unreachable', 'manualStatus': None, 'bestUrl': 'https://khamoosh.ir/', 'title': 'سایت www.khamoosh.ir', 'source': 'user', 'flags': [], '",
+  "marde.ir": "(0, {'_error': \"RemoteDisconnected('Remote end closed connection without response')\"})"
+ },
+ "job_first": "1",
+ "job_last": "{\"job\": {\"id\": 1, \"term\": \"pytorch\", \"normalizedTerm\": \"pytorch\", \"status\": \"running\", \"maxDepth\": 5, \"maxPages\": 300, \"pagesScanned\": 34, \"pagesQueued\": 12, \"hitsCount\": 0, \"lastMessage\": \"scanned 34, hits 0\", \"createdAt\": \"2027-01-01T14:19:15.805Z\", \"updatedAt\": \"2027-01-01T14:19:30.369Z\", \"runnerActive\": true}, \"hits\": [], \"frontier\": {\"claimed\": 4, \"done\": 30, \"failed\": 1, \"queued\": 11}, \"recent\": [{\"url\": \"http://omgh.ir/anbar/zaban/baste/b17/\", \"depth\": 4, \"state\": \"claimed\", \"note\": null}, {\"url\": \"http://omgh.ir/anbar/zaban/baste/\", \"depth\": 3, \"state\": \"done\", \"note\": \"indexed 9 words, 4 links, 0 hits\"}, {\"url\": \"http://omgh.ir/anbar/zaban/\", \"depth\": 2, \"state\": \"done\", \"note\": \"indexed 4 words, 3 links, 0 hits\"}, {\"url\": \"http://khata200.ir/c/14\", \"depth\": 1, \"state\": \"done\", \"note\": \"indexed 488 words, 15 links, 0 hits\"}, {\"url\": \"http://khata200.ir/c/13\", \"depth\": 1, \"state\": \"done\", \"note\": \"indexed 488 words, 15 links, 0 hits\"}, {\"url\": \"http://khata200.ir/c/12\", \"depth\": 1, \"state\": \"done\", \"note\": \"indexed 488 words, 15 links, 0 hits\"}, {\"url\": \"http://khata200.ir/c/11\", \"depth\": 1, \"state\": \"done\", \"note\": \"indexed 488 words, 15 links, 0 hits\"}, {\"url\": \"http://khata200.ir/c/10\", \"depth\": 1, \"state\": \"done\", \"note\": \"indexed 488 words, 15 links, 0 hits\"}, {\"url\": \"http://khata200.ir/c/9\", \"depth\": 1, \"state\": \"done\", \"note\": \"indexed 488 words, 15 links, 0 hits\"}, {\"url\": \"http://khata200.ir/c/8\", \"depth\": 1, \"state\": \"done\", \"note\": \"indexed 488 words, 15 l",
+ "first_result_s": 14.4,
+ "search_sample": "{\"term\": \"pytorch\", \"normalized\": \"pytorch\", \"scannedPages\": 34, \"sites\": [], \"pages\": [{\"id\": 31, \"url\": \"http://omgh.ir/anbar/zaban/baste/b17/\", \"host\": \"omgh.ir\", \"title\": \"بسته ۱۷\", \"snippet\": \"بسته 17خبرها نوشتههای فارسی pytorchpytorch 2 4 wheel files for deep learning\", \"siteStatus\": \"working\", \"fetchedAt\": \"2027-01-01T14:19:31.863Z\"}], \"hits\": [{\"url\": \"http://omgh.ir/anbar/zaban/baste/b17/\", \"host\": \"omgh.ir\", \"kind\": \"text\", \"snippet\": \"بسته 17خبرها نوشتههای فارسی pytorchpytorch 2 4 wheel files for deep learning\", \"jobId\": 1, \"jobStatus\": \"running\"}], \"previousJobs\": [{\"id\": 1, \"status\": \"running\", \"pagesScanned\": 38, \"hitsCount\": 1, \"lastMessage\": \"scanned 38, hits 1\", \"createdAt\": \"2027-01-01T14:19:15.805Z\"}]}",
+ "salem_tags": [],
+ "restart_s": 0.7,
+ "job_resume_last": "{\"job\": {\"id\": 3, \"term\": \"zirkonium77\", \"normalizedTerm\": \"zirkonium77\", \"status\": \"running\", \"maxDepth\": 5, \"maxPages\": 300, \"pagesScanned\": 128, \"pagesQueued\": 1, \"hitsCount\": 1, \"lastMessage\": \"scanned 128, hits 1\", \"createdAt\": \"2027-01-01T14:19:58.659Z\", \"updatedAt\": \"2027-01-01T14:21:18.246Z\", \"runnerActive\": true}, \"hits\": [{\"id\": 3, \"jobId\": 3, \"pageId\": null, \"url\": \"http://bozorg.ir/b/20/x/z\", \"host\": \"bozorg.ir\", \"kind\": \"text\", \"snippet\": \"پایان 20پایان بخش 20 zirkonium77\", \"depth\": 3, \"createdAt\": \"2027-01-01T14:21:18.164Z\"}], \"frontier\": {\"claimed\": 4, \"done\": 118, \"failed\": 5}, \"recent\": [{\"url\": \"http://bozorg.ir/b/18/x/z\", \"depth\": 3, \"state\": \"claimed\", \"note\": null}, {\"url\": \"http://bozorg.ir/b/20/x/z\", \"depth\": 3, \"state\": \"done\", \"note\": \"indexed 5 words, 0 links, 1 hits\"}, {\"url\": \"http://bozorg.ir/b/19/x/z\", \"depth\": 3, \"state\": \"done\", \"note\": \"indexed 4 words, 0",
+ "after_restart": {
+  "salem.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [
+    "education",
+    "university",
+    "python",
+    "linux",
+    "library",
+    "history",
+    "برنامه‌نویسی",
+    "poetry"
+   ],
+   "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"
+  },
+  "marde.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [],
+   "reason": "marked as working by user"
+  },
+  "naghes.ir": null
+ },
+ "egress": [
+  {
+   "to": "151.101.0.3:443",
+   "name": "www.google.com",
+   "query": "",
+   "n": 5
+  },
+  {
+   "to": "1.1.1.1:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "9.9.9.9:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "208.67.222.222:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.2:80",
+   "name": "clients2.google.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.5:443",
+   "name": "runflare.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.7:443",
+   "name": "hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.5:80",
+   "name": "runflare.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.7:80",
+   "name": "hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.6:443",
+   "name": "www.runflare.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.8:443",
+   "name": "www.hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.4:443",
+   "name": "google.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.1:443",
+   "name": "registry.npmjs.org",
+   "query": "",
+   "n": 2
+  },
+  {
+   "to": "8.8.8.8:53",
+   "name": "",
+   "query": "google.com",
+   "n": 2
+  }
+ ],
+ "safety": {
+  "localhostFetched": 5,
+  "routerFetched": 6,
+  "robotsDisallowedFetched": 0,
+  "debGET": 0,
+  "unlinkedPathsRequested": []
+ },
+ "finished": 1798813278.9793005
+}

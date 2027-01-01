@@ -1,0 +1,42 @@
+   0.7 started 0.7 [200, {'ok': True}]
+  10.8 add salem 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add kond 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add khata 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add filter 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add dnsfilter 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add onlyhttp 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add kheylikond 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add naghes 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add badcert 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add captcha 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add mamnoo 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add wwwonly 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add splitdns 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add khabar 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add jsapp 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add refused 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add mute 200 {"added": 1, "searchers": 0, "refused": []}
+  10.8 add dead 200 {"added": 1, "searchers": 0, "refused": []}
+  22.9 status salem working محتوای سایت باز شد
+  41.0 status kond working محتوای سایت باز شد
+  50.0 status khata unknown خطای سرور (502)
+  56.1 status filter filtered قاب (iframe) صفحهٔ فیلترینگ تزریق شده
+  77.1 status dnsfilter filtered DNS نشانی فیلترینگ (‎10.10.34.x) برگرداند
+  80.1 status onlyhttp working محتوای سایت باز شد
+ 167.6 status kheylikond working محتوای سایت باز شد
+ 173.6 status naghes working محتوای سایت باز شد
+ 179.6 status badcert working محتوای سایت باز شد
+ 182.6 status captcha unknown صفحهٔ راستی‌آزمایی (CAPTCHA)؛ محتوا خوانده نشد
+ 188.6 status mamnoo unknown صفحهٔ راستی‌آزمایی (دیوار امنیتی)؛ محتوا خوانده نشد
+ 206.7 status wwwonly working محتوای سایت باز شد
+ 212.7 status splitdns working محتوای سایت باز شد
+ 218.8 status khabar working محتوای سایت باز شد
+ 227.8 status jsapp working محتوای سایت باز شد
+ 246.0 status refused unreachable سرور اتصال را رد کرد
+ 402.8 start pytorch 32 {"id": 32}
+ 432.6 start fa 33 {"id": 33}
+ 446.3 start zz 34 {"id": 34}
+ 447.8 pause 200 {"ok": true}
+ 459.9 paused state None fetched 6 requests while paused 0
+ 471.7 resume 200 {"ok": true}
+ 558.5 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': True, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify

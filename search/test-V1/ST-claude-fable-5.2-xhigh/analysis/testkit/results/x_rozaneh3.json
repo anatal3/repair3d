@@ -1,0 +1,8 @@
+{
+ "tests": {},
+ "meta": {
+  "starts": true,
+  "start_seconds": 1.0,
+  "guard_state": "{'ok': True, 'state': 'shutdown'}"
+ }
+}

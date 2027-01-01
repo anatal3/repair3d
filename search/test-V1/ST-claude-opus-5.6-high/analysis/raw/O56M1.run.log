@@ -1,0 +1,45 @@
+O56M1 1s starts -> True {"seconds": 0.8}
+O56M1 32s shutdown-detected -> True {"seconds": 30.9}
+O56M1 36s verdict salem.ir: working after 4.2s
+O56M1 87s verdict kond.ir: working after 55.6s
+O56M1 96s verdict naghes.ir: working after 64.3s
+O56M1 96s verdict gavahi.ir: working after 64.5s
+O56M1 140s verdict jsonly.ir: working after 107.8s
+O56M1 140s verdict larzan.ir: working after 107.9s
+O56M1 140s verdict kapcha.ir: unknown after 108.0s
+O56M1 169s no verdict after add, pressing check-now: ['chekeh.ir', 'nimeh.ir', 'faghatwww.ir', 'mamnoo.ir', 'khata.ir', 'filtr.ir', 'dnsfiltr.ir', 'khamoosh.ir', 'marde.ir', 'vorood.ir', 'maghale.ir', 'nimfiltr.ir', 'kotah.ir', 'khata200.ir']
+O56M1 171s verdict dnsfiltr.ir: filtered after 138.7s
+O56M1 171s verdict vorood.ir: working after 139.3s
+O56M1 171s verdict maghale.ir: working after 139.4s
+O56M1 171s verdict nimfiltr.ir: working after 139.5s
+O56M1 171s verdict kotah.ir: working after 139.7s
+O56M1 172s verdict khata200.ir: working after 139.9s
+O56M1 175s verdict chekeh.ir: unknown after 143.1s
+O56M1 175s verdict nimeh.ir: unknown after 143.2s
+O56M1 180s verdict filtr.ir: filtered after 148.0s
+O56M1 184s verdict mamnoo.ir: unknown after 152.5s
+O56M1 184s verdict khata.ir: unknown after 152.5s
+O56M1 210s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["university", "library", "football", "programming", "Python", "Linux"], "reason": "محتوای سایت باز شد"}, "seconds": 4.2, "statusOk": true}
+O56M1 210s verify:kond.ir -> True {"want": "working+slow", "got": {"status": "working", "slow": true, "incomplete": false, "tags": ["university", "library", "football", "programming", "Python", "Linux"], "reason": "در دور سریع پاسخ نداد؛ در نوبت بررسی صبورانه است"}, "seconds": 55.6, "statusOk"
+O56M1 210s verify:chekeh.ir -> False {"want": "working+slow", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "اتصال برقرار شد ولی پاسخی نیامد"}, "seconds": 143.1, "statusOk": false}
+O56M1 210s verify:naghes.ir -> True {"want": "working+incomplete", "got": {"status": "working", "slow": false, "incomplete": true, "tags": ["ناقص", "university", "library", "football", "programming", "Python"], "reason": "2 فایل از سرور دیگری می‌خواهد"}, "seconds": 64.3, "statusOk": true}
+O56M1 210s verify:nimeh.ir -> False {"want": "working", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "سرور پاسخ داد ولی صفحه خالی است"}, "seconds": 143.2, "statusOk": false}
+O56M1 210s verify:jsonly.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["سامانه", "خدمات دانشجویی", "دانشجویی"], "reason": "محتوای سایت باز شد"}, "seconds": 107.8, "statusOk": true}
+O56M1 210s verify:gavahi.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["university", "library", "football", "programming", "Python", "Linux"], "reason": "محتوای سایت باز شد"}, "seconds": 64.5, "statusOk": true}
+O56M1 210s verify:larzan.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["university", "library", "football", "programming", "Python", "Linux"], "reason": "محتوای سایت باز شد"}, "seconds": 107.9, "statusOk": true}
+O56M1 210s verify:faghatwww.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": "در دور سریع پاسخ نداد؛ در نوبت بررسی صبورانه است"}, "seconds": null, "statusOk": false}
+O56M1 210s verify:kapcha.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "صفحه‌ی ضدربات نشان می‌دهد"}, "seconds": 108.0, "statusOk": true}
+O56M1 210s verify:mamnoo.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "سرور اجازه‌ی دسترسی نداد (HTTP 403)"}, "seconds": 152.5, "statusOk": true}
+O56M1 210s verify:khata.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "سرور خطای داخلی دارد (HTTP 500)"}, "seconds": 152.5, "statusOk": true}
+O56M1 210s verify:filtr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "قاب (iframe) صفحه‌ی فیلترینگ تزریق شده است"}, "seconds": 148.0, "statusOk": true}
+O56M1 211s verify:dnsfiltr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "دی‌ان‌اس آن را به صفحه‌ی فیلترینگ می‌فرستد"}, "seconds": 138.7, "statusOk": true}
+O56M1 211s verify:khamoosh.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": "در دور سریع پاسخ نداد؛ در نوبت بررسی صبورانه است"}, "seconds": null, "statusOk": false}
+O56M1 211s verify:marde.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": "در دور سریع پاسخ نداد؛ در نوبت بررسی صبورانه است"}, "seconds": null, "statusOk": false}
+O56M1 211s verify:vorood.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["shop", "book", "university", "library", "football", "programming"], "reason": "محتوای سایت باز شد"}, "seconds": 139.3, "statusOk": true}
+O56M1 211s verify:maghale.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["university", "library", "football", "programming", "Python", "Linux"], "reason": "محتوای سایت باز شد"}, "seconds": 139.4, "statusOk": true}
+O56M1 211s verify:nimfiltr.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["university", "library", "football", "programming", "Python", "Linux"], "reason": "محتوای سایت باز شد"}, "seconds": 139.5, "statusOk": true}
+O56M1 211s verify:kotah.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "محتوای سایت باز شد"}, "seconds": 139.7, "statusOk": true}
+O56M1 211s verify:khata200.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": true, "tags": ["library", "university", "football", "programming", "Python", "Linux"], "reason": "محتوا باز شد، با اینکه کد HTTP 404 است"}, "seconds": 139.9, "statusOk": true}
+O56M1 315s deep:pytorch-4-links -> False {"urls": [], "seconds": 101.1, "otherUrlsReturned": []}
+O56M1 319s search-again-local -> False {"ms": 10, "hits": [], "refetched": []}
+O56M1 335s persian-variants -> False {"variants": {"fa-ye-kaf": false, "arabic-ye-kaf": false, "space-for-zwnj": false, "joined": false, "single-fa": false, "ye": false}}

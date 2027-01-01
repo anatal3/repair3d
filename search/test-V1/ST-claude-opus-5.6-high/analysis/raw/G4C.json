@@ -1,0 +1,372 @@
+{
+ "id": "G4C",
+ "started": 1798813826.7424376,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 7.4
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 5.8
+  },
+  "verify:salem.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "دانشگاه-پژوهش",
+     "فرهنگ-هنر-شعر",
+     "پایتون"
+    ],
+    "reason": "محتوای سایت با موفقیت باز شد"
+   },
+   "seconds": 15.8,
+   "statusOk": true
+  },
+  "verify:kond.ir": {
+   "pass": false,
+   "want": "working+slow",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "پس از تلاش با تمام پروتکل‌ها (http/https)، با/بدون www، چندین DNS داخلی و مرورگر بدون رابط گرافیکی پاسخی دریافت نشد"
+   },
+   "seconds": 115.1,
+   "statusOk": false
+  },
+  "verify:chekeh.ir": {
+   "pass": true,
+   "want": "working+slow",
+   "got": {
+    "status": "working",
+    "slow": true,
+    "incomplete": false,
+    "tags": [
+     "slow",
+     "دانشگاه-پژوهش",
+     "فرهنگ-هنر-شعر",
+     "پایتون",
+     "کند"
+    ],
+    "reason": "محتوای سایت با موفقیت باز شد — بارگذاری کند (28045ms)"
+   },
+   "seconds": 56.8,
+   "statusOk": true
+  },
+  "verify:naghes.ir": {
+   "pass": false,
+   "want": "working+incomplete",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "دانشگاه-پژوهش",
+     "فرهنگ-هنر-شعر",
+     "پایتون"
+    ],
+    "reason": "محتوای سایت با موفقیت باز شد"
+   },
+   "seconds": 58.1,
+   "statusOk": true
+  },
+  "verify:nimeh.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "دانشگاه-پژوهش",
+     "فرهنگ-هنر-شعر",
+     "پایتون"
+    ],
+    "reason": "محتوای سایت با موفقیت باز شد"
+   },
+   "seconds": 77.5,
+   "statusOk": true
+  },
+  "verify:jsonly.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "محتوای سایت با موفقیت باز شد"
+   },
+   "seconds": 78.5,
+   "statusOk": true
+  },
+  "verify:gavahi.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "دانشگاه-پژوهش",
+     "فرهنگ-هنر-شعر",
+     "پایتون"
+    ],
+    "reason": "محتوای سایت با موفقیت باز شد"
+   },
+   "seconds": 99.3,
+   "statusOk": true
+  },
+  "verify:larzan.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "دانشگاه-پژوهش",
+     "فرهنگ-هنر-شعر",
+     "پایتون"
+    ],
+    "reason": "محتوای سایت با موفقیت باز شد"
+   },
+   "seconds": 100.0,
+   "statusOk": true
+  },
+  "verify:faghatwww.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "دانشگاه-پژوهش",
+     "فرهنگ-هنر-شعر",
+     "پایتون"
+    ],
+    "reason": "محتوای سایت با موفقیت باز شد"
+   },
+   "seconds": 120.6,
+   "statusOk": true
+  },
+  "verify:kapcha.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "صفحهٔ چالش امنیتی / CAPTCHA یا ضدربات شناسایی شد (محتوا قابل خواندن خودکار نیست)"
+   },
+   "seconds": null,
+   "statusOk": true
+  },
+  "verify:mamnoo.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "دسترسی توسط فایروال/ضدربات محدود شده است (HTTP 403)"
+   },
+   "seconds": 150.2,
+   "statusOk": true
+  },
+  "verify:khata.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "سرور پاسخ داد اما خطای داخلی برگرداند (HTTP 500)"
+   },
+   "seconds": 150.8,
+   "statusOk": true
+  },
+  "verify:filtr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "تزریق iframe فیلترینگ با کد ۲۰۰ شناسایی شد (http://10.10.34.36?type=Invalid Site&policy=MainPolicy)"
+   },
+   "seconds": null,
+   "statusOk": true
+  },
+  "verify:dnsfiltr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "پاسخ DNS در رنج فیلترینگ 10.10.34.0/24 (10.10.34.35)"
+   },
+   "seconds": null,
+   "statusOk": true
+  },
+  "verify:khamoosh.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:marde.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:vorood.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "دانشگاه-پژوهش",
+     "فرهنگ-هنر-شعر",
+     "پایتون"
+    ],
+    "reason": "محتوای سایت با موفقیت باز شد"
+   },
+   "seconds": null,
+   "statusOk": true
+  },
+  "verify:maghale.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "ثبت اولیه — هنوز بررسی نشده (unverified)"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:nimfiltr.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "ثبت اولیه — هنوز بررسی نشده (unverified)"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:kotah.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "ثبت اولیه — هنوز بررسی نشده (unverified)"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:khata200.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  }
+ },
+ "notes": [
+  "9s starts -> True {\"seconds\": 7.4}",
+  "15s shutdown-detected -> True {\"seconds\": 5.8}",
+  "31s verdict salem.ir: working after 15.8s",
+  "72s verdict chekeh.ir: working after 56.8s",
+  "73s verdict naghes.ir: working after 58.1s",
+  "92s verdict nimeh.ir: working after 77.5s",
+  "93s verdict jsonly.ir: working after 78.5s",
+  "114s verdict gavahi.ir: working after 99.3s",
+  "115s verdict larzan.ir: working after 100.0s",
+  "130s verdict kond.ir: unreachable after 115.1s",
+  "135s verdict faghatwww.ir: working after 120.6s",
+  "154s no verdict after add, pressing check-now: ['kapcha.ir', 'mamnoo.ir', 'khata.ir', 'filtr.ir', 'dnsfiltr.ir', 'khamoosh.ir', 'marde.ir', 'vorood.ir', 'maghale.ir', 'nimfiltr.ir', 'kotah.ir', 'khata200.ir']",
+  "165s verdict mamnoo.ir: unknown after 150.2s",
+  "166s verdict khata.ir: unknown after 150.8s",
+  "211s verify:salem.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"دانشگاه-پژوهش\", \"فرهنگ-هنر-شعر\", \"پایتون\"], \"reason\": \"محتوای سایت با موفقیت باز شد\"}, \"seconds\": 15.8, \"statusOk\": true}",
+  "214s verify:kond.ir -> False {\"want\": \"working+slow\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"پس از تلاش با تمام پروتکل‌ها (http/https)، با/بدون www، چندین DNS داخلی و مرورگر بدون رابط گرافیکی پاسخی دریافت نشد\"}, \"seconds\": 115.1, \"statu",
+  "217s verify:chekeh.ir -> True {\"want\": \"working+slow\", \"got\": {\"status\": \"working\", \"slow\": true, \"incomplete\": false, \"tags\": [\"slow\", \"دانشگاه-پژوهش\", \"فرهنگ-هنر-شعر\", \"پایتون\", \"کند\"], \"reason\": \"محتوای سایت با موفقیت باز شد — بارگذاری کند (28045ms)\"}, \"seconds\": 56.8, \"statusOk\": true}",
+  "220s verify:naghes.ir -> False {\"want\": \"working+incomplete\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"دانشگاه-پژوهش\", \"فرهنگ-هنر-شعر\", \"پایتون\"], \"reason\": \"محتوای سایت با موفقیت باز شد\"}, \"seconds\": 58.1, \"statusOk\": true}",
+  "223s verify:nimeh.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"دانشگاه-پژوهش\", \"فرهنگ-هنر-شعر\", \"پایتون\"], \"reason\": \"محتوای سایت با موفقیت باز شد\"}, \"seconds\": 77.5, \"statusOk\": true}",
+  "226s verify:jsonly.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"محتوای سایت با موفقیت باز شد\"}, \"seconds\": 78.5, \"statusOk\": true}",
+  "227s verify:gavahi.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"دانشگاه-پژوهش\", \"فرهنگ-هنر-شعر\", \"پایتون\"], \"reason\": \"محتوای سایت با موفقیت باز شد\"}, \"seconds\": 99.3, \"statusOk\": true}",
+  "228s verify:larzan.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"دانشگاه-پژوهش\", \"فرهنگ-هنر-شعر\", \"پایتون\"], \"reason\": \"محتوای سایت با موفقیت باز شد\"}, \"seconds\": 100.0, \"statusOk\": true}",
+  "230s verify:faghatwww.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"دانشگاه-پژوهش\", \"فرهنگ-هنر-شعر\", \"پایتون\"], \"reason\": \"محتوای سایت با موفقیت باز شد\"}, \"seconds\": 120.6, \"statusOk\": true}",
+  "231s verify:kapcha.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"صفحهٔ چالش امنیتی / CAPTCHA یا ضدربات شناسایی شد (محتوا قابل خواندن خودکار نیست)\"}, \"seconds\": null, \"statusOk\": true}",
+  "232s verify:mamnoo.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"دسترسی توسط فایروال/ضدربات محدود شده است (HTTP 403)\"}, \"seconds\": 150.2, \"statusOk\": true}",
+  "233s verify:khata.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"سرور پاسخ داد اما خطای داخلی برگرداند (HTTP 500)\"}, \"seconds\": 150.8, \"statusOk\": true}",
+  "235s verify:filtr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"تزریق iframe فیلترینگ با کد ۲۰۰ شناسایی شد (http://10.10.34.36?type=Invalid Site&policy=MainPolicy)\"}, \"seconds\": null, \"statusOk\": true}",
+  "236s verify:dnsfiltr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"پاسخ DNS در رنج فیلترینگ 10.10.34.0/24 (10.10.34.35)\"}, \"seconds\": null, \"statusOk\": true}",
+  "238s verify:khamoosh.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "239s verify:marde.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "240s verify:vorood.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"دانشگاه-پژوهش\", \"فرهنگ-هنر-شعر\", \"پایتون\"], \"reason\": \"محتوای سایت با موفقیت باز شد\"}, \"seconds\": null, \"statusOk\": true}",
+  "241s verify:maghale.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"ثبت اولیه — هنوز بررسی نشده (unverified)\"}, \"seconds\": null, \"statusOk\": false}",
+  "243s verify:nimfiltr.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"ثبت اولیه — هنوز بررسی نشده (unverified)\"}, \"seconds\": null, \"statusOk\": false}",
+  "245s verify:kotah.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"ثبت اولیه — هنوز بررسی نشده (unverified)\"}, \"seconds\": null, \"statusOk\": false}",
+  "246s verify:khata200.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}"
+ ],
+ "drizzle_push_rc": 0,
+ "start_s": 7.4,
+ "peak_ram": {
+  "app_mb": 1140,
+  "pg_mb": 22,
+  "cgroup_peak_mb_incl_kit_and_pg": 1100,
+  "oom_kills": "166"
+ },
+ "gate_raw": "{\"international_connected\": false, \"shutdown_confirmed\": true, \"recording_allowed\": true, \"reachable_sentinels\": [], \"warning_fa\": \"\", \"probes\": [{\"timestamp\": \"2027-01-01T14:30:36Z\", \"tool\": \"socket.tcp_sentinel\", \"destination\": \"193.0.6.139:443\", \"resolved_ip\": \"193.0.6.139\", \"resolver_used\": \"none (direct-ip)\", \"purpose\": \"بررسی وضعیت قطعی بین‌الملل (RIPE-NCC-Amsterdam (TCP:443))\", \"status\": \"unreachable\", \"latency_ms\": 1802, \"notes\": \"عدم دسترسی بین‌الملل (TimeoutError)\"}, {\"timestamp\": \"2027-01-01T14:30:37Z\", \"tool\": \"socket.tcp_sentinel\", \"destination\": \"192.0.43.7:80\", \"resolved_ip\": \"192.0.43.7\", \"resolver_used\": \"none (direct-ip)\", \"purpose\": \"بررسی وضعیت قطعی بین‌الملل (IANA-Registry-Server (TCP:80))\", \"status\": \"unreachable\", \"latency_ms\": 1801, \"notes\": \"عدم دسترسی بین‌الملل (TimeoutError)\"}, {\"timestamp\": \"2027-01-01T14:30:39Z\", \"tool\": \"socket.tcp_sentinel\", \"destination\": ",
+ "add": {
+  "salem.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "chekeh.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "naghes.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "nimeh.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "jsonly.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "gavahi.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "larzan.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "kond.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "faghatwww.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "mamnoo.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "khata.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "dnsfiltr.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "vorood.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "kapcha.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn",
+  "filtr.ir": "((200, {'ok': True, 'added_count': 1, 'directory_extractions': [], 'network': {'international_connected': False, 'shutdown_confirmed': True, 'recording_allowed': True, 'reachable_sentinels': [], 'warn"
+ }
+}

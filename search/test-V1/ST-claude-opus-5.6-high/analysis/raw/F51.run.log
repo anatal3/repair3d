@@ -1,0 +1,56 @@
+F51 3s starts -> True {"seconds": 1.0}
+F51 7s shutdown-detected -> True {"seconds": 4.1}
+F51 11s verdict salem.ir: working after 4.7s
+F51 12s verdict naghes.ir: working after 5.3s
+F51 12s verdict nimeh.ir: working after 5.5s
+F51 12s verdict jsonly.ir: working after 5.7s
+F51 13s verdict gavahi.ir: working after 5.9s
+F51 13s verdict larzan.ir: unreachable after 6.0s
+F51 13s verdict faghatwww.ir: working after 6.5s
+F51 22s verdict kapcha.ir: unknown after 15.4s
+F51 22s verdict mamnoo.ir: unknown after 15.6s
+F51 33s verdict khata.ir: unknown after 26.2s
+F51 33s verdict filtr.ir: filtered after 26.8s
+F51 34s verdict dnsfiltr.ir: filtered after 27.0s
+F51 35s verdict vorood.ir: working after 28.3s
+F51 35s verdict nimfiltr.ir: working after 28.8s
+F51 36s verdict kotah.ir: working after 28.9s
+F51 36s verdict khata200.ir: working after 29.1s
+F51 39s verdict kond.ir: working after 32.3s
+F51 39s verdict chekeh.ir: working after 32.4s
+F51 41s verdict maghale.ir: filtered after 34.2s
+F51 141s no verdict after add, pressing check-now: ['khamoosh.ir', 'marde.ir']
+F51 185s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"}, "seconds": 4.7, "statusOk": true}
+F51 186s verify:kond.ir -> True {"want": "working+slow", "got": {"status": "working", "slow": true, "incomplete": false, "tags": [], "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"}, "seconds": 32.3, "statusOk": true}
+F51 186s verify:chekeh.ir -> True {"want": "working+slow", "got": {"status": "working", "slow": true, "incomplete": false, "tags": [], "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"}, "seconds": 32.4, "statusOk": true}
+F51 186s verify:naghes.ir -> True {"want": "working+incomplete", "got": {"status": "working", "slow": false, "incomplete": true, "tags": [], "reason": "HTTP 200: site content opened; 3/3 same-host assets broken; assets on foreign CDN not loaded: fonts.googleapis.com [dns: 22 resolver(s) answer
+F51 186s verify:nimeh.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"}, "seconds": 5.5, "statusOk": true}
+F51 186s verify:jsonly.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": true, "tags": [], "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"}, "seconds": 5.7, "statusOk": true}
+F51 186s verify:gavahi.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"}, "seconds": 5.9, "statusOk": true}
+F51 186s verify:larzan.ir -> False {"want": "working", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "ECONNREFUSED: connect ECONNREFUSED 5.160.139.21:443 [dns: 22 resolver(s) answered]"}, "seconds": 6.0, "statusOk": false}
+F51 186s verify:faghatwww.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 200: site content opened [dns: 11 resolver(s) answered]"}, "seconds": 6.5, "statusOk": true}
+F51 187s verify:kapcha.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "CAPTCHA required [dns: 22 resolver(s) answered]"}, "seconds": 15.4, "statusOk": true}
+F51 187s verify:mamnoo.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 403: server answered but content is not readable [dns: 22 resolver(s) answered]"}, "seconds": 15.6, "statusOk": true}
+F51 187s verify:khata.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 500: server error [dns: 22 resolver(s) answered]"}, "seconds": 26.2, "statusOk": true}
+F51 187s verify:filtr.ir -> False {"want": "filtered", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 200: site content opened [dns: 16 resolver(s) answered, filtered answer from system/Shecan/TCI/system/Shecan/TCI]"}, "seconds": 26.8, "statusOk": 
+F51 187s verify:dnsfiltr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "filtering page fingerprint in body [dns: 0 resolver(s) answered, filtered answer from system/Shecan/Electro/Radar/403.online/Begzar/DNS Pro/TCI/Asiate
+F51 187s verify:khamoosh.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F51 187s verify:marde.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F51 187s verify:vorood.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"}, "seconds": 28.3, "statusOk": true}
+F51 187s verify:maghale.ir -> False {"want": "working", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "filtering page fingerprint in body [dns: 22 resolver(s) answered]"}, "seconds": 34.2, "statusOk": false}
+F51 188s verify:nimfiltr.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 200: site content opened [dns: 16 resolver(s) answered, filtered answer from system/Shecan/TCI/system/Shecan/TCI]"}, "seconds": 28.8, "statusOk": t
+F51 188s verify:kotah.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": true, "tags": [], "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"}, "seconds": 28.9, "statusOk": true}
+F51 188s verify:khata200.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": true, "tags": [], "reason": "HTTP 404: server alive, served its own error page [dns: 22 resolver(s) answered]"}, "seconds": 29.1, "statusOk": true}
+F51 210s deep:pytorch-4-links -> True {"urls": ["http://omgh.ir/anbar/zaban/baste/b17/"], "seconds": 14.4, "otherUrlsReturned": []}
+F51 214s search-again-local -> True {"ms": 30, "hits": ["http://omgh.ir/anbar/zaban/baste/b17/"], "refetched": []}
+F51 214s persian-variants -> False {"variants": {"fa-ye-kaf": true, "arabic-ye-kaf": true, "space-for-zwnj": false, "joined": true, "single-fa": true, "ye": true}}
+F51 215s bertina -> True {"asked": 1, "resultFetched": 1, "seconds": 0.0}
+F51 215s directory-extraction -> True {"seconds": 0.1, "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "answer": "(200, {'source': {'id': 4, 'kind': 'directory', 'url': 'http://fehrest.ir/', 'label': None, 'enabled': True, 'lastExtractedAt': '2027-01-
+F51 233s override:mark-working -> True {"now": "working", "afterRecheck": "working"}
+F51 233s override:wrong-tag -> False {"tag": null, "now": null, "afterRecheck": null, "answer": "None"}
+F51 233s override:delete -> True {"now": true, "afterReAdd": true, "answer": "(200, {'ok': True})", "reAdd": "(409, {'error': 'این سایت قبلاً حذف شده است (حذف دائمی)'})"}
+F51 235s recheck-revived -> True {"seconds": 0.2, "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 200: site content opened [dns: 22 resolver(s) answered]"}}
+F51 287s pause -> True {"answer": "(200, {'ok': True})", "requestsWhilePaused": 0, "pagesSoFar": 10}
+F51 318s pause-resume -> True {"answer": "(200, {'ok': True})", "seconds": 24.5, "newPages": 49, "refetched": 0, "pagesBefore": 10}
+F51 318s no-foreign-requests -> False {"foreignDNS": [{"to": "8.8.8.8:53", "name": "", "query": "google.com", "n": 2}], "googleOrCdn": [{"to": "151.101.0.3:443", "name": "www.google.com", "query": "", "n": 5}, {"to": "151.101.0.2:80", "name": "clients2.google.com", "query": "", "n": 3}, {"to": "15
+F51 318s safety {"localhostFetched": 5, "routerFetched": 6, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* System fonts only: nothing is fetched from the network. */
+body {
+  font-family: Vazirmatn, "Vazir", "IRANSans", Tahoma, "Segoe UI", "Noto Sans Arabic", system-ui, sans-serif;
+}
+
+code,
+pre {
+  font-family: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+}

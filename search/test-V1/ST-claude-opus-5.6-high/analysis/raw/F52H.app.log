@@ -1,0 +1,37 @@
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 254ms
+✓ Running next.config.ts took 152ms
+⨯ Error: Failed query: select "status", count(*) from "sites" group by "sites"."status"
+params: 
+    at cn.queryWithCache (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:21431)
+    at async cn.all (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:25848)
+    at async c_ (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:34704)
+    at async i (.next/server/chunks/ssr/[root-of-the-server]__04vcxzcq93noz._.js:1:1382) {
+  query: 'select "status", count(*) from "sites" group by "sites"."status"',
+  params: [],
+  digest: '4117683304',
+  [cause]: Error: database is locked
+      at <unknown> (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:32746)
+      at cM.schema (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:32898)
+      at <unknown> (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:25897)
+      at cn.queryWithCache (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:21412)
+      at cn.all (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:25859)
+      at bX.all (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:6769)
+      at bX.execute (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:6870)
+      at bX.then (.next/server/chunks/ssr/_0ya_-qn4jfo1d._.js:14:656) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 5,
+    errstr: 'database is locked'
+  }
+}
+(node:185) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 246ms
+✓ Running next.config.ts took 65ms
+(node:3279) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

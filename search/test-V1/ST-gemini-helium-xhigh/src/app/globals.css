@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --font-fa: "Vazirmatn", "IRANSans", "Tahoma", "Noto Sans Arabic", "DejaVu Sans", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-fa);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

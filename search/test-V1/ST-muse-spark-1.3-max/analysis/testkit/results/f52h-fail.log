@@ -1,0 +1,38 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/repair3d/search/S-claude-fable-5.2-high/engine/roozaneh/__main__.py", line 380, in <module>
+    main()
+  File "/tmp/repair3d/search/S-claude-fable-5.2-high/engine/roozaneh/__main__.py", line 376, in main
+    asyncio.run(serve())
+  File "/usr/lib/python3.11/asyncio/runners.py", line 190, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 653, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-fable-5.2-high/engine/roozaneh/__main__.py", line 374, in serve
+    work.result()
+  File "/tmp/repair3d/search/S-claude-fable-5.2-high/engine/roozaneh/__main__.py", line 58, in run
+    self.tagger = await asyncio.to_thread(Tagger)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-fable-5.2-high/engine/roozaneh/tagger.py", line 28, in __init__
+    stamp = hashlib.sha1(source.read_bytes() + VERSION.encode()).hexdigest()[:12]
+                         ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1051, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.11/pathlib.py", line 1045, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/repair3d/search/S-claude-fable-5.2-high/engine/seed/dictionary.tsv.gz'
+FAIL  تشخیص خاموشی: پاسخ جعلی TCP/TLS با اینترنت بین‌الملل اشتباه نمی‌شود  

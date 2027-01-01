@@ -1,0 +1,403 @@
+{
+ "name": "o56",
+ "events": [
+  "   6.3 started 6.3 [200, {'ok': True}]",
+  "   7.6 add salem 200 {\"url\": \"https://salem-lab.ir/\"}",
+  "   8.7 add naghes 200 {\"url\": \"https://naghes-lab.ir/\"}",
+  "  11.7 add captcha 200 {\"url\": \"https://captcha-lab.ir/\"}",
+  "  11.7 add mamnoo 200 {\"url\": \"https://mamnoo-lab.ir/\"}",
+  "  11.7 add dnsfilter 200 {\"url\": \"https://dnsfilter-lab.ir/\"}",
+  "  12.6 add khata 200 {\"url\": \"https://khata-lab.ir/\"}",
+  "  12.8 add filter 200 {\"url\": \"https://filter-lab.ir/\"}",
+  "  12.8 add badcert 200 {\"url\": \"https://badcert-lab.ir/\"}",
+  "  13.7 add wwwonly 200 {\"url\": \"https://wwwonly-lab.ir/\"}",
+  "  13.8 add splitdns 200 {\"url\": \"https://splitdns-lab.ir/\"}",
+  "  14.8 add onlyhttp 200 {\"url\": \"https://onlyhttp-lab.ir/\"}",
+  "  16.3 add jsapp 200 {\"url\": \"https://jsapp-lab.ir/\"}",
+  "  17.8 add khabar 200 {\"url\": \"https://khabar-lab.ir/\"}",
+  "  23.8 add refused 200 {\"url\": \"https://refused-lab.ir/\"}",
+  "  31.5 add kond 200 {\"url\": \"https://kond-lab.ir/\"}",
+  "  31.5 add kheylikond 200 {\"url\": \"https://kheylikond-lab.ir/\"}",
+  "  39.8 add mute 200 {\"url\": \"https://mute-lab.ir/\"}",
+  "  41.3 add dead 200 {\"url\": \"https://dead-lab.ir/\"}",
+  "  41.4 status salem working HTTP 200",
+  "  41.4 status kond working HTTP 200",
+  "  41.4 status naghes working HTTP 200",
+  "  41.4 status captcha unknown CAPTCHA / anti-bot challenge",
+  "  41.4 status mamnoo unknown forbidden (403)",
+  "  41.4 status khata unknown server error 502",
+  "  41.4 status filter filtered Iranian filtering page (iframe/block-page signature)",
+  "  41.4 status dnsfilter filtered DNS returned a filtering address (10.10.34.0/24)",
+  "  41.4 status onlyhttp working HTTP 200",
+  "  41.4 status badcert working HTTP 200",
+  "  41.4 status wwwonly working HTTP 200",
+  "  41.4 status splitdns working HTTP 200",
+  "  41.4 status khabar unknown CAPTCHA / anti-bot challenge",
+  "  41.4 status jsapp working rendered by headless browser",
+  "  41.4 status refused unreachable ECONNREFUSED",
+  " 128.6 status kheylikond working HTTP 200",
+  " 236.9 start pytorch 1 {\"jobId\": 1}",
+  " 237.0 job pytorch running {\"id\": 1, \"term\": \"pytorch\", \"norm\": \"pytorch\", \"status\": \"running\", \"maxDepth\": 6, \"maxPages\": 400, \"scanned\": 0, \"found\": 0, \"message\": \"\", \"createdAt\": \"2027-01-01T14:22:37.879Z\", \"tried\": 0}",
+  " 254.6 start fa 2 {\"jobId\": 2}",
+  " 254.6 job کتابخانه ملی running {\"id\": 2, \"term\": \"کتابخانه ملی\", \"norm\": \"کتابخانه ملی\", \"status\": \"running\", \"maxDepth\": 6, \"maxPages\": 400, \"scanned\": 0, \"found\": 0, \"message\": \"\", \"createdAt\": \"2027-01-01T14:22:55.570Z\", \"tried\": 0}",
+  " 335.0 start zz 3 {\"jobId\": 3}",
+  " 336.8 pause 200 {\"ok\": true}",
+  " 348.8 paused state paused fetched 5 requests while paused 0",
+  " 361.0 resume 200 {\"ok\": true}",
+  " 478.4 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': True, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify:wwwonly': True, 'verify:splitdns': True, 'verify:khabar': False, 'verify:jsapp': True, 'verify:refused': True, 'verify:dead': False, 'verify:mute': False, 'tag:slow': True, 'tag:incomplete': True, 'deep:pytorch': True, 'again:local': True, 'persian:variants': True, 'resume': True, 'override:mark_wo"
+ ],
+ "tests": {
+  "starts": {
+   "pass": true
+  },
+  "verify:salem": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:kond": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:kheylikond": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:naghes": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:captcha": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:mamnoo": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:khata": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:filter": {
+   "pass": true,
+   "got": "filtered",
+   "want": "filtered"
+  },
+  "verify:dnsfilter": {
+   "pass": true,
+   "got": "filtered",
+   "want": "filtered"
+  },
+  "verify:onlyhttp": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:badcert": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:wwwonly": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:splitdns": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:khabar": {
+   "pass": false,
+   "got": "unknown",
+   "want": "working"
+  },
+  "verify:jsapp": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:refused": {
+   "pass": true,
+   "got": "unreachable",
+   "want": "unreachable"
+  },
+  "verify:dead": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "unreachable"
+  },
+  "verify:mute": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "unknown|unreachable"
+  },
+  "tag:slow": {
+   "pass": true
+  },
+  "tag:incomplete": {
+   "pass": true
+  },
+  "deep:pytorch": {
+   "pass": true,
+   "seconds": 10.7,
+   "job_state": "running"
+  },
+  "again:local": {
+   "pass": true,
+   "seconds": 0.01,
+   "new_requests": 0
+  },
+  "persian:variants": {
+   "pass": true,
+   "detail": {
+    "persian+zwnj": true,
+    "arabic letters": true,
+    "space for zwnj": true,
+    "zwnj": true,
+    "plain": true
+   },
+   "crawl_seconds": null
+  },
+  "resume": {
+   "pass": true,
+   "before": 5,
+   "while_paused": 0,
+   "after_new": 1,
+   "refetched": 0,
+   "final_state": "running",
+   "news_total": 0
+  },
+  "override:mark_working": {
+   "pass": true,
+   "detail": [
+    "working",
+    "{\"id\": 23, \"host\": \"dead-lab.ir\", \"url\": \"https://dead-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"\", \"flags\": [], \"title\": \"\", \"loadMs\": null, \"lastChecked\": null, \"nextCheck\": \"2027-01-01T14:25:51.963Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:57.276Z\", \"mar"
+   ]
+  },
+  "override:delete": {
+   "pass": true,
+   "detail": null
+  },
+  "override:wrong_tag": {
+   "pass": false,
+   "detail": [
+    null,
+    [],
+    "no tag to test"
+   ]
+  },
+  "egress:no_google_or_foreign_dns": {
+   "pass": false,
+   "contacts": [
+    [
+     "1.1.1.1",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "9.9.9.9",
+     443,
+     "tcp",
+     ""
+    ]
+   ]
+  }
+ },
+ "app_start": 1798813120.9369903,
+ "ram_last_mb": 154,
+ "ram_peak_mb": 719,
+ "health": [
+  200,
+  {
+   "ok": true
+  }
+ ],
+ "start_seconds": 6.3,
+ "added_after": 35.0,
+ "sites": {
+  "salem": {
+   "status": "working",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "HTTP 200",
+   "raw": "{\"id\": 3, \"host\": \"salem-lab.ir\", \"url\": \"https://salem-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"HTTP 200\", \"flags\": [], \"title\": \"سایت سالم\", \"loadMs\": 5, \"lastChecked\": \"2027-01-01T14:18:48.490Z\", \"nextCheck\": \"2027-01-01T20:18:48.490Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:47.307Z\", \"markedWorking\": false, \"tags\": [\"#کتاب\", \"#دانشگاه\", \"#اموزش\", \"#مقاله_علمی\"]}"
+  },
+  "kond": {
+   "status": "working",
+   "after_s": 35.1,
+   "slow": true,
+   "incomplete": false,
+   "reason": "HTTP 200",
+   "raw": "{\"id\": 4, \"host\": \"kond-lab.ir\", \"url\": \"https://kond-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"HTTP 200\", \"flags\": [\"slow\"], \"title\": \"سایت کند\", \"loadMs\": 14006, \"lastChecked\": \"2027-01-01T14:19:16.483Z\", \"nextCheck\": \"2027-01-01T20:19:16.483Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:47.314Z\", \"markedWorking\": false, \"tags\": [\"#کتاب\", \"#دانشگاه\", \"#اموزش\", \"#مقاله_علمی\"]}"
+  },
+  "naghes": {
+   "status": "working",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": true,
+   "reason": "HTTP 200",
+   "raw": "{\"id\": 6, \"host\": \"naghes-lab.ir\", \"url\": \"https://naghes-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"HTTP 200\", \"flags\": [\"incomplete\"], \"title\": \"سایت ناقص\", \"loadMs\": 8, \"lastChecked\": \"2027-01-01T14:18:50.370Z\", \"nextCheck\": \"2027-01-01T20:18:50.370Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:47.333Z\", \"markedWorking\": false, \"tags\": [\"#کتاب\", \"#دانشگاه\", \"#اموزش\", \"#مقاله_علمی\"]}"
+  },
+  "captcha": {
+   "status": "unknown",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "CAPTCHA / anti-bot challenge",
+   "raw": "{\"id\": 7, \"host\": \"captcha-lab.ir\", \"url\": \"https://captcha-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"unknown\", \"reason\": \"CAPTCHA / anti-bot challenge\", \"flags\": [], \"title\": \"بررسی امنیتی\", \"loadMs\": 4, \"lastChecked\": \"2027-01-01T14:18:52.592Z\", \"nextCheck\": \"2027-01-02T02:18:52.592Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:47.398Z\", \"markedWorking\": false, \"tags\": []}"
+  },
+  "mamnoo": {
+   "status": "unknown",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "forbidden (403)",
+   "raw": "{\"id\": 8, \"host\": \"mamnoo-lab.ir\", \"url\": \"https://mamnoo-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"unknown\", \"reason\": \"forbidden (403)\", \"flags\": [], \"title\": \"403 Forbidden\", \"loadMs\": 4, \"lastChecked\": \"2027-01-01T14:18:52.608Z\", \"nextCheck\": \"2027-01-02T02:18:52.608Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:47.475Z\", \"markedWorking\": false, \"tags\": []}"
+  },
+  "khata": {
+   "status": "unknown",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "server error 502",
+   "raw": "{\"id\": 12, \"host\": \"khata-lab.ir\", \"url\": \"https://khata-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"unknown\", \"reason\": \"server error 502\", \"flags\": [], \"title\": \"502 Bad Gateway\", \"loadMs\": 4, \"lastChecked\": \"2027-01-01T14:18:53.555Z\", \"nextCheck\": \"2027-01-02T02:18:53.555Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:48.504Z\", \"markedWorking\": false, \"tags\": []}"
+  },
+  "filter": {
+   "status": "filtered",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "Iranian filtering page (iframe/block-page signature)",
+   "raw": "{\"id\": 13, \"host\": \"filter-lab.ir\", \"url\": \"https://filter-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"filtered\", \"reason\": \"Iranian filtering page (iframe/block-page signature)\", \"flags\": [], \"title\": \"M\", \"loadMs\": 4, \"lastChecked\": \"2027-01-01T14:18:53.688Z\", \"nextCheck\": \"2027-01-02T14:18:53.688Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:49.646Z\", \"markedWorking\": false, \"tags\": []}"
+  },
+  "dnsfilter": {
+   "status": "filtered",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "DNS returned a filtering address (10.10.34.0/24)",
+   "raw": "{\"id\": 14, \"host\": \"dnsfilter-lab.ir\", \"url\": \"https://dnsfilter-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"filtered\", \"reason\": \"DNS returned a filtering address (10.10.34.0/24)\", \"flags\": [], \"title\": \"\", \"loadMs\": 44, \"lastChecked\": \"2027-01-01T14:18:52.659Z\", \"nextCheck\": \"2027-01-02T14:18:52.659Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:52.598Z\", \"markedWorking\": false, \"tags\": []}"
+  },
+  "onlyhttp": {
+   "status": "working",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "HTTP 200",
+   "raw": "{\"id\": 15, \"host\": \"onlyhttp-lab.ir\", \"url\": \"https://onlyhttp-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"HTTP 200\", \"flags\": [], \"title\": \"باز onlyhttp-lab.ir\", \"loadMs\": 3, \"lastChecked\": \"2027-01-01T14:18:55.682Z\", \"nextCheck\": \"2027-01-01T20:18:55.682Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:52.637Z\", \"markedWorking\": false, \"tags\": [\"#کتاب\", \"#دانشگاه\", \"#اموزش\", \"#مقاله_علمی\"]}"
+  },
+  "badcert": {
+   "status": "working",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "HTTP 200",
+   "raw": "{\"id\": 16, \"host\": \"badcert-lab.ir\", \"url\": \"https://badcert-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"HTTP 200\", \"flags\": [\"bad-cert\"], \"title\": \"باز badcert-lab.ir\", \"loadMs\": 9, \"lastChecked\": \"2027-01-01T14:18:53.711Z\", \"nextCheck\": \"2027-01-01T20:18:53.711Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:52.668Z\", \"markedWorking\": false, \"tags\": [\"#کتاب\", \"#دانشگاه\", \"#اموزش\", \"#مقاله_علمی\"]}"
+  },
+  "wwwonly": {
+   "status": "working",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "HTTP 200",
+   "raw": "{\"id\": 17, \"host\": \"wwwonly-lab.ir\", \"url\": \"https://wwwonly-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"HTTP 200\", \"flags\": [], \"title\": \"باز wwwonly-lab.ir\", \"loadMs\": 4, \"lastChecked\": \"2027-01-01T14:18:54.589Z\", \"nextCheck\": \"2027-01-01T20:18:54.589Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:53.561Z\", \"markedWorking\": false, \"tags\": [\"#کتاب\", \"#دانشگاه\", \"#اموزش\", \"#مقاله_علمی\"]}"
+  },
+  "splitdns": {
+   "status": "working",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "HTTP 200",
+   "raw": "{\"id\": 18, \"host\": \"splitdns-lab.ir\", \"url\": \"https://splitdns-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"HTTP 200\", \"flags\": [], \"title\": \"باز splitdns-lab.ir\", \"loadMs\": 4, \"lastChecked\": \"2027-01-01T14:18:54.716Z\", \"nextCheck\": \"2027-01-01T20:18:54.716Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:53.693Z\", \"markedWorking\": false, \"tags\": [\"#کتاب\", \"#دانشگاه\", \"#اموزش\", \"#مقاله_علمی\"]}"
+  },
+  "khabar": {
+   "status": "unknown",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "CAPTCHA / anti-bot challenge",
+   "raw": "{\"id\": 9, \"host\": \"khabar-lab.ir\", \"url\": \"https://khabar-lab.ir/\", \"source\": \"link\", \"priority\": 90, \"status\": \"unknown\", \"reason\": \"CAPTCHA / anti-bot challenge\", \"flags\": [], \"title\": \"خبرگزاری نمونه\", \"loadMs\": 7, \"lastChecked\": \"2027-01-01T14:18:58.766Z\", \"nextCheck\": \"2027-01-02T02:18:58.766Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:47.558Z\", \"markedWorking\": false, \"tags\": []}"
+  },
+  "jsapp": {
+   "status": "working",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "rendered by headless browser",
+   "raw": "{\"id\": 20, \"host\": \"jsapp-lab.ir\", \"url\": \"https://jsapp-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"rendered by headless browser\", \"flags\": [], \"title\": \"برنامهٔ جاوااسکریپتی\", \"loadMs\": 4, \"lastChecked\": \"2027-01-01T14:18:57.267Z\", \"nextCheck\": \"2027-01-01T20:18:57.267Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:54.599Z\", \"markedWorking\": false, \"tags\": []}"
+  },
+  "refused": {
+   "status": "unreachable",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "ECONNREFUSED",
+   "raw": "{\"id\": 21, \"host\": \"refused-lab.ir\", \"url\": \"https://refused-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"unreachable\", \"reason\": \"ECONNREFUSED\", \"flags\": [], \"title\": \"\", \"loadMs\": 1, \"lastChecked\": \"2027-01-01T14:19:04.692Z\", \"nextCheck\": \"2027-01-01T16:19:04.692Z\", \"failStreak\": 3, \"createdAt\": \"2027-01-01T14:18:54.728Z\", \"markedWorking\": false, \"tags\": []}"
+  },
+  "kheylikond": {
+   "status": "working",
+   "after_s": 122.3,
+   "slow": true,
+   "incomplete": false,
+   "reason": "HTTP 200",
+   "raw": "{\"id\": 5, \"host\": \"kheylikond-lab.ir\", \"url\": \"https://kheylikond-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"HTTP 200\", \"flags\": [\"slow\"], \"title\": \"سایت خیلی کند\", \"loadMs\": 38005, \"lastChecked\": \"2027-01-01T14:21:50.408Z\", \"nextCheck\": \"2027-01-01T20:21:50.408Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:47.314Z\", \"markedWorking\": false, \"tags\": [\"#کتاب\", \"#دانشگاه\", \"#اموزش\", \"#مقاله_علمی\"]}"
+  },
+  "mute": {
+   "status": "no-verdict"
+  },
+  "dead": {
+   "status": "no-verdict"
+  }
+ },
+ "verify_seconds": 230.6,
+ "pytorch_answer": "{\"results\": [{\"type\": \"page\", \"url\": \"https://anbar-lab.ir/repo/python/wheels/p/\", \"openUrl\": \"https://anbar-lab.ir/repo/python/wheels/p/\", \"host\": \"anbar-lab.ir\", \"title\": \"پوشهٔ چارچوب یادگیری\", \"snippet\": \"پوشهٔ چارچوب یادگیری pytorch torch-2.9 wheels for linux. بستهٔ pytorch برای پایتون\", \"status\": \"working\", \"reason\": \"HTTP 200\", \"flags\": [], \"loadMs\": 4, \"checkedAt\": \"2027-01-01T14:22:47.528Z\", \"tags\": [\"#اموزش\", \"#pytorch\", \"#پایتون\"], \"markedWorking\": false}, {\"type\": \"site\", \"url\": \"https://anbar-lab.ir/\", \"openUrl\": \"https://anbar-lab.ir/\", \"host\": \"anbar-lab.ir\", \"title\": \"مخزن بسته‌ها\", \"snippet\": \"\", \"status\": \"working\", \"reason\": \"HTTP 200\", \"flags\": [], \"loadMs\": 7, \"checkedAt\": \"2027-01-01T14:22:40.495Z\", \"tags\": [\"#مخزن_بسته\", \"#لینوکس\", \"#پایتون\", \"#اموزش\", \"#pytorch\", \"#دانشگاه\", \"#مقاله_علمی\", \"#کتاب\"], \"markedWorking\": false}], \"scannedTotal\": 21, \"job\": {\"id\": 1, \"term\": \"pytorch\", \"norm\": \"pytorch\", \"status\": \"running\", \"maxDepth\": 6, \"maxPages\": 400, \"scanned\": 21, \"found\": 1, \"message\": \"برتینا: 2 پیوند\", \"createdAt\": \"2027-01-01T14:22:37.879Z\", \"tried\": 25}}",
+ "restart": [
+  6.1,
+  true
+ ],
+ "override_detail": {
+  "mark": 200,
+  "delete": 200,
+  "dead_after": [
+   "working",
+   "{\"id\": 23, \"host\": \"dead-lab.ir\", \"url\": \"https://dead-lab.ir/\", \"source\": \"user\", \"priority\": 90, \"status\": \"working\", \"reason\": \"\", \"flags\": [], \"title\": \"\", \"loadMs\": null, \"lastChecked\": null, \"nextCheck\": \"2027-01-01T14:25:51.963Z\", \"failStreak\": 0, \"createdAt\": \"2027-01-01T14:18:57.276Z\", \"mar"
+  ],
+  "refused_after": null,
+  "tags_after": []
+ },
+ "foreign": [
+  [
+   "1.1.1.1",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "9.9.9.9",
+   443,
+   "tcp",
+   ""
+  ]
+ ],
+ "foreign_names_asked": [
+  "iran.chabokan.net",
+  "www.debian.org",
+  "www.debian.org.local",
+  "www.kernel.org",
+  "www.kernel.org.local",
+  "www.wikipedia.org",
+  "www.wikipedia.org.local",
+  "wwwonly-lab.ir.local"
+ ]
+}

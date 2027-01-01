@@ -1,0 +1,269 @@
+{
+ "tests": {
+  "T01_healthy": {
+   "verdict": "PASS",
+   "url": "http://healthy.mocknet.ir/",
+   "expect": "working",
+   "got": "working",
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 1309 نویسه، 0.00s)",
+   "tags": [],
+   "load_ms": null,
+   "raw": "{\"ok\": true, \"url\": \"http://healthy.mocknet.ir/\", \"status\": \"working\", \"engineStatus\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 1309 نویسه، 0.00s)\", \"flags\": [], \"loadTime\": 0.002, \"attempts\": [{\"url\": \"http://healthy.mocknet.ir/\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 1309 نویسه، 0.00s)\", \"httpStatus\": 200, \"loadTime\": 0.002, \"resolver\": \"178.22.122.100\", \"transport\": \"projectdiscovery-httpx\"}]}",
+   "seconds": 1.8
+  },
+  "T02_slow": {
+   "verdict": "PASS",
+   "url": "http://slow.mocknet.ir/",
+   "expect": "working",
+   "got": "working",
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 1307 نویسه، 12.02s)",
+   "tags": [
+    "slow"
+   ],
+   "load_ms": null,
+   "raw": "{\"ok\": true, \"url\": \"http://slow.mocknet.ir/\", \"status\": \"working\", \"engineStatus\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 1307 نویسه، 12.02s)\", \"flags\": [\"slow\"], \"loadTime\": 12.017, \"attempts\": [{\"url\": \"http://slow.mocknet.ir/\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 1307 نویسه، 12.02s)\", \"httpStatus\": 200, \"loadTime\": 12.017, \"resolver\": \"178.22.122.100\", \"transport\": \"projectdiscovery-httpx\"}]}",
+   "tagged_slow": true,
+   "seconds": 14.1
+  },
+  "T03_broken_assets": {
+   "verdict": "PASS",
+   "url": "http://broken.mocknet.ir/",
+   "expect": "working",
+   "got": "working",
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 1311 نویسه، 0.00s)؛ 3 از 3 دارایی همان سایت بار نشد",
+   "tags": [
+    "incomplete"
+   ],
+   "load_ms": null,
+   "raw": "{\"ok\": true, \"url\": \"http://broken.mocknet.ir/\", \"status\": \"working\", \"engineStatus\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 1311 نویسه، 0.00s)؛ 3 از 3 دارایی همان سایت بار نشد\", \"flags\": [\"incomplete\"], \"loadTime\": 0.002, \"attempts\": [{\"url\": \"http://broken.mocknet.ir/\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 1311 نویسه، 0.00s)\", \"httpStatus\": 200, \"loadTime\": 0.002, \"resolver\": \"178.22.122.100\", \"transport\": \"projectdiscovery-httpx\"}]}",
+   "tagged_incomplete": true,
+   "seconds": 4.6
+  },
+  "T04a_captcha": {
+   "verdict": "PASS",
+   "url": "http://captcha.mocknet.ir/",
+   "expect": "unknown",
+   "got": "unknown",
+   "reason": "صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود",
+   "tags": [],
+   "load_ms": null,
+   "raw": "{\"ok\": true, \"url\": \"http://captcha.mocknet.ir/\", \"status\": \"unknown\", \"engineStatus\": \"unknown\", \"reason\": \"صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود\", \"flags\": [], \"loadTime\": 0.002, \"attempts\": [{\"url\": \"http://captcha.mocknet.ir/\", \"status\": \"unknown\", \"reason\": \"صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود\", \"httpStatus\": 200, \"loadTime\": 0.002, \"resolver\": \"178.22.122.100\", \"transport\": \"projectdiscovery-httpx\"}, {\"url\": \"http://www.captcha.mocknet.ir/\", \"status\": \"unknown\", \"reason\": \"صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود\", \"httpStatus",
+   "seconds": 19.6
+  },
+  "T04b_http403": {
+   "verdict": "PASS",
+   "url": "http://forbidden.mocknet.ir/",
+   "expect": "unknown",
+   "got": "unknown",
+   "reason": "سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)",
+   "tags": [],
+   "load_ms": null,
+   "raw": "{\"ok\": true, \"url\": \"http://forbidden.mocknet.ir/\", \"status\": \"unknown\", \"engineStatus\": \"unknown\", \"reason\": \"سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)\", \"flags\": [], \"loadTime\": 0.002, \"attempts\": [{\"url\": \"http://forbidden.mocknet.ir/\", \"status\": \"unknown\", \"reason\": \"سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)\", \"httpStatus\": 403, \"loadTime\": 0.002, \"resolver\": \"178.22.122.100\", \"transport\": \"projectdiscovery-httpx\"}, {\"url\": \"http://www.forbidden.mocknet.ir/\", \"status\": \"unknown\", \"reason\": \"سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)\", \"httpStatus\": 403, \"loadTime\": 0.002, \"resol",
+   "seconds": 19.0
+  },
+  "T04c_http503": {
+   "verdict": "PASS",
+   "url": "http://error503.mocknet.ir/",
+   "expect": "unknown",
+   "got": "unknown",
+   "reason": "سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 503)",
+   "tags": [],
+   "load_ms": null,
+   "raw": "{\"ok\": true, \"url\": \"http://error503.mocknet.ir/\", \"status\": \"unknown\", \"engineStatus\": \"unknown\", \"reason\": \"سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 503)\", \"flags\": [], \"loadTime\": 0.002, \"attempts\": [{\"url\": \"http://error503.mocknet.ir/\", \"status\": \"unknown\", \"reason\": \"سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 503)\", \"httpStatus\": 503, \"loadTime\": 0.002, \"resolver\": \"178.22.122.100\", \"transport\": \"projectdiscovery-httpx\"}, {\"url\": \"http://www.error503.mocknet.ir/\", \"status\": \"unknown\", \"reason\": \"سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 503)\", \"httpStatus\": 503, \"loadTime\": 0.002, \"resolver",
+   "seconds": 19.0
+  },
+  "T05a_filter_iframe_http200": {
+   "verdict": "PASS",
+   "url": "http://filtered.mocknet.ir/",
+   "expect": "filtered",
+   "got": "filtered",
+   "reason": "iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)",
+   "tags": [],
+   "load_ms": null,
+   "raw": "{\"ok\": true, \"url\": \"http://filtered.mocknet.ir/\", \"status\": \"filtered\", \"engineStatus\": \"filtered\", \"reason\": \"iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)\", \"flags\": [], \"loadTime\": 0.002, \"attempts\": [{\"url\": \"http://filtered.mocknet.ir/\", \"status\": \"filtered\", \"reason\": \"iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)\", \"httpStatus\": 200, \"loadTime\": 0.002, \"resolver\": \"178.22.122.100\", \"transport\": \"projectdiscovery-httpx\"}, {\"url\": \"http://www.filtered.mocknet.ir/\", \"status\": \"filtered\", \"reason\": \"iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 /",
+   "seconds": 18.7
+  },
+  "T05b_filter_dns_10_10_34": {
+   "verdict": "PASS",
+   "url": "http://dnsfiltered.mocknet.ir/",
+   "expect": "filtered",
+   "got": "filtered",
+   "reason": "پاسخ DNS در محدودهٔ فیلترینگ: 10.10.34.35",
+   "tags": [],
+   "load_ms": null,
+   "raw": "{\"ok\": true, \"url\": \"http://dnsfiltered.mocknet.ir/\", \"status\": \"filtered\", \"engineStatus\": \"filtered\", \"reason\": \"پاسخ DNS در محدودهٔ فیلترینگ: 10.10.34.35\", \"flags\": [], \"loadTime\": null, \"attempts\": [{\"url\": \"http://dnsfiltered.mocknet.ir/\", \"status\": \"filtered\", \"reason\": \"پاسخ DNS در محدودهٔ فیلترینگ: 10.10.34.35\", \"httpStatus\": 0, \"loadTime\": 0.0, \"resolver\": \"178.22.122.100\", \"transport\": \"dns\"}, {\"url\": \"http://dnsfiltered.mocknet.ir/\", \"status\": \"filtered\", \"reason\": \"پاسخ DNS در محدودهٔ فیلترینگ: 10.10.34.35\", \"httpStatus\": 0, \"loadTime\": 0.0, \"resolver\": \"185.51.200.2\", \"transport\":",
+   "seconds": 12.8
+  },
+  "T06_unreachable_recheck": {
+   "verdict": "PASS",
+   "first": "unreachable",
+   "recheck": "unreachable",
+   "kept": true,
+   "reason": "80 chain=\"connection refused\"",
+   "seconds": 68.4
+  },
+  "T07_deep_pytorch_4_links": {
+   "verdict": "PASS",
+   "target": "http://deep.mocknet.ir/mirror/pypi/simple/pkg-0042/",
+   "found_exact_url": true,
+   "time_to_first_result_s": 243.4,
+   "returned": [
+    "http://deep.mocknet.ir/mirror/pypi/simple/pkg-0042"
+   ],
+   "job_state": "done",
+   "mock_pages_fetched": 30,
+   "search_raw": "{\"ok\": true, \"query\": \"pytorch\", \"results\": [{\"id\": 56, \"url\": \"http://deep.mocknet.ir/mirror/pypi/simple/pkg-0042/\", \"exactUrl\": \"http://deep.mocknet.ir/mirror/pypi/simple/pkg-0042/\", \"title\": \"pytorch — پوشهٔ بسته\", \"domain\": \"deep.mocknet.ir\", \"section\": null, \"snippet\": \"pytorch — پوشه بسته این پوشه بسته pytorch (pytorch) را برای نصب آفلاین نگه می دارد: چرخ های torch و torchvision. بالا\", \"matchIn\": \"title\", \"depth\": 4, \"status\": \"working\", \"flags\": [], \"loadTime\": 0.0017909990000000001, \"crawledAt\": \"2027-01-01T13:53:40+00:00\", \"siteId\": 127149, \"tags\": [\"PyTorch\", \"package\", \"mirror\", \"PyPI\", \"news\", \"repository\", \"software\", \"data\"]}], \"hiddenUnavailable\": 0, \"indexedPages\": 56, \"mess",
+   "seconds": 246.9
+  },
+  "T08_second_search_local": {
+   "verdict": "PASS",
+   "answer_seconds": 0.16,
+   "found": true,
+   "new_mock_requests_during_second_search": 0,
+   "seconds": 3.2
+  },
+  "T11_persian_variants": {
+   "verdict": "PARTIAL",
+   "variants": {
+    "canonical": true,
+    "arabic_yeh": true,
+    "arabic_kaf_zwnj": true,
+    "space_for_zwnj": true,
+    "joined": false
+   },
+   "seconds": 0.8
+  },
+  "T10_overrides_survive_recheck": {
+   "verdict": "PASS",
+   "mark_working_after_recheck": "working",
+   "tags_before": [
+    "mirror",
+    "news",
+    "package",
+    "repository",
+    "software",
+    "data",
+    "exam",
+    "service"
+   ],
+   "wrong_tag": "mirror",
+   "wrong_tag_gone_after_recheck": true,
+   "deleted_site_returned": false,
+   "seconds": 23.1
+  },
+  "T09_pause_resume": {
+   "verdict": "PASS",
+   "fetched_before_pause": 4,
+   "fetched_while_paused_7s": 0,
+   "state_while_paused": "paused",
+   "fetched_after_resume": 3,
+   "refetched_duplicates_in_job": 1,
+   "seconds": 84.6
+  },
+  "T12_outgoing_connections": {
+   "verdict": "PASS",
+   "forbidden_destinations": [],
+   "other_non_mock_connect_attempts": {
+    "185.15.59.224, 443": 10,
+    "208.80.154.224, 443": 10,
+    "207.241.224.2, 443": 10,
+    "192.0.2.1, 443": 10,
+    "198.51.100.7, 443": 10
+   },
+   "names_resolved_in_process": {
+    "185.15.59.224": 10,
+    "208.80.154.224": 10,
+    "207.241.224.2": 10,
+    "192.0.2.1": 10,
+    "198.51.100.7": 10
+   },
+   "dns_queries_seen_by_fake_resolvers": {
+    "1.77.160.5.in-addr.arpa": 2,
+    "11.77.160.5.in-addr.arpa": 1,
+    "12.77.160.5.in-addr.arpa": 1,
+    "13.77.160.5.in-addr.arpa": 1,
+    "14.77.160.5.in-addr.arpa": 1,
+    "15.77.160.5.in-addr.arpa": 1,
+    "16.77.160.5.in-addr.arpa": 1,
+    "19.77.160.5.in-addr.arpa": 1,
+    "20.77.160.5.in-addr.arpa": 1,
+    "21.77.160.5.in-addr.arpa": 1,
+    "22.77.160.5.in-addr.arpa": 1,
+    "30.77.160.5.in-addr.arpa": 1,
+    "35.34.10.10.in-addr.arpa": 1,
+    "iran.chabokan.net": 16,
+    "radio.9craft.ir": 12,
+    "search.bertina.ir": 14,
+    "mirror.shatel.ir": 7,
+    "repo-portal.ito.gov.ir": 7,
+    "jamko.ir": 7,
+    "runflare.com": 12,
+    "hamravesh.com": 12,
+    "repo.iut.ac.ir": 11,
+    "maven.myket.ir": 7,
+    "www.arvancloud.ir": 9,
+    "mirror.iranserver.com": 30,
+    "docker.mobinhost.com": 12,
+    "focker.ir": 7,
+    "liara.ir": 7,
+    "mirror.mobinhost.com": 12,
+    "en-mirror.ir": 7,
+    "mirror.afranet.com": 12,
+    "ubuntu.pishgaman.net": 12,
+    "cran.um.ac.ir": 7,
+    "ir.archive.ubuntu.com": 20,
+    "mirror.aminidc.com": 30,
+    "ubuntu-mirror.kimiahost.com": 12,
+    "mirror.digitalvps.ir": 7,
+    "ir.ubuntu.sindad.cloud": 20,
+    "ir.centos.sindad.cloud": 12,
+    "ir.epel.sindad.cloud": 12,
+    "mirror.faraso.org": 20,
+    "chat.shhh.ir": 7,
+    "mirror.atlantiscloud.ir": 7,
+    "mirror2.chabokan.net": 12,
+    "repo.abrha.net": 12,
+    "mirror.parsdev.com": 12,
+    "linuxmirrors.ir": 11,
+    "mvnhub.ir": 7,
+    "archive.debian.petiak.ir": 7,
+    "mirror.kargadan.ir": 7,
+    "taobao.mirrors.alibaba.ir": 7,
+    "parmin.cloud": 12,
+    "archive.ubuntu.petiak.ir": 9,
+    "ubuntu.pars.host": 12,
+    "megan.ir": 7,
+    "repo.roomeet.ir": 7,
+    "docker.iranserver.com": 12,
+    "docker.iranrepo.ir": 7,
+    "registry.docker.ir": 7,
+    "mirror-docker.runflare.com": 12,
+    "docker.kernel.ir": 7,
+    "linux-mirror.liara.ir": 7,
+    "mirror.arvancloud.ir": 11,
+    "mirror.0-1.ir": 7,
+    "ubuntu.hostiran.ir": 7,
+    "ubuntu.bardia.tech": 12,
+    "ubuntu.shatel.ir": 7,
+    "mirror.rasanegar.com": 12,
+    "mirrors.sharif.ir": 7,
+    "mirror.ut.ac.ir": 7,
+    "archive.ubuntu.com": 12,
+    "mirror.asiatech.ir": 7,
+    "arvancloud.ir": 8,
+    "afranet.com": 12,
+    "parsdev.com": 12,
+    "abrha.net": 12
+   },
+   "note": "only Python/Node sockets are hooked; child binaries are contained by the netns but not listed",
+   "seconds": 0.0
+  }
+ },
+ "meta": {
+  "starts": true,
+  "start_seconds": 4.0,
+  "guard_state": "{\"ok\": true, \"gate\": {\"state\": \"shutdown\", \"canWrite\": true, \"message\": \"قطعی بین‌المللی تأیید شد: منابع داخلی در دسترس‌اند و هیچ نشانگر خارجی پاسخ نداد.\", \"checkedAt\": 1798811197.155382, \"checkedAtIso\": \"2027-01-01T13:46:37+00:00\", \"probes\": [{\"kind\": \"canary\", \"target\": \"tls://185.15.59.224:443#ww",
+  "rss_mb_after_tests": 49.9,
+  "total_seconds": 541.0
+ }
+}

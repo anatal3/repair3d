@@ -1,0 +1,150 @@
+{
+ "repository": "https://github.com/anatal3/repair3d",
+ "commit": "fcbb80b45457632eab8fe743f249dba37b71d338",
+ "folder": "search/",
+ "phase": "analysis only — finished, waiting for approval",
+ "spec": "fable-prompt.md NOT found in the repository; the specification text included in the task message was used",
+ "steps": {
+  "1_list_subfolders": "done (15)",
+  "2_similarity_check": "done (3 near-identical families)",
+  "3_shared_test_kit": "done (analysis/testkit)",
+  "4_dynamic_runs": "done for 15/15",
+  "5_static_scan": "done (analysis/static_scan.json)",
+  "6_report": "done (REPORT.md)",
+  "7_assembly_plan": "done (ASSEMBLY_PLAN.md)",
+  "8_components_json": "done"
+ },
+ "not_done": [
+  "offline install of any bundle (not executed)",
+  "headless-browser fallback (no browser installed)",
+  "visual check of any UI",
+  "real Bertina markup",
+  "black-box SSRF tests",
+  "licences of vendored packages one by one",
+  "second look at results under no CPU contention"
+ ],
+ "implementations": [
+  {
+   "folder": "S-claude-fable-5.1-max",
+   "adapter": "ts_fable51",
+   "dynamic_run": "done",
+   "pass": 16,
+   "result_file": "testkit/results/S-claude-fable-5.1-max.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-claude-fable-5.2-high",
+   "adapter": "roozaneh",
+   "dynamic_run": "done",
+   "pass": 16,
+   "result_file": "testkit/results/S-claude-fable-5.2-high.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-claude-fable-5.2-max",
+   "adapter": "jostar_fable52max",
+   "dynamic_run": "done",
+   "pass": 15,
+   "result_file": "testkit/results/S-claude-fable-5.2-max.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-claude-opus-5.6",
+   "adapter": "ts_opus56",
+   "dynamic_run": "done",
+   "pass": 11,
+   "result_file": "testkit/results/S-claude-opus-5.6.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-claude-opus-5.6-max",
+   "adapter": "peyda",
+   "dynamic_run": "done",
+   "pass": 16,
+   "result_file": "testkit/results/S-claude-opus-5.6-max.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-claude-opus-5.6-max(2)",
+   "adapter": "roozaneh",
+   "dynamic_run": "done",
+   "pass": 16,
+   "result_file": "testkit/results/S-claude-opus-5.6-max(2).json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-claude-opus-5.6-max(3)",
+   "adapter": "rozaneh3",
+   "dynamic_run": "done",
+   "pass": 16,
+   "result_file": "testkit/results/S-claude-opus-5.6-max(3).json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-claude-opus-5.6-max(4)",
+   "adapter": "rozaneh4",
+   "dynamic_run": "done",
+   "pass": 13,
+   "result_file": "testkit/results/S-claude-opus-5.6-max(4).json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-claude-opus-5.6-xhigh",
+   "adapter": "xhigh",
+   "dynamic_run": "done",
+   "pass": 14,
+   "result_file": "testkit/results/S-claude-opus-5.6-xhigh.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-claude-sonnet-5.6-high",
+   "adapter": "ts_opus56",
+   "dynamic_run": "done",
+   "pass": 12,
+   "result_file": "testkit/results/S-claude-sonnet-5.6-high.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-gemini-3.8-flash-high",
+   "adapter": "gemini38",
+   "dynamic_run": "done",
+   "pass": 10,
+   "result_file": "testkit/results/S-gemini-3.8-flash-high.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-gemini-4-carbon-high",
+   "adapter": "gemini4",
+   "dynamic_run": "done",
+   "pass": 14,
+   "result_file": "testkit/results/S-gemini-4-carbon-high.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-inkling-2-small",
+   "adapter": "ts_inkling",
+   "dynamic_run": "done",
+   "pass": 11,
+   "result_file": "testkit/results/S-inkling-2-small.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  },
+  {
+   "folder": "S-mistral-5-flash-max",
+   "adapter": "jostar_mistral",
+   "dynamic_run": "done",
+   "pass": 2,
+   "result_file": "testkit/results/S-mistral-5-flash-max.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line",
+   "note": "main row = run without PD binaries; see .with-pd-binaries.json and .default-config.json"
+  },
+  {
+   "folder": "S-muse-ember-max",
+   "adapter": "ts_muse",
+   "dynamic_run": "done",
+   "pass": 16,
+   "result_file": "testkit/results/S-muse-ember-max.json",
+   "code_read": "targeted (entry points, verify/classify outlines, API routes) + static scan; NOT every line"
+  }
+ ],
+ "resume_hint": "re-run one implementation: analysis/testkit/run_one.sh <adapter> <folder>; then analysis/testkit/collect.sh and python3 analysis/build_tables.py"
+}

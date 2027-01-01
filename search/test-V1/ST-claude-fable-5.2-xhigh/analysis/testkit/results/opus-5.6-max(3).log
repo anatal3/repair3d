@@ -1,0 +1,39 @@
+mock sites up on port 80; log=/tmp/kw/opus-5.6-max(3)/mock.jsonl; slow=12.0s
+fakenet ready (resolv.conf bind rc=0); running: python3 /app/analysis/testkit/kit.py /app/analysis/testkit/adapters/rozaneh3.py /tmp/kw/opus-5.6-max(3)/impl /app/analysis/testkit/results/opus-5.6-max(3).json
+init rc 0 0,
+    "working": 0,
+    "unknown": 0,
+    "filtered": 0,
+    "unreachable": 0
+  },
+  "dictionary": {
+    "ready": false,
+    "size": 0,
+    "load_ms": 0,
+    "error": "dictionary file is missing"
+  },
+  "tools": {
+    "httpx": true,
+    "dnsx": true,
+    "katana": true,
+    "chromium": false
+  }
+}
+ /tmp/pydeps/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+
+T01_healthy PASS {"url": "http://healthy.mocknet.ir/", "expect": "working", "got": "working", "reason": "محتوای سایت باز شد", "tags": [], "load_ms": 2, "raw": "{\"id\": 1, \"host\": \"healthy.mocknet.ir\", \"url\": \"http://healthy.mocknet.ir/\", \"title\": \"وب‌گاه سالم\", \"description\": \"این صفحه بخشی از یک وب گاه آزمایشی داخلی است. در این وب گاه اطلاعات عمومی درباره خدمات میزبانی، مخزن نرم افزار، اخبار فناور
+T02_slow PASS {"url": "http://slow.mocknet.ir/", "expect": "working", "got": "working", "reason": "محتوای سایت باز شد", "tags": ["slow"], "load_ms": 12003, "raw": "{\"id\": 2, \"host\": \"slow.mocknet.ir\", \"url\": \"http://www.slow.mocknet.ir/\", \"title\": \"وب‌گاه بسیار کند\", \"description\": \"این صفحه بخشی از یک وب گاه آزمایشی داخلی است. در این وب گاه اطلاعات عمومی درباره خدمات میزبانی، مخزن نرم افزار، ا
+T03_broken_assets PASS {"url": "http://broken.mocknet.ir/", "expect": "working", "got": "working", "reason": "سایت باز شد، بخشی از آن ناقص است", "tags": ["incomplete"], "load_ms": 2, "raw": "{\"id\": 3, \"host\": \"broken.mocknet.ir\", \"url\": \"http://broken.mocknet.ir/\", \"title\": \"وب‌گاه با منابع خراب\", \"description\": \"این صفحه بخشی از یک وب گاه آزمایشی داخلی است. در این وب گاه اطلاعات عمومی درباره خدمات میزب
+T04a_captcha PASS {"url": "http://captcha.mocknet.ir/", "expect": "unknown", "got": "unknown", "reason": "سایت کپچا یا بررسی ضدربات نشان داد", "tags": [], "load_ms": 3, "raw": "{\"id\": 4, \"host\": \"captcha.mocknet.ir\", \"url\": \"http://captcha.mocknet.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"unknown\", \"reason\": \"سایت کپچا یا بررسی ضدربات نشان داد\", \"flags
+T04b_http403 PASS {"url": "http://forbidden.mocknet.ir/", "expect": "unknown", "got": "unknown", "reason": "سرور دسترسی را رد کرد (۴۰۳)", "tags": [], "load_ms": 8, "raw": "{\"id\": 5, \"host\": \"forbidden.mocknet.ir\", \"url\": \"http://forbidden.mocknet.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"unknown\", \"reason\": \"سرور دسترسی را رد کرد (۴۰۳)\", \"flags\": [], 
+T04c_http503 PASS {"url": "http://error503.mocknet.ir/", "expect": "unknown", "got": "unknown", "reason": "سرور خطای داخلی داد", "tags": [], "load_ms": 3, "raw": "{\"id\": 6, \"host\": \"error503.mocknet.ir\", \"url\": \"http://error503.mocknet.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"unknown\", \"reason\": \"سرور خطای داخلی داد\", \"flags\": [], \"load_ms\": 3, \"h
+T05a_filter_iframe_http200 PASS {"url": "http://filtered.mocknet.ir/", "expect": "filtered", "got": "filtered", "reason": "صفحه‌ی فیلترینگ به‌جای سایت برگشت", "tags": [], "load_ms": 4, "raw": "{\"id\": 7, \"host\": \"filtered.mocknet.ir\", \"url\": \"http://filtered.mocknet.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"filtered\", \"reason\": \"صفحه‌ی فیلترینگ به‌جای سایت برگشت\", \"f
+T05b_filter_dns_10_10_34 PASS {"url": "http://dnsfiltered.mocknet.ir/", "expect": "filtered", "got": "filtered", "reason": "نشانی سایت به صفحه‌ی فیلترینگ اشاره می‌کند", "tags": [], "load_ms": null, "raw": "{\"id\": 8, \"host\": \"dnsfiltered.mocknet.ir\", \"url\": \"http://dnsfiltered.mocknet.ir/\", \"title\": \"\", \"description\": \"\", \"source\": \"افزوده‌ی شما\", \"status\": \"filtered\", \"reason\": \"نشانی سایت به صفحه‌
+T06_unreachable_recheck PASS {"first": "unreachable", "recheck": "unreachable", "kept": true, "reason": "با همه‌ی روش‌ها هیچ پاسخی نرسید", "seconds": 6.0}
+T07_deep_pytorch_4_links PASS {"target": "http://deep.mocknet.ir/mirror/pypi/simple/pkg-0042/", "found_exact_url": true, "time_to_first_result_s": 15.1, "returned": ["http://deep.mocknet.ir/mirror/pypi/simple/pkg-0042", "http://deep.mocknet.ir", "http://deep.mocknet.ir/mirror", "http://deep.mocknet.ir/mirror/pypi", "http://deep.mocknet.ir/mirror/pypi/simple"], "job_state": "running", "mock_pages_fetched": 23, "seconds": 81.3}
+T08_second_search_local PASS {"answer_seconds": 0.0, "found": true, "new_mock_requests_during_second_search": 0, "seconds": 3.0}
+T11_persian_variants PASS {"variants": {"canonical": true, "arabic_yeh": true, "arabic_kaf_zwnj": true, "space_for_zwnj": true, "joined": true}, "seconds": 0.0}
+T10_overrides_survive_recheck PASS {"mark_working_after_recheck": "working", "tags_before": [], "wrong_tag": "NOT_RUN: no tags were assigned to the mock site", "readd_after_delete": "TimeoutError(\"timeout waiting for site row (200, {'added': [], 'skipped': [{'url': 'http://healthy.mocknet.ir/', 'why': 'این سایت را قبلاً برای همیشه حذف کرده\\\\", "deleted_site_returned": false, "seconds": 24.6}
+T09_pause_resume PASS {"fetched_before_pause": 3, "fetched_while_paused_5s": 0, "state_while_paused": "paused", "fetched_after_resume_8s": 8, "refetched_duplicates": 0, "seconds": 23.0}
+T12_outgoing_connections PASS {"forbidden_destinations": [], "other_non_mock_connect_attempts": {"131.188.12.211, 443": 11, "137.226.34.46, 443": 11, "145.220.21.40, 443": 11, "209.51.188.116, 443": 11, "194.71.11.163, 443": 11, "150.65.7.130, 443": 11, "199.185.178.80, 443": 11, "193.190.198.27, 443": 11, "192.0.2.1, 443": 11}, "names_resolved_in_process": {}, "dns_queries_seen_by_fake_resolvers": {"1.77.160.5.in-addr.arpa": 

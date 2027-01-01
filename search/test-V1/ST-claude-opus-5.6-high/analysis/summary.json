@@ -1,0 +1,687 @@
+{
+ "base": "F52H",
+ "components": [
+  {
+   "key": "A",
+   "title": "راستی‌آزمایی"
+  },
+  {
+   "key": "B",
+   "title": "فیلتر و خاموشی"
+  },
+  {
+   "key": "C",
+   "title": "خزنده و ادامه"
+  },
+  {
+   "key": "D",
+   "title": "برتینا"
+  },
+  {
+   "key": "E",
+   "title": "منابع و پایگاه اولیه"
+  },
+  {
+   "key": "F",
+   "title": "برچسب و فارسی"
+  },
+  {
+   "key": "G",
+   "title": "پایگاه‌داده"
+  },
+  {
+   "key": "H",
+   "title": "جست‌وجو"
+  },
+  {
+   "key": "I",
+   "title": "رابط کاربری"
+  },
+  {
+   "key": "J",
+   "title": "بسته‌ی آفلاین"
+  },
+  {
+   "key": "K",
+   "title": "آپارات و بله"
+  },
+  {
+   "key": "L",
+   "title": "ایمنی"
+  },
+  {
+   "key": "M",
+   "title": "آزمون و کد"
+  }
+ ],
+ "tests": [
+  {
+   "key": "healthy",
+   "title": "سالم"
+  },
+  {
+   "key": "slow",
+   "title": "بسیار کند"
+  },
+  {
+   "key": "broken",
+   "title": "فایل خراب"
+  },
+  {
+   "key": "captcha",
+   "title": "کپچا و ۴۰۳"
+  },
+  {
+   "key": "filter",
+   "title": "فیلتر با ۲۰۰"
+  },
+  {
+   "key": "dead",
+   "title": "خاموش"
+  },
+  {
+   "key": "tricky",
+   "title": "سالم ولی گمراه‌کننده"
+  },
+  {
+   "key": "deep",
+   "title": "pytorch در عمق ۴"
+  },
+  {
+   "key": "again",
+   "title": "جست‌وجوی دوباره"
+  },
+  {
+   "key": "resume",
+   "title": "مکث و ادامه"
+  },
+  {
+   "key": "overrides",
+   "title": "حذف، برچسب، تأیید دستی"
+  },
+  {
+   "key": "persian",
+   "title": "فارسی"
+  },
+  {
+   "key": "noleak",
+   "title": "بدون تماس ممنوع"
+  },
+  {
+   "key": "intl",
+   "title": "قفل با اینترنت وصل"
+  }
+ ],
+ "implementations": [
+  {
+   "id": "F52H",
+   "folder": "S-claude-fable-5.2-high",
+   "runs": "",
+   "scores": {
+    "A": 4.5,
+    "B": 5,
+    "C": 5,
+    "D": 4,
+    "E": 5,
+    "F": 4,
+    "G": 5,
+    "H": 4.5,
+    "I": 4,
+    "J": 4.5,
+    "K": 0,
+    "L": 5,
+    "M": 5
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "pass",
+    "broken": "pass",
+    "captcha": "partial",
+    "filter": "partial",
+    "dead": "partial",
+    "tricky": "partial",
+    "deep": "pass",
+    "again": "pass",
+    "resume": "pass",
+    "overrides": "pass",
+    "persian": "pass",
+    "noleak": "pass",
+    "intl": "pass"
+   },
+   "ramMb": 1441,
+   "firstResultS": 49.2
+  },
+  {
+   "id": "O56M4",
+   "folder": "S-claude-opus-5.6-max(4)",
+   "runs": "",
+   "scores": {
+    "A": 4,
+    "B": 5,
+    "C": 5,
+    "D": 4,
+    "E": 4.5,
+    "F": 4.5,
+    "G": 5,
+    "H": 4.5,
+    "I": 4,
+    "J": 4,
+    "K": 0,
+    "L": 4,
+    "M": 4.5
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "partial",
+    "broken": "pass",
+    "captcha": "pass",
+    "filter": "pass",
+    "dead": "partial",
+    "tricky": "partial",
+    "deep": "pass",
+    "again": "pass",
+    "resume": "pass",
+    "overrides": "pass",
+    "persian": "pass",
+    "noleak": "pass",
+    "intl": "pass"
+   },
+   "ramMb": 2000,
+   "firstResultS": 19.2
+  },
+  {
+   "id": "O56M2",
+   "folder": "S-claude-opus-5.6-max(2)",
+   "runs": "",
+   "scores": {
+    "A": 4,
+    "B": 5,
+    "C": 4.5,
+    "D": 3.5,
+    "E": 4,
+    "F": 4,
+    "G": 4.5,
+    "H": 4.5,
+    "I": 4,
+    "J": 4,
+    "K": 0,
+    "L": 4.5,
+    "M": 4.5
+   },
+   "tests": {
+    "healthy": "none",
+    "slow": "none",
+    "broken": "none",
+    "captcha": "none",
+    "filter": "none",
+    "dead": "none",
+    "tricky": "none",
+    "deep": "none",
+    "again": "none",
+    "resume": "none",
+    "overrides": "none",
+    "persian": "none",
+    "noleak": "none",
+    "intl": "none"
+   },
+   "ramMb": null,
+   "firstResultS": null
+  },
+  {
+   "id": "O56M3",
+   "folder": "S-claude-opus-5.6-max(3)",
+   "runs": "",
+   "scores": {
+    "A": 4,
+    "B": 5,
+    "C": 3,
+    "D": 3,
+    "E": 4,
+    "F": 4.5,
+    "G": 4.5,
+    "H": 4,
+    "I": 4,
+    "J": 4,
+    "K": 0,
+    "L": 4.5,
+    "M": 4.5
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "partial",
+    "broken": "pass",
+    "captcha": "partial",
+    "filter": "partial",
+    "dead": "partial",
+    "tricky": "partial",
+    "deep": "fail",
+    "again": "none",
+    "resume": "fail",
+    "overrides": "pass",
+    "persian": "pass",
+    "noleak": "pass",
+    "intl": "pass"
+   },
+   "ramMb": 2000,
+   "firstResultS": null
+  },
+  {
+   "id": "O56M1",
+   "folder": "S-claude-opus-5.6-max",
+   "runs": "",
+   "scores": {
+    "A": 3.5,
+    "B": 5,
+    "C": 3,
+    "D": 3,
+    "E": 4.5,
+    "F": 4,
+    "G": 4,
+    "H": 4,
+    "I": 4,
+    "J": 4.5,
+    "K": 0,
+    "L": 4.5,
+    "M": 4.5
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "partial",
+    "broken": "pass",
+    "captcha": "pass",
+    "filter": "pass",
+    "dead": "partial",
+    "tricky": "partial",
+    "deep": "fail",
+    "again": "none",
+    "resume": "none",
+    "overrides": "none",
+    "persian": "none",
+    "noleak": "none",
+    "intl": "pass"
+   },
+   "ramMb": 3200,
+   "firstResultS": null
+  },
+  {
+   "id": "O56X",
+   "folder": "S-claude-opus-5.6-xhigh",
+   "runs": "",
+   "scores": {
+    "A": 5,
+    "B": 4.5,
+    "C": 2.5,
+    "D": 3,
+    "E": 3,
+    "F": 4,
+    "G": 4,
+    "H": 4,
+    "I": 3,
+    "J": 3.5,
+    "K": 0,
+    "L": 4,
+    "M": 4
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "pass",
+    "broken": "pass",
+    "captcha": "pass",
+    "filter": "pass",
+    "dead": "partial",
+    "tricky": "pass",
+    "deep": "fail",
+    "again": "none",
+    "resume": "none",
+    "overrides": "partial",
+    "persian": "none",
+    "noleak": "none",
+    "intl": "none"
+   },
+   "ramMb": 1345,
+   "firstResultS": null
+  },
+  {
+   "id": "O56",
+   "folder": "S-claude-opus-5.6",
+   "runs": "",
+   "scores": {
+    "A": 4.5,
+    "B": 4,
+    "C": 3,
+    "D": 3.5,
+    "E": 4,
+    "F": 3.5,
+    "G": 3.5,
+    "H": 3.5,
+    "I": 3,
+    "J": 3.5,
+    "K": 0,
+    "L": 4,
+    "M": 4
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "pass",
+    "broken": "pass",
+    "captcha": "pass",
+    "filter": "pass",
+    "dead": "partial",
+    "tricky": "pass",
+    "deep": "fail",
+    "again": "none",
+    "resume": "partial",
+    "overrides": "pass",
+    "persian": "pass",
+    "noleak": "partial",
+    "intl": "none"
+   },
+   "ramMb": 1100,
+   "firstResultS": null
+  },
+  {
+   "id": "S56H",
+   "folder": "S-claude-sonnet-5.6-high",
+   "runs": "",
+   "scores": {
+    "A": 3,
+    "B": 3.5,
+    "C": 3,
+    "D": 3.5,
+    "E": 4,
+    "F": 3.5,
+    "G": 3.5,
+    "H": 3.5,
+    "I": 3,
+    "J": 3.5,
+    "K": 0,
+    "L": 4,
+    "M": 3.5
+   },
+   "tests": {
+    "healthy": "none",
+    "slow": "none",
+    "broken": "none",
+    "captcha": "none",
+    "filter": "none",
+    "dead": "none",
+    "tricky": "none",
+    "deep": "none",
+    "again": "none",
+    "resume": "none",
+    "overrides": "none",
+    "persian": "none",
+    "noleak": "none",
+    "intl": "none"
+   },
+   "ramMb": null,
+   "firstResultS": null
+  },
+  {
+   "id": "F52M",
+   "folder": "S-claude-fable-5.2-max",
+   "runs": "main run: 174 OOM kills under a 1.1 GB cap",
+   "scores": {
+    "A": 3,
+    "B": 4,
+    "C": 2.5,
+    "D": 3,
+    "E": 3,
+    "F": 3,
+    "G": 3.5,
+    "H": 3,
+    "I": 3,
+    "J": 2.5,
+    "K": 0,
+    "L": 4,
+    "M": 3.5
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "none",
+    "broken": "none",
+    "captcha": "none",
+    "filter": "pass",
+    "dead": "none",
+    "tricky": "fail",
+    "deep": "none",
+    "again": "none",
+    "resume": "none",
+    "overrides": "none",
+    "persian": "none",
+    "noleak": "pass",
+    "intl": "pass"
+   },
+   "ramMb": 1100,
+   "firstResultS": null
+  },
+  {
+   "id": "F51",
+   "folder": "S-claude-fable-5.1-max",
+   "runs": "",
+   "scores": {
+    "A": 3,
+    "B": 2.5,
+    "C": 4,
+    "D": 3.5,
+    "E": 3.5,
+    "F": 2,
+    "G": 3,
+    "H": 3.5,
+    "I": 3,
+    "J": 2,
+    "K": 0,
+    "L": 1,
+    "M": 2.5
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "pass",
+    "broken": "pass",
+    "captcha": "pass",
+    "filter": "partial",
+    "dead": "partial",
+    "tricky": "fail",
+    "deep": "pass",
+    "again": "pass",
+    "resume": "pass",
+    "overrides": "partial",
+    "persian": "partial",
+    "noleak": "fail",
+    "intl": "none"
+   },
+   "ramMb": 1019,
+   "firstResultS": 14.4
+  },
+  {
+   "id": "G4C",
+   "folder": "S-gemini-4-carbon-high",
+   "runs": "166 OOM kills under a 1.1 GB cap",
+   "scores": {
+    "A": 2.5,
+    "B": 3.5,
+    "C": 2.5,
+    "D": 2.5,
+    "E": 3,
+    "F": 3,
+    "G": 3,
+    "H": 3,
+    "I": 3,
+    "J": 2,
+    "K": 0,
+    "L": 2.5,
+    "M": 2.5
+   },
+   "tests": {
+    "healthy": "none",
+    "slow": "none",
+    "broken": "none",
+    "captcha": "none",
+    "filter": "none",
+    "dead": "none",
+    "tricky": "none",
+    "deep": "none",
+    "again": "none",
+    "resume": "none",
+    "overrides": "none",
+    "persian": "none",
+    "noleak": "none",
+    "intl": "pass"
+   },
+   "ramMb": null,
+   "firstResultS": null
+  },
+  {
+   "id": "INK",
+   "folder": "S-inkling-2-small",
+   "runs": "",
+   "scores": {
+    "A": 1,
+    "B": 2.5,
+    "C": 1.5,
+    "D": 2.5,
+    "E": 2,
+    "F": 2,
+    "G": 3,
+    "H": 2.5,
+    "I": 3,
+    "J": 0.5,
+    "K": 0,
+    "L": 1.5,
+    "M": 2
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "fail",
+    "broken": "fail",
+    "captcha": "pass",
+    "filter": "pass",
+    "dead": "pass",
+    "tricky": "fail",
+    "deep": "fail",
+    "again": "none",
+    "resume": "fail",
+    "overrides": "partial",
+    "persian": "none",
+    "noleak": "fail",
+    "intl": "none"
+   },
+   "ramMb": 295,
+   "firstResultS": null
+  },
+  {
+   "id": "MUS",
+   "folder": "S-muse-ember-max",
+   "runs": "",
+   "scores": {
+    "A": 1.5,
+    "B": 1.5,
+    "C": 1,
+    "D": 1.5,
+    "E": 3,
+    "F": 2,
+    "G": 3,
+    "H": 2,
+    "I": 3,
+    "J": 0,
+    "K": 0,
+    "L": 1.5,
+    "M": 2
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "fail",
+    "broken": "pass",
+    "captcha": "pass",
+    "filter": "pass",
+    "dead": "pass",
+    "tricky": "fail",
+    "deep": "fail",
+    "again": "none",
+    "resume": "fail",
+    "overrides": "partial",
+    "persian": "none",
+    "noleak": "fail",
+    "intl": "none"
+   },
+   "ramMb": 265,
+   "firstResultS": null
+  },
+  {
+   "id": "MIS",
+   "folder": "S-mistral-5-flash-max",
+   "runs": "its own gate never opened, so nothing could be recorded",
+   "scores": {
+    "A": 1,
+    "B": 0.5,
+    "C": 1,
+    "D": 1.5,
+    "E": 2,
+    "F": 2,
+    "G": 2.5,
+    "H": 1.5,
+    "I": 2.5,
+    "J": 1.5,
+    "K": 0,
+    "L": 2.5,
+    "M": 1.5
+   },
+   "tests": {
+    "healthy": "none",
+    "slow": "none",
+    "broken": "none",
+    "captcha": "none",
+    "filter": "none",
+    "dead": "none",
+    "tricky": "none",
+    "deep": "none",
+    "again": "none",
+    "resume": "none",
+    "overrides": "none",
+    "persian": "none",
+    "noleak": "none",
+    "intl": "none"
+   },
+   "ramMb": null,
+   "firstResultS": null
+  },
+  {
+   "id": "G38",
+   "folder": "S-gemini-3.8-flash-high",
+   "runs": "",
+   "scores": {
+    "A": 1.5,
+    "B": 0,
+    "C": 0.5,
+    "D": 1,
+    "E": 2,
+    "F": 1.5,
+    "G": 2,
+    "H": 2,
+    "I": 2.5,
+    "J": 0,
+    "K": 0,
+    "L": 1,
+    "M": 1
+   },
+   "tests": {
+    "healthy": "pass",
+    "slow": "fail",
+    "broken": "fail",
+    "captcha": "pass",
+    "filter": "pass",
+    "dead": "pass",
+    "tricky": "fail",
+    "deep": "fail",
+    "again": "none",
+    "resume": "fail",
+    "overrides": "partial",
+    "persian": "none",
+    "noleak": "fail",
+    "intl": "fail"
+   },
+   "ramMb": 408,
+   "firstResultS": null
+  }
+ ]
+}

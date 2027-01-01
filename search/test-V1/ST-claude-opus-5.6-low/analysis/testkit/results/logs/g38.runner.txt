@@ -1,0 +1,46 @@
+   0.8 started 0.8 [200, {'ok': True}]
+   1.2 add salem 200 {"status": "ok", "domain": "salem-lab.ir", "verification": {"domain": "salem-lab.ir", "url": "https://salem-lab.ir/", "status": "working", "status_reason": "سای
+   1.2 add naghes 200 {"status": "ok", "domain": "naghes-lab.ir", "verification": {"domain": "naghes-lab.ir", "url": "https://naghes-lab.ir/", "status": "working", "status_reason": "
+   1.2 add captcha 200 {"status": "ok", "domain": "captcha-lab.ir", "verification": {"domain": "captcha-lab.ir", "url": "https://captcha-lab.ir/", "status": "unknown", "status_reason"
+   1.2 add mamnoo 200 {"status": "ok", "domain": "mamnoo-lab.ir", "verification": {"domain": "mamnoo-lab.ir", "url": "https://mamnoo-lab.ir/", "status": "unknown", "status_reason": "
+   1.4 add onlyhttp 200 {"status": "ok", "domain": "onlyhttp-lab.ir", "verification": {"domain": "onlyhttp-lab.ir", "url": "http://onlyhttp-lab.ir/", "status": "working", "status_reaso
+   1.4 add dnsfilter 200 {"status": "ok", "domain": "dnsfilter-lab.ir", "verification": {"domain": "dnsfilter-lab.ir", "url": "https://dnsfilter-lab.ir", "status": "filtered", "status_r
+   1.4 add khata 200 {"status": "ok", "domain": "khata-lab.ir", "verification": {"domain": "khata-lab.ir", "url": "https://khata-lab.ir/", "status": "unknown", "status_reason": "خطا
+   1.4 add filter 200 {"status": "ok", "domain": "filter-lab.ir", "verification": {"domain": "filter-lab.ir", "url": "https://filter-lab.ir/", "status": "filtered", "status_reason": 
+   1.6 add badcert 200 {"status": "ok", "domain": "badcert-lab.ir", "verification": {"domain": "badcert-lab.ir", "url": "https://badcert-lab.ir/", "status": "working", "status_reason"
+   1.6 add wwwonly 200 {"status": "ok", "domain": "wwwonly-lab.ir", "verification": {"domain": "wwwonly-lab.ir", "url": "https://www.wwwonly-lab.ir/", "status": "working", "status_rea
+   1.7 add splitdns 200 {"status": "ok", "domain": "splitdns-lab.ir", "verification": {"domain": "splitdns-lab.ir", "url": "https://splitdns-lab.ir/", "status": "working", "status_reas
+   1.7 add khabar 200 {"status": "ok", "domain": "khabar-lab.ir", "verification": {"domain": "khabar-lab.ir", "url": "https://khabar-lab.ir/", "status": "working", "status_reason": "
+   1.9 add jsapp 200 {"status": "ok", "domain": "jsapp-lab.ir", "verification": {"domain": "jsapp-lab.ir", "url": "https://jsapp-lab.ir/", "status": "working", "status_reason": "سای
+   2.6 add refused 200 {"status": "ok", "domain": "refused-lab.ir", "verification": {"domain": "refused-lab.ir", "url": "https://refused-lab.ir/", "status": "working", "status_reason"
+  41.7 add kheylikond 200 {"status": "ok", "domain": "kheylikond-lab.ir", "verification": {"domain": "kheylikond-lab.ir", "url": "https://kheylikond-lab.ir/", "status": "working", "statu
+  41.7 add kond 200 {"status": "ok", "domain": "kond-lab.ir", "verification": {"domain": "kond-lab.ir", "url": "https://kond-lab.ir/", "status": "working", "status_reason": "محتوا 
+  42.5 add mute 200 {"status": "ok", "domain": "mute-lab.ir", "verification": {"domain": "mute-lab.ir", "url": "https://mute-lab.ir/", "status": "working", "status_reason": "محتوا 
+ 171.8 add dead 200 {"status": "ok", "domain": "dead-lab.ir", "verification": {"domain": "dead-lab.ir", "url": "https://dead-lab.ir/", "status": "unreachable", "status_reason": "پا
+ 171.9 status kond working محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد
+ 171.9 status kheylikond working محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد
+ 171.9 status naghes working سایت با موفقیت پاسخ داد و محتوا در دسترس است
+ 171.9 status captcha unknown شناسایی سامانه کپچا یا بررسی امنیتی ضد ربات
+ 171.9 status mamnoo unknown پاسخ امنیتی HTTP 403 (دسترسی محدود)
+ 171.9 status khata unknown خطای سرور HTTP 502 با محتوای غیرقابل پردازش
+ 171.9 status filter filtered آی‌فریم پالایش پیوندها در صفحه یافت شد
+ 171.9 status dnsfilter filtered آدرس IP در رنج مسدودسازی ملی (10.10.34.0/24) قرار دارد: 10.10.34.35
+ 171.9 status onlyhttp working سایت با موفقیت پاسخ داد و محتوا در دسترس است
+ 171.9 status badcert working سایت با موفقیت پاسخ داد و محتوا در دسترس است
+ 171.9 status wwwonly working سایت با موفقیت پاسخ داد و محتوا در دسترس است
+ 171.9 status splitdns working سایت با موفقیت پاسخ داد و محتوا در دسترس است
+ 171.9 status khabar working سایت با موفقیت پاسخ داد و محتوا در دسترس است
+ 171.9 status jsapp working سایت با موفقیت پاسخ داد و محتوا در دسترس است
+ 171.9 status refused working محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد
+ 171.9 status mute working محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد
+ 171.9 status dead unreachable پایان مهلت زمانی اتصال (Timeout): timed out
+ 175.1 status salem working سایت با موفقیت پاسخ داد و محتوا در دسترس است
+ 175.3 start pytorch pytorch {"query": "pytorch", "status": "completed", "pages_scanned": 0, "pages_found": 0, "queue_length": 0, "current_url": "", "exact_hits": [], "recent_logs": ["[14:29:37] پایان عملیات خزش. تعداد صفحات بررس
+ 175.5 job pytorch completed {"query": "pytorch", "status": "completed", "pages_scanned": 0, "pages_found": 0, "queue_length": 0, "current_url": "", "exact_hits": [], "recent_logs": ["[14:29:37] پایان عملیات خزش. تعداد صفحات بررسی‌شده: 0، یافته‌ها: 0"]}
+ 206.0 start fa کتابخانه ملی {"query": "کتابخانه ملی", "status": "completed", "pages_scanned": 0, "pages_found": 0, "queue_length": 0, "current_url": "", "exact_hits": [], "recent_logs": ["
+ 206.3 job کتابخانه ملی completed {"query": "کتابخانه ملی", "status": "completed", "pages_scanned": 0, "pages_found": 0, "queue_length": 0, "current_url": "", "exact_hits": [], "recent_logs": ["[14:30:08] پایان عملیات خزش. تعداد صفحات بررسی‌شده: 0، یافته‌ها: 0"]}
+ 230.6 start zz zzqqxx {"query": "zzqqxx", "status": "completed", "pages_scanned": 0, "pages_found": 0, "queue_length": 0, "current_url": "", "exact_hits": [], "recent_logs": ["[14:30
+ 291.2 pause 200 {"query": "zzqqxx", "status": "paused", "pages_scanned": 0, "pages_found": 0, "queue_length": 0, "current_url": "", "exact_hits": [], "recent_logs": ["[14:31:33
+ 303.2 paused state ? fetched 0 requests while paused 0
+ 309.9 resume 200 {"query": "zzqqxx", "status": "completed", "pages_scanned": 0, "pages_found": 0, "queue_length": 0, "current_url": "", "exact_hits": [], "recent_logs": ["[14:31
+ 439.9 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': True, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify

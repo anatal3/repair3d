@@ -1,0 +1,53 @@
+O56M4 1s starts -> True {"seconds": 1.1}
+O56M4 27s shutdown-detected -> True {"seconds": 26.2}
+O56M4 54s verdict mamnoo.ir: unknown after 26.1s
+O56M4 54s verdict khata.ir: unknown after 26.2s
+O56M4 54s verdict filtr.ir: filtered after 26.2s
+O56M4 54s verdict dnsfiltr.ir: filtered after 26.3s
+O56M4 54s verdict vorood.ir: working after 26.4s
+O56M4 54s verdict maghale.ir: working after 26.5s
+O56M4 54s verdict kotah.ir: working after 26.6s
+O56M4 54s verdict khata200.ir: unknown after 26.6s
+O56M4 57s verdict salem.ir: working after 29.7s
+O56M4 57s verdict naghes.ir: working after 29.9s
+O56M4 57s verdict jsonly.ir: working after 30.0s
+O56M4 57s verdict gavahi.ir: working after 30.0s
+O56M4 58s verdict kapcha.ir: unknown after 30.2s
+O56M4 163s no verdict after add, pressing check-now: ['kond.ir', 'chekeh.ir', 'nimeh.ir', 'larzan.ir', 'faghatwww.ir', 'khamoosh.ir', 'marde.ir', 'nimfiltr.ir']
+O56M4 171s verdict larzan.ir: unknown after 143.7s
+O56M4 171s verdict faghatwww.ir: unknown after 143.8s
+O56M4 172s verdict nimfiltr.ir: working after 145.0s
+O56M4 205s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["برنامه_نویسی", "دانشگاه", "فوتبال", "لینوکس", "پایتون", "کتابخانه", "آموزش", "اقتصاد", "مقاله", "پزشکی"], "reason": "محتوای خود سایت باز شد"}, "seconds": 29.7, "stat
+O56M4 205s verify:kond.ir -> False {"want": "working+slow", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M4 205s verify:chekeh.ir -> False {"want": "working+slow", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M4 205s verify:naghes.ir -> True {"want": "working+incomplete", "got": {"status": "working", "slow": false, "incomplete": true, "tags": ["برنامه_نویسی", "دانشگاه", "فوتبال", "لینوکس", "پایتون", "کتابخانه", "ناقص", "آموزش", "مقاله", "پزشکی"], "reason": "محتوای خود سایت باز شد؛ ۴ از ۴ فایل ظاهر
+O56M4 205s verify:nimeh.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M4 205s verify:jsonly.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": true, "tags": [], "reason": "پوستهٔ صفحه باز شد؛ محتوا با جاوااسکریپت ساخته می‌شود"}, "seconds": 30.0, "statusOk": true}
+O56M4 206s verify:gavahi.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["برنامه_نویسی", "دانشگاه", "فوتبال", "لینوکس", "پایتون", "کتابخانه", "آموزش", "اقتصاد", "مقاله", "پزشکی"], "reason": "محتوای خود سایت باز شد"}, "seconds": 30.0, "stat
+O56M4 206s verify:larzan.ir -> False {"want": "working", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "همین صفحه برای ۳۵ دامنهٔ دیگر هم آمده؛ احتمالاً صفحهٔ واسط است"}, "seconds": 143.7, "statusOk": false}
+O56M4 206s verify:faghatwww.ir -> False {"want": "working", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "همین صفحه برای ۳۴ دامنهٔ دیگر هم آمده؛ احتمالاً صفحهٔ واسط است"}, "seconds": 143.8, "statusOk": false}
+O56M4 206s verify:kapcha.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "کپچا جلوی محتوا را گرفته است"}, "seconds": 30.2, "statusOk": true}
+O56M4 206s verify:mamnoo.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "سرور پاسخ داد ولی اجازهٔ خواندن نداد (HTTP 403)"}, "seconds": 26.1, "statusOk": true}
+O56M4 206s verify:khata.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "سرور پاسخ داد ولی خطای داخلی دارد (HTTP 500)"}, "seconds": 26.2, "statusOk": true}
+O56M4 206s verify:filtr.ir -> False {"want": "filtered", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["برنامه_نویسی", "دانشگاه", "فوتبال", "لینوکس", "پایتون", "کتابخانه", "آموزش", "اقتصاد", "مقاله", "پزشکی"], "reason": "محتوای خود سایت باز شد"}, "seconds": 26.2, "sta
+O56M4 206s verify:dnsfiltr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "DNS داخلی نشانی صفحهٔ فیلترینگ را برگرداند"}, "seconds": 26.3, "statusOk": true}
+O56M4 206s verify:khamoosh.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M4 206s verify:marde.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M4 206s verify:vorood.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["کتاب", "برنامه_نویسی", "دانشگاه", "فوتبال", "لینوکس", "پایتون", "کتابخانه", "فروشگاه", "آموزش", "مقاله"], "reason": "محتوای خود سایت باز شد"}, "seconds": 26.4, "stat
+O56M4 206s verify:maghale.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["برنامه_نویسی", "دانشگاه", "فوتبال", "لینوکس", "پایتون", "کتابخانه", "آموزش", "اقتصاد", "مقاله", "پزشکی"], "reason": "محتوای خود سایت باز شد"}, "seconds": 26.5, "stat
+O56M4 206s verify:nimfiltr.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["برنامه_نویسی", "دانشگاه", "فوتبال", "لینوکس", "پایتون", "کتابخانه", "آموزش", "اقتصاد", "مقاله", "پزشکی"], "reason": "محتوای خود سایت باز شد"}, "seconds": 145.0, "sta
+O56M4 206s verify:kotah.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["تقویم"], "reason": "محتوای خود سایت باز شد"}, "seconds": 26.6, "statusOk": true}
+O56M4 206s verify:khata200.ir -> False {"want": "working", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "سرور پاسخ داد ولی این نشانی محتوایی ندارد (HTTP 404)"}, "seconds": 26.6, "statusOk": false}
+O56M4 229s deep:pytorch-4-links -> True {"urls": ["http://omgh.ir/anbar/zaban/baste/b17/"], "seconds": 19.2, "otherUrlsReturned": ["http://omgh.ir/anbar/", "http://omgh.ir/anbar/zaban/baste/"]}
+O56M4 233s search-again-local -> True {"ms": 74, "hits": ["http://omgh.ir/anbar/zaban/baste/b17/"], "refetched": []}
+O56M4 233s persian-variants -> True {"variants": {"fa-ye-kaf": true, "arabic-ye-kaf": true, "space-for-zwnj": true, "joined": true, "single-fa": true, "ye": true}}
+O56M4 260s bertina -> True {"asked": 1, "resultFetched": 2, "seconds": 24.4}
+O56M4 269s directory-extraction -> True {"seconds": 9.3, "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "answer": "(200, {'added': 1, 'refused': []})"}
+O56M4 288s override:mark-working -> True {"now": "working", "afterRecheck": "working"}
+O56M4 288s override:wrong-tag -> True {"tag": "برنامه_نویسی", "now": true, "afterRecheck": true, "answer": "(200, {'ok': True})"}
+O56M4 288s override:delete -> True {"now": true, "afterReAdd": true, "answer": "(200, {'ok': True})", "reAdd": "(200, {'added': 0, 'refused': ['http://naghes.ir/']})"}
+O56M4 335s recheck-revived -> False {"seconds": 45.9, "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "پس از همهٔ تلاش‌ها (http، https، www، مرورگر): زمان انتظار تمام شد، پاسخی نیامد"}}
+O56M4 373s pause -> True {"answer": "(200, {'ok': True})", "requestsWhilePaused": 0, "pagesSoFar": 14}
+O56M4 412s pause-resume -> True {"answer": "(200, {'id': 3})", "seconds": 18.4, "newPages": 44, "refetched": 0, "pagesBefore": 14}
+O56M4 413s no-foreign-requests -> True {"foreignDNS": [], "googleOrCdn": [], "googleNamesAskedFromDomesticDNS": {}}
+O56M4 413s safety {"localhostFetched": 0, "routerFetched": 0, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

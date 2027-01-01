@@ -1,0 +1,8 @@
+{
+ "tests": {},
+ "meta": {
+  "starts": true,
+  "start_seconds": 3.5,
+  "guard_state": "{\"ok\": true, \"gate\": {\"state\": \"shutdown\", \"canWrite\": true, \"message\": \"قطعی بین‌المللی تأیید شد: منابع داخلی در دسترس‌اند و هیچ نشانگر خارجی پاسخ نداد.\", \"checkedAt\": 1798810603.1580052, \"checkedAtIso\": \"2027-01-01T13:36:43+00:00\", \"probes\": [{\"kind\": \"canary\", \"target\": \"tls://185.15.59.224:443#w"
+ }
+}

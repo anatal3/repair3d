@@ -1,0 +1,46 @@
+{
+  "repo": "https://github.com/anatal3/repair3d",
+  "commit": "fcbb80b45457632eab8fe743f249dba37b71d338",
+  "folder": "search/",
+  "totalSizeMB": 103.36,
+  "totalFiles": 5379,
+  "recommendedBase": "IMP-03",
+  "runnerUpBase": "IMP-02",
+  "componentLabels": [
+    { "key": "A", "label": "موتور تایید", "weight": "بحرانی" },
+    { "key": "B", "label": "فیلترینگ و گیت", "weight": "بالا" },
+    { "key": "C", "label": "خزش عمیق و resume", "weight": "بالا" },
+    { "key": "D", "label": "برتینا", "weight": "متوسط" },
+    { "key": "E", "label": "پایگاه اولیه و استخراج", "weight": "بالا" },
+    { "key": "F", "label": "تگ، دیکشنری و فارسی", "weight": "بالا" },
+    { "key": "G", "label": "DB و FTS5 و override", "weight": "بالا" },
+    { "key": "H", "label": "جست‌وجو و رتبه‌بندی", "weight": "بالا" },
+    { "key": "I", "label": "رابط کاربری RTL", "weight": "متوسط" },
+    { "key": "J", "label": "بسته آفلاین", "weight": "بالا" },
+    { "key": "K", "label": "آپارات و بله", "weight": "تکمیلی" },
+    { "key": "L", "label": "امنیت", "weight": "بحرانی" },
+    { "key": "M", "label": "آزمون و کیفیت کد", "weight": "بالا" }
+  ],
+  "implementations": [
+    { "id": "IMP-01", "folder": "S-claude-fable-5.1-max", "stack": "TS/Next + PG", "runsOffline": false, "testSummary": "ماژول TS: Aho 3/3، FA نرم", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 4, "B": 4, "C": 4, "D": 3, "E": 3, "F": 3, "G": 3, "H": 3, "I": 3, "J": 2, "K": 0, "L": 4, "M": 3 }, "avg": 3.0, "note": "پورت TS از Aho-Corasick با ذخیره JSON؛ بدون SQLite FTS5 و بدون node_modules آفلاین." },
+    { "id": "IMP-02", "folder": "S-claude-fable-5.2-high", "stack": "Py (roozaneh) + SQLite + Next", "runsOffline": false, "testSummary": "ماژول Py: FA دقیق 5/5", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 5, "B": 5, "C": 5, "D": 4, "E": 4, "F": 4, "G": 5, "H": 4, "I": 5, "J": 4, "K": 0, "L": 5, "M": 5 }, "avg": 4.2, "note": "قوی‌ترین معماری تئوری (gateway.py + Drizzle sqlite-core + AppArmor + UI ماژولار) اما نیازمند wheelهای سنگین." },
+    { "id": "IMP-03", "folder": "S-claude-fable-5.2-max", "stack": "Py (jostar) + SQLite FTS5 + Next", "stackShort": "Py+SQLite", "runsOffline": true, "testSummary": "۱۱/۱۲ زنده (stdlib)", "rssMb": 66.6, "evidence": "VERIFIED", "scores": { "A": 5, "B": 4, "C": 5, "D": 4, "E": 4, "F": 4, "G": 5, "H": 4, "I": 4, "J": 3, "K": 0, "L": 5, "M": 5 }, "avg": 4.0, "note": "پایه پیشنهادی: تنها پیاده‌سازی که ۱۱/۱۲ آزمون زنده و pause/resume را با stdlib گذراند و _no_pickle دارد." },
+    { "id": "IMP-04", "folder": "S-claude-opus-5.6", "stack": "TS/Next + PG", "runsOffline": false, "testSummary": "ماژول TS: classify 10/10، FA دقیق", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 4, "B": 4, "C": 4, "D": 4, "E": 4, "F": 4, "G": 3, "H": 4, "I": 4, "J": 3, "K": 0, "L": 4, "M": 4 }, "avg": 3.5, "note": "نسخه تکامل‌یافته IMP-10 با تشخیص قطع وای‌فای محلی (networkUp). وابسته به PG." },
+    { "id": "IMP-05", "folder": "S-claude-opus-5.6-max", "stack": "Py (peyda) + SQLite + Next", "runsOffline": false, "testSummary": "ماژول Py: FA دقیق، DB FTS5", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 5, "B": 5, "C": 5, "D": 3, "E": 4, "F": 4, "G": 5, "H": 4, "I": 4, "J": 3, "K": 0, "L": 4, "M": 4 }, "avg": 3.8, "note": "بهترین دروازه نوشتن اتمیک (Database.write با چک دوگانه پیش از COMMIT). دارای pickle." },
+    { "id": "IMP-06", "folder": "S-claude-opus-5.6-max(2)", "stack": "Py (roozaneh) + SQLite + Next", "runsOffline": false, "testSummary": "ماژول Py: FA دقیق 5/5", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 5, "B": 5, "C": 4, "D": 3, "E": 3, "F": 4, "G": 5, "H": 4, "I": 4, "J": 3, "K": 0, "L": 5, "M": 4 }, "avg": 3.8, "note": "نسخه پیشین IMP-02 (Jaccard 0.557؛ فاقد written() و extra-sites.tsv)." },
+    { "id": "IMP-07", "folder": "S-claude-opus-5.6-max(3)", "stack": "Py (rozaneh) + SQLite + Next", "runsOffline": false, "testSummary": "ماژول Py: FA دقیق، DB FTS5", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 5, "B": 4, "C": 5, "D": 3, "E": 3, "F": 4, "G": 5, "H": 4, "I": 4, "J": 4, "K": 0, "L": 4, "M": 4 }, "avg": 3.8, "note": "روش دولاینه سریع/کامل با TCP knock و پروفایل AppArmor 9خطی." },
+    { "id": "IMP-08", "folder": "S-claude-opus-5.6-max(4)", "stack": "Py (rozaneh) + SQLite + Next", "runsOffline": false, "testSummary": "ماژول Py: FA دقیق، DB FTS5", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 4, "B": 4, "C": 4, "D": 3, "E": 3, "F": 4, "G": 4, "H": 4, "I": 4, "J": 3, "K": 0, "L": 4, "M": 4 }, "avg": 3.5, "note": "IPC تمیز با سوکت یونیکس و --follow-parent، اما وابستگی سخت به selectolax." },
+    { "id": "IMP-09", "folder": "S-claude-opus-5.6-xhigh", "stack": "Py (jostar) + SQLite + Next", "runsOffline": false, "testSummary": "ماژول Py: FA دقیق، فیلتر IP", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 4, "B": 5, "C": 4, "D": 3, "E": 5, "F": 5, "G": 5, "H": 4, "I": 4, "J": 3, "K": 0, "L": 3, "M": 4 }, "avg": 3.8, "note": "بزرگ‌ترین دیکشنری (۲۳۲,۸۱۱ خط)، کامل‌ترین seed snapshot و گیت ۶لنگری با NEEDED=2." },
+    { "id": "IMP-10", "folder": "S-claude-sonnet-5.6-high", "stack": "TS/Next + PG", "runsOffline": false, "testSummary": "ماژول TS: classify 10/10، FA دقیق", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 4, "B": 3, "C": 4, "D": 4, "E": 4, "F": 4, "G": 3, "H": 4, "I": 4, "J": 3, "K": 0, "L": 4, "M": 3 }, "avg": 3.4, "note": "نسخه قدیمی‌تر IMP-04 (Jaccard 0.569؛ فاقد networkUp)." },
+    { "id": "IMP-11", "folder": "S-gemini-3.8-flash-high", "stack": "Py + SQLite FTS5 + Next", "runsOffline": false, "testSummary": "ماژول Py: detector✓، FA نرم", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 2, "B": 3, "C": 1, "D": 2, "E": 1, "F": 2, "G": 3, "H": 2, "I": 2, "J": 1, "K": 0, "L": 1, "M": 2 }, "avg": 1.7, "note": "آسیب‌پذیری XSS در page.tsx:816 + فقط ۴۵ دامنه hardcoded + verify=False + بدون pause/resume." },
+    { "id": "IMP-12", "folder": "S-gemini-4-carbon-high", "stack": "Py + SQLite FTS5 + Next", "runsOffline": false, "testSummary": "ماژول Py: guard✓، DB✓، FA نرم", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 4, "B": 4, "C": 3, "D": 3, "E": 2, "F": 3, "G": 4, "H": 3, "I": 3, "J": 2, "K": 0, "L": 3, "M": 3 }, "avg": 2.8, "note": "گارد خوب برای DNS خارجی اما offline_bundle فاقد .so و لیست chocolate4u فقط ۷۴ خط include است." },
+    { "id": "IMP-13", "folder": "S-inkling-2-small", "stack": "TS/Next + PG", "runsOffline": false, "testSummary": "ماژول TS: FA دقیق، blocking✓", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 3, "B": 3, "C": 3, "D": 2, "E": 3, "F": 3, "G": 3, "H": 3, "I": 3, "J": 1, "K": 0, "L": 4, "M": 2 }, "avg": 2.5, "note": "seed.json بزرگ (۷۱هزار خط) اما بدون بسته آفلاین و بدون SQLite FTS5." },
+    { "id": "IMP-14", "folder": "S-mistral-5-flash-max", "stack": "Py (jostar) + SQLite + Next", "runsOffline": true, "testSummary": "۱۰/۱۲ زنده (pause شکست)", "rssMb": 23.8, "evidence": "VERIFIED", "scores": { "A": 4, "B": 4, "C": 2, "D": 3, "E": 3, "F": 2, "G": 3, "H": 3, "I": 3, "J": 2, "K": 0, "L": 3, "M": 3 }, "avg": 2.7, "note": "اجرا روی stdlib اما pause/resume شکست خورد (صف داخل RAM) و manual-working کل دامنه را پوشاند." },
+    { "id": "IMP-15", "folder": "S-muse-ember-max", "stack": "TS/Next + PG", "runsOffline": false, "testSummary": "ماژول TS: FA دقیق", "rssMb": null, "evidence": "VERIFIED/READ", "scores": { "A": 3, "B": 3, "C": 3, "D": 3, "E": 2, "F": 3, "G": 3, "H": 3, "I": 3, "J": 1, "K": 0, "L": 4, "M": 2 }, "avg": 2.5, "note": "لیست seed hardcoded کوچک، automaton فقط در RAM، بدون headless browser." }
+  ],
+  "duplicates": [
+    { "a": "IMP-04", "b": "IMP-10", "jaccard": 0.569, "pathOverlap": 1.0, "diffFiles": 14, "summary": "IMP-04 نسخه تکامل‌یافته IMP-10 است (افزودن networkUp و تازه‌سازی پس‌زمینه guard)." },
+    { "a": "IMP-02", "b": "IMP-06", "jaccard": 0.557, "pathOverlap": 0.966, "diffFiles": 25, "summary": "IMP-02 نسخه کامل‌تر IMP-06 است (written()، استثنای هم‌میزبانی دایرکتوری، ۴ DNS اضافه، extra-sites.tsv)." },
+    { "a": "IMP-03", "b": "IMP-14", "jaccard": 0.123, "pathOverlap": 0.636, "diffFiles": 30, "summary": "هر دو jostar پایتونی هستند اما معماری داخلی کاملاً متفاوت است." }
+  ]
+}

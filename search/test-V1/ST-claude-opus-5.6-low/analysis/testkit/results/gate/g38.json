@@ -1,0 +1,9 @@
+{
+ "name": "g38",
+ "add_http": 200,
+ "add_answer": "{\"status\": \"ok\", \"domain\": \"salem-lab.ir\", \"verification\": {\"domain\": \"salem-lab.ir\", \"url\": \"https://salem-lab.ir/\", \"status\": \"working\", \"status_reason\": \"محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد\", \"load_time_sec\": 0.48, \"dns_resolver\": \"مرورگر هدلس کرومیوم\", \"ip_address\": \"\", \"health_flags\": ",
+ "stored": true,
+ "row": "{\"id\": 1, \"domain\": \"salem-lab.ir\", \"title\": \"salem-lab.ir\", \"status\": \"working\", \"status_reason\": \"محتوا با موفقیت توسط مرورگر هدلس بارگذاری شد\", \"load_time_sec\": 0.48, \"last_check_time\": \"2027-01-01",
+ "crawl_answer": "{\"query\": \"zzqq-gate\", \"status\": \"completed\", \"pages_scanned\": 0, \"pages_found\": 0, \"queue_length\": 0, \"current_url\": \"\", \"exact_hits\": [], \"recent_logs\": [\"[13:55:37] پایان عملیات خزش. تعداد صفحات بر",
+ "pass": false
+}

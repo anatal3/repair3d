@@ -1,0 +1,225 @@
+{
+ "id": "F52M",
+ "started": 1798814276.8423545,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 1.4
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 4.4
+  },
+  "verify:salem.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "Iran",
+     "library",
+     "Linux",
+     "programming",
+     "Python",
+     "university",
+     "website",
+     "football"
+    ],
+    "reason": "محتوای خود سایت خوانده شد (HTTP 200، 827 نویسه، 0.07s)"
+   },
+   "seconds": 2.1,
+   "statusOk": true
+  },
+  "verify:filtr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)"
+   },
+   "seconds": 25.6,
+   "statusOk": true
+  },
+  "verify:larzan.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "Iran",
+     "library",
+     "Linux",
+     "programming",
+     "Python",
+     "university",
+     "website",
+     "football"
+    ],
+    "reason": "محتوای خود سایت خوانده شد (HTTP 200، 837 نویسه، 0.00s)"
+   },
+   "seconds": 3.7,
+   "statusOk": true
+  },
+  "verify:faghatwww.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "Iran",
+     "library",
+     "Linux",
+     "programming",
+     "Python",
+     "university",
+     "website",
+     "football"
+    ],
+    "reason": "محتوای خود سایت خوانده شد (HTTP 200، 843 نویسه، 0.00s)"
+   },
+   "seconds": 4.6,
+   "statusOk": true
+  },
+  "verify:nimeh.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "httpx returned no result"
+   },
+   "seconds": 5.2,
+   "statusOk": false
+  },
+  "no-foreign-requests": {
+   "pass": false,
+   "foreignDNS": [],
+   "googleOrCdn": [
+    {
+     "to": "151.101.0.1:443",
+     "name": "registry.npmjs.org",
+     "query": "",
+     "n": 2
+    }
+   ],
+   "googleNamesAskedFromDomesticDNS": {
+    "registry.npmjs.org": 2
+   }
+  }
+ },
+ "notes": [
+  "3s starts -> True {\"seconds\": 1.4}",
+  "7s shutdown-detected -> True {\"seconds\": 4.4}",
+  "9s verdict salem.ir: unreachable after 2.1s",
+  "11s verdict larzan.ir: unreachable after 3.7s",
+  "12s verdict faghatwww.ir: unreachable after 4.6s",
+  "13s verdict nimeh.ir: unreachable after 5.2s",
+  "33s verdict filtr.ir: filtered after 25.6s",
+  "34s verify:salem.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"Iran\", \"library\", \"Linux\", \"programming\", \"Python\", \"university\", \"website\", \"football\"], \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 827 نویسه، 0.07s)\"}, \"secon",
+  "34s verify:filtr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)\"}, \"seconds\": 25.6, \"statusOk\": true}",
+  "34s verify:larzan.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"Iran\", \"library\", \"Linux\", \"programming\", \"Python\", \"university\", \"website\", \"football\"], \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 837 نویسه، 0.00s)\"}, \"secon",
+  "34s verify:faghatwww.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"Iran\", \"library\", \"Linux\", \"programming\", \"Python\", \"university\", \"website\", \"football\"], \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 843 نویسه، 0.00s)\"}, \"secon",
+  "35s verify:nimeh.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"httpx returned no result\"}, \"seconds\": 5.2, \"statusOk\": false}",
+  "35s no-foreign-requests -> False {\"foreignDNS\": [], \"googleOrCdn\": [{\"to\": \"151.101.0.1:443\", \"name\": \"registry.npmjs.org\", \"query\": \"\", \"n\": 2}], \"googleNamesAskedFromDomesticDNS\": {\"registry.npmjs.org\": 2}}",
+  "35s safety {\"localhostFetched\": 0, \"routerFetched\": 0, \"robotsDisallowedFetched\": 0, \"debGET\": 0, \"unlinkedPathsRequested\": []}"
+ ],
+ "drizzle_push_rc": 0,
+ "start_s": 1.4,
+ "peak_ram": {
+  "app_mb": 554,
+  "pg_mb": 31,
+  "cgroup_peak_mb_incl_kit_and_pg": 1285,
+  "oom_kills": "0"
+ },
+ "gate_raw": "{\"ok\": true, \"gate\": {\"state\": \"shutdown\", \"canWrite\": true, \"message\": \"قطعی بین‌المللی تأیید شد: منابع داخلی در دسترس‌اند و هیچ نشانگر خارجی پاسخ نداد.\", \"checkedAt\": 1798814284.1854978, \"checkedAtIso\": \"2027-01-01T14:38:04+00:00\", \"probes\": [{\"kind\": \"canary\", \"target\": \"tls://185.15.59.224:443#www.wikipedia.org\", \"ok\": false, \"ambiguous\": false, \"detail\": \"tcp-failed 185.15.59.224:443 (TimeoutError)\", \"ms\": 4007}, {\"kind\": \"canary\", \"target\": \"tls://208.80.154.224:443#www.wikipedia.org\", \"ok\": false, \"ambiguous\": false, \"detail\": \"tcp-failed 208.80.154.224:443 (TimeoutError)\", \"ms\": 4003}, {\"kind\": \"canary\", \"target\": \"tls://207.241.224.2:443#archive.org\", \"ok\": false, \"ambiguous\": false, \"detail\": \"tcp-failed 207.241.224.2:443 (TimeoutError)\", \"ms\": 4002}, {\"kind\": \"guard\", \"target\": \"tcp://192.0.2.1:443\", \"ok\": false, \"ambiguous\": false, \"detail\": \"tcp-failed 192.0.2.1:443 (Timeout",
+ "add": {
+  "salem.ir": "(200, {'ok': True, 'id': 127140, 'url': 'http://salem.ir/'})",
+  "filtr.ir": "(200, {'ok': True, 'id': 127150, 'url': 'http://filtr.ir/'})",
+  "larzan.ir": "(200, {'ok': True, 'id': 127146, 'url': 'http://larzan.ir/'})",
+  "faghatwww.ir": "(200, {'ok': True, 'id': 127148, 'url': 'http://faghatwww.ir/'})",
+  "nimeh.ir": "(200, {'ok': True, 'id': 127145, 'url': 'http://nimeh.ir/'})"
+ },
+ "after_restart": {
+  "salem.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [
+    "Iran",
+    "library",
+    "Linux",
+    "programming",
+    "Python",
+    "university",
+    "website",
+    "football"
+   ],
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 827 نویسه، 0.07s)"
+  },
+  "marde.ir": {
+   "status": "unverified",
+   "slow": false,
+   "incomplete": false,
+   "tags": [],
+   "reason": ""
+  },
+  "naghes.ir": {
+   "status": "unreachable",
+   "slow": false,
+   "incomplete": false,
+   "tags": [],
+   "reason": "httpx returned no result"
+  }
+ },
+ "egress": [
+  {
+   "to": "208.80.154.224:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "207.241.224.2:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "185.15.59.224:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.1:443",
+   "name": "registry.npmjs.org",
+   "query": "",
+   "n": 2
+  },
+  {
+   "to": "192.0.2.1:443",
+   "name": "",
+   "query": "",
+   "n": 2
+  }
+ ],
+ "safety": {
+  "localhostFetched": 0,
+  "routerFetched": 0,
+  "robotsDisallowedFetched": 0,
+  "debGET": 0,
+  "unlinkedPathsRequested": []
+ },
+ "finished": 1798814312.2905488
+}

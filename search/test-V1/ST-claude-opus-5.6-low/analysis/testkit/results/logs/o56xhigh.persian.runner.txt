@@ -1,0 +1,5 @@
+   0.4 started 0.4 [200, {'ok': True}]
+  40.2 start fa 1 {"job": 1}
+  40.3 job کتابخانه ملی queued {"id": 1, "query": "کتابخانه ملی", "status": "queued", "note": "", "fetched": 0, "reused": 0, "failed": 0, "robots": 0, "found": 0, "seed_cursor": 0, "target": 10, "depth": 6, "max_pages": 3000, "created_at": 1798813133.8424246, "updated_at": 1798813133.842424
+  43.5 job کتابخانه ملی running {"id": 1, "query": "کتابخانه ملی", "status": "running", "note": "برتینا: 2 پیوند", "fetched": 1, "reused": 1, "failed": 7, "robots": 0, "found": 0, "seed_cursor": 0, "target": 10, "depth": 6, "max_pages": 3000, "created_at": 1798813133.8424246, "updated_at": 1
+  53.5 finished {'starts': True, 'persian:variants': True}

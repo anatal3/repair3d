@@ -1,0 +1,73 @@
+{
+  "id": "IMP-12",
+  "folder": "S-gemini-4-carbon-high",
+  "mode": "MODULE_STDLIB_ONLY",
+  "offline_full_import": {
+    "ok": false,
+    "error": "ModuleNotFoundError: No module named 'ahocorasick'"
+  },
+  "persian_normalize": {
+    "pass": true,
+    "exact_all": false,
+    "ya_ok": true,
+    "kaf_ok": true,
+    "zwnj_exact": false,
+    "zwnj_soft": true,
+    "rows": [
+      {
+        "a": "يادگيري",
+        "b": "یادگیری",
+        "na": "یادگیری",
+        "nb": "یادگیری",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كيفيت كتاب",
+        "b": "کیفیت کتاب",
+        "na": "کیفیت کتاب",
+        "nb": "کیفیت کتاب",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "برنامه‌نويسي",
+        "b": "برنامه نویسی",
+        "na": "برنامه‌نویسی",
+        "nb": "برنامه نویسی",
+        "exact": false,
+        "soft": true
+      },
+      {
+        "a": "دانش‌آموز",
+        "b": "دانش آموز",
+        "na": "دانش‌آموز",
+        "nb": "دانش آموز",
+        "exact": false,
+        "soft": true
+      },
+      {
+        "a": "كلاس‌هاي پایتون",
+        "b": "کلاس های پایتون",
+        "na": "کلاس‌های پایتون",
+        "nb": "کلاس‌های پایتون",
+        "exact": true,
+        "soft": true
+      }
+    ]
+  },
+  "shutdown_guard": {
+    "ok": true,
+    "data": {
+      "filter_10_10_34": true,
+      "filter_127": false,
+      "forbid_8888": true,
+      "forbid_1111": true,
+      "allow_78_157": false
+    }
+  },
+  "db_init": {
+    "ok": false,
+    "error": "ImportError: cannot import name 'Database' from 'engine.db' (/tmp/repair3d/search/S-gemini-4-carbon-high/engine/db.py)"
+  }
+}

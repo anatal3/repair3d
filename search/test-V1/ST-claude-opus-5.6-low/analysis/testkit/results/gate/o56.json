@@ -1,0 +1,9 @@
+{
+ "name": "o56",
+ "add_http": 423,
+ "add_answer": "{\"error\": \"اتصال بین‌الملل برقرار است؛ برنامه در این حالت چیزی ثبت نمی‌کند.\", \"connected\": true}",
+ "stored": false,
+ "row": "null",
+ "crawl_answer": "{\"error\": \"اتصال بین‌الملل برقرار است؛ برنامه در این حالت چیزی ثبت نمی‌کند.\", \"connected\": true}",
+ "pass": true
+}

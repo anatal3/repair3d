@@ -1,0 +1,110 @@
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 288ms
+✓ Running next.config.ts took 183ms
+crawl job failed 1 Error: Failed query: insert into "tags" ("id", "site_id", "keyword", "normalized", "hits", "created_at") values (default, $1, $2, $3, $4, default) on conflict ("site_id","normalized") do update set "hits" = "tags"."hits" + $5
+params: 339,sale,sale,1,1
+    at p.queryWithCache (.next/server/chunks/[root-of-the-server]__0uhif0ngod8v_._.js:8:58724)
+    at async w (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:3049)
+    at async v.tagPage (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:4603)
+    at async x (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:7401)
+    at async S (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:8332) {
+  query: 'insert into "tags" ("id", "site_id", "keyword", "normalized", "hits", "created_at") values (default, $1, $2, $3, $4, default) on conflict ("site_id","normalized") do update set "hits" = "tags"."hits" + $5',
+  params: [ 339, 'sale', 'sale', 1, 1 ],
+  [cause]: error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+      at async (.next/server/chunks/[root-of-the-server]__0uhif0ngod8v_._.js:8:27953)
+      at async p.queryWithCache (.next/server/chunks/[root-of-the-server]__0uhif0ngod8v_._.js:8:58699)
+      at async w (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:3049)
+      at async v.tagPage (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:4603)
+      at async x (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:7401)
+      at async S (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:8332) {
+    length: 148,
+    severity: 'ERROR',
+    code: '42P10',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'plancat.c',
+    line: '885',
+    routine: 'infer_arbiter_indexes'
+  }
+}
+crawl job failed 2 Error: Failed query: insert into "tags" ("id", "site_id", "keyword", "normalized", "hits", "created_at") values (default, $1, $2, $3, $4, default) on conflict ("site_id","normalized") do update set "hits" = "tags"."hits" + $5
+params: 342,دانشگاه,دانشگاه,3,3
+    at p.queryWithCache (.next/server/chunks/[root-of-the-server]__0uhif0ngod8v_._.js:8:58724)
+    at async w (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:3049)
+    at async v.tagPage (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:4603)
+    at async x (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:7401)
+    at async S (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:8332) {
+  query: 'insert into "tags" ("id", "site_id", "keyword", "normalized", "hits", "created_at") values (default, $1, $2, $3, $4, default) on conflict ("site_id","normalized") do update set "hits" = "tags"."hits" + $5',
+  params: [ 342, 'دانشگاه', 'دانشگاه', 3, 3 ],
+  [cause]: error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+      at async (.next/server/chunks/[root-of-the-server]__0uhif0ngod8v_._.js:8:27953)
+      at async p.queryWithCache (.next/server/chunks/[root-of-the-server]__0uhif0ngod8v_._.js:8:58699)
+      at async w (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:3049)
+      at async v.tagPage (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:4603)
+      at async x (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:7401)
+      at async S (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:8332) {
+    length: 148,
+    severity: 'ERROR',
+    code: '42P10',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'plancat.c',
+    line: '885',
+    routine: 'infer_arbiter_indexes'
+  }
+}
+crawl job failed 3 Error: Failed query: insert into "tags" ("id", "site_id", "keyword", "normalized", "hits", "created_at") values (default, $1, $2, $3, $4, default) on conflict ("site_id","normalized") do update set "hits" = "tags"."hits" + $5
+params: 341,دانشگاه,دانشگاه,3,3
+    at p.queryWithCache (.next/server/chunks/[root-of-the-server]__0uhif0ngod8v_._.js:8:58724)
+    at async w (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:3049)
+    at async v.tagPage (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:4603)
+    at async x (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:7401)
+    at async S (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:8332) {
+  query: 'insert into "tags" ("id", "site_id", "keyword", "normalized", "hits", "created_at") values (default, $1, $2, $3, $4, default) on conflict ("site_id","normalized") do update set "hits" = "tags"."hits" + $5',
+  params: [ 341, 'دانشگاه', 'دانشگاه', 3, 3 ],
+  [cause]: error: there is no unique or exclusion constraint matching the ON CONFLICT specification
+      at async (.next/server/chunks/[root-of-the-server]__0uhif0ngod8v_._.js:8:27953)
+      at async p.queryWithCache (.next/server/chunks/[root-of-the-server]__0uhif0ngod8v_._.js:8:58699)
+      at async w (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:3049)
+      at async v.tagPage (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:4603)
+      at async x (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:7401)
+      at async S (.next/server/chunks/[root-of-the-server]__1d-87nxdlbvg8._.js:1:8332) {
+    length: 148,
+    severity: 'ERROR',
+    code: '42P10',
+    detail: undefined,
+    hint: undefined,
+    position: undefined,
+    internalPosition: undefined,
+    internalQuery: undefined,
+    where: undefined,
+    schema: undefined,
+    table: undefined,
+    column: undefined,
+    dataType: undefined,
+    constraint: undefined,
+    file: 'plancat.c',
+    line: '885',
+    routine: 'infer_arbiter_indexes'
+  }
+}

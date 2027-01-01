@@ -1,0 +1,22 @@
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 238ms
+✓ Running next.config.ts took 97ms
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 186ms
+✓ Running next.config.ts took 97ms
+Error: این نشانی قبلاً حذف شده و برنمی‌گردد
+    at k (.next/server/chunks/src_engine_sources_ts_08swh8c_gn2hr._.js:1:969)
+    at async (.next/server/chunks/_1yzt1p2g9sf00._.js:1:6695)
+    at async a (.next/server/chunks/src_02ayr21s0yomk._.js:1:118)
+    at async Z (.next/server/chunks/_1yzt1p2g9sf00._.js:1:3069)
+    at async ee (.next/server/chunks/_1yzt1p2g9sf00._.js:1:4061)
+    at async T (.next/server/chunks/_1yzt1p2g9sf00._.js:1:6172)
+▲ Next.js 16.4.6
+- Local:         http://127.0.0.1:3000
+- Network:       http://127.0.0.1:3000
+✓ Ready in 109ms
+✓ Running next.config.ts took 24ms

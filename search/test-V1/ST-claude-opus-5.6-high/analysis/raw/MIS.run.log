@@ -1,0 +1,29 @@
+MIS 4s starts -> True {"seconds": 1.5}
+MIS 94s shutdown-detected -> False {"seconds": null}
+MIS 232s no verdict after add, pressing check-now: ['salem.ir', 'kond.ir', 'chekeh.ir', 'naghes.ir', 'nimeh.ir', 'jsonly.ir', 'gavahi.ir', 'larzan.ir', 'faghatwww.ir', 'kapcha.ir', 'mamnoo.ir', 'khata.ir', 'filtr.ir', 'dnsfiltr.ir', 'khamoosh.ir', 'marde.ir', 'vorood.ir', 'maghale.ir', 'nimfiltr.ir', 'kotah.ir', 'khata200.ir']
+MIS 273s verify:salem.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:kond.ir -> False {"want": "working+slow", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:chekeh.ir -> False {"want": "working+slow", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:naghes.ir -> False {"want": "working+incomplete", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:nimeh.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:jsonly.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:gavahi.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:larzan.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:faghatwww.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:kapcha.ir -> False {"want": "unknown", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:mamnoo.ir -> False {"want": "unknown", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:khata.ir -> False {"want": "unknown", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:filtr.ir -> False {"want": "filtered", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:dnsfiltr.ir -> False {"want": "filtered", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:khamoosh.ir -> False {"want": "unreachable", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:marde.ir -> False {"want": "unreachable", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:vorood.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:maghale.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:nimfiltr.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:kotah.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 273s verify:khata200.ir -> False {"want": "working", "got": {"status": "missing"}, "seconds": null, "statusOk": false}
+MIS 377s deep:pytorch-4-links -> False {"urls": [], "seconds": 100.3, "otherUrlsReturned": []}
+MIS 381s search-again-local -> False {"ms": 3, "hits": [], "refetched": []}
+MIS 396s persian-variants -> False {"variants": {"fa-ye-kaf": false, "arabic-ye-kaf": false, "space-for-zwnj": false, "joined": false, "single-fa": false, "ye": false}}
+MIS 441s bertina -> False {"asked": 0, "resultFetched": 0, "seconds": 45.1}
+MIS 471s directory-extraction -> False {"seconds": 30.1, "got": null, "answer": "(403, {'ok': False, 'error': 'قطعی به\\u200cطور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.', 'connectivity': {'state': 'unknown', 'can"}

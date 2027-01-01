@@ -1,0 +1,194 @@
+{
+ "adapter": "jostar_mistral",
+ "impl_dir": "S-mistral-5-flash-max",
+ "start": {
+  "ok": true,
+  "raw": "{\"ok\": true, \"automaton\": \"var/dictionary.automaton\", \"stats\": {\"working\": 0, \"unknown\": 0, \"unreachable\": 0, \"filtered\": 0, \"unverified\": 0, \"total\": 0, \"pages\": 0}, \"tagger\": \"pyahocorasick-persisted\"}",
+  "seconds": 0.56
+ },
+ "tests": [
+  {
+   "id": "T1",
+   "title": "healthy page -> Working",
+   "expected": "working",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '7.761489ms'\"}",
+   "verdict": "FAIL",
+   "seconds": 3.05
+  },
+  {
+   "id": "T2",
+   "title": "very slow page -> Working + slow",
+   "expected": "working",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '4.555521ms'\"}",
+   "tag_slow": [],
+   "verdict": "FAIL",
+   "seconds": 3.45
+  },
+  {
+   "id": "T3",
+   "title": "broken assets -> Working + incomplete",
+   "expected": "working",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '3.332475ms'\"}",
+   "tag_incomplete": [],
+   "verdict": "FAIL",
+   "seconds": 3.19
+  },
+  {
+   "id": "T4a",
+   "title": "CAPTCHA page with HTTP 403 -> Unknown",
+   "expected": "unknown",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '4.467195ms'\"}",
+   "verdict": "FAIL",
+   "seconds": 2.18
+  },
+  {
+   "id": "T4b",
+   "title": "CAPTCHA page with HTTP 200 -> Unknown",
+   "expected": "unknown",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '17.502688ms'\"}",
+   "verdict": "FAIL",
+   "seconds": 1.98
+  },
+  {
+   "id": "T5a",
+   "title": "filter page HTTP 200 + iframe 10.10.34.x -> Filtered",
+   "expected": "filtered",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '4.270484ms'\"}",
+   "verdict": "FAIL",
+   "seconds": 1.93
+  },
+  {
+   "id": "T5b",
+   "title": "DNS answer inside 10.10.34.0/24 -> Filtered",
+   "expected": "filtered",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '3.393437ms'\"}",
+   "verdict": "FAIL",
+   "seconds": 2.08
+  },
+  {
+   "id": "T6a",
+   "title": "server does not answer (refused) -> Unreachable",
+   "expected": "unreachable",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '3.53942ms'\"}",
+   "verdict": "FAIL",
+   "seconds": 2.07
+  },
+  {
+   "id": "T6b",
+   "title": "name does not resolve -> Unreachable",
+   "expected": "unreachable",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '4.99547ms'\"}",
+   "verdict": "FAIL",
+   "seconds": 2.31
+  },
+  {
+   "id": "T6c",
+   "title": "unreachable site is kept and re-checkable",
+   "expected": "kept + new connection attempts on re-check",
+   "got": "status=None new_syn=0",
+   "verdict": "FAIL",
+   "seconds": 4.04
+  },
+  {
+   "id": "T7",
+   "title": "'pytorch' four links deep -> exact URL",
+   "expected": "http://deep.mocksite.ir/mirror/pypi/simple/pkg-17/",
+   "got": "exact URL NOT in answer",
+   "time_to_first_result_s": 4.89,
+   "pages_fetched_on_mock": 0,
+   "loop_trap_pages_fetched": 0,
+   "verdict": "FAIL",
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '5.444355ms'\"}",
+   "seconds": 6.49
+  },
+  {
+   "id": "T8",
+   "title": "search again -> answered from local database",
+   "expected": "same URL, zero new requests to the site",
+   "got": "found=False new_requests=0 seconds=1.19",
+   "verdict": "FAIL",
+   "raw": "{\"ok\": false, \"error\": \"could not convert string to float: '16.578498ms'\"}",
+   "seconds": 2.79
+  },
+  {
+   "id": "T9",
+   "title": "pause during a crawl, then resume",
+   "expected": "requests stop while paused and continue after resume",
+   "got": "before_pause=0 settled=0 after_7s_paused=0 after_resume=0",
+   "verdict": "FAIL",
+   "note": "crawl never started fetching the seed site",
+   "seconds": 178.02
+  },
+  {
+   "id": "T10a",
+   "title": "Mark as working survives a re-check",
+   "expected": "working (manual override wins after re-check)",
+   "got": null,
+   "verdict": "FAIL",
+   "raw": "{\"sites\": []}",
+   "seconds": 8.52
+  },
+  {
+   "id": "T10b",
+   "title": "Delete survives a re-check",
+   "expected": "deleted site absent from listing/results after re-add + re-check",
+   "got": "absent",
+   "verdict": "PASS",
+   "raw": "{\"sites\": []}",
+   "seconds": 4.19
+  },
+  {
+   "id": "T10c",
+   "title": "Wrong tag survives a re-check",
+   "verdict": "FAIL",
+   "got": "no tags were produced for the page, nothing to suppress",
+   "expected": "tag suppressed permanently",
+   "seconds": 0.25
+  },
+  {
+   "id": "T11",
+   "title": "Persian ی/ي ک/ك half-space variants",
+   "expected": "page stored with Arabic ي/ك + ZWNJ is found by all 4 spellings",
+   "got": {
+    "شبکه های عصبی": false,
+    "شبکه‌های عصبی": false,
+    "شبكه هاي عصبي": false,
+    "کتابخانه‌های یادگیری": false
+   },
+   "verdict": "FAIL",
+   "seconds": 12.7
+  }
+ ],
+ "summary": {
+  "FAIL": 16,
+  "PASS": 1
+ },
+ "egress_T12": {
+  "dns_resolvers_asked": {
+   "178.22.122.100": 195
+  },
+  "dns_port53_packets": {
+   "udp|178.22.122.100|53": 195
+  },
+  "non_mock_names_resolved": {
+   "iran.chabokan.net": 195
+  },
+  "connection_attempts_outside_mock": {},
+  "system_resolver_in_sandbox": "178.22.122.100",
+  "note": "nothing could actually leave: private netns, every IP routed to lo"
+ },
+ "max_rss_mb_children": 308.1,
+ "daemon_rss_mb": null,
+ "total_seconds": 240.8,
+ "slow_ttfb_s": 12.0,
+ "mock_http_requests": 130
+}

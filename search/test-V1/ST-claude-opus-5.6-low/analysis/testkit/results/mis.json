@@ -1,0 +1,221 @@
+{
+ "name": "mis",
+ "events": [
+  "   0.9 started 0.9 [200, {'ok': True}]",
+  " 121.1 add kheylikond 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 121.1 add kond 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 121.3 add mamnoo 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 121.3 add captcha 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 121.3 add naghes 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 121.3 add salem 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 241.2 add filter 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 241.2 add khata 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 241.6 add badcert 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 241.6 add wwwonly 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 241.6 add onlyhttp 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 241.6 add dnsfilter 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 361.3 add khabar 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 361.3 add splitdns 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 361.8 add refused 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 361.8 add jsapp 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 361.8 add mute 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 361.8 add dead 403 {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"20",
+  " 361.8 start pytorch 1 {}",
+  " 361.8 job pytorch running {}",
+  " 362.8 job pytorch done {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"2027-01-01T14:33:29.412Z\", \"message\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\",",
+  " 391.4 start fa 1 {}",
+  " 391.4 job کتابخانه ملی running {}",
+  " 392.4 job کتابخانه ملی done {\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"2027-01-01T14:33:51.934Z\", \"message\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\","
+ ],
+ "tests": {
+  "starts": {
+   "pass": true
+  },
+  "verify:salem": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "working"
+  },
+  "verify:kond": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "working"
+  },
+  "verify:kheylikond": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "working"
+  },
+  "verify:naghes": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "working"
+  },
+  "verify:captcha": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "unknown"
+  },
+  "verify:mamnoo": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "unknown"
+  },
+  "verify:khata": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "unknown"
+  },
+  "verify:filter": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "filtered"
+  },
+  "verify:dnsfilter": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "filtered"
+  },
+  "verify:onlyhttp": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "working"
+  },
+  "verify:badcert": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "working"
+  },
+  "verify:wwwonly": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "working"
+  },
+  "verify:splitdns": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "working"
+  },
+  "verify:khabar": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "working"
+  },
+  "verify:jsapp": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "working"
+  },
+  "verify:refused": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "unreachable"
+  },
+  "verify:dead": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "unreachable"
+  },
+  "verify:mute": {
+   "pass": false,
+   "got": "no-verdict",
+   "want": "unknown|unreachable"
+  },
+  "tag:slow": {
+   "pass": false
+  },
+  "tag:incomplete": {
+   "pass": false
+  },
+  "deep:pytorch": {
+   "pass": false,
+   "seconds": null,
+   "job_state": "done"
+  },
+  "again:local": {
+   "pass": false,
+   "seconds": 0.0,
+   "new_requests": 0
+  },
+  "persian:variants": {
+   "pass": false,
+   "detail": {
+    "persian+zwnj": false,
+    "arabic letters": false,
+    "space for zwnj": false,
+    "zwnj": false,
+    "plain": false
+   },
+   "crawl_seconds": null
+  }
+ },
+ "app_start": 1798813647.5765922,
+ "ram_last_mb": 102,
+ "ram_peak_mb": 102,
+ "health": [
+  200,
+  {
+   "ok": true
+  }
+ ],
+ "start_seconds": 0.9,
+ "added_after": 361.0,
+ "sites": {
+  "salem": {
+   "status": "no-verdict"
+  },
+  "kond": {
+   "status": "no-verdict"
+  },
+  "kheylikond": {
+   "status": "no-verdict"
+  },
+  "naghes": {
+   "status": "no-verdict"
+  },
+  "captcha": {
+   "status": "no-verdict"
+  },
+  "mamnoo": {
+   "status": "no-verdict"
+  },
+  "khata": {
+   "status": "no-verdict"
+  },
+  "filter": {
+   "status": "no-verdict"
+  },
+  "dnsfilter": {
+   "status": "no-verdict"
+  },
+  "onlyhttp": {
+   "status": "no-verdict"
+  },
+  "badcert": {
+   "status": "no-verdict"
+  },
+  "wwwonly": {
+   "status": "no-verdict"
+  },
+  "splitdns": {
+   "status": "no-verdict"
+  },
+  "khabar": {
+   "status": "no-verdict"
+  },
+  "jsapp": {
+   "status": "no-verdict"
+  },
+  "refused": {
+   "status": "no-verdict"
+  },
+  "mute": {
+   "status": "no-verdict"
+  },
+  "dead": {
+   "status": "no-verdict"
+  }
+ },
+ "verify_seconds": 361.0,
+ "pytorch_answer": "{\"ok\": false, \"error\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"connectivity\": {\"state\": \"unknown\", \"canWrite\": false, \"checkedAt\": \"2027-01-01T14:33:51.934Z\", \"message\": \"قطعی به‌طور قطعی اثبات نشد؛ برای ایمنی، نوشتن همچنان قفل است.\", \"probes\": [{\"target\": \"https://www.aparat.com/\", \"outcome\": \"unreachable: Invalid IP address: undefined\", \"resolver\": \"127.0.0.53\", \"detail\": \"2ms\"}, {\"target\": \"https://www.openbsd.org/\", \"outcome\": \"unreachable: queryA ENOTFOUND www.openbsd.org\", \"resolver\": \"127.0.0.53\", \"detail\": \"1ms\"}, {\"target\": \"https://www.gnu.org/\", \"outcome\": \"unreachable: queryA ENOTFOUND www.gnu.org\", \"resolver\": \"127.0.0.53\", \"detail\": \"2ms\"}]}}"
+}

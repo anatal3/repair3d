@@ -1,0 +1,188 @@
+{
+ "adapter": "jostar_mistral",
+ "impl_dir": "S-mistral-5-flash-max",
+ "start": {
+  "ok": true,
+  "raw": "{\"ok\": true, \"automaton\": \"var/dictionary.automaton\", \"stats\": {\"working\": 0, \"unknown\": 0, \"unreachable\": 0, \"filtered\": 0, \"unverified\": 0, \"total\": 0, \"pages\": 0}, \"tagger\": \"pyahocorasick-persisted\"}",
+  "seconds": 0.3
+ },
+ "tests": [
+  {
+   "id": "T1",
+   "title": "healthy page -> Working",
+   "expected": "working",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "verdict": "FAIL",
+   "seconds": 0.56
+  },
+  {
+   "id": "T2",
+   "title": "very slow page -> Working + slow",
+   "expected": "working",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "tag_slow": [],
+   "verdict": "FAIL",
+   "seconds": 0.48
+  },
+  {
+   "id": "T3",
+   "title": "broken assets -> Working + incomplete",
+   "expected": "working",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "tag_incomplete": [],
+   "verdict": "FAIL",
+   "seconds": 0.5
+  },
+  {
+   "id": "T4a",
+   "title": "CAPTCHA page with HTTP 403 -> Unknown",
+   "expected": "unknown",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "verdict": "FAIL",
+   "seconds": 0.52
+  },
+  {
+   "id": "T4b",
+   "title": "CAPTCHA page with HTTP 200 -> Unknown",
+   "expected": "unknown",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "verdict": "FAIL",
+   "seconds": 0.54
+  },
+  {
+   "id": "T5a",
+   "title": "filter page HTTP 200 + iframe 10.10.34.x -> Filtered",
+   "expected": "filtered",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "verdict": "FAIL",
+   "seconds": 0.47
+  },
+  {
+   "id": "T5b",
+   "title": "DNS answer inside 10.10.34.0/24 -> Filtered",
+   "expected": "filtered",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "verdict": "FAIL",
+   "seconds": 0.53
+  },
+  {
+   "id": "T6a",
+   "title": "server does not answer (refused) -> Unreachable",
+   "expected": "unreachable",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "verdict": "FAIL",
+   "seconds": 0.55
+  },
+  {
+   "id": "T6b",
+   "title": "name does not resolve -> Unreachable",
+   "expected": "unreachable",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "verdict": "FAIL",
+   "seconds": 0.53
+  },
+  {
+   "id": "T6c",
+   "title": "unreachable site is kept and re-checkable",
+   "expected": "kept + new connection attempts on re-check",
+   "got": "status=None new_syn=0",
+   "verdict": "FAIL",
+   "seconds": 2.15
+  },
+  {
+   "id": "T7",
+   "title": "'pytorch' four links deep -> exact URL",
+   "expected": "http://deep.mocksite.ir/mirror/pypi/simple/pkg-17/",
+   "got": "exact URL NOT in answer",
+   "time_to_first_result_s": 0.76,
+   "pages_fetched_on_mock": 0,
+   "loop_trap_pages_fetched": 0,
+   "verdict": "FAIL",
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "seconds": 2.36
+  },
+  {
+   "id": "T8",
+   "title": "search again -> answered from local database",
+   "expected": "same URL, zero new requests to the site",
+   "got": "found=False new_requests=0 seconds=0.29",
+   "verdict": "FAIL",
+   "raw": "{\"ok\": false, \"error\": \"Shutdown gate is unconfigured; refusing all writes and network probes\"}",
+   "seconds": 1.9
+  },
+  {
+   "id": "T9",
+   "title": "pause during a crawl, then resume",
+   "expected": "requests stop while paused and continue after resume",
+   "got": "at_pause=0 after_5s_paused=0 after_resume=0",
+   "verdict": "FAIL",
+   "note": "",
+   "seconds": 70.21
+  },
+  {
+   "id": "T10a",
+   "title": "Mark as working survives a re-check",
+   "expected": "working (manual override wins after re-check)",
+   "got": null,
+   "verdict": "FAIL",
+   "raw": "{\"sites\": []}",
+   "seconds": 1.07
+  },
+  {
+   "id": "T10b",
+   "title": "Delete survives a re-check",
+   "expected": "deleted site absent from listing/results after re-add + re-check",
+   "got": "absent",
+   "verdict": "PASS",
+   "raw": "{\"sites\": []}",
+   "seconds": 1.09
+  },
+  {
+   "id": "T10c",
+   "title": "Wrong tag survives a re-check",
+   "verdict": "FAIL",
+   "got": "no tags were produced for the page, nothing to suppress",
+   "expected": "tag suppressed permanently",
+   "seconds": 0.21
+  },
+  {
+   "id": "T11",
+   "title": "Persian ی/ي ک/ك half-space variants",
+   "expected": "page stored with Arabic ي/ك + ZWNJ is found by all 4 spellings",
+   "got": {
+    "شبکه های عصبی": false,
+    "شبکه‌های عصبی": false,
+    "شبكه هاي عصبي": false,
+    "کتابخانه‌های یادگیری": false
+   },
+   "verdict": "FAIL",
+   "seconds": 1.83
+  }
+ ],
+ "summary": {
+  "FAIL": 16,
+  "PASS": 1
+ },
+ "egress_T12": {
+  "dns_resolvers_asked": {},
+  "dns_port53_packets": {},
+  "non_mock_names_resolved": {},
+  "connection_attempts_outside_mock": {},
+  "system_resolver_in_sandbox": "178.22.122.100",
+  "note": "nothing could actually leave: private netns, every IP routed to lo"
+ },
+ "max_rss_mb_children": 47.5,
+ "daemon_rss_mb": null,
+ "total_seconds": 86.8,
+ "slow_ttfb_s": 12.0,
+ "mock_http_requests": 0
+}

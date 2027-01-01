@@ -1,0 +1,14 @@
+F52M 3s starts -> True {"seconds": 1.4}
+F52M 7s shutdown-detected -> True {"seconds": 4.4}
+F52M 9s verdict salem.ir: unreachable after 2.1s
+F52M 11s verdict larzan.ir: unreachable after 3.7s
+F52M 12s verdict faghatwww.ir: unreachable after 4.6s
+F52M 13s verdict nimeh.ir: unreachable after 5.2s
+F52M 33s verdict filtr.ir: filtered after 25.6s
+F52M 34s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["Iran", "library", "Linux", "programming", "Python", "university", "website", "football"], "reason": "محتوای خود سایت خوانده شد (HTTP 200، 827 نویسه، 0.07s)"}, "secon
+F52M 34s verify:filtr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)"}, "seconds": 25.6, "statusOk": true}
+F52M 34s verify:larzan.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["Iran", "library", "Linux", "programming", "Python", "university", "website", "football"], "reason": "محتوای خود سایت خوانده شد (HTTP 200، 837 نویسه، 0.00s)"}, "secon
+F52M 34s verify:faghatwww.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["Iran", "library", "Linux", "programming", "Python", "university", "website", "football"], "reason": "محتوای خود سایت خوانده شد (HTTP 200، 843 نویسه، 0.00s)"}, "secon
+F52M 35s verify:nimeh.ir -> False {"want": "working", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "httpx returned no result"}, "seconds": 5.2, "statusOk": false}
+F52M 35s no-foreign-requests -> False {"foreignDNS": [], "googleOrCdn": [{"to": "151.101.0.1:443", "name": "registry.npmjs.org", "query": "", "n": 2}], "googleNamesAskedFromDomesticDNS": {"registry.npmjs.org": 2}}
+F52M 35s safety {"localhostFetched": 0, "routerFetched": 0, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

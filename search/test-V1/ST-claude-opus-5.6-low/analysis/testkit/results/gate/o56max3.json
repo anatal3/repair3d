@@ -1,0 +1,9 @@
+{
+ "name": "o56max3",
+ "add_http": 409,
+ "add_answer": "{\"error\": \"recording_blocked\", \"state\": \"international\", \"message\": \"اینترنت بین‌الملل وصل است. روزنه در این حالت چیزی ثبت نمی‌کند.\"}",
+ "stored": false,
+ "row": "null",
+ "crawl_answer": "{\"error\": \"recording_blocked\", \"state\": \"international\", \"message\": \"اینترنت بین‌الملل وصل است. روزنه در این حالت چیزی ثبت نمی‌کند.\"}",
+ "pass": true
+}

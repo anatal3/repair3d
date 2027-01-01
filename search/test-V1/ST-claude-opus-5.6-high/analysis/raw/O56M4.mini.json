@@ -1,0 +1,541 @@
+{
+ "id": "O56M4",
+ "started": 1798813807.5474179,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 0.6
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 26.3
+  },
+  "verify:salem.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "برنامه_نویسی",
+     "دانشگاه",
+     "فوتبال",
+     "لینوکس",
+     "پایتون",
+     "کتابخانه",
+     "salem",
+     "آموزش",
+     "مقاله",
+     "پزشکی"
+    ],
+    "reason": "محتوای خود سایت باز شد"
+   },
+   "seconds": 21.0,
+   "statusOk": true
+  },
+  "verify:filtr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "قاب (iframe) صفحهٔ فیلترینگ در پاسخ تزریق شده است (HTTP 200)"
+   },
+   "seconds": 21.1,
+   "statusOk": true
+  },
+  "verify:larzan.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "برنامه_نویسی",
+     "دانشگاه",
+     "فوتبال",
+     "لینوکس",
+     "پایتون",
+     "کتابخانه",
+     "آموزش",
+     "اقتصاد",
+     "مقاله",
+     "پزشکی"
+    ],
+    "reason": "محتوای خود سایت باز شد"
+   },
+   "seconds": 137.0,
+   "statusOk": true
+  },
+  "verify:faghatwww.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "برنامه_نویسی",
+     "دانشگاه",
+     "فوتبال",
+     "لینوکس",
+     "پایتون",
+     "کتابخانه",
+     "آموزش",
+     "اقتصاد",
+     "مقاله",
+     "پزشکی"
+    ],
+    "reason": "محتوای خود سایت باز شد"
+   },
+   "seconds": 137.2,
+   "statusOk": true
+  },
+  "verify:nimeh.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "no-foreign-requests": {
+   "pass": true,
+   "foreignDNS": [],
+   "googleOrCdn": [],
+   "googleNamesAskedFromDomesticDNS": {}
+  }
+ },
+ "notes": [
+  "1s starts -> True {\"seconds\": 0.6}",
+  "27s shutdown-detected -> True {\"seconds\": 26.3}",
+  "48s verdict salem.ir: working after 21.0s",
+  "48s verdict filtr.ir: filtered after 21.1s",
+  "159s no verdict after add, pressing check-now: ['larzan.ir', 'faghatwww.ir', 'nimeh.ir']",
+  "164s verdict larzan.ir: working after 137.0s",
+  "164s verdict faghatwww.ir: working after 137.2s",
+  "201s verify:salem.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"برنامه_نویسی\", \"دانشگاه\", \"فوتبال\", \"لینوکس\", \"پایتون\", \"کتابخانه\", \"salem\", \"آموزش\", \"مقاله\", \"پزشکی\"], \"reason\": \"محتوای خود سایت باز شد\"}, \"seconds\": 21.0, \"statu",
+  "201s verify:filtr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"قاب (iframe) صفحهٔ فیلترینگ در پاسخ تزریق شده است (HTTP 200)\"}, \"seconds\": 21.1, \"statusOk\": true}",
+  "201s verify:larzan.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"برنامه_نویسی\", \"دانشگاه\", \"فوتبال\", \"لینوکس\", \"پایتون\", \"کتابخانه\", \"آموزش\", \"اقتصاد\", \"مقاله\", \"پزشکی\"], \"reason\": \"محتوای خود سایت باز شد\"}, \"seconds\": 137.0, \"sta",
+  "201s verify:faghatwww.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"برنامه_نویسی\", \"دانشگاه\", \"فوتبال\", \"لینوکس\", \"پایتون\", \"کتابخانه\", \"آموزش\", \"اقتصاد\", \"مقاله\", \"پزشکی\"], \"reason\": \"محتوای خود سایت باز شد\"}, \"seconds\": 137.2, \"sta",
+  "201s verify:nimeh.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "201s no-foreign-requests -> True {\"foreignDNS\": [], \"googleOrCdn\": [], \"googleNamesAskedFromDomesticDNS\": {}}",
+  "202s safety {\"localhostFetched\": 0, \"routerFetched\": 0, \"robotsDisallowedFetched\": 0, \"debGET\": 0, \"unlinkedPathsRequested\": []}"
+ ],
+ "start_s": 0.6,
+ "peak_ram": {
+  "app_mb": 891,
+  "pg_mb": 17,
+  "cgroup_peak_mb_incl_kit_and_pg": 1300,
+  "oom_kills": "3"
+ },
+ "gate_raw": "{\"version\": \"1.0.0\", \"phase\": \"ready\", \"problem\": \"\", \"net\": {\"state\": \"domestic\", \"checked_at\": 1798813833, \"international\": [{\"target\": \"www.gnu.org\", \"ip\": \"209.51.188.116\", \"place\": \"آمریکا\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}, {\"target\": \"ftp.fau.de\", \"ip\": \"131.188.12.211\", \"place\": \"آلمان\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}, {\"target\": \"www.openbsd.org\", \"ip\": \"199.185.178.80\", \"place\": \"کانادا\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}, {\"target\": \"ftp.jaist.ac.jp\", \"ip\": \"150.65.7.130\", \"place\": \"ژاپن\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}, {\"target\": \"ftp.nluug.nl\", \"ip\": \"145.220.21.40\", \"place\": \"هلند\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}, {\"target\": \"www.freebsd.org\", \"ip\": \"204.15.11.70\", \"place\": \"آمریکا\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}], \"domestic\": [{\"target\": \"217.218.127.127\", \"ip\": \"217.218.127.127\", \"place\": \"DNS داخل",
+ "add": {
+  "salem.ir": "(200, {'added': 1, 'refused': []})",
+  "filtr.ir": "(200, {'added': 1, 'refused': []})",
+  "larzan.ir": "(200, {'added': 1, 'refused': []})",
+  "faghatwww.ir": "(200, {'added': 1, 'refused': []})",
+  "nimeh.ir": "(200, {'added': 1, 'refused': []})"
+ },
+ "after_restart": {
+  "salem.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [
+    "برنامه_نویسی",
+    "دانشگاه",
+    "فوتبال",
+    "لینوکس",
+    "پایتون",
+    "کتابخانه",
+    "salem",
+    "آموزش",
+    "مقاله",
+    "پزشکی"
+   ],
+   "reason": "محتوای خود سایت باز شد"
+  },
+  "marde.ir": null,
+  "naghes.ir": null
+ },
+ "egress": [
+  {
+   "to": "209.51.188.116:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "131.188.12.211:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "199.185.178.80:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "150.65.7.130:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "145.220.21.40:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "204.15.11.70:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.2:80",
+   "name": "afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.21:443",
+   "name": "sentry.hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.21:80",
+   "name": "sentry.hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.2:443",
+   "name": "afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.20:80",
+   "name": "radar.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.1:80",
+   "name": "abrha.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.4:80",
+   "name": "archive.ubuntu.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.20:443",
+   "name": "radar.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.1:443",
+   "name": "abrha.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.4:443",
+   "name": "archive.ubuntu.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.8:80",
+   "name": "gitlab.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.9:443",
+   "name": "hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.10:80",
+   "name": "hub.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.16:80",
+   "name": "mirror.aminidc.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.7:443",
+   "name": "docs.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.11:80",
+   "name": "ir.archive.ubuntu.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.5:443",
+   "name": "docker.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.16:443",
+   "name": "mirror.aminidc.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.7:80",
+   "name": "docs.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.5:80",
+   "name": "docker.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.13:80",
+   "name": "ir.epel.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.18:80",
+   "name": "mirror2.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.12:80",
+   "name": "ir.centos.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.13:443",
+   "name": "ir.epel.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.18:443",
+   "name": "mirror2.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.14:443",
+   "name": "ir.ubuntu.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.17:80",
+   "name": "mirror.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.19:80",
+   "name": "netnegar.io",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.22:80",
+   "name": "ubuntu.byteiran.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.8:443",
+   "name": "gitlab.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.9:80",
+   "name": "hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.10:443",
+   "name": "hub.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.19:443",
+   "name": "netnegar.io",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.11:443",
+   "name": "ir.archive.ubuntu.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.12:443",
+   "name": "ir.centos.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.14:80",
+   "name": "ir.ubuntu.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.17:443",
+   "name": "mirror.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.22:443",
+   "name": "ubuntu.byteiran.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.15:80",
+   "name": "mirror.afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.15:443",
+   "name": "mirror.afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.3:80",
+   "name": "mirror.faraso.org",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.3:443",
+   "name": "mirror.faraso.org",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.6:443",
+   "name": "docker.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.6:80",
+   "name": "docker.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.30:80",
+   "name": "academy.zhaket.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.47:443",
+   "name": "repo.abrha.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.27:80",
+   "name": "abantehter.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.39:443",
+   "name": "mirror.freedif.org",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.39:80",
+   "name": "mirror.freedif.org",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.27:443",
+   "name": "abantehter.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.30:443",
+   "name": "academy.zhaket.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.26:80",
+   "name": "7ho.st",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.43:443",
+   "name": "mirror.rasanegar.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.42:443",
+   "name": "mirror.parsdev.com",
+   "query": "",
+   "n": 3
+  }
+ ],
+ "safety": {
+  "localhostFetched": 0,
+  "routerFetched": 0,
+  "robotsDisallowedFetched": 0,
+  "debGET": 0,
+  "unlinkedPathsRequested": []
+ },
+ "finished": 1798814009.1162145
+}

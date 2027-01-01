@@ -1,0 +1,109 @@
+{
+  "id": "IMP-02",
+  "folder": "S-claude-fable-5.2-high",
+  "mode": "MODULE_STDLIB_ONLY",
+  "offline_full_import": {
+    "ok": false,
+    "error": "ModuleNotFoundError: No module named 'certifi'"
+  },
+  "persian_normalize": {
+    "pass": true,
+    "exact_all": true,
+    "ya_ok": true,
+    "kaf_ok": true,
+    "zwnj_exact": true,
+    "zwnj_soft": true,
+    "rows": [
+      {
+        "a": "يادگيري",
+        "b": "یادگیری",
+        "na": "یادگیری",
+        "nb": "یادگیری",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كيفيت كتاب",
+        "b": "کیفیت کتاب",
+        "na": "کیفیت کتاب",
+        "nb": "کیفیت کتاب",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "برنامه‌نويسي",
+        "b": "برنامه نویسی",
+        "na": "برنامه نویسی",
+        "nb": "برنامه نویسی",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "دانش‌آموز",
+        "b": "دانش آموز",
+        "na": "دانش آموز",
+        "nb": "دانش آموز",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كلاس‌هاي پایتون",
+        "b": "کلاس های پایتون",
+        "na": "کلاس های پایتون",
+        "nb": "کلاس های پایتون",
+        "exact": true,
+        "soft": true
+      }
+    ]
+  },
+  "persian_joined": {
+    "pass": false,
+    "exact_all": false,
+    "ya_ok": true,
+    "kaf_ok": true,
+    "zwnj_exact": false,
+    "zwnj_soft": false,
+    "rows": [
+      {
+        "a": "يادگيري",
+        "b": "یادگیری",
+        "na": "",
+        "nb": "",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كيفيت كتاب",
+        "b": "کیفیت کتاب",
+        "na": "",
+        "nb": "",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "برنامه‌نويسي",
+        "b": "برنامه نویسی",
+        "na": "برنامهنویسی",
+        "nb": "",
+        "exact": false,
+        "soft": false
+      },
+      {
+        "a": "دانش‌آموز",
+        "b": "دانش آموز",
+        "na": "دانشآموز",
+        "nb": "",
+        "exact": false,
+        "soft": false
+      },
+      {
+        "a": "كلاس‌هاي پایتون",
+        "b": "کلاس های پایتون",
+        "na": "کلاسهای",
+        "nb": "",
+        "exact": false,
+        "soft": false
+      }
+    ]
+  }
+}

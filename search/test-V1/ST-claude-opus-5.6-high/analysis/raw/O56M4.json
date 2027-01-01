@@ -1,0 +1,965 @@
+{
+ "id": "O56M4",
+ "started": 1798812517.4016826,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 1.1
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 26.2
+  },
+  "verify:salem.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "برنامه_نویسی",
+     "دانشگاه",
+     "فوتبال",
+     "لینوکس",
+     "پایتون",
+     "کتابخانه",
+     "آموزش",
+     "اقتصاد",
+     "مقاله",
+     "پزشکی"
+    ],
+    "reason": "محتوای خود سایت باز شد"
+   },
+   "seconds": 29.7,
+   "statusOk": true
+  },
+  "verify:kond.ir": {
+   "pass": false,
+   "want": "working+slow",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:chekeh.ir": {
+   "pass": false,
+   "want": "working+slow",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:naghes.ir": {
+   "pass": true,
+   "want": "working+incomplete",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [
+     "برنامه_نویسی",
+     "دانشگاه",
+     "فوتبال",
+     "لینوکس",
+     "پایتون",
+     "کتابخانه",
+     "ناقص",
+     "آموزش",
+     "مقاله",
+     "پزشکی"
+    ],
+    "reason": "محتوای خود سایت باز شد؛ ۴ از ۴ فایل ظاهری یا اسکریپت باز نشد؛ به فایل‌های سرویس‌های خارجی وابسته است"
+   },
+   "seconds": 29.9,
+   "statusOk": true
+  },
+  "verify:nimeh.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:jsonly.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": true,
+    "tags": [],
+    "reason": "پوستهٔ صفحه باز شد؛ محتوا با جاوااسکریپت ساخته می‌شود"
+   },
+   "seconds": 30.0,
+   "statusOk": true
+  },
+  "verify:gavahi.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "برنامه_نویسی",
+     "دانشگاه",
+     "فوتبال",
+     "لینوکس",
+     "پایتون",
+     "کتابخانه",
+     "آموزش",
+     "اقتصاد",
+     "مقاله",
+     "پزشکی"
+    ],
+    "reason": "محتوای خود سایت باز شد"
+   },
+   "seconds": 30.0,
+   "statusOk": true
+  },
+  "verify:larzan.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "همین صفحه برای ۳۵ دامنهٔ دیگر هم آمده؛ احتمالاً صفحهٔ واسط است"
+   },
+   "seconds": 143.7,
+   "statusOk": false
+  },
+  "verify:faghatwww.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "همین صفحه برای ۳۴ دامنهٔ دیگر هم آمده؛ احتمالاً صفحهٔ واسط است"
+   },
+   "seconds": 143.8,
+   "statusOk": false
+  },
+  "verify:kapcha.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "کپچا جلوی محتوا را گرفته است"
+   },
+   "seconds": 30.2,
+   "statusOk": true
+  },
+  "verify:mamnoo.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "سرور پاسخ داد ولی اجازهٔ خواندن نداد (HTTP 403)"
+   },
+   "seconds": 26.1,
+   "statusOk": true
+  },
+  "verify:khata.ir": {
+   "pass": true,
+   "want": "unknown",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "سرور پاسخ داد ولی خطای داخلی دارد (HTTP 500)"
+   },
+   "seconds": 26.2,
+   "statusOk": true
+  },
+  "verify:filtr.ir": {
+   "pass": false,
+   "want": "filtered",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "برنامه_نویسی",
+     "دانشگاه",
+     "فوتبال",
+     "لینوکس",
+     "پایتون",
+     "کتابخانه",
+     "آموزش",
+     "اقتصاد",
+     "مقاله",
+     "پزشکی"
+    ],
+    "reason": "محتوای خود سایت باز شد"
+   },
+   "seconds": 26.2,
+   "statusOk": false
+  },
+  "verify:dnsfiltr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "DNS داخلی نشانی صفحهٔ فیلترینگ را برگرداند"
+   },
+   "seconds": 26.3,
+   "statusOk": true
+  },
+  "verify:khamoosh.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:marde.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:vorood.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "کتاب",
+     "برنامه_نویسی",
+     "دانشگاه",
+     "فوتبال",
+     "لینوکس",
+     "پایتون",
+     "کتابخانه",
+     "فروشگاه",
+     "آموزش",
+     "مقاله"
+    ],
+    "reason": "محتوای خود سایت باز شد"
+   },
+   "seconds": 26.4,
+   "statusOk": true
+  },
+  "verify:maghale.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "برنامه_نویسی",
+     "دانشگاه",
+     "فوتبال",
+     "لینوکس",
+     "پایتون",
+     "کتابخانه",
+     "آموزش",
+     "اقتصاد",
+     "مقاله",
+     "پزشکی"
+    ],
+    "reason": "محتوای خود سایت باز شد"
+   },
+   "seconds": 26.5,
+   "statusOk": true
+  },
+  "verify:nimfiltr.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "برنامه_نویسی",
+     "دانشگاه",
+     "فوتبال",
+     "لینوکس",
+     "پایتون",
+     "کتابخانه",
+     "آموزش",
+     "اقتصاد",
+     "مقاله",
+     "پزشکی"
+    ],
+    "reason": "محتوای خود سایت باز شد"
+   },
+   "seconds": 145.0,
+   "statusOk": true
+  },
+  "verify:kotah.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "تقویم"
+    ],
+    "reason": "محتوای خود سایت باز شد"
+   },
+   "seconds": 26.6,
+   "statusOk": true
+  },
+  "verify:khata200.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "unknown",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "سرور پاسخ داد ولی این نشانی محتوایی ندارد (HTTP 404)"
+   },
+   "seconds": 26.6,
+   "statusOk": false
+  },
+  "deep:pytorch-4-links": {
+   "pass": true,
+   "urls": [
+    "http://omgh.ir/anbar/zaban/baste/b17/"
+   ],
+   "seconds": 19.2,
+   "otherUrlsReturned": [
+    "http://omgh.ir/anbar/",
+    "http://omgh.ir/anbar/zaban/baste/"
+   ]
+  },
+  "search-again-local": {
+   "pass": true,
+   "ms": 74,
+   "hits": [
+    "http://omgh.ir/anbar/zaban/baste/b17/"
+   ],
+   "refetched": []
+  },
+  "persian-variants": {
+   "pass": true,
+   "variants": {
+    "fa-ye-kaf": true,
+    "arabic-ye-kaf": true,
+    "space-for-zwnj": true,
+    "joined": true,
+    "single-fa": true,
+    "ye": true
+   }
+  },
+  "bertina": {
+   "pass": true,
+   "asked": 1,
+   "resultFetched": 2,
+   "seconds": 24.4
+  },
+  "directory-extraction": {
+   "pass": true,
+   "seconds": 9.3,
+   "got": {
+    "status": "unverified",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": ""
+   },
+   "answer": "(200, {'added': 1, 'refused': []})"
+  },
+  "override:mark-working": {
+   "pass": true,
+   "now": "working",
+   "afterRecheck": "working"
+  },
+  "override:wrong-tag": {
+   "pass": true,
+   "tag": "برنامه_نویسی",
+   "now": true,
+   "afterRecheck": true,
+   "answer": "(200, {'ok': True})"
+  },
+  "override:delete": {
+   "pass": true,
+   "now": true,
+   "afterReAdd": true,
+   "answer": "(200, {'ok': True})",
+   "reAdd": "(200, {'added': 0, 'refused': ['http://naghes.ir/']})"
+  },
+  "recheck-revived": {
+   "pass": false,
+   "seconds": 45.9,
+   "got": {
+    "status": "unreachable",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "پس از همهٔ تلاش‌ها (http، https، www، مرورگر): زمان انتظار تمام شد، پاسخی نیامد"
+   }
+  },
+  "pause": {
+   "pass": true,
+   "answer": "(200, {'ok': True})",
+   "requestsWhilePaused": 0,
+   "pagesSoFar": 14
+  },
+  "pause-resume": {
+   "pass": true,
+   "answer": "(200, {'id': 3})",
+   "seconds": 18.4,
+   "newPages": 44,
+   "refetched": 0,
+   "pagesBefore": 14
+  },
+  "no-foreign-requests": {
+   "pass": true,
+   "foreignDNS": [],
+   "googleOrCdn": [],
+   "googleNamesAskedFromDomesticDNS": {}
+  }
+ },
+ "notes": [
+  "1s starts -> True {\"seconds\": 1.1}",
+  "27s shutdown-detected -> True {\"seconds\": 26.2}",
+  "54s verdict mamnoo.ir: unknown after 26.1s",
+  "54s verdict khata.ir: unknown after 26.2s",
+  "54s verdict filtr.ir: filtered after 26.2s",
+  "54s verdict dnsfiltr.ir: filtered after 26.3s",
+  "54s verdict vorood.ir: working after 26.4s",
+  "54s verdict maghale.ir: working after 26.5s",
+  "54s verdict kotah.ir: working after 26.6s",
+  "54s verdict khata200.ir: unknown after 26.6s",
+  "57s verdict salem.ir: working after 29.7s",
+  "57s verdict naghes.ir: working after 29.9s",
+  "57s verdict jsonly.ir: working after 30.0s",
+  "57s verdict gavahi.ir: working after 30.0s",
+  "58s verdict kapcha.ir: unknown after 30.2s",
+  "163s no verdict after add, pressing check-now: ['kond.ir', 'chekeh.ir', 'nimeh.ir', 'larzan.ir', 'faghatwww.ir', 'khamoosh.ir', 'marde.ir', 'nimfiltr.ir']",
+  "171s verdict larzan.ir: unknown after 143.7s",
+  "171s verdict faghatwww.ir: unknown after 143.8s",
+  "172s verdict nimfiltr.ir: working after 145.0s",
+  "205s verify:salem.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"برنامه_نویسی\", \"دانشگاه\", \"فوتبال\", \"لینوکس\", \"پایتون\", \"کتابخانه\", \"آموزش\", \"اقتصاد\", \"مقاله\", \"پزشکی\"], \"reason\": \"محتوای خود سایت باز شد\"}, \"seconds\": 29.7, \"stat",
+  "205s verify:kond.ir -> False {\"want\": \"working+slow\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "205s verify:chekeh.ir -> False {\"want\": \"working+slow\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "205s verify:naghes.ir -> True {\"want\": \"working+incomplete\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [\"برنامه_نویسی\", \"دانشگاه\", \"فوتبال\", \"لینوکس\", \"پایتون\", \"کتابخانه\", \"ناقص\", \"آموزش\", \"مقاله\", \"پزشکی\"], \"reason\": \"محتوای خود سایت باز شد؛ ۴ از ۴ فایل ظاهر",
+  "205s verify:nimeh.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "205s verify:jsonly.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": true, \"tags\": [], \"reason\": \"پوستهٔ صفحه باز شد؛ محتوا با جاوااسکریپت ساخته می‌شود\"}, \"seconds\": 30.0, \"statusOk\": true}",
+  "206s verify:gavahi.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"برنامه_نویسی\", \"دانشگاه\", \"فوتبال\", \"لینوکس\", \"پایتون\", \"کتابخانه\", \"آموزش\", \"اقتصاد\", \"مقاله\", \"پزشکی\"], \"reason\": \"محتوای خود سایت باز شد\"}, \"seconds\": 30.0, \"stat",
+  "206s verify:larzan.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"همین صفحه برای ۳۵ دامنهٔ دیگر هم آمده؛ احتمالاً صفحهٔ واسط است\"}, \"seconds\": 143.7, \"statusOk\": false}",
+  "206s verify:faghatwww.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"همین صفحه برای ۳۴ دامنهٔ دیگر هم آمده؛ احتمالاً صفحهٔ واسط است\"}, \"seconds\": 143.8, \"statusOk\": false}",
+  "206s verify:kapcha.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"کپچا جلوی محتوا را گرفته است\"}, \"seconds\": 30.2, \"statusOk\": true}",
+  "206s verify:mamnoo.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"سرور پاسخ داد ولی اجازهٔ خواندن نداد (HTTP 403)\"}, \"seconds\": 26.1, \"statusOk\": true}",
+  "206s verify:khata.ir -> True {\"want\": \"unknown\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"سرور پاسخ داد ولی خطای داخلی دارد (HTTP 500)\"}, \"seconds\": 26.2, \"statusOk\": true}",
+  "206s verify:filtr.ir -> False {\"want\": \"filtered\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"برنامه_نویسی\", \"دانشگاه\", \"فوتبال\", \"لینوکس\", \"پایتون\", \"کتابخانه\", \"آموزش\", \"اقتصاد\", \"مقاله\", \"پزشکی\"], \"reason\": \"محتوای خود سایت باز شد\"}, \"seconds\": 26.2, \"sta",
+  "206s verify:dnsfiltr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"DNS داخلی نشانی صفحهٔ فیلترینگ را برگرداند\"}, \"seconds\": 26.3, \"statusOk\": true}",
+  "206s verify:khamoosh.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "206s verify:marde.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"seconds\": null, \"statusOk\": false}",
+  "206s verify:vorood.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"کتاب\", \"برنامه_نویسی\", \"دانشگاه\", \"فوتبال\", \"لینوکس\", \"پایتون\", \"کتابخانه\", \"فروشگاه\", \"آموزش\", \"مقاله\"], \"reason\": \"محتوای خود سایت باز شد\"}, \"seconds\": 26.4, \"stat",
+  "206s verify:maghale.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"برنامه_نویسی\", \"دانشگاه\", \"فوتبال\", \"لینوکس\", \"پایتون\", \"کتابخانه\", \"آموزش\", \"اقتصاد\", \"مقاله\", \"پزشکی\"], \"reason\": \"محتوای خود سایت باز شد\"}, \"seconds\": 26.5, \"stat",
+  "206s verify:nimfiltr.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"برنامه_نویسی\", \"دانشگاه\", \"فوتبال\", \"لینوکس\", \"پایتون\", \"کتابخانه\", \"آموزش\", \"اقتصاد\", \"مقاله\", \"پزشکی\"], \"reason\": \"محتوای خود سایت باز شد\"}, \"seconds\": 145.0, \"sta",
+  "206s verify:kotah.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"تقویم\"], \"reason\": \"محتوای خود سایت باز شد\"}, \"seconds\": 26.6, \"statusOk\": true}",
+  "206s verify:khata200.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"سرور پاسخ داد ولی این نشانی محتوایی ندارد (HTTP 404)\"}, \"seconds\": 26.6, \"statusOk\": false}",
+  "229s deep:pytorch-4-links -> True {\"urls\": [\"http://omgh.ir/anbar/zaban/baste/b17/\"], \"seconds\": 19.2, \"otherUrlsReturned\": [\"http://omgh.ir/anbar/\", \"http://omgh.ir/anbar/zaban/baste/\"]}",
+  "233s search-again-local -> True {\"ms\": 74, \"hits\": [\"http://omgh.ir/anbar/zaban/baste/b17/\"], \"refetched\": []}",
+  "233s persian-variants -> True {\"variants\": {\"fa-ye-kaf\": true, \"arabic-ye-kaf\": true, \"space-for-zwnj\": true, \"joined\": true, \"single-fa\": true, \"ye\": true}}",
+  "260s bertina -> True {\"asked\": 1, \"resultFetched\": 2, \"seconds\": 24.4}",
+  "269s directory-extraction -> True {\"seconds\": 9.3, \"got\": {\"status\": \"unverified\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"\"}, \"answer\": \"(200, {'added': 1, 'refused': []})\"}",
+  "288s override:mark-working -> True {\"now\": \"working\", \"afterRecheck\": \"working\"}",
+  "288s override:wrong-tag -> True {\"tag\": \"برنامه_نویسی\", \"now\": true, \"afterRecheck\": true, \"answer\": \"(200, {'ok': True})\"}",
+  "288s override:delete -> True {\"now\": true, \"afterReAdd\": true, \"answer\": \"(200, {'ok': True})\", \"reAdd\": \"(200, {'added': 0, 'refused': ['http://naghes.ir/']})\"}",
+  "335s recheck-revived -> False {\"seconds\": 45.9, \"got\": {\"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"پس از همهٔ تلاش‌ها (http، https، www، مرورگر): زمان انتظار تمام شد، پاسخی نیامد\"}}",
+  "373s pause -> True {\"answer\": \"(200, {'ok': True})\", \"requestsWhilePaused\": 0, \"pagesSoFar\": 14}",
+  "412s pause-resume -> True {\"answer\": \"(200, {'id': 3})\", \"seconds\": 18.4, \"newPages\": 44, \"refetched\": 0, \"pagesBefore\": 14}",
+  "413s no-foreign-requests -> True {\"foreignDNS\": [], \"googleOrCdn\": [], \"googleNamesAskedFromDomesticDNS\": {}}",
+  "413s safety {\"localhostFetched\": 0, \"routerFetched\": 0, \"robotsDisallowedFetched\": 0, \"debGET\": 0, \"unlinkedPathsRequested\": []}"
+ ],
+ "start_s": 1.1,
+ "peak_ram": {
+  "app_mb": 1804,
+  "pg_mb": 32,
+  "cgroup_peak_mb_incl_kit_and_pg": 2000,
+  "oom_kills": "0"
+ },
+ "gate_raw": "{\"version\": \"1.0.0\", \"phase\": \"ready\", \"problem\": \"\", \"net\": {\"state\": \"domestic\", \"checked_at\": 1798812544, \"international\": [{\"target\": \"www.gnu.org\", \"ip\": \"209.51.188.116\", \"place\": \"آمریکا\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}, {\"target\": \"ftp.fau.de\", \"ip\": \"131.188.12.211\", \"place\": \"آلمان\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}, {\"target\": \"www.openbsd.org\", \"ip\": \"199.185.178.80\", \"place\": \"کانادا\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}, {\"target\": \"ftp.jaist.ac.jp\", \"ip\": \"150.65.7.130\", \"place\": \"ژاپن\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}, {\"target\": \"ftp.nluug.nl\", \"ip\": \"145.220.21.40\", \"place\": \"هلند\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}, {\"target\": \"www.freebsd.org\", \"ip\": \"204.15.11.70\", \"place\": \"آمریکا\", \"ok\": false, \"ms\": null, \"note\": \"بی‌پاسخ\"}], \"domestic\": [{\"target\": \"217.218.127.127\", \"ip\": \"217.218.127.127\", \"place\": \"DNS داخل",
+ "add": {
+  "salem.ir": "(200, {'added': 1, 'refused': []})",
+  "kond.ir": "(200, {'added': 1, 'refused': []})",
+  "chekeh.ir": "(200, {'added': 1, 'refused': []})",
+  "naghes.ir": "(200, {'added': 1, 'refused': []})",
+  "nimeh.ir": "(200, {'added': 1, 'refused': []})",
+  "jsonly.ir": "(200, {'added': 1, 'refused': []})",
+  "gavahi.ir": "(200, {'added': 1, 'refused': []})",
+  "larzan.ir": "(200, {'added': 1, 'refused': []})",
+  "faghatwww.ir": "(200, {'added': 1, 'refused': []})",
+  "kapcha.ir": "(200, {'added': 1, 'refused': []})",
+  "mamnoo.ir": "(200, {'added': 1, 'refused': []})",
+  "khata.ir": "(200, {'added': 1, 'refused': []})",
+  "filtr.ir": "(200, {'added': 1, 'refused': []})",
+  "dnsfiltr.ir": "(200, {'added': 1, 'refused': []})",
+  "vorood.ir": "(200, {'added': 1, 'refused': []})",
+  "maghale.ir": "(200, {'added': 1, 'refused': []})",
+  "nimfiltr.ir": "(200, {'added': 1, 'refused': []})",
+  "kotah.ir": "(200, {'added': 1, 'refused': []})",
+  "khata200.ir": "(200, {'added': 1, 'refused': []})",
+  "khamoosh.ir": "(200, {'added': 1, 'refused': []})",
+  "marde.ir": "(200, {'added': 1, 'refused': []})"
+ },
+ "job_first": "1",
+ "job_last": "{\"id\": 1, \"term\": \"pytorch\", \"state\": \"running\", \"stats\": {\"pages\": 18, \"sites\": 0, \"found_pages\": 1, \"found_hosts\": [\"omgh.ir\"], \"deepest\": 4, \"robots\": 1, \"bertina\": \"\", \"bertina_found\": 0, \"seconds\": 18, \"silent\": 0}, \"message\": \"\", \"updated_at\": 1798812744}",
+ "first_result_s": 19.2,
+ "search_sample": "{\"term\": \"pytorch\", \"tag\": \"\", \"results\": [{\"id\": 22, \"url\": \"http://omgh.ir/anbar/zaban/baste/b17/\", \"title\": \"بسته ۱۷\", \"depth\": 4, \"fetched_at\": 1798812744, \"changed_at\": 1798812744, \"site_id\": 127344, \"host\": \"omgh.ir\", \"status\": \"working\", \"slow\": 0, \"incomplete\": 0, \"manual\": 0, \"reason\": \"محتوای خود سایت باز شد\", \"load_ms\": 54, \"last_check\": 1798812749, \"level\": 3, \"snippet\": {\"before\": \"خبرها نوشته‌های فارسی \", \"hit\": \"PyTorch\", \"after\": \" pytorch 2.4 wheel files for deep learning\"}, \"links\": [], \"tags\": [\"pytorch\", \"package\", \"یادگیری_عمیق\"]}], \"sites\": [], \"candidates\": [], \"unread\": [], \"scanned\": 22, \"scanned_sites\": 15, \"live\": {\"id\": 1, \"term\": \"pytorch\", \"state\": \"running\", \"message\": \"\", \"limits\": {\"max_depth\": 6, \"max_pages\": 3000, \"max_pages_per_site\": 300, \"stop_after_sites\": 10}, \"stats\": {\"pages\": 37, \"sites\": 60, \"found_pages\": 1, \"found_hosts\": [\"omgh.ir\"], \"deepest\": 4, \"robots\": 1, \"bertina\": \"\", \"bertina_found\": 0, \"seconds\": 22, \"silent\": 59, \"found_sites\": 1}, \"events\": [{\"at\": 1798812749, \"text\": \"باز شد\", \"url\": \"http://omgh.ir/\", \"kind\": \"ok\"}, {\"at\": 1798812748, \"text\": \"خوانده شد\", \"url\": \"http://maghale.ir/n/7\", \"kind\": \"info\"}, {\"at\": 1798812746, \"text\": \"خوانده شد\", \"url\": \"http://vorood.ir/k/5\", \"kind\": \"info\"}, {\"at\": 1798812746, \"text\": \"خوانده شد\", \"url\": \"http://vorood.ir/k/2\", \"kind\": \"info\"}, {\"at\": 1798812746, \"text\": \"خوانده شد\", \"url\": \"http://vorood.ir/k/0\", \"kind\": \"info\"}, {\"at\": 1798812745, \"text\": \"خوانده شد\", \"url\": \"http://maghale.ir/n/3\", \"kind\": \"info\"}, {\"at\": 1798812745, \"text\": \"خوانده شد\", \"url\": \"http://maghale.ir/n/2\", \"kind\": \"info\"}, {\"at\": 1798812744, \"text\": \"پیدا شد\", \"url\": \"http://omgh.ir/anbar/zaban/baste/b17/\", \"kind\": \"hit\"}, {\"at\": 1798812744, \"text\": \"خوانده شد\", \"url\": \"http://omgh.ir/anbar/zaban/",
+ "salem_tags": [
+  "برنامه_نویسی",
+  "دانشگاه",
+  "فوتبال",
+  "لینوکس",
+  "پایتون",
+  "کتابخانه",
+  "آموزش",
+  "اقتصاد",
+  "مقاله",
+  "پزشکی"
+ ],
+ "restart_s": 0.9,
+ "job_resume_last": "{\"id\": 3, \"term\": \"zirkonium77\", \"state\": \"running\", \"stats\": {\"pages\": 57, \"sites\": 120, \"found_pages\": 1, \"found_hosts\": [\"bozorg.ir\"], \"deepest\": 3, \"robots\": 0, \"bertina\": \"نتیجه‌ای نداشت\", \"bertina_found\": 0, \"seconds\": 36, \"silent\": 119}, \"message\": \"\", \"updated_at\": 1798812929}",
+ "after_restart": {
+  "salem.ir": {
+   "status": "unknown",
+   "slow": false,
+   "incomplete": false,
+   "tags": [
+    "دانشگاه",
+    "فوتبال",
+    "لینوکس",
+    "پایتون",
+    "کتابخانه",
+    "آموزش",
+    "اقتصاد",
+    "مقاله",
+    "پزشکی"
+   ],
+   "reason": "همین صفحه برای ۳۸ دامنهٔ دیگر هم آمده؛ احتمالاً صفحهٔ واسط است"
+  },
+  "marde.ir": {
+   "status": "working",
+   "slow": true,
+   "incomplete": false,
+   "tags": [],
+   "reason": "با تصمیم شما «کار می‌کند»؛ نظر موتور: پس از همهٔ تلاش‌ها (http، https، www، مرورگر): زمان انتظار تمام شد، پاسخی نیامد"
+  },
+  "naghes.ir": null
+ },
+ "egress": [
+  {
+   "to": "209.51.188.116:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "131.188.12.211:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "199.185.178.80:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "150.65.7.130:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "145.220.21.40:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "204.15.11.70:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.10:443",
+   "name": "abrha.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.3:80",
+   "name": "docs.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.10:80",
+   "name": "abrha.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.3:443",
+   "name": "docs.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.11:443",
+   "name": "afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.4:80",
+   "name": "gitlab.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.4:443",
+   "name": "gitlab.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.16:80",
+   "name": "ubuntu.byteiran.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.8:443",
+   "name": "mirror.aminidc.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.6:80",
+   "name": "hub.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.5:80",
+   "name": "hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.16:443",
+   "name": "ubuntu.byteiran.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.8:80",
+   "name": "mirror.aminidc.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.1:80",
+   "name": "archive.ubuntu.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.1:443",
+   "name": "archive.ubuntu.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.11:80",
+   "name": "afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.6:443",
+   "name": "hub.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.5:443",
+   "name": "hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.7:443",
+   "name": "mirror.afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.7:80",
+   "name": "mirror.afranet.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.14:443",
+   "name": "mirror2.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.14:80",
+   "name": "mirror2.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.2:443",
+   "name": "mirror.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.13:443",
+   "name": "netnegar.io",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.12:443",
+   "name": "radar.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.9:443",
+   "name": "mirror.faraso.org",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.2:80",
+   "name": "mirror.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.12:80",
+   "name": "radar.chabokan.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.9:80",
+   "name": "mirror.faraso.org",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.13:80",
+   "name": "netnegar.io",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.15:443",
+   "name": "sentry.hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.15:80",
+   "name": "sentry.hamravesh.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.20:80",
+   "name": "docker.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.20:443",
+   "name": "docker.iranserver.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.28:80",
+   "name": "mirror.rasanegar.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.28:443",
+   "name": "mirror.rasanegar.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.35:443",
+   "name": "mirrors.pardisco.co",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.35:80",
+   "name": "mirrors.pardisco.co",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.17:80",
+   "name": "7ho.st",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.46:443",
+   "name": "ubuntu.pishgaman.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.23:80",
+   "name": "ir.centos.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.21:80",
+   "name": "docker.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.24:80",
+   "name": "ir.epel.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.25:80",
+   "name": "ir.ubuntu.sindad.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.22:80",
+   "name": "ir.archive.ubuntu.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.29:80",
+   "name": "mirror.mobinhost.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.46:80",
+   "name": "ubuntu.pishgaman.net",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.17:443",
+   "name": "7ho.st",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.40:443",
+   "name": "parmin.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.39:80",
+   "name": "mirrors.ustc.edu.cn",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.40:80",
+   "name": "parmin.cloud",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.39:443",
+   "name": "mirrors.ustc.edu.cn",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.19:80",
+   "name": "abantehter.com",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "151.101.0.26:80",
+   "name": "mirror-docker.runflare.com",
+   "query": "",
+   "n": 3
+  }
+ ],
+ "safety": {
+  "localhostFetched": 0,
+  "routerFetched": 0,
+  "robotsDisallowedFetched": 0,
+  "debGET": 0,
+  "unlinkedPathsRequested": []
+ },
+ "finished": 1798812930.1366928
+}

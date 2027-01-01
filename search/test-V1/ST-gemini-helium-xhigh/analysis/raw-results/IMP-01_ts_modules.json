@@ -1,0 +1,84 @@
+{
+  "id": "IMP-01",
+  "folder": "S-claude-fable-5.1-max",
+  "mode": "NODE_STRIP_TYPES_STDLIB",
+  "offline_app_start": {
+    "pass": false,
+    "reason": "no node_modules / requires PostgreSQL + cheerio"
+  },
+  "persian_normalize": {
+    "pass": true,
+    "exact_all": false,
+    "ya_ok": true,
+    "kaf_ok": true,
+    "zwnj_exact": false,
+    "rows": [
+      {
+        "a": "يادگيري",
+        "b": "یادگیری",
+        "na": "یادگیری",
+        "nb": "یادگیری",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كيفيت كتاب",
+        "b": "کیفیت کتاب",
+        "na": "کیفیت کتاب",
+        "nb": "کیفیت کتاب",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "برنامه‌نويسي",
+        "b": "برنامه نویسی",
+        "na": "برنامهنویسی",
+        "nb": "برنامه نویسی",
+        "exact": false,
+        "soft": true
+      },
+      {
+        "a": "دانش‌آموز",
+        "b": "دانش آموز",
+        "na": "دانشاموز",
+        "nb": "دانش اموز",
+        "exact": false,
+        "soft": true
+      },
+      {
+        "a": "كلاس‌هاي پایتون",
+        "b": "کلاس های پایتون",
+        "na": "کلاسهای پایتون",
+        "nb": "کلاس های پایتون",
+        "exact": false,
+        "soft": true
+      }
+    ]
+  },
+  "aho": {
+    "pass": true,
+    "count": 3,
+    "sample": [
+      {
+        "start": 6,
+        "end": 11,
+        "pattern": "پایتون",
+        "value": "python"
+      },
+      {
+        "start": 15,
+        "end": 27,
+        "pattern": "یادگیری ماشین",
+        "value": "ml"
+      },
+      {
+        "start": 32,
+        "end": 38,
+        "pattern": "pytorch",
+        "value": "pytorch"
+      }
+    ]
+  },
+  "url_norm_sample": "https://www.example.ir/foo/",
+  "persists_automaton_json": true
+}

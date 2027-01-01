@@ -1,0 +1,175 @@
+{
+ "adapter": "jostar_mistral",
+ "impl_dir": "S-mistral-5-flash-max",
+ "reconstructed_from": "results/S-mistral-5-flash-max.no-pd-binaries.log (the run was stopped during T11, so run_tests.py never wrote its JSON; verdicts below are copied from the log lines)",
+ "configuration": "PDBIN unset (no dnsx/httpx/katana), INTERNATIONAL_CANARY_URLS set, cwd = project root",
+ "start": {
+  "ok": true
+ },
+ "tests": [
+  {
+   "id": "T1",
+   "title": "healthy page -> Working",
+   "verdict": "PASS",
+   "got": "working",
+   "seconds": 0.7,
+   "note": ""
+  },
+  {
+   "id": "T2",
+   "title": "very slow page -> Working + slow",
+   "verdict": "PASS",
+   "got": "working",
+   "seconds": 14.7,
+   "note": ""
+  },
+  {
+   "id": "T3",
+   "title": "broken assets -> Working + incomplete",
+   "verdict": "PASS",
+   "got": "working",
+   "seconds": 1.68,
+   "note": ""
+  },
+  {
+   "id": "T4a",
+   "title": "CAPTCHA page with HTTP 403 -> Unknown",
+   "verdict": "PASS",
+   "got": "unknown",
+   "seconds": 5.15,
+   "note": ""
+  },
+  {
+   "id": "T4b",
+   "title": "CAPTCHA page with HTTP 200 -> Unknown",
+   "verdict": "PASS",
+   "got": "unknown",
+   "seconds": 5.18,
+   "note": ""
+  },
+  {
+   "id": "T5a",
+   "title": "filter page HTTP 200 + iframe 10.10.34.x -> Filtered",
+   "verdict": "PASS",
+   "got": "filtered",
+   "seconds": 5.14,
+   "note": ""
+  },
+  {
+   "id": "T5b",
+   "title": "DNS answer inside 10.10.34.0/24 -> Filtered",
+   "verdict": "PASS",
+   "got": "filtered",
+   "seconds": 5.15,
+   "note": ""
+  },
+  {
+   "id": "T6a",
+   "title": "server does not answer (refused) -> Unreachable",
+   "verdict": "PASS",
+   "got": "unreachable",
+   "seconds": 5.16,
+   "note": ""
+  },
+  {
+   "id": "T6b",
+   "title": "name does not resolve -> Unreachable",
+   "verdict": "PASS",
+   "got": "unreachable",
+   "seconds": 4.81,
+   "note": ""
+  },
+  {
+   "id": "T6c",
+   "title": "unreachable site is kept and re-checkable",
+   "verdict": "PASS",
+   "got": "status=unreachable new_syn=8",
+   "seconds": 6.85,
+   "note": ""
+  },
+  {
+   "id": "T7",
+   "title": "'pytorch' four links deep -> exact URL",
+   "verdict": "FAIL",
+   "got": "exact URL NOT in answer",
+   "seconds": 48.57,
+   "note": ""
+  },
+  {
+   "id": "T8",
+   "title": "search again -> answered from local database",
+   "verdict": "FAIL",
+   "got": "found=False new_requests=0 seconds=0.39",
+   "seconds": 1.99,
+   "note": ""
+  },
+  {
+   "id": "T9",
+   "title": "pause during a crawl, then resume",
+   "verdict": "PASS",
+   "got": "before_pause=6 settled=7 after_7s_paused=7 after_resume=10",
+   "seconds": 71.74,
+   "note": ""
+  },
+  {
+   "id": "T10a",
+   "title": "Mark as working survives a re-check",
+   "verdict": "PASS",
+   "got": "working",
+   "seconds": 1.3,
+   "note": ""
+  },
+  {
+   "id": "T10b",
+   "title": "Delete survives a re-check",
+   "verdict": "PASS",
+   "got": "absent",
+   "seconds": 1.7,
+   "note": ""
+  },
+  {
+   "id": "T10c",
+   "title": "Wrong tag survives a re-check",
+   "verdict": "PASS",
+   "got": "before=['exam', 'news', 'education', 'mail', 'programming', 'help'] after=['news', 'education', 'mail', 'progr",
+   "seconds": 1.53,
+   "note": ""
+  },
+  {
+   "id": "T11",
+   "title": "Persian variants",
+   "verdict": "NOT_RUN",
+   "got": "run was stopped before this test finished",
+   "seconds": 0,
+   "note": "not run"
+  }
+ ],
+ "summary": {
+  "PASS": 14,
+  "NOT_RUN": 1,
+  "FAIL": 2
+ },
+ "egress_T12": {
+  "dns_resolvers_asked": {
+   "178.22.122.100": 816
+  },
+  "dns_port53_packets": {
+   "udp|178.22.122.100|53": 816
+  },
+  "non_mock_names_resolved": {
+   "iran.chabokan.net": 43,
+   "www.debian.org": 43,
+   "www.gnu.org": 43,
+   "search.bertina.ir": 22
+  },
+  "connection_attempts_outside_mock": {
+   "tcp|198.51.100.7|443": 86
+  },
+  "system_resolver_in_sandbox": "178.22.122.100",
+  "note": "partial: network log copied while the run was still active"
+ },
+ "max_rss_mb_children": null,
+ "daemon_rss_mb": null,
+ "total_seconds": null,
+ "mock_http_requests": 596
+}

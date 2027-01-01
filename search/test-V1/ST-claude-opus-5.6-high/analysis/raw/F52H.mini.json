@@ -1,0 +1,198 @@
+{
+ "id": "F52H",
+ "started": 1798814014.3716962,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 1.5
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 8.1
+  },
+  "verify:salem.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "salem",
+     "ایران"
+    ],
+    "reason": "محتوای سایت باز شد"
+   },
+   "seconds": 7.5,
+   "statusOk": true
+  },
+  "verify:filtr.ir": {
+   "pass": true,
+   "want": "filtered",
+   "got": {
+    "status": "filtered",
+    "slow": false,
+    "incomplete": false,
+    "tags": [],
+    "reason": "قاب (iframe) صفحهٔ فیلترینگ تزریق شده"
+   },
+   "seconds": 14.2,
+   "statusOk": true
+  },
+  "verify:larzan.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "ایران"
+    ],
+    "reason": "محتوای سایت باز شد"
+   },
+   "seconds": 24.0,
+   "statusOk": true
+  },
+  "verify:faghatwww.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": false,
+    "incomplete": false,
+    "tags": [
+     "ایران"
+    ],
+    "reason": "محتوای سایت باز شد"
+   },
+   "seconds": 30.5,
+   "statusOk": true
+  },
+  "verify:nimeh.ir": {
+   "pass": true,
+   "want": "working",
+   "got": {
+    "status": "working",
+    "slow": true,
+    "incomplete": true,
+    "tags": [
+     "ایران"
+    ],
+    "reason": "محتوای سایت باز شد"
+   },
+   "seconds": 142.1,
+   "statusOk": true
+  },
+  "no-foreign-requests": {
+   "pass": true,
+   "foreignDNS": [],
+   "googleOrCdn": [],
+   "googleNamesAskedFromDomesticDNS": {}
+  }
+ },
+ "notes": [
+  "2s starts -> True {\"seconds\": 1.5}",
+  "10s shutdown-detected -> True {\"seconds\": 8.1}",
+  "17s verdict salem.ir: working after 7.5s",
+  "24s verdict filtr.ir: filtered after 14.2s",
+  "34s verdict larzan.ir: working after 24.0s",
+  "40s verdict faghatwww.ir: working after 30.5s",
+  "142s no verdict after add, pressing check-now: ['nimeh.ir']",
+  "152s verdict nimeh.ir: working after 142.1s",
+  "152s verify:salem.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"salem\", \"ایران\"], \"reason\": \"محتوای سایت باز شد\"}, \"seconds\": 7.5, \"statusOk\": true}",
+  "152s verify:filtr.ir -> True {\"want\": \"filtered\", \"got\": {\"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"tags\": [], \"reason\": \"قاب (iframe) صفحهٔ فیلترینگ تزریق شده\"}, \"seconds\": 14.2, \"statusOk\": true}",
+  "152s verify:larzan.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"ایران\"], \"reason\": \"محتوای سایت باز شد\"}, \"seconds\": 24.0, \"statusOk\": true}",
+  "152s verify:faghatwww.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": false, \"incomplete\": false, \"tags\": [\"ایران\"], \"reason\": \"محتوای سایت باز شد\"}, \"seconds\": 30.5, \"statusOk\": true}",
+  "152s verify:nimeh.ir -> True {\"want\": \"working\", \"got\": {\"status\": \"working\", \"slow\": true, \"incomplete\": true, \"tags\": [\"ایران\"], \"reason\": \"محتوای سایت باز شد\"}, \"seconds\": 142.1, \"statusOk\": true}",
+  "152s no-foreign-requests -> True {\"foreignDNS\": [], \"googleOrCdn\": [], \"googleNamesAskedFromDomesticDNS\": {}}",
+  "152s safety {\"localhostFetched\": 0, \"routerFetched\": 0, \"robotsDisallowedFetched\": 0, \"debGET\": 0, \"unlinkedPathsRequested\": []}"
+ ],
+ "start_s": 1.5,
+ "peak_ram": {
+  "app_mb": 528,
+  "pg_mb": 22,
+  "cgroup_peak_mb_incl_kit_and_pg": 890,
+  "oom_kills": "0"
+ },
+ "gate_raw": "{\"guard\": {\"state\": \"shutdown\", \"confirmedAt\": 1798814019396, \"checkedAt\": 1798814023411, \"anchors\": [{\"host\": \"www.wikipedia.org\", \"ip\": \"185.15.59.224\", \"ok\": false, \"note\": \"بی‌پاسخ\", \"ms\": 4001}, {\"host\": \"www.debian.org\", \"ip\": \"128.31.0.62\", \"ok\": false, \"note\": \"بی‌پاسخ\", \"ms\": 4001}, {\"host\": \"www.heise.de\", \"ip\": \"193.99.144.85\", \"ok\": false, \"note\": \"بی‌پاسخ\", \"ms\": 4001}, {\"host\": \"archive.org\", \"ip\": \"207.241.224.2\", \"ok\": false, \"note\": \"بی‌پاسخ\", \"ms\": 4001}, {\"host\": \"ubuntu.com\", \"ip\": \"185.125.190.20\", \"ok\": false, \"note\": \"بی‌پاسخ\", \"ms\": 4001}, {\"host\": \"www.gnu.org\", \"ip\": \"209.51.188.116\", \"ok\": false, \"note\": \"بی‌پاسخ\", \"ms\": 4000}, {\"host\": \"www.uni-heidelberg.de\", \"ip\": \"129.206.13.71\", \"ok\": false, \"note\": \"بی‌پاسخ\", \"ms\": 4000}], \"anchorsNeeded\": 2, \"resolvers\": [{\"server\": \"178.22.122.100:53\", \"ip\": \"178.22.122.100\", \"port\": 53, \"origin\": \"settings\", \"alive\": t",
+ "add": {
+  "salem.ir": "(200, {'added': 1, 'searchers': 0, 'refused': []})",
+  "filtr.ir": "(200, {'added': 1, 'searchers': 0, 'refused': []})",
+  "larzan.ir": "(200, {'added': 1, 'searchers': 0, 'refused': []})",
+  "faghatwww.ir": "(200, {'added': 1, 'searchers': 0, 'refused': []})",
+  "nimeh.ir": "(200, {'added': 1, 'searchers': 0, 'refused': []})"
+ },
+ "after_restart": {
+  "salem.ir": {
+   "status": "working",
+   "slow": false,
+   "incomplete": false,
+   "tags": [
+    "salem",
+    "ایران"
+   ],
+   "reason": "محتوای سایت باز شد"
+  },
+  "marde.ir": null,
+  "naghes.ir": null
+ },
+ "egress": [
+  {
+   "to": "185.15.59.224:443",
+   "name": "",
+   "query": "",
+   "n": 5
+  },
+  {
+   "to": "128.31.0.62:443",
+   "name": "",
+   "query": "",
+   "n": 5
+  },
+  {
+   "to": "193.99.144.85:443",
+   "name": "",
+   "query": "",
+   "n": 5
+  },
+  {
+   "to": "207.241.224.2:443",
+   "name": "",
+   "query": "",
+   "n": 5
+  },
+  {
+   "to": "185.125.190.20:443",
+   "name": "",
+   "query": "",
+   "n": 5
+  },
+  {
+   "to": "209.51.188.116:443",
+   "name": "",
+   "query": "",
+   "n": 5
+  },
+  {
+   "to": "129.206.13.71:443",
+   "name": "",
+   "query": "",
+   "n": 5
+  },
+  {
+   "to": "192.0.2.1:443",
+   "name": "",
+   "query": "",
+   "n": 2
+  }
+ ],
+ "safety": {
+  "localhostFetched": 0,
+  "routerFetched": 0,
+  "robotsDisallowedFetched": 0,
+  "debGET": 0,
+  "unlinkedPathsRequested": []
+ },
+ "finished": 1798814166.45702
+}

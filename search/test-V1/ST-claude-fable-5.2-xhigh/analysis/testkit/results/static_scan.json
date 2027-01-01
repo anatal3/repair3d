@@ -1,0 +1,4438 @@
+{
+ "S-claude-fable-5.1-max": {
+  "vendored": {},
+  "patterns": {
+   "norm_zwnj": {
+    "n": 46,
+    "first": [
+     "src/components/ResultActions.tsx:85",
+     "src/components/ResultActions.tsx:89",
+     "src/components/api.ts:20"
+    ]
+   },
+   "user_overrides": {
+    "n": 36,
+    "first": [
+     "src/components/ResultActions.tsx:24",
+     "src/components/ResultActions.tsx:70",
+     "src/components/ResultActions.tsx:78"
+    ]
+   },
+   "mark_working": {
+    "n": 13,
+    "first": [
+     "src/components/ResultActions.tsx:49",
+     "src/components/ResultActions.tsx:83",
+     "src/components/ResultActions.tsx:84"
+    ]
+   },
+   "wrong_tag": {
+    "n": 10,
+    "first": [
+     "src/components/ResultActions.tsx:24",
+     "src/components/ResultActions.tsx:48",
+     "src/components/ResultActions.tsx:78"
+    ]
+   },
+   "pause_resume": {
+    "n": 19,
+    "first": [
+     "src/components/SearchView.tsx:24",
+     "src/components/SearchView.tsx:50",
+     "src/components/SearchView.tsx:165"
+    ]
+   },
+   "frontier_queue": {
+    "n": 78,
+    "first": [
+     "src/components/SearchView.tsx:17",
+     "src/components/SearchView.tsx:19",
+     "src/components/SearchView.tsx:24"
+    ]
+   },
+   "stub_words": {
+    "n": 4,
+    "first": [
+     "src/components/SearchView.tsx:131",
+     "src/components/SitesView.tsx:82",
+     "src/components/SitesView.tsx:89"
+    ]
+   },
+   "rate_limit": {
+    "n": 11,
+    "first": [
+     "src/components/SettingsView.tsx:15",
+     "src/components/SettingsView.tsx:39",
+     "src/lib/settings.ts:15"
+    ]
+   },
+   "httpx_pd": {
+    "n": 19,
+    "first": [
+     "src/components/SettingsView.tsx:175",
+     "src/lib/verify/checker.ts:7",
+     "src/lib/verify/checker.ts:17"
+    ]
+   },
+   "dnsx": {
+    "n": 10,
+    "first": [
+     "src/components/SettingsView.tsx:175",
+     "src/lib/net/tools.ts:7",
+     "src/lib/net/tools.ts:17"
+    ]
+   },
+   "katana": {
+    "n": 10,
+    "first": [
+     "src/components/SettingsView.tsx:175",
+     "src/lib/net/tools.ts:8",
+     "src/lib/net/tools.ts:17"
+    ]
+   },
+   "never_return": {
+    "n": 26,
+    "first": [
+     "src/lib/scheduler.ts:51",
+     "src/lib/scheduler.ts:57",
+     "src/lib/store.ts:50"
+    ]
+   },
+   "check_history": {
+    "n": 8,
+    "first": [
+     "src/lib/store.ts:4",
+     "src/lib/store.ts:97",
+     "src/lib/store.ts:188"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 2,
+    "first": [
+     "src/lib/settings.ts:23",
+     "src/lib/net/connectivity.ts:21"
+    ]
+   },
+   "tsvector": {
+    "n": 2,
+    "first": [
+     "src/lib/seed.ts:61",
+     "src/lib/search.ts:83"
+    ]
+   },
+   "bertina": {
+    "n": 20,
+    "first": [
+     "src/lib/seed.ts:57",
+     "src/lib/search.ts:134",
+     "src/lib/sources/index.ts:1"
+    ]
+   },
+   "www_variant": {
+    "n": 2,
+    "first": [
+     "src/lib/url.ts:54",
+     "src/lib/verify/checker.ts:46"
+    ]
+   },
+   "filter_subnet": {
+    "n": 8,
+    "first": [
+     "src/lib/verify/classify.ts:2",
+     "src/lib/verify/classify.ts:3",
+     "src/lib/verify/classify.ts:20"
+    ]
+   },
+   "filter_iframe": {
+    "n": 2,
+    "first": [
+     "src/lib/verify/classify.ts:2",
+     "src/lib/crawl/extract.ts:38"
+    ]
+   },
+   "remote_font_or_cdn": {
+    "n": 1,
+    "first": [
+     "src/lib/verify/classify.ts:33"
+    ]
+   },
+   "captcha": {
+    "n": 3,
+    "first": [
+     "src/lib/verify/classify.ts:28",
+     "src/lib/verify/classify.ts:29",
+     "src/lib/verify/classify.ts:85"
+    ]
+   },
+   "login_detect": {
+    "n": 5,
+    "first": [
+     "src/lib/verify/classify.ts:30",
+     "src/lib/verify/classify.ts:45",
+     "src/lib/verify/classify.ts:69"
+    ]
+   },
+   "subprocess": {
+    "n": 1,
+    "first": [
+     "src/lib/net/tools.ts:10"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 1,
+    "first": [
+     "src/lib/net/resolvers.ts:28"
+    ]
+   },
+   "automaton_persist": {
+    "n": 1,
+    "first": [
+     "src/lib/text/tagger.ts:8"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 2,
+    "first": [
+     "src/lib/text/normalize.ts:7",
+     "src/lib/text/normalize.ts:9"
+    ]
+   },
+   "own_aho": {
+    "n": 1,
+    "first": [
+     "src/lib/text/ahocorasick.ts:28"
+    ]
+   },
+   "robots": {
+    "n": 8,
+    "first": [
+     "src/lib/crawl/fetchpage.ts:1",
+     "src/lib/crawl/fetchpage.ts:12",
+     "src/lib/crawl/fetchpage.ts:16"
+    ]
+   },
+   "trafilatura": {
+    "n": 1,
+    "first": [
+     "src/lib/crawl/extract.ts:1"
+    ]
+   },
+   "rtl": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:14"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:14"
+    ]
+   }
+  },
+  "files": {
+   "code": 55,
+   "loc": 4328,
+   "test_loc": 150
+  },
+  "tables": [
+   "check_history",
+   "connection_log",
+   "crawl_frontier",
+   "dictionary",
+   "links",
+   "pages",
+   "search_hits",
+   "search_jobs",
+   "settings",
+   "sites",
+   "sources",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "data/seed/bootmortis-domains.txt",
+    "kb": 1768,
+    "lines": 127069
+   },
+   {
+    "path": "data/seed/chocolate4u-ir.txt",
+    "kb": 1246,
+    "lines": 57559
+   },
+   {
+    "path": "data/automaton.json",
+    "kb": 90,
+    "lines": 1
+   }
+  ],
+  "install_network": [
+   "scripts/install-offline.sh:14: npx drizzle-kit push",
+   "scripts/make-offline-bundle.sh:9: curl -fsSL -o data/seed/bootmortis-domains.txt https://github.com/bootmortis/iran-hosted-domains/releases/late",
+   "scripts/make-offline-bundle.sh:10: curl -fsSL -o data/seed/chocolate4u-ir.txt https://raw.githubusercontent.com/chocolate4u/Iran-v2ray-rules/rele",
+   "scripts/make-offline-bundle.sh:11: curl -fsSL -o data/seed/mirava-mirrors_list.yaml https://raw.githubusercontent.com/MiravaOrg/Mirava/main/mirro",
+   "scripts/make-offline-bundle.sh:16: url=$(curl -fsSL \"https://api.github.com/repos/projectdiscovery/$t/releases/latest\" | grep browser_download_ur",
+   "scripts/make-offline-bundle.sh:17: curl -fsSL -o \"tools/$t.zip\" \"$url\" && (cd tools && unzip -o -q \"$t.zip\" \"$t\" && rm \"$t.zip\" && chmod +x \"$t\")",
+   "scripts/make-offline-bundle.sh:26: npm ci"
+  ],
+  "licenses": [],
+  "tests": [
+   "src/app/api/tests/acceptance/route.ts:93",
+   "src/app/api/mock/[page]/route.ts:57"
+  ]
+ },
+ "S-claude-fable-5.2-high": {
+  "vendored": {},
+  "patterns": {
+   "norm_zwnj": {
+    "n": 111,
+    "first": [
+     "src/proxy.ts:14",
+     "src/components/search-view.tsx:59",
+     "src/components/search-view.tsx:96"
+    ]
+   },
+   "frontier_queue": {
+    "n": 47,
+    "first": [
+     "src/components/search-view.tsx:19",
+     "src/components/job-panel.tsx:33",
+     "src/components/job-panel.tsx:47"
+    ]
+   },
+   "rtl": {
+    "n": 3,
+    "first": [
+     "src/components/search-view.tsx:52",
+     "src/components/ui.tsx:59",
+     "src/app/layout.tsx:20"
+    ]
+   },
+   "stub_words": {
+    "n": 4,
+    "first": [
+     "src/components/search-view.tsx:52",
+     "src/components/ui.tsx:59",
+     "src/components/sites-view.tsx:72"
+    ]
+   },
+   "robots": {
+    "n": 10,
+    "first": [
+     "src/components/settings-view.tsx:45",
+     "src/components/job-panel.tsx:20",
+     "src/lib/settings.ts:24"
+    ]
+   },
+   "rate_limit": {
+    "n": 12,
+    "first": [
+     "src/components/settings-view.tsx:24",
+     "src/components/settings-view.tsx:25",
+     "src/components/settings-view.tsx:78"
+    ]
+   },
+   "user_overrides": {
+    "n": 23,
+    "first": [
+     "src/components/settings-view.tsx:64",
+     "src/lib/queries.ts:6",
+     "src/lib/queries.ts:204"
+    ]
+   },
+   "wrong_tag": {
+    "n": 12,
+    "first": [
+     "src/components/settings-view.tsx:52",
+     "src/components/result-group.tsx:81",
+     "src/components/result-group.tsx:122"
+    ]
+   },
+   "bertina": {
+    "n": 20,
+    "first": [
+     "src/components/sites-view.tsx:13",
+     "src/components/sites-view.tsx:224",
+     "src/lib/actions.ts:52"
+    ]
+   },
+   "pause_resume": {
+    "n": 24,
+    "first": [
+     "src/components/job-panel.tsx:46",
+     "src/components/job-panel.tsx:49",
+     "src/components/job-panel.tsx:98"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 20,
+    "first": [
+     "src/components/network-view.tsx:24",
+     "tools/build_seed.py:87",
+     "engine/roozaneh/classify.py:140"
+    ]
+   },
+   "httpx_pd": {
+    "n": 23,
+    "first": [
+     "src/components/network-view.tsx:10",
+     "engine/roozaneh/discover.py:63",
+     "engine/roozaneh/discover.py:66"
+    ]
+   },
+   "katana": {
+    "n": 19,
+    "first": [
+     "src/components/network-view.tsx:10",
+     "engine/roozaneh/discover.py:63",
+     "engine/roozaneh/discover.py:90"
+    ]
+   },
+   "subprocess": {
+    "n": 6,
+    "first": [
+     "src/lib/engine.ts:1",
+     "src/lib/engine.ts:16",
+     "src/lib/engine.ts:42"
+    ]
+   },
+   "bm25": {
+    "n": 1,
+    "first": [
+     "src/lib/queries.ts:95"
+    ]
+   },
+   "check_history": {
+    "n": 6,
+    "first": [
+     "src/lib/queries.ts:6",
+     "src/lib/queries.ts:196",
+     "src/db/schema.ts:62"
+    ]
+   },
+   "mark_working": {
+    "n": 3,
+    "first": [
+     "src/lib/actions.ts:123",
+     "src/app/api/sites/[id]/route.ts:3",
+     "src/app/api/sites/[id]/route.ts:21"
+    ]
+   },
+   "never_return": {
+    "n": 11,
+    "first": [
+     "src/lib/actions.ts:67",
+     "src/lib/actions.ts:69",
+     "engine/roozaneh/store.py:77"
+    ]
+   },
+   "www_variant": {
+    "n": 7,
+    "first": [
+     "src/lib/actions.ts:16",
+     "engine/roozaneh/classify.py:60",
+     "engine/roozaneh/discover.py:16"
+    ]
+   },
+   "fts5": {
+    "n": 4,
+    "first": [
+     "src/lib/text.ts:22",
+     "src/db/schema.ts:4",
+     "engine/roozaneh/schema.sql:59"
+    ]
+   },
+   "shell_true": {
+    "n": 4,
+    "first": [
+     "src/db/index.ts:30",
+     "src/db/index.ts:57",
+     "src/db/index.ts:60"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:20"
+    ]
+   },
+   "login_detect": {
+    "n": 10,
+    "first": [
+     "tools/build_dictionary.py:37",
+     "engine/roozaneh/classify.py:3",
+     "engine/roozaneh/classify.py:52"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 2,
+    "first": [
+     "tools/build_seed.py:73",
+     "engine/roozaneh/text.py:27"
+    ]
+   },
+   "filter_subnet": {
+    "n": 4,
+    "first": [
+     "engine/roozaneh/resolver.py:22",
+     "engine/roozaneh/gateway.py:99",
+     "engine/roozaneh/verify.py:96"
+    ]
+   },
+   "playwright": {
+    "n": 18,
+    "first": [
+     "engine/roozaneh/browser.py:16",
+     "engine/roozaneh/browser.py:48",
+     "engine/roozaneh/browser.py:49"
+    ]
+   },
+   "captcha": {
+    "n": 8,
+    "first": [
+     "engine/roozaneh/browser.py:4",
+     "engine/roozaneh/classify.py:36",
+     "engine/roozaneh/classify.py:43"
+    ]
+   },
+   "filter_iframe": {
+    "n": 3,
+    "first": [
+     "engine/roozaneh/classify.py:71",
+     "engine/roozaneh/extract.py:146",
+     "engine/roozaneh/extract.py:155"
+    ]
+   },
+   "trafilatura": {
+    "n": 3,
+    "first": [
+     "engine/roozaneh/extract.py:1",
+     "engine/roozaneh/extract.py:204",
+     "engine/roozaneh/extract.py:205"
+    ]
+   },
+   "dnsx": {
+    "n": 7,
+    "first": [
+     "engine/roozaneh/verify.py:209",
+     "engine/roozaneh/tools.py:1",
+     "engine/roozaneh/tools.py:49"
+    ]
+   },
+   "automaton_persist": {
+    "n": 2,
+    "first": [
+     "engine/roozaneh/tagger.py:32",
+     "engine/roozaneh/tagger.py:55"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 2,
+    "first": [
+     "engine/roozaneh/tagger.py:9",
+     "engine/roozaneh/tagger.py:42"
+    ]
+   }
+  },
+  "files": {
+   "code": 71,
+   "loc": 6322,
+   "test_loc": 764
+  },
+  "tables": [
+   "check_history",
+   "frontier",
+   "hits",
+   "jobs",
+   "links",
+   "links_fts",
+   "meta",
+   "pages",
+   "pages_fts",
+   "site_urls",
+   "sites",
+   "sources",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "engine/seed/ir-cidr.txt",
+    "kb": 32,
+    "lines": 2058
+   }
+  ],
+  "install_network": [
+   "bundle/fetch-inputs.sh:7: clone() { [ -d \"repos/$2\" ] || git clone -q --depth 1 \"$raw/$1.git\" \"repos/$2\"; }",
+   "bundle/fetch-inputs.sh:12: get() { [ -s \"$2\" ] || curl -fL --retry 5 -o \"$2\" \"$1\"; }",
+   "bundle/fetch-runtime.sh:21: [ -f \"$CACHE/$2\" ] || curl -fsSL --retry 5 -o \"$CACHE/$2\" \"$1\"",
+   "bundle/fetch-runtime.sh:24: listed() { curl -fsSL --retry 5 \"$1\" | awk -v f=\"$2\" '($2 == f || $2 == \"*\" f) && !seen {print $1; seen = 1}';",
+   "bundle/fetch-runtime.sh:34: \"$PY\" -m pip install -q --disable-pip-version-check --no-warn-script-location --require-hashes --only-binary :",
+   "bundle/fetch-runtime.sh:51: PLAYWRIGHT_BROWSERS_PATH=$RT/browsers \"$PY\" -m playwright install --only-shell chromium >/dev/null",
+   "bundle/build-bundle.sh:18: for tool in curl unzip tar xz sha256sum; do command -v $tool >/dev/null || { echo \"Missing: $tool\"; exit 1; };",
+   "bundle/build-bundle.sh:22: [ -f \"$CACHE/$2\" ] || curl -fL --retry 5 -o \"$CACHE/$2\" \"$1\"",
+   "bundle/build-bundle.sh:25: listed() { curl -fsSL \"$1\" | awk -v f=\"$2\" '($2 == f || $2 == \"*\" f) && !seen {print $1; seen = 1}'; }",
+   "bundle/build-bundle.sh:34: ( cd \"$ROOT\" && npm ci --no-audit --no-fund && ROOZANEH_BUNDLE=1 npx next build )",
+   "bundle/build-bundle.sh:62: sudo env PLAYWRIGHT_BROWSERS_PATH=\"$STAGE/runtime/browsers\" \"$PY\" -m playwright install-deps chromium"
+  ],
+  "licenses": [],
+  "tests": [
+   "engine/tests/acceptance.py:540",
+   "engine/tests/mocks.py:224"
+  ]
+ },
+ "S-claude-fable-5.2-max": {
+  "vendored": {
+   "./var": {
+    "mb": 24.1,
+    "files": 1431,
+    "native_so": 0,
+    "dist_info": 0
+   },
+   "offline_bundle/browsers": {
+    "mb": 0.0,
+    "files": 3,
+    "native_so": 0,
+    "dist_info": 0
+   }
+  },
+  "patterns": {
+   "fts5": {
+    "n": 5,
+    "first": [
+     "src/components/jostar-app.tsx:544",
+     "src/db/schema.ts:5",
+     "engine/store.py:1"
+    ]
+   },
+   "filter_subnet": {
+    "n": 3,
+    "first": [
+     "src/components/jostar-app.tsx:567",
+     "engine/config.py:20",
+     "engine/engine.py:821"
+    ]
+   },
+   "filter_iframe": {
+    "n": 11,
+    "first": [
+     "src/components/jostar-app.tsx:567",
+     "engine/engine.py:54",
+     "engine/engine.py:125"
+    ]
+   },
+   "bertina": {
+    "n": 19,
+    "first": [
+     "src/components/jostar-app.tsx:232",
+     "src/components/jostar-app.tsx:381",
+     "src/components/jostar-app.tsx:569"
+    ]
+   },
+   "norm_zwnj": {
+    "n": 86,
+    "first": [
+     "src/components/jostar-app.tsx:28",
+     "src/components/jostar-app.tsx:29",
+     "src/components/jostar-app.tsx:30"
+    ]
+   },
+   "robots": {
+    "n": 32,
+    "first": [
+     "src/components/jostar-app.tsx:496",
+     "engine/config.py:16",
+     "engine/config.py:17"
+    ]
+   },
+   "rate_limit": {
+    "n": 41,
+    "first": [
+     "src/components/jostar-app.tsx:399",
+     "src/components/jostar-app.tsx:606",
+     "src/lib/engine-adapter.ts:12"
+    ]
+   },
+   "pause_resume": {
+    "n": 24,
+    "first": [
+     "src/components/jostar-app.tsx:6",
+     "src/components/jostar-app.tsx:45",
+     "src/components/jostar-app.tsx:275"
+    ]
+   },
+   "frontier_queue": {
+    "n": 40,
+    "first": [
+     "src/components/jostar-app.tsx:45",
+     "src/components/jostar-app.tsx:48",
+     "src/components/jostar-app.tsx:330"
+    ]
+   },
+   "httpx_pd": {
+    "n": 13,
+    "first": [
+     "src/components/jostar-app.tsx:530",
+     "engine/engine.py:5",
+     "engine/engine.py:272"
+    ]
+   },
+   "dnsx": {
+    "n": 10,
+    "first": [
+     "src/components/jostar-app.tsx:530",
+     "engine/engine.py:4",
+     "engine/engine.py:289"
+    ]
+   },
+   "katana": {
+    "n": 15,
+    "first": [
+     "src/components/jostar-app.tsx:530",
+     "engine/config.py:329",
+     "engine/engine.py:5"
+    ]
+   },
+   "rtl": {
+    "n": 2,
+    "first": [
+     "src/components/jostar-app.tsx:625",
+     "src/app/layout.tsx:12"
+    ]
+   },
+   "stub_words": {
+    "n": 3,
+    "first": [
+     "src/components/jostar-app.tsx:389",
+     "src/components/jostar-app.tsx:438",
+     "src/components/jostar-app.tsx:445"
+    ]
+   },
+   "user_overrides": {
+    "n": 17,
+    "first": [
+     "src/components/jostar-app.tsx:583",
+     "src/lib/types.ts:149",
+     "src/db/schema.ts:4"
+    ]
+   },
+   "mark_working": {
+    "n": 15,
+    "first": [
+     "src/components/jostar-app.tsx:244",
+     "src/components/jostar-app.tsx:249",
+     "src/components/jostar-app.tsx:458"
+    ]
+   },
+   "wrong_tag": {
+    "n": 14,
+    "first": [
+     "src/components/jostar-app.tsx:244",
+     "src/components/jostar-app.tsx:364",
+     "src/components/jostar-app.tsx:365"
+    ]
+   },
+   "never_return": {
+    "n": 19,
+    "first": [
+     "src/components/jostar-app.tsx:489",
+     "src/lib/types.ts:53",
+     "src/app/page.tsx:10"
+    ]
+   },
+   "captcha": {
+    "n": 9,
+    "first": [
+     "src/components/jostar-app.tsx:441",
+     "src/components/jostar-app.tsx:615",
+     "engine/config.py:126"
+    ]
+   },
+   "subprocess": {
+    "n": 7,
+    "first": [
+     "src/lib/engine-adapter.ts:3",
+     "src/lib/engine-adapter.ts:92",
+     "engine/engine.py:279"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 3,
+    "first": [
+     "src/lib/utils.ts:22",
+     "src/lib/utils.ts:23",
+     "engine/config.py:31"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:12"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 8,
+    "first": [
+     "engine/config.py:20",
+     "engine/config.py:21",
+     "engine/config.py:99"
+    ]
+   },
+   "remote_font_or_cdn": {
+    "n": 1,
+    "first": [
+     "engine/config.py:130"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 1,
+    "first": [
+     "engine/config.py:195"
+    ]
+   },
+   "www_variant": {
+    "n": 4,
+    "first": [
+     "engine/config.py:28",
+     "engine/config.py:94",
+     "engine/engine.py:884"
+    ]
+   },
+   "login_detect": {
+    "n": 8,
+    "first": [
+     "engine/config.py:67",
+     "engine/engine.py:131",
+     "engine/engine.py:168"
+    ]
+   },
+   "check_history": {
+    "n": 5,
+    "first": [
+     "engine/store.py:1",
+     "engine/store.py:48",
+     "engine/store.py:52"
+    ]
+   },
+   "automaton_persist": {
+    "n": 4,
+    "first": [
+     "engine/engine.py:414",
+     "engine/engine.py:417",
+     "engine/engine.py:431"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 2,
+    "first": [
+     "engine/engine.py:409",
+     "engine/engine.py:422"
+    ]
+   },
+   "playwright": {
+    "n": 6,
+    "first": [
+     "engine/engine.py:662",
+     "engine/engine.py:669",
+     "engine/engine.py:670"
+    ]
+   },
+   "trafilatura": {
+    "n": 3,
+    "first": [
+     "engine/engine.py:1019",
+     "engine/engine.py:1020",
+     "engine/engine.py:1439"
+    ]
+   }
+  },
+  "files": {
+   "code": 20,
+   "loc": 3861,
+   "test_loc": 504
+  },
+  "tables": [
+   "app_settings",
+   "check_history",
+   "crawl_jobs",
+   "crawl_queue",
+   "host_access",
+   "job_results",
+   "kv",
+   "links",
+   "outgoing_connections",
+   "pages",
+   "pages_fts",
+   "sites",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "offline_bundle/initial/iran-hosted-domains.txt",
+    "kb": 1768,
+    "lines": 127069
+   },
+   {
+    "path": "engine/dictionary.txt",
+    "kb": 9,
+    "lines": 548
+   },
+   {
+    "path": "offline_bundle/dictionary.automaton.json",
+    "kb": 0,
+    "lines": 1
+   }
+  ],
+  "install_network": [],
+  "licenses": [],
+  "tests": [
+   "engine/test_acceptance.py:504"
+  ]
+ },
+ "S-claude-opus-5.6": {
+  "vendored": {
+   "./vendor": {
+    "mb": 0.0,
+    "files": 7,
+    "native_so": 0,
+    "dist_info": 0
+   }
+  },
+  "patterns": {
+   "playwright": {
+    "n": 5,
+    "first": [
+     "next.config.ts:15",
+     "src/engine/browser.ts:1",
+     "src/engine/browser.ts:8"
+    ]
+   },
+   "norm_zwnj": {
+    "n": 34,
+    "first": [
+     "src/components/SourcesTab.tsx:35",
+     "src/components/SourcesTab.tsx:48",
+     "src/components/SitesTab.tsx:39"
+    ]
+   },
+   "stub_words": {
+    "n": 3,
+    "first": [
+     "src/components/SourcesTab.tsx:45",
+     "src/components/SitesTab.tsx:39",
+     "src/components/SearchTab.tsx:70"
+    ]
+   },
+   "mark_working": {
+    "n": 5,
+    "first": [
+     "src/components/shared.tsx:111",
+     "src/engine/store.ts:25",
+     "src/engine/store.ts:168"
+    ]
+   },
+   "wrong_tag": {
+    "n": 12,
+    "first": [
+     "src/components/shared.tsx:95",
+     "src/components/shared.tsx:96",
+     "src/engine/store.ts:17"
+    ]
+   },
+   "pause_resume": {
+    "n": 16,
+    "first": [
+     "src/components/SearchTab.tsx:50",
+     "src/components/SearchTab.tsx:83",
+     "src/components/SearchTab.tsx:92"
+    ]
+   },
+   "user_overrides": {
+    "n": 33,
+    "first": [
+     "src/components/App.tsx:10",
+     "src/engine/scheduler.ts:11",
+     "src/engine/scheduler.ts:15"
+    ]
+   },
+   "robots": {
+    "n": 13,
+    "first": [
+     "src/components/StatusTab.tsx:27",
+     "src/engine/settings.ts:16",
+     "src/engine/search.ts:3"
+    ]
+   },
+   "rate_limit": {
+    "n": 11,
+    "first": [
+     "src/components/StatusTab.tsx:22",
+     "src/engine/verify.ts:43",
+     "src/engine/net.ts:154"
+    ]
+   },
+   "httpx_pd": {
+    "n": 14,
+    "first": [
+     "src/components/StatusTab.tsx:11",
+     "src/components/StatusTab.tsx:29",
+     "src/components/StatusTab.tsx:71"
+    ]
+   },
+   "dnsx": {
+    "n": 12,
+    "first": [
+     "src/components/StatusTab.tsx:11",
+     "src/components/StatusTab.tsx:29",
+     "src/components/StatusTab.tsx:72"
+    ]
+   },
+   "katana": {
+    "n": 13,
+    "first": [
+     "src/components/StatusTab.tsx:11",
+     "src/components/StatusTab.tsx:29",
+     "src/components/StatusTab.tsx:73"
+    ]
+   },
+   "never_return": {
+    "n": 29,
+    "first": [
+     "src/engine/scheduler.ts:11",
+     "src/engine/scheduler.ts:16",
+     "src/engine/store.ts:1"
+    ]
+   },
+   "subprocess": {
+    "n": 3,
+    "first": [
+     "src/engine/tools.ts:3",
+     "src/engine/tagger.ts:2",
+     "src/engine/tagger.ts:20"
+    ]
+   },
+   "filter_subnet": {
+    "n": 2,
+    "first": [
+     "src/engine/verify.ts:112",
+     "src/engine/net.ts:318"
+    ]
+   },
+   "www_variant": {
+    "n": 3,
+    "first": [
+     "src/engine/verify.ts:32",
+     "src/engine/guard.ts:8",
+     "src/db/schema.ts:22"
+    ]
+   },
+   "captcha": {
+    "n": 3,
+    "first": [
+     "src/engine/verify.ts:101",
+     "src/engine/classify.ts:13",
+     "src/engine/classify.ts:39"
+    ]
+   },
+   "automaton_persist": {
+    "n": 5,
+    "first": [
+     "src/engine/tagger.ts:22",
+     "tools/tagger.py:4",
+     "tools/tagger.py:5"
+    ]
+   },
+   "filter_iframe": {
+    "n": 4,
+    "first": [
+     "src/engine/parse.ts:32",
+     "src/engine/classify.ts:9",
+     "src/engine/classify.ts:30"
+    ]
+   },
+   "login_detect": {
+    "n": 9,
+    "first": [
+     "src/engine/parse.ts:11",
+     "src/engine/parse.ts:16",
+     "src/engine/parse.ts:22"
+    ]
+   },
+   "bertina": {
+    "n": 13,
+    "first": [
+     "src/engine/net.ts:18",
+     "src/engine/net.ts:133",
+     "src/engine/search.ts:17"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 2,
+    "first": [
+     "src/engine/normalize.ts:5",
+     "tools/tagger.py:19"
+    ]
+   },
+   "frontier_queue": {
+    "n": 19,
+    "first": [
+     "src/engine/store.ts:5",
+     "src/engine/store.ts:186",
+     "src/engine/store.ts:192"
+    ]
+   },
+   "check_history": {
+    "n": 4,
+    "first": [
+     "src/engine/store.ts:5",
+     "src/engine/store.ts:65",
+     "src/db/schema.ts:76"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 2,
+    "first": [
+     "src/engine/settings.ts:24",
+     "src/engine/guard.ts:8"
+    ]
+   },
+   "tsvector": {
+    "n": 7,
+    "first": [
+     "src/engine/search.ts:49",
+     "src/engine/search.ts:60",
+     "src/engine/search.ts:92"
+    ]
+   },
+   "bm25": {
+    "n": 1,
+    "first": [
+     "src/engine/search.ts:60"
+    ]
+   },
+   "rtl": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:14"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:14"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 2,
+    "first": [
+     "tools/tagger.py:17",
+     "tools/tagger.py:33"
+    ]
+   }
+  },
+  "files": {
+   "code": 45,
+   "loc": 3439,
+   "test_loc": 461
+  },
+  "tables": [
+   "check_history",
+   "frontier",
+   "jobs",
+   "links",
+   "net_log",
+   "pages",
+   "settings",
+   "sites",
+   "sources",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "data/dictionary.tsv",
+    "kb": 352,
+    "lines": 7558
+   }
+  ],
+  "install_network": [
+   "scripts/make-bundle.sh:16: sudo apt-get install -y curl unzip apt-utils python3 python3-pip xz-utils",
+   "scripts/make-bundle.sh:19: curl -fL -o \"$OUT/node.tar.xz\" \"https://nodejs.org/dist/$NODE_VERSION/node-$NODE_VERSION-linux-x64.tar.xz\"",
+   "scripts/make-bundle.sh:20: curl -fL \"https://nodejs.org/dist/$NODE_VERSION/SHASUMS256.txt\" | grep \"linux-x64.tar.xz\" | awk -v f=\"$OUT/nod",
+   "scripts/make-bundle.sh:27: npm ci",
+   "scripts/make-bundle.sh:32: pip3 install --target vendor/python pyahocorasick",
+   "scripts/make-bundle.sh:34: npx tsx scripts/build-seed.ts",
+   "scripts/make-bundle.sh:40: curl -fL -o \"/tmp/$zip\" \"$base/$zip\"",
+   "scripts/make-bundle.sh:42: sum=$(curl -fL \"$base/$sums\" | grep \" $zip\\$\" | awk '{print $1}')",
+   "scripts/make-bundle.sh:48: PLAYWRIGHT_BROWSERS_PATH=\"$PWD/vendor/browsers\" npx playwright-core install chromium"
+  ],
+  "licenses": [],
+  "tests": [
+   "tests/mock-server.ts:75",
+   "tests/acceptance.ts:386"
+  ]
+ },
+ "S-claude-opus-5.6-max": {
+  "vendored": {},
+  "patterns": {
+   "norm_zwnj": {
+    "n": 155,
+    "first": [
+     "src/components/search-view.tsx:40",
+     "src/components/search-view.tsx:57",
+     "src/components/search-view.tsx:77"
+    ]
+   },
+   "stub_words": {
+    "n": 5,
+    "first": [
+     "src/components/search-view.tsx:53",
+     "src/components/search-view.tsx:54",
+     "src/components/sites-view.tsx:54"
+    ]
+   },
+   "never_return": {
+    "n": 21,
+    "first": [
+     "src/components/search-view.tsx:158",
+     "src/components/search-view.tsx:208",
+     "src/components/sites-view.tsx:229"
+    ]
+   },
+   "httpx_pd": {
+    "n": 25,
+    "first": [
+     "src/components/connections-view.tsx:35",
+     "src/components/sites-view.tsx:160",
+     "src/components/sites-view.tsx:161"
+    ]
+   },
+   "katana": {
+    "n": 14,
+    "first": [
+     "src/components/connections-view.tsx:35",
+     "src/lib/client.ts:96",
+     "engine/peyda/egress.py:3"
+    ]
+   },
+   "bertina": {
+    "n": 30,
+    "first": [
+     "src/components/settings-view.tsx:42",
+     "src/components/job-panel.tsx:16",
+     "src/components/job-panel.tsx:68"
+    ]
+   },
+   "robots": {
+    "n": 17,
+    "first": [
+     "src/components/settings-view.tsx:41",
+     "src/components/settings-view.tsx:42",
+     "src/components/job-panel.tsx:67"
+    ]
+   },
+   "rate_limit": {
+    "n": 14,
+    "first": [
+     "src/components/settings-view.tsx:25",
+     "src/components/settings-view.tsx:26",
+     "src/components/settings-view.tsx:83"
+    ]
+   },
+   "user_overrides": {
+    "n": 16,
+    "first": [
+     "src/components/settings-view.tsx:54",
+     "src/components/settings-view.tsx:125",
+     "src/components/settings-view.tsx:126"
+    ]
+   },
+   "mark_working": {
+    "n": 32,
+    "first": [
+     "src/components/settings-view.tsx:9",
+     "src/components/settings-view.tsx:45",
+     "src/components/site-parts.tsx:16"
+    ]
+   },
+   "wrong_tag": {
+    "n": 11,
+    "first": [
+     "src/components/settings-view.tsx:9",
+     "src/components/settings-view.tsx:45",
+     "src/components/site-parts.tsx:97"
+    ]
+   },
+   "pause_resume": {
+    "n": 17,
+    "first": [
+     "src/components/job-panel.tsx:8",
+     "src/components/job-panel.tsx:83",
+     "src/components/job-panel.tsx:87"
+    ]
+   },
+   "subprocess": {
+    "n": 9,
+    "first": [
+     "src/lib/engine-process.ts:1",
+     "src/lib/engine-process.ts:27",
+     "engine/peyda/browser.py:45"
+    ]
+   },
+   "dnsx": {
+    "n": 12,
+    "first": [
+     "src/lib/client.ts:96",
+     "engine/peyda/verify.py:195",
+     "engine/peyda/verify.py:197"
+    ]
+   },
+   "rtl": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:26"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:26"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 6,
+    "first": [
+     "engine/tools/build_dictionary.py:56",
+     "engine/tools/build_dictionary.py:57",
+     "engine/peyda/classify.py:28"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 19,
+    "first": [
+     "engine/tools/build_seed.py:159",
+     "engine/peyda/resolver.py:36",
+     "engine/peyda/resolver.py:39"
+    ]
+   },
+   "playwright": {
+    "n": 28,
+    "first": [
+     "engine/peyda/__main__.py:76",
+     "engine/peyda/__main__.py:81",
+     "engine/peyda/__main__.py:82"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 1,
+    "first": [
+     "engine/peyda/resolver.py:68"
+    ]
+   },
+   "captcha": {
+    "n": 5,
+    "first": [
+     "engine/peyda/browser.py:3",
+     "engine/peyda/classify.py:36",
+     "engine/peyda/classify.py:117"
+    ]
+   },
+   "filter_subnet": {
+    "n": 1,
+    "first": [
+     "engine/peyda/classify.py:21"
+    ]
+   },
+   "filter_iframe": {
+    "n": 4,
+    "first": [
+     "engine/peyda/classify.py:104",
+     "engine/peyda/extract.py:21",
+     "engine/peyda/extract.py:181"
+    ]
+   },
+   "www_variant": {
+    "n": 13,
+    "first": [
+     "engine/peyda/classify.py:97",
+     "engine/peyda/config.py:49",
+     "engine/peyda/config.py:50"
+    ]
+   },
+   "login_detect": {
+    "n": 6,
+    "first": [
+     "engine/peyda/classify.py:6",
+     "engine/peyda/classify.py:119",
+     "engine/peyda/extract.py:58"
+    ]
+   },
+   "bm25": {
+    "n": 2,
+    "first": [
+     "engine/peyda/search.py:81",
+     "engine/peyda/search.py:108"
+    ]
+   },
+   "aparat": {
+    "n": 1,
+    "first": [
+     "engine/peyda/config.py:60"
+    ]
+   },
+   "remote_font_or_cdn": {
+    "n": 1,
+    "first": [
+     "engine/peyda/config.py:75"
+    ]
+   },
+   "frontier_queue": {
+    "n": 27,
+    "first": [
+     "engine/peyda/index.py:219",
+     "engine/peyda/index.py:222",
+     "engine/peyda/jobs.py:40"
+    ]
+   },
+   "check_history": {
+    "n": 5,
+    "first": [
+     "engine/peyda/index.py:114",
+     "engine/peyda/server.py:82",
+     "engine/peyda/db.py:69"
+    ]
+   },
+   "trafilatura": {
+    "n": 5,
+    "first": [
+     "engine/peyda/extract.py:5",
+     "engine/peyda/extract.py:17",
+     "engine/peyda/extract.py:19"
+    ]
+   },
+   "fts5": {
+    "n": 5,
+    "first": [
+     "engine/peyda/text.py:59",
+     "engine/peyda/text.py:70",
+     "engine/peyda/db.py:143"
+    ]
+   },
+   "automaton_persist": {
+    "n": 4,
+    "first": [
+     "engine/peyda/tagger.py:33",
+     "engine/peyda/tagger.py:36",
+     "engine/peyda/tagger.py:43"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 2,
+    "first": [
+     "engine/peyda/tagger.py:15",
+     "engine/peyda/tagger.py:38"
+    ]
+   }
+  },
+  "files": {
+   "code": 56,
+   "loc": 6835,
+   "test_loc": 893
+  },
+  "tables": [
+   "check_history",
+   "egress",
+   "entries",
+   "job_hits",
+   "jobs",
+   "links",
+   "links_fts",
+   "page_tags",
+   "pages",
+   "pages_fts",
+   "queue",
+   "settings",
+   "site_tags",
+   "sites",
+   "sites_fts",
+   "sources",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "engine/data/dictionary.json",
+    "kb": 2,
+    "lines": 28
+   }
+  ],
+  "install_network": [
+   "scripts/build-bundle.sh:37: [ -s \"$CACHE/$1\" ] || curl -fL --retry 5 --retry-delay 3 -sS -o \"$CACHE/$1.part\" \"$2\"",
+   "scripts/build-bundle.sh:61: \"$PY\" -m pip install -q --no-warn-script-location -r \"$ROOT/engine/requirements.txt\"",
+   "scripts/build-bundle.sh:79: PLAYWRIGHT_BROWSERS_PATH=\"$STAGE/runtime/browsers\" \"$PY\" -m playwright install chromium-headless-shell >/dev/n",
+   "scripts/build-bundle.sh:84: echo \"  sudo $PY -m playwright install-deps chromium-headless-shell\" >&2",
+   "scripts/build-bundle.sh:101: \"$PY\" -m pip install -q --upgrade --target \"$WORK/build-only\" \"${extra[@]}\"",
+   "scripts/build-bundle.sh:127: npm ci --no-audit --no-fund --loglevel=error"
+  ],
+  "licenses": [],
+  "tests": [
+   "engine/tests/mockweb.py:266",
+   "engine/tests/test_acceptance.py:363",
+   "engine/tests/fake_iran.py:157",
+   "engine/tests/check_rehearsal.py:37",
+   "engine/tests/lab.py:70"
+  ]
+ },
+ "S-claude-opus-5.6-max(2)": {
+  "vendored": {},
+  "patterns": {
+   "norm_zwnj": {
+    "n": 108,
+    "first": [
+     "src/components/search-view.tsx:59",
+     "src/components/search-view.tsx:96",
+     "src/components/search-view.tsx:101"
+    ]
+   },
+   "frontier_queue": {
+    "n": 47,
+    "first": [
+     "src/components/search-view.tsx:19",
+     "src/components/job-panel.tsx:33",
+     "src/components/job-panel.tsx:47"
+    ]
+   },
+   "rtl": {
+    "n": 3,
+    "first": [
+     "src/components/search-view.tsx:52",
+     "src/components/ui.tsx:59",
+     "src/app/layout.tsx:20"
+    ]
+   },
+   "stub_words": {
+    "n": 4,
+    "first": [
+     "src/components/search-view.tsx:52",
+     "src/components/ui.tsx:59",
+     "src/components/sites-view.tsx:71"
+    ]
+   },
+   "robots": {
+    "n": 10,
+    "first": [
+     "src/components/settings-view.tsx:45",
+     "src/components/job-panel.tsx:20",
+     "src/lib/settings.ts:24"
+    ]
+   },
+   "rate_limit": {
+    "n": 12,
+    "first": [
+     "src/components/settings-view.tsx:24",
+     "src/components/settings-view.tsx:25",
+     "src/components/settings-view.tsx:78"
+    ]
+   },
+   "user_overrides": {
+    "n": 23,
+    "first": [
+     "src/components/settings-view.tsx:64",
+     "src/lib/queries.ts:6",
+     "src/lib/queries.ts:204"
+    ]
+   },
+   "wrong_tag": {
+    "n": 12,
+    "first": [
+     "src/components/settings-view.tsx:52",
+     "src/components/result-group.tsx:81",
+     "src/components/result-group.tsx:122"
+    ]
+   },
+   "bertina": {
+    "n": 19,
+    "first": [
+     "src/components/sites-view.tsx:13",
+     "src/components/sites-view.tsx:214",
+     "src/db/schema.ts:94"
+    ]
+   },
+   "pause_resume": {
+    "n": 24,
+    "first": [
+     "src/components/job-panel.tsx:46",
+     "src/components/job-panel.tsx:49",
+     "src/components/job-panel.tsx:98"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 20,
+    "first": [
+     "src/components/network-view.tsx:24",
+     "tools/build_seed.py:87",
+     "engine/roozaneh/classify.py:140"
+    ]
+   },
+   "httpx_pd": {
+    "n": 20,
+    "first": [
+     "src/components/network-view.tsx:10",
+     "engine/roozaneh/discover.py:36",
+     "engine/roozaneh/discover.py:39"
+    ]
+   },
+   "katana": {
+    "n": 18,
+    "first": [
+     "src/components/network-view.tsx:10",
+     "engine/roozaneh/discover.py:36",
+     "engine/roozaneh/discover.py:61"
+    ]
+   },
+   "subprocess": {
+    "n": 5,
+    "first": [
+     "src/lib/engine.ts:1",
+     "src/lib/engine.ts:19",
+     "engine/roozaneh/__main__.py:46"
+    ]
+   },
+   "bm25": {
+    "n": 1,
+    "first": [
+     "src/lib/queries.ts:95"
+    ]
+   },
+   "check_history": {
+    "n": 6,
+    "first": [
+     "src/lib/queries.ts:6",
+     "src/lib/queries.ts:196",
+     "src/db/schema.ts:57"
+    ]
+   },
+   "mark_working": {
+    "n": 3,
+    "first": [
+     "src/lib/actions.ts:101",
+     "src/app/api/sites/[id]/route.ts:3",
+     "src/app/api/sites/[id]/route.ts:21"
+    ]
+   },
+   "never_return": {
+    "n": 11,
+    "first": [
+     "src/lib/actions.ts:50",
+     "src/lib/actions.ts:52",
+     "engine/roozaneh/store.py:77"
+    ]
+   },
+   "www_variant": {
+    "n": 7,
+    "first": [
+     "src/lib/actions.ts:16",
+     "engine/roozaneh/classify.py:60",
+     "engine/roozaneh/discover.py:14"
+    ]
+   },
+   "fts5": {
+    "n": 4,
+    "first": [
+     "src/lib/text.ts:22",
+     "src/db/schema.ts:4",
+     "engine/roozaneh/schema.sql:59"
+    ]
+   },
+   "shell_true": {
+    "n": 4,
+    "first": [
+     "src/db/index.ts:30",
+     "src/db/index.ts:57",
+     "src/db/index.ts:60"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:20"
+    ]
+   },
+   "login_detect": {
+    "n": 10,
+    "first": [
+     "tools/build_dictionary.py:37",
+     "engine/roozaneh/classify.py:3",
+     "engine/roozaneh/classify.py:52"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 2,
+    "first": [
+     "tools/build_seed.py:73",
+     "engine/roozaneh/text.py:27"
+    ]
+   },
+   "filter_subnet": {
+    "n": 4,
+    "first": [
+     "engine/roozaneh/resolver.py:22",
+     "engine/roozaneh/gateway.py:99",
+     "engine/roozaneh/verify.py:96"
+    ]
+   },
+   "playwright": {
+    "n": 18,
+    "first": [
+     "engine/roozaneh/browser.py:16",
+     "engine/roozaneh/browser.py:48",
+     "engine/roozaneh/browser.py:49"
+    ]
+   },
+   "captcha": {
+    "n": 8,
+    "first": [
+     "engine/roozaneh/browser.py:4",
+     "engine/roozaneh/classify.py:36",
+     "engine/roozaneh/classify.py:43"
+    ]
+   },
+   "filter_iframe": {
+    "n": 3,
+    "first": [
+     "engine/roozaneh/classify.py:71",
+     "engine/roozaneh/extract.py:146",
+     "engine/roozaneh/extract.py:155"
+    ]
+   },
+   "trafilatura": {
+    "n": 3,
+    "first": [
+     "engine/roozaneh/extract.py:1",
+     "engine/roozaneh/extract.py:204",
+     "engine/roozaneh/extract.py:205"
+    ]
+   },
+   "dnsx": {
+    "n": 6,
+    "first": [
+     "engine/roozaneh/verify.py:209",
+     "engine/roozaneh/tools.py:1",
+     "engine/roozaneh/tools.py:49"
+    ]
+   },
+   "automaton_persist": {
+    "n": 2,
+    "first": [
+     "engine/roozaneh/tagger.py:32",
+     "engine/roozaneh/tagger.py:55"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 2,
+    "first": [
+     "engine/roozaneh/tagger.py:9",
+     "engine/roozaneh/tagger.py:42"
+    ]
+   }
+  },
+  "files": {
+   "code": 69,
+   "loc": 6113,
+   "test_loc": 608
+  },
+  "tables": [
+   "check_history",
+   "frontier",
+   "hits",
+   "jobs",
+   "links",
+   "links_fts",
+   "meta",
+   "pages",
+   "pages_fts",
+   "site_urls",
+   "sites",
+   "sources",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "engine/seed/ir-cidr.txt",
+    "kb": 32,
+    "lines": 2058
+   }
+  ],
+  "install_network": [
+   "bundle/fetch-inputs.sh:7: clone() { [ -d \"repos/$2\" ] || git clone -q --depth 1 \"$raw/$1.git\" \"repos/$2\"; }",
+   "bundle/fetch-inputs.sh:12: get() { [ -s \"$2\" ] || curl -fL --retry 5 -o \"$2\" \"$1\"; }",
+   "bundle/build-bundle.sh:18: for tool in curl unzip tar xz sha256sum; do command -v $tool >/dev/null || { echo \"Missing: $tool\"; exit 1; };",
+   "bundle/build-bundle.sh:22: [ -f \"$CACHE/$2\" ] || curl -fL --retry 5 -o \"$CACHE/$2\" \"$1\"",
+   "bundle/build-bundle.sh:25: listed() { curl -fsSL \"$1\" | awk -v f=\"$2\" '$2 == f || $2 == \"*\" f {print $1; exit}'; }",
+   "bundle/build-bundle.sh:34: ( cd \"$ROOT\" && npm ci --no-audit --no-fund && ROOZANEH_BUNDLE=1 npx next build )",
+   "bundle/build-bundle.sh:57: \"$PY\" -m pip install -q --disable-pip-version-check --require-hashes --only-binary :all: -r \"$ROOT/engine/requ",
+   "bundle/build-bundle.sh:58: PLAYWRIGHT_BROWSERS_PATH=$STAGE/runtime/browsers \"$PY\" -m playwright install --only-shell chromium",
+   "bundle/build-bundle.sh:77: sudo env PLAYWRIGHT_BROWSERS_PATH=\"$STAGE/runtime/browsers\" \"$PY\" -m playwright install-deps chromium"
+  ],
+  "licenses": [],
+  "tests": [
+   "engine/tests/acceptance.py:388",
+   "engine/tests/mocks.py:220"
+  ]
+ },
+ "S-claude-opus-5.6-max(3)": {
+  "vendored": {},
+  "patterns": {
+   "norm_zwnj": {
+    "n": 137,
+    "first": [
+     "src/components/search-view.tsx:27",
+     "src/components/search-view.tsx:40",
+     "src/components/search-view.tsx:58"
+    ]
+   },
+   "frontier_queue": {
+    "n": 54,
+    "first": [
+     "src/components/search-view.tsx:134",
+     "src/components/job-panel.tsx:18",
+     "src/components/job-panel.tsx:26"
+    ]
+   },
+   "stub_words": {
+    "n": 5,
+    "first": [
+     "src/components/search-view.tsx:31",
+     "src/components/search-view.tsx:36",
+     "src/components/sites-view.tsx:62"
+    ]
+   },
+   "robots": {
+    "n": 24,
+    "first": [
+     "src/components/settings-view.tsx:42",
+     "src/components/job-panel.tsx:83",
+     "src/components/report-view.tsx:45"
+    ]
+   },
+   "rate_limit": {
+    "n": 10,
+    "first": [
+     "src/components/settings-view.tsx:25",
+     "engine/rozaneh/config.py:43",
+     "engine/rozaneh/config.py:54"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 3,
+    "first": [
+     "src/components/settings-view.tsx:126",
+     "engine/rozaneh/config.py:27",
+     "engine/rozaneh/config.py:28"
+    ]
+   },
+   "wrong_tag": {
+    "n": 12,
+    "first": [
+     "src/components/sites-view.tsx:116",
+     "src/components/sites-view.tsx:140",
+     "src/components/sites-view.tsx:143"
+    ]
+   },
+   "bertina": {
+    "n": 16,
+    "first": [
+     "src/components/job-panel.tsx:31",
+     "src/components/job-panel.tsx:110",
+     "src/lib/types.ts:10"
+    ]
+   },
+   "pause_resume": {
+    "n": 23,
+    "first": [
+     "src/components/job-panel.tsx:20",
+     "src/components/job-panel.tsx:27",
+     "src/components/job-panel.tsx:51"
+    ]
+   },
+   "httpx_pd": {
+    "n": 25,
+    "first": [
+     "src/components/report-view.tsx:14",
+     "src/lib/types.ts:40",
+     "engine/rozaneh/crawl.py:290"
+    ]
+   },
+   "dnsx": {
+    "n": 11,
+    "first": [
+     "src/components/report-view.tsx:13",
+     "src/lib/types.ts:40",
+     "engine/rozaneh/egress.py:167"
+    ]
+   },
+   "katana": {
+    "n": 21,
+    "first": [
+     "src/components/report-view.tsx:15",
+     "src/lib/types.ts:40",
+     "engine/rozaneh/crawl.py:4"
+    ]
+   },
+   "subprocess": {
+    "n": 6,
+    "first": [
+     "src/lib/engine-process.ts:1",
+     "src/lib/engine-process.ts:34",
+     "engine/rozaneh/tools.py:68"
+    ]
+   },
+   "rtl": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:18"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:18"
+    ]
+   },
+   "playwright": {
+    "n": 5,
+    "first": [
+     "engine/rozaneh/browser.py:1",
+     "engine/rozaneh/browser.py:73",
+     "engine/rozaneh/browser.py:76"
+    ]
+   },
+   "fts5": {
+    "n": 3,
+    "first": [
+     "engine/rozaneh/fa.py:73",
+     "engine/rozaneh/db.py:186",
+     "engine/rozaneh/db.py:190"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 1,
+    "first": [
+     "engine/rozaneh/fa.py:31"
+    ]
+   },
+   "filter_subnet": {
+    "n": 3,
+    "first": [
+     "engine/rozaneh/classify.py:9",
+     "engine/rozaneh/crawl.py:504",
+     "engine/rozaneh/egress.py:35"
+    ]
+   },
+   "filter_iframe": {
+    "n": 7,
+    "first": [
+     "engine/rozaneh/classify.py:9",
+     "engine/rozaneh/classify.py:97",
+     "engine/rozaneh/extract.py:25"
+    ]
+   },
+   "captcha": {
+    "n": 4,
+    "first": [
+     "engine/rozaneh/classify.py:32",
+     "engine/rozaneh/classify.py:58",
+     "engine/rozaneh/classify.py:59"
+    ]
+   },
+   "login_detect": {
+    "n": 12,
+    "first": [
+     "engine/rozaneh/classify.py:33",
+     "engine/rozaneh/classify.py:63",
+     "engine/rozaneh/classify.py:119"
+    ]
+   },
+   "bm25": {
+    "n": 2,
+    "first": [
+     "engine/rozaneh/search.py:65",
+     "engine/rozaneh/search.py:95"
+    ]
+   },
+   "check_history": {
+    "n": 9,
+    "first": [
+     "engine/rozaneh/search.py:158",
+     "engine/rozaneh/crawl.py:655",
+     "engine/rozaneh/indexer.py:251"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 8,
+    "first": [
+     "engine/rozaneh/urls.py:73",
+     "engine/rozaneh/config.py:102",
+     "engine/rozaneh/egress.py:35"
+    ]
+   },
+   "www_variant": {
+    "n": 4,
+    "first": [
+     "engine/rozaneh/urls.py:61",
+     "engine/rozaneh/urls.py:64",
+     "engine/rozaneh/urls.py:80"
+    ]
+   },
+   "never_return": {
+    "n": 18,
+    "first": [
+     "engine/rozaneh/crawl.py:378",
+     "engine/rozaneh/crawl.py:546",
+     "engine/rozaneh/indexer.py:27"
+    ]
+   },
+   "trafilatura": {
+    "n": 3,
+    "first": [
+     "engine/rozaneh/extract.py:4",
+     "engine/rozaneh/extract.py:17",
+     "engine/rozaneh/extract.py:290"
+    ]
+   },
+   "user_overrides": {
+    "n": 11,
+    "first": [
+     "engine/rozaneh/indexer.py:1",
+     "engine/rozaneh/indexer.py:22",
+     "engine/rozaneh/indexer.py:24"
+    ]
+   },
+   "mark_working": {
+    "n": 3,
+    "first": [
+     "engine/rozaneh/indexer.py:240",
+     "engine/rozaneh/server.py:116",
+     "engine/rozaneh/db.py:4"
+    ]
+   },
+   "force_or_trial_mode": {
+    "n": 1,
+    "first": [
+     "engine/rozaneh/engine.py:35"
+    ]
+   },
+   "automaton_persist": {
+    "n": 4,
+    "first": [
+     "engine/rozaneh/tagger.py:56",
+     "engine/rozaneh/tagger.py:61",
+     "engine/rozaneh/tagger.py:70"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 2,
+    "first": [
+     "engine/rozaneh/tagger.py:51",
+     "engine/rozaneh/tagger.py:72"
+    ]
+   }
+  },
+  "files": {
+   "code": 55,
+   "loc": 7241,
+   "test_loc": 710
+  },
+  "tables": [
+   "check_history",
+   "frontier",
+   "host_rules",
+   "job_hits",
+   "jobs",
+   "links",
+   "meta",
+   "outgoing",
+   "page_html",
+   "pages",
+   "pages_fts",
+   "seed_urls",
+   "settings",
+   "sites",
+   "sites_fts",
+   "sources",
+   "tags",
+   "terms",
+   "user_overrides"
+  ],
+  "data_files": [],
+  "install_network": [
+   "bundle/make-bundle.sh:25: curl --fail --location --silent --show-error --retry 3 --output \"$file.part\" \"$3\"",
+   "bundle/make-bundle.sh:47: \"$python\" -m pip install --quiet --disable-pip-version-check --only-binary=:all: \\",
+   "bundle/make-bundle.sh:51: PLAYWRIGHT_BROWSERS_PATH=\"$cache/chromium\" \"$python\" -m playwright install --only-shell chromium >/dev/null",
+   "bundle/make-bundle.sh:66: \"$python\" -m pip install --quiet --disable-pip-version-check --cache-dir \"$cache/pip\" --target \"$work/build\" p",
+   "bundle/make-bundle.sh:76: npm ci --no-audit --no-fund --silent"
+  ],
+  "licenses": [],
+  "tests": [
+   "engine/tests/run.sh:20",
+   "engine/tests/mocknet.py:307",
+   "engine/tests/acceptance.py:383"
+  ]
+ },
+ "S-claude-opus-5.6-max(4)": {
+  "vendored": {},
+  "patterns": {
+   "norm_zwnj": {
+    "n": 166,
+    "first": [
+     "src/components/search-view.tsx:29",
+     "src/components/search-view.tsx:57",
+     "src/components/search-view.tsx:82"
+    ]
+   },
+   "stub_words": {
+    "n": 7,
+    "first": [
+     "src/components/search-view.tsx:67",
+     "src/components/sites-view.tsx:55",
+     "src/components/sources-view.tsx:71"
+    ]
+   },
+   "robots": {
+    "n": 25,
+    "first": [
+     "src/components/settings-view.tsx:28",
+     "src/components/settings-view.tsx:33",
+     "src/components/progress.tsx:88"
+    ]
+   },
+   "rate_limit": {
+    "n": 16,
+    "first": [
+     "src/components/settings-view.tsx:12",
+     "src/components/settings-view.tsx:17",
+     "src/lib/types.ts:212"
+    ]
+   },
+   "user_overrides": {
+    "n": 22,
+    "first": [
+     "src/components/settings-view.tsx:46",
+     "src/components/settings-view.tsx:145",
+     "src/components/settings-view.tsx:147"
+    ]
+   },
+   "wrong_tag": {
+    "n": 12,
+    "first": [
+     "src/components/settings-view.tsx:143",
+     "src/components/result.tsx:13",
+     "src/components/result.tsx:120"
+    ]
+   },
+   "bertina": {
+    "n": 27,
+    "first": [
+     "src/components/progress.tsx:86",
+     "src/lib/format.ts:70",
+     "src/lib/types.ts:32"
+    ]
+   },
+   "pause_resume": {
+    "n": 27,
+    "first": [
+     "src/components/progress.tsx:17",
+     "src/components/progress.tsx:30",
+     "src/components/progress.tsx:34"
+    ]
+   },
+   "httpx_pd": {
+    "n": 17,
+    "first": [
+     "src/components/report-view.tsx:121",
+     "src/lib/types.ts:70",
+     "engine/rozaneh/classify.py:68"
+    ]
+   },
+   "dnsx": {
+    "n": 13,
+    "first": [
+     "src/components/report-view.tsx:120",
+     "src/lib/types.ts:70",
+     "engine/rozaneh/browser.py:4"
+    ]
+   },
+   "katana": {
+    "n": 19,
+    "first": [
+     "src/components/report-view.tsx:122",
+     "src/lib/types.ts:70",
+     "engine/rozaneh/crawl.py:5"
+    ]
+   },
+   "subprocess": {
+    "n": 7,
+    "first": [
+     "src/lib/engine.ts:1",
+     "src/lib/engine.ts:57",
+     "engine/rozaneh/tools.py:93"
+    ]
+   },
+   "rtl": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:22"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:22"
+    ]
+   },
+   "playwright": {
+    "n": 16,
+    "first": [
+     "engine/rozaneh/browser.py:22",
+     "engine/rozaneh/browser.py:23",
+     "engine/rozaneh/browser.py:25"
+    ]
+   },
+   "filter_subnet": {
+    "n": 2,
+    "first": [
+     "engine/rozaneh/classify.py:6",
+     "engine/rozaneh/classify.py:18"
+    ]
+   },
+   "filter_iframe": {
+    "n": 4,
+    "first": [
+     "engine/rozaneh/classify.py:98",
+     "engine/rozaneh/classify.py:100",
+     "engine/rozaneh/extract.py:98"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 9,
+    "first": [
+     "engine/rozaneh/classify.py:18",
+     "engine/rozaneh/classify.py:19",
+     "engine/rozaneh/classify.py:84"
+    ]
+   },
+   "captcha": {
+    "n": 4,
+    "first": [
+     "engine/rozaneh/classify.py:34",
+     "engine/rozaneh/classify.py:38",
+     "engine/rozaneh/urls.py:15"
+    ]
+   },
+   "login_detect": {
+    "n": 8,
+    "first": [
+     "engine/rozaneh/classify.py:49",
+     "engine/rozaneh/classify.py:50",
+     "engine/rozaneh/classify.py:141"
+    ]
+   },
+   "remote_font_or_cdn": {
+    "n": 1,
+    "first": [
+     "engine/rozaneh/urls.py:21"
+    ]
+   },
+   "www_variant": {
+    "n": 8,
+    "first": [
+     "engine/rozaneh/urls.py:108",
+     "engine/rozaneh/urls.py:112",
+     "engine/rozaneh/netstate.py:28"
+    ]
+   },
+   "automaton_persist": {
+    "n": 10,
+    "first": [
+     "engine/rozaneh/crawl.py:225",
+     "engine/rozaneh/crawl.py:246",
+     "engine/rozaneh/crawl.py:253"
+    ]
+   },
+   "frontier_queue": {
+    "n": 41,
+    "first": [
+     "engine/rozaneh/crawl.py:3",
+     "engine/rozaneh/crawl.py:93",
+     "engine/rozaneh/crawl.py:106"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 5,
+    "first": [
+     "engine/rozaneh/hazm_tables.py:9",
+     "engine/rozaneh/store.py:190",
+     "engine/rozaneh/text.py:60"
+    ]
+   },
+   "fts5": {
+    "n": 4,
+    "first": [
+     "engine/rozaneh/store.py:1",
+     "engine/rozaneh/store.py:86",
+     "engine/rozaneh/text.py:155"
+    ]
+   },
+   "bm25": {
+    "n": 1,
+    "first": [
+     "engine/rozaneh/store.py:572"
+    ]
+   },
+   "check_history": {
+    "n": 7,
+    "first": [
+     "engine/rozaneh/store.py:1",
+     "engine/rozaneh/store.py:99",
+     "engine/rozaneh/store.py:112"
+    ]
+   },
+   "never_return": {
+    "n": 16,
+    "first": [
+     "engine/rozaneh/store.py:206",
+     "engine/rozaneh/store.py:207",
+     "engine/rozaneh/store.py:208"
+    ]
+   },
+   "aparat": {
+    "n": 1,
+    "first": [
+     "engine/rozaneh/netstate.py:37"
+    ]
+   },
+   "trafilatura": {
+    "n": 1,
+    "first": [
+     "engine/rozaneh/extract.py:3"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 1,
+    "first": [
+     "engine/rozaneh/tools.py:3"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 4,
+    "first": [
+     "engine/rozaneh/tagger.py:14",
+     "engine/rozaneh/tagger.py:36",
+     "engine/rozaneh/tagger.py:59"
+    ]
+   }
+  },
+  "files": {
+   "code": 54,
+   "loc": 7278,
+   "test_loc": 682
+  },
+  "tables": [
+   "check_history",
+   "connections",
+   "links",
+   "meta",
+   "pages",
+   "pages_fts",
+   "queue",
+   "searches",
+   "sites",
+   "sources",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "data/seed/ir-cidr.txt",
+    "kb": 33,
+    "lines": 2059
+   }
+  ],
+  "install_network": [
+   "bundle/fetch-runtime.sh:30: curl -fsSL --retry 3 \"https://pypi.org/pypi/$1/json\" | tr ',' '\\n' | grep -o \"https://files.pythonhosted.org[^",
+   "bundle/fetch-runtime.sh:39: curl -fL --retry 3 --progress-bar -o \"$file.part\" \"$url\"",
+   "bundle/build-bundle.sh:17: curl -fsSL -o \"$lists/bootmortis-domains.txt\" https://github.com/bootmortis/iran-hosted-domains/releases/lates",
+   "bundle/build-bundle.sh:18: curl -fsSL -o \"$lists/chocolate4u-ir.txt\" $raw/Chocolate4U/Iran-v2ray-rules/release/ir.txt",
+   "bundle/build-bundle.sh:19: curl -fsSL -o \"$lists/mirrors_list.yaml\" $raw/MiravaOrg/Mirava/main/mirrors_list.yaml",
+   "bundle/build-bundle.sh:20: for name in sites tags; do curl -fsSL -o \"$lists/$name.json\" \"$raw/Ali-F-Harandi/awesome-iran/main/data/$name.",
+   "bundle/build-bundle.sh:25: [ -d node_modules ] || npm ci --no-audit --no-fund",
+   "bundle/build-bundle.sh:69: answer=$(curl -s --noproxy '*' \"http://127.0.0.1:7199/api/engine?path=/status\" || true)"
+  ],
+  "licenses": [],
+  "tests": [
+   "engine/tests/demo.py:58",
+   "engine/tests/run.sh:38",
+   "engine/tests/test_acceptance.py:293",
+   "engine/tests/mockworld.py:293"
+  ]
+ },
+ "S-claude-opus-5.6-xhigh": {
+  "vendored": {
+   "offline_bundle/browser": {
+    "mb": 0.0,
+    "files": 3,
+    "native_so": 0,
+    "dist_info": 0
+   }
+  },
+  "patterns": {
+   "norm_zwnj": {
+    "n": 39,
+    "first": [
+     "src/components/search-view.tsx:7",
+     "src/components/search-view.tsx:31",
+     "src/components/search-view.tsx:38"
+    ]
+   },
+   "robots": {
+    "n": 14,
+    "first": [
+     "src/components/search-view.tsx:122",
+     "src/components/shared.tsx:9",
+     "src/components/other-views.tsx:111"
+    ]
+   },
+   "pause_resume": {
+    "n": 12,
+    "first": [
+     "src/components/search-view.tsx:126",
+     "src/components/search-view.tsx:127",
+     "src/components/shared.tsx:43"
+    ]
+   },
+   "stub_words": {
+    "n": 4,
+    "first": [
+     "src/components/search-view.tsx:94",
+     "src/components/sites-view.tsx:62",
+     "src/components/sites-view.tsx:76"
+    ]
+   },
+   "wrong_tag": {
+    "n": 4,
+    "first": [
+     "src/components/search-view.tsx:27",
+     "engine/store.py:164",
+     "engine/store.py:210"
+    ]
+   },
+   "frontier_queue": {
+    "n": 34,
+    "first": [
+     "src/components/shared.tsx:10",
+     "src/components/shared.tsx:41",
+     "src/components/shared.tsx:43"
+    ]
+   },
+   "rate_limit": {
+    "n": 10,
+    "first": [
+     "src/components/other-views.tsx:107",
+     "src/components/other-views.tsx:108",
+     "engine/config.py:34"
+    ]
+   },
+   "subprocess": {
+    "n": 6,
+    "first": [
+     "src/lib/engine.ts:3",
+     "src/lib/engine.ts:28",
+     "engine/net.py:248"
+    ]
+   },
+   "rtl": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:15"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:15"
+    ]
+   },
+   "aparat": {
+    "n": 1,
+    "first": [
+     "engine/gate.py:24"
+    ]
+   },
+   "www_variant": {
+    "n": 12,
+    "first": [
+     "engine/gate.py:15",
+     "engine/gate.py:16",
+     "engine/gate.py:19"
+    ]
+   },
+   "filter_iframe": {
+    "n": 7,
+    "first": [
+     "engine/classify.py:59",
+     "engine/classify.py:61",
+     "engine/extract.py:24"
+    ]
+   },
+   "captcha": {
+    "n": 2,
+    "first": [
+     "engine/classify.py:17",
+     "engine/classify.py:69"
+    ]
+   },
+   "login_detect": {
+    "n": 6,
+    "first": [
+     "engine/classify.py:77",
+     "engine/config.py:108",
+     "engine/build_dictionary.py:20"
+    ]
+   },
+   "filter_subnet": {
+    "n": 1,
+    "first": [
+     "engine/config.py:65"
+    ]
+   },
+   "bertina": {
+    "n": 14,
+    "first": [
+     "engine/config.py:54",
+     "engine/config.py:225",
+     "engine/crawler.py:12"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 2,
+    "first": [
+     "engine/config.py:72",
+     "engine/config.py:77"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 5,
+    "first": [
+     "engine/config.py:65",
+     "engine/config.py:144",
+     "engine/config.py:163"
+    ]
+   },
+   "remote_font_or_cdn": {
+    "n": 1,
+    "first": [
+     "engine/config.py:60"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 1,
+    "first": [
+     "engine/config.py:25"
+    ]
+   },
+   "never_return": {
+    "n": 12,
+    "first": [
+     "engine/config.py:204",
+     "engine/config.py:218",
+     "engine/config.py:219"
+    ]
+   },
+   "httpx_pd": {
+    "n": 20,
+    "first": [
+     "engine/crawler.py:76",
+     "engine/crawler.py:112",
+     "engine/crawler.py:116"
+    ]
+   },
+   "dnsx": {
+    "n": 7,
+    "first": [
+     "engine/crawler.py:112",
+     "engine/crawler.py:113",
+     "engine/daemon.py:145"
+    ]
+   },
+   "trafilatura": {
+    "n": 2,
+    "first": [
+     "engine/crawler.py:134",
+     "engine/crawler.py:135"
+    ]
+   },
+   "user_overrides": {
+    "n": 11,
+    "first": [
+     "engine/crawler.py:227",
+     "engine/store.py:1",
+     "engine/store.py:46"
+    ]
+   },
+   "fts5": {
+    "n": 3,
+    "first": [
+     "engine/store.py:1",
+     "engine/store.py:34",
+     "engine/store.py:38"
+    ]
+   },
+   "bm25": {
+    "n": 2,
+    "first": [
+     "engine/store.py:237",
+     "engine/store.py:253"
+    ]
+   },
+   "check_history": {
+    "n": 4,
+    "first": [
+     "engine/store.py:39",
+     "engine/store.py:42",
+     "engine/store.py:157"
+    ]
+   },
+   "mark_working": {
+    "n": 3,
+    "first": [
+     "engine/store.py:149",
+     "engine/store.py:155",
+     "engine/store.py:285"
+    ]
+   },
+   "playwright": {
+    "n": 3,
+    "first": [
+     "engine/net.py:7",
+     "engine/net.py:330",
+     "engine/net.py:337"
+    ]
+   },
+   "katana": {
+    "n": 1,
+    "first": [
+     "engine/net.py:5"
+    ]
+   },
+   "automaton_persist": {
+    "n": 2,
+    "first": [
+     "engine/tagger.py:28",
+     "engine/tagger.py:45"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 2,
+    "first": [
+     "engine/tagger.py:9",
+     "engine/tagger.py:17"
+    ]
+   }
+  },
+  "files": {
+   "code": 31,
+   "loc": 2970,
+   "test_loc": 582
+  },
+  "tables": [
+   "candidates",
+   "check_history",
+   "connections",
+   "frontier",
+   "jobs",
+   "links",
+   "links_fts",
+   "pages",
+   "sections",
+   "sections_fts",
+   "seeds",
+   "settings",
+   "sites",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "offline_bundle/dictionary.tsv",
+    "kb": 8249,
+    "lines": 232811
+   },
+   {
+    "path": "offline_bundle/initial/iran-hosted-domains.txt",
+    "kb": 1768,
+    "lines": 127069
+   },
+   {
+    "path": "offline_bundle/initial/chocolate4u-ir.txt",
+    "kb": 1246,
+    "lines": 57559
+   },
+   {
+    "path": "offline_bundle/initial/chocolate4u-category-ir.txt",
+    "kb": 886,
+    "lines": 40990
+   },
+   {
+    "path": "offline_bundle/initial/irwatch/irw_3.json",
+    "kb": 226,
+    "lines": 10287
+   },
+   {
+    "path": "offline_bundle/initial/irwatch/irw_6.json",
+    "kb": 200,
+    "lines": 9062
+   },
+   {
+    "path": "offline_bundle/initial/irwatch/irw_7.json",
+    "kb": 158,
+    "lines": 7137
+   },
+   {
+    "path": "offline_bundle/initial/irwatch/irw_2.json",
+    "kb": 142,
+    "lines": 6487
+   },
+   {
+    "path": "offline_bundle/initial/irwatch/irw_5.json",
+    "kb": 139,
+    "lines": 6327
+   },
+   {
+    "path": "offline_bundle/initial/irwatch/irw_10.json",
+    "kb": 138,
+    "lines": 6297
+   },
+   {
+    "path": "offline_bundle/initial/irwatch/irw_1.json",
+    "kb": 129,
+    "lines": 6002
+   },
+   {
+    "path": "offline_bundle/initial/irwatch/irw_4.json",
+    "kb": 117,
+    "lines": 5357
+   },
+   {
+    "path": "offline_bundle/initial/irwatch/irw_8.json",
+    "kb": 114,
+    "lines": 5212
+   },
+   {
+    "path": "offline_bundle/initial/irwatch/irw_9.json",
+    "kb": 77,
+    "lines": 3547
+   }
+  ],
+  "install_network": [],
+  "licenses": [],
+  "tests": [
+   "engine/test_e2e.py:121",
+   "engine/test_acceptance.py:382",
+   "engine/test_leaks.py:79"
+  ]
+ },
+ "S-claude-sonnet-5.6-high": {
+  "vendored": {
+   "./vendor": {
+    "mb": 0.0,
+    "files": 7,
+    "native_so": 0,
+    "dist_info": 0
+   }
+  },
+  "patterns": {
+   "playwright": {
+    "n": 5,
+    "first": [
+     "next.config.ts:15",
+     "src/engine/browser.ts:1",
+     "src/engine/browser.ts:8"
+    ]
+   },
+   "norm_zwnj": {
+    "n": 32,
+    "first": [
+     "src/components/SourcesTab.tsx:35",
+     "src/components/SourcesTab.tsx:48",
+     "src/components/SitesTab.tsx:39"
+    ]
+   },
+   "stub_words": {
+    "n": 3,
+    "first": [
+     "src/components/SourcesTab.tsx:45",
+     "src/components/SitesTab.tsx:39",
+     "src/components/SearchTab.tsx:70"
+    ]
+   },
+   "mark_working": {
+    "n": 5,
+    "first": [
+     "src/components/shared.tsx:111",
+     "src/engine/store.ts:25",
+     "src/engine/store.ts:167"
+    ]
+   },
+   "wrong_tag": {
+    "n": 12,
+    "first": [
+     "src/components/shared.tsx:95",
+     "src/components/shared.tsx:96",
+     "src/engine/store.ts:17"
+    ]
+   },
+   "pause_resume": {
+    "n": 14,
+    "first": [
+     "src/components/SearchTab.tsx:50",
+     "src/components/SearchTab.tsx:83",
+     "src/components/SearchTab.tsx:91"
+    ]
+   },
+   "user_overrides": {
+    "n": 33,
+    "first": [
+     "src/components/App.tsx:10",
+     "src/engine/scheduler.ts:11",
+     "src/engine/scheduler.ts:15"
+    ]
+   },
+   "robots": {
+    "n": 13,
+    "first": [
+     "src/components/StatusTab.tsx:27",
+     "src/engine/settings.ts:16",
+     "src/engine/search.ts:3"
+    ]
+   },
+   "rate_limit": {
+    "n": 11,
+    "first": [
+     "src/components/StatusTab.tsx:22",
+     "src/engine/verify.ts:42",
+     "src/engine/net.ts:126"
+    ]
+   },
+   "httpx_pd": {
+    "n": 14,
+    "first": [
+     "src/components/StatusTab.tsx:11",
+     "src/components/StatusTab.tsx:29",
+     "src/components/StatusTab.tsx:71"
+    ]
+   },
+   "dnsx": {
+    "n": 12,
+    "first": [
+     "src/components/StatusTab.tsx:11",
+     "src/components/StatusTab.tsx:29",
+     "src/components/StatusTab.tsx:72"
+    ]
+   },
+   "katana": {
+    "n": 13,
+    "first": [
+     "src/components/StatusTab.tsx:11",
+     "src/components/StatusTab.tsx:29",
+     "src/components/StatusTab.tsx:73"
+    ]
+   },
+   "never_return": {
+    "n": 29,
+    "first": [
+     "src/engine/scheduler.ts:11",
+     "src/engine/scheduler.ts:16",
+     "src/engine/store.ts:1"
+    ]
+   },
+   "subprocess": {
+    "n": 3,
+    "first": [
+     "src/engine/tools.ts:3",
+     "src/engine/tagger.ts:2",
+     "src/engine/tagger.ts:20"
+    ]
+   },
+   "filter_subnet": {
+    "n": 2,
+    "first": [
+     "src/engine/verify.ts:108",
+     "src/engine/net.ts:289"
+    ]
+   },
+   "www_variant": {
+    "n": 3,
+    "first": [
+     "src/engine/verify.ts:31",
+     "src/engine/guard.ts:8",
+     "src/db/schema.ts:22"
+    ]
+   },
+   "captcha": {
+    "n": 3,
+    "first": [
+     "src/engine/verify.ts:98",
+     "src/engine/classify.ts:13",
+     "src/engine/classify.ts:39"
+    ]
+   },
+   "automaton_persist": {
+    "n": 5,
+    "first": [
+     "src/engine/tagger.ts:22",
+     "tools/tagger.py:4",
+     "tools/tagger.py:5"
+    ]
+   },
+   "filter_iframe": {
+    "n": 4,
+    "first": [
+     "src/engine/parse.ts:32",
+     "src/engine/classify.ts:9",
+     "src/engine/classify.ts:30"
+    ]
+   },
+   "login_detect": {
+    "n": 9,
+    "first": [
+     "src/engine/parse.ts:11",
+     "src/engine/parse.ts:16",
+     "src/engine/parse.ts:22"
+    ]
+   },
+   "bertina": {
+    "n": 12,
+    "first": [
+     "src/engine/net.ts:18",
+     "src/engine/search.ts:17",
+     "src/engine/search.ts:168"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 2,
+    "first": [
+     "src/engine/normalize.ts:5",
+     "tools/tagger.py:19"
+    ]
+   },
+   "frontier_queue": {
+    "n": 18,
+    "first": [
+     "src/engine/store.ts:5",
+     "src/engine/store.ts:185",
+     "src/engine/store.ts:191"
+    ]
+   },
+   "check_history": {
+    "n": 4,
+    "first": [
+     "src/engine/store.ts:5",
+     "src/engine/store.ts:64",
+     "src/db/schema.ts:76"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 2,
+    "first": [
+     "src/engine/settings.ts:24",
+     "src/engine/guard.ts:8"
+    ]
+   },
+   "tsvector": {
+    "n": 7,
+    "first": [
+     "src/engine/search.ts:49",
+     "src/engine/search.ts:60",
+     "src/engine/search.ts:92"
+    ]
+   },
+   "bm25": {
+    "n": 1,
+    "first": [
+     "src/engine/search.ts:60"
+    ]
+   },
+   "rtl": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:14"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:14"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 2,
+    "first": [
+     "tools/tagger.py:17",
+     "tools/tagger.py:33"
+    ]
+   }
+  },
+  "files": {
+   "code": 45,
+   "loc": 3369,
+   "test_loc": 389
+  },
+  "tables": [
+   "check_history",
+   "frontier",
+   "jobs",
+   "links",
+   "net_log",
+   "pages",
+   "settings",
+   "sites",
+   "sources",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "data/dictionary.tsv",
+    "kb": 352,
+    "lines": 7558
+   }
+  ],
+  "install_network": [
+   "scripts/make-bundle.sh:16: sudo apt-get install -y curl unzip apt-utils python3 python3-pip xz-utils",
+   "scripts/make-bundle.sh:19: curl -fL -o \"$OUT/node.tar.xz\" \"https://nodejs.org/dist/$NODE_VERSION/node-$NODE_VERSION-linux-x64.tar.xz\"",
+   "scripts/make-bundle.sh:20: curl -fL \"https://nodejs.org/dist/$NODE_VERSION/SHASUMS256.txt\" | grep \"linux-x64.tar.xz\" | awk -v f=\"$OUT/nod",
+   "scripts/make-bundle.sh:27: npm ci",
+   "scripts/make-bundle.sh:32: pip3 install --target vendor/python pyahocorasick",
+   "scripts/make-bundle.sh:34: npx tsx scripts/build-seed.ts",
+   "scripts/make-bundle.sh:40: curl -fL -o \"/tmp/$zip\" \"$base/$zip\"",
+   "scripts/make-bundle.sh:42: sum=$(curl -fL \"$base/$sums\" | grep \" $zip\\$\" | awk '{print $1}')",
+   "scripts/make-bundle.sh:48: PLAYWRIGHT_BROWSERS_PATH=\"$PWD/vendor/browsers\" npx playwright-core install chromium"
+  ],
+  "licenses": [],
+  "tests": [
+   "tests/mock-server.ts:75",
+   "tests/acceptance.ts:314"
+  ]
+ },
+ "S-gemini-3.8-flash-high": {
+  "vendored": {},
+  "patterns": {
+   "fts5": {
+    "n": 20,
+    "first": [
+     "src/engine/cli.py:16",
+     "src/engine/cli.py:41",
+     "src/engine/crawler.py:7"
+    ]
+   },
+   "force_or_trial_mode": {
+    "n": 14,
+    "first": [
+     "src/engine/cli.py:28",
+     "src/engine/cli.py:185",
+     "src/engine/cli.py:186"
+    ]
+   },
+   "pause_resume": {
+    "n": 17,
+    "first": [
+     "src/engine/cli.py:80",
+     "src/engine/cli.py:81",
+     "src/engine/cli.py:82"
+    ]
+   },
+   "frontier_queue": {
+    "n": 15,
+    "first": [
+     "src/engine/cli.py:97",
+     "src/engine/crawler.py:108",
+     "src/engine/crawler.py:125"
+    ]
+   },
+   "httpx_pd": {
+    "n": 11,
+    "first": [
+     "src/engine/cli.py:30",
+     "src/engine/crawler.py:15",
+     "src/engine/crawler.py:84"
+    ]
+   },
+   "user_overrides": {
+    "n": 20,
+    "first": [
+     "src/engine/cli.py:3",
+     "src/engine/cli.py:20",
+     "src/engine/db.py:3"
+    ]
+   },
+   "never_return": {
+    "n": 14,
+    "first": [
+     "src/engine/cli.py:109",
+     "src/engine/cli.py:202",
+     "src/engine/cli.py:205"
+    ]
+   },
+   "bertina": {
+    "n": 16,
+    "first": [
+     "src/engine/initial_data.py:9",
+     "src/engine/initial_data.py:22",
+     "src/engine/crawler.py:4"
+    ]
+   },
+   "aparat": {
+    "n": 1,
+    "first": [
+     "src/engine/initial_data.py:51"
+    ]
+   },
+   "bale": {
+    "n": 1,
+    "first": [
+     "src/engine/initial_data.py:56"
+    ]
+   },
+   "norm_zwnj": {
+    "n": 108,
+    "first": [
+     "src/engine/initial_data.py:14",
+     "src/engine/initial_data.py:15",
+     "src/engine/initial_data.py:17"
+    ]
+   },
+   "filter_iframe": {
+    "n": 8,
+    "first": [
+     "src/engine/crawler.py:54",
+     "src/engine/crawler.py:55",
+     "src/engine/detector.py:6"
+    ]
+   },
+   "rate_limit": {
+    "n": 3,
+    "first": [
+     "src/engine/crawler.py:9",
+     "src/engine/crawler.py:260",
+     "src/engine/detector.py:113"
+    ]
+   },
+   "captcha": {
+    "n": 16,
+    "first": [
+     "src/engine/crawler.py:19",
+     "src/engine/crawler.py:200",
+     "src/engine/crawler.py:201"
+    ]
+   },
+   "login_detect": {
+    "n": 4,
+    "first": [
+     "src/engine/crawler.py:9",
+     "src/engine/detector.py:54",
+     "src/engine/detector.py:59"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 3,
+    "first": [
+     "src/engine/normalizer.py:3",
+     "src/engine/normalizer.py:11",
+     "src/engine/normalizer.py:14"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 4,
+    "first": [
+     "src/engine/connectivity.py:15",
+     "src/engine/connectivity.py:16",
+     "src/engine/connectivity.py:17"
+    ]
+   },
+   "filter_subnet": {
+    "n": 10,
+    "first": [
+     "src/engine/detector.py:13",
+     "src/engine/detector.py:14",
+     "src/engine/detector.py:25"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 2,
+    "first": [
+     "src/engine/detector.py:14",
+     "src/engine/detector.py:70"
+    ]
+   },
+   "bm25": {
+    "n": 1,
+    "first": [
+     "src/engine/db.py:343"
+    ]
+   },
+   "check_history": {
+    "n": 3,
+    "first": [
+     "src/engine/db.py:3",
+     "src/engine/db.py:90",
+     "src/engine/db.py:186"
+    ]
+   },
+   "mark_working": {
+    "n": 17,
+    "first": [
+     "src/engine/db.py:115",
+     "src/engine/db.py:119",
+     "src/engine/db.py:156"
+    ]
+   },
+   "wrong_tag": {
+    "n": 15,
+    "first": [
+     "src/engine/db.py:115",
+     "src/engine/db.py:119",
+     "src/engine/db.py:122"
+    ]
+   },
+   "playwright": {
+    "n": 10,
+    "first": [
+     "src/engine/verifier.py:10",
+     "src/engine/verifier.py:66",
+     "src/engine/verifier.py:70"
+    ]
+   },
+   "www_variant": {
+    "n": 4,
+    "first": [
+     "src/engine/verifier.py:169",
+     "src/engine/verifier.py:170",
+     "src/engine/verifier.py:171"
+    ]
+   },
+   "automaton_persist": {
+    "n": 2,
+    "first": [
+     "src/engine/tagger.py:191",
+     "src/engine/tagger.py:198"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 2,
+    "first": [
+     "src/engine/tagger.py:9",
+     "src/engine/tagger.py:179"
+    ]
+   },
+   "subprocess": {
+    "n": 1,
+    "first": [
+     "src/lib/engine.ts:1"
+    ]
+   },
+   "rtl": {
+    "n": 2,
+    "first": [
+     "src/app/globals.css:10",
+     "src/app/layout.tsx:12"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:12"
+    ]
+   },
+   "unsafe_html": {
+    "n": 1,
+    "first": [
+     "src/app/page.tsx:816"
+    ]
+   },
+   "dnsx": {
+    "n": 3,
+    "first": [
+     "src/app/page.tsx:1312",
+     "src/app/page.tsx:1315",
+     "src/app/page.tsx:1317"
+    ]
+   },
+   "katana": {
+    "n": 3,
+    "first": [
+     "src/app/page.tsx:1338",
+     "src/app/page.tsx:1341",
+     "src/app/page.tsx:1343"
+    ]
+   },
+   "stub_words": {
+    "n": 6,
+    "first": [
+     "src/app/page.tsx:576",
+     "src/app/page.tsx:577",
+     "src/app/page.tsx:947"
+    ]
+   }
+  },
+  "files": {
+   "code": 26,
+   "loc": 3753,
+   "test_loc": 343
+  },
+  "tables": [
+   "check_history",
+   "intranet_audit_logs",
+   "intranet_settings",
+   "intranet_sources",
+   "intranet_user_overrides",
+   "links",
+   "pages",
+   "pages_fts",
+   "search_scans",
+   "sites",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [],
+  "install_network": [],
+  "licenses": [],
+  "tests": [
+   "src/engine/acceptance_tests.py:328",
+   "src/app/api/tests/route.ts:15"
+  ]
+ },
+ "S-gemini-4-carbon-high": {
+  "vendored": {
+   "offline_bundle/pylibs": {
+    "mb": 28.6,
+    "files": 1397,
+    "native_so": 0,
+    "dist_info": 30
+   }
+  },
+  "patterns": {
+   "norm_zwnj": {
+    "n": 198,
+    "first": [
+     "src/components/SitesManagerPanel.tsx:23",
+     "src/components/SitesManagerPanel.tsx:26",
+     "src/components/SitesManagerPanel.tsx:27"
+    ]
+   },
+   "stub_words": {
+    "n": 8,
+    "first": [
+     "src/components/SitesManagerPanel.tsx:240",
+     "src/components/SitesManagerPanel.tsx:243",
+     "src/components/SitesManagerPanel.tsx:335"
+    ]
+   },
+   "mark_working": {
+    "n": 13,
+    "first": [
+     "src/components/SitesManagerPanel.tsx:199",
+     "src/components/SitesManagerPanel.tsx:450",
+     "src/components/IntranetSearchApp.tsx:253"
+    ]
+   },
+   "wrong_tag": {
+    "n": 29,
+    "first": [
+     "src/components/SitesManagerPanel.tsx:199",
+     "src/components/SitesManagerPanel.tsx:409",
+     "src/components/IntranetSearchApp.tsx:71"
+    ]
+   },
+   "never_return": {
+    "n": 26,
+    "first": [
+     "src/components/SitesManagerPanel.tsx:284",
+     "src/lib/types.ts:156",
+     "engine/crawler.py:109"
+    ]
+   },
+   "fts5": {
+    "n": 23,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:13",
+     "src/components/ReuseAndBundleView.tsx:95",
+     "src/components/IntranetSearchApp.tsx:188"
+    ]
+   },
+   "filter_subnet": {
+    "n": 10,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:30",
+     "src/components/IntranetSearchApp.tsx:1062",
+     "engine/shutdown_guard.py:34"
+    ]
+   },
+   "filter_iframe": {
+    "n": 5,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:37",
+     "engine/verifier.py:132",
+     "engine/verifier.py:143"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 4,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:23",
+     "engine/normalizer.py:4",
+     "engine/normalizer.py:17"
+    ]
+   },
+   "automaton_persist": {
+    "n": 7,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:23",
+     "engine/dictionary_enrichment.py:3",
+     "engine/seed_builder.py:3"
+    ]
+   },
+   "playwright": {
+    "n": 7,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:48",
+     "engine/dictionary_enrichment.py:20",
+     "engine/verifier.py:12"
+    ]
+   },
+   "httpx_pd": {
+    "n": 29,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:34",
+     "src/components/ReuseAndBundleView.tsx:36",
+     "src/components/ReuseAndBundleView.tsx:101"
+    ]
+   },
+   "dnsx": {
+    "n": 26,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:27",
+     "src/components/ReuseAndBundleView.tsx:29",
+     "src/components/ReuseAndBundleView.tsx:102"
+    ]
+   },
+   "katana": {
+    "n": 30,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:41",
+     "src/components/ReuseAndBundleView.tsx:43",
+     "src/components/ReuseAndBundleView.tsx:103"
+    ]
+   },
+   "trafilatura": {
+    "n": 12,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:55",
+     "src/components/ReuseAndBundleView.tsx:105",
+     "src/lib/types.ts:55"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 5,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:30",
+     "engine/shutdown_guard.py:4",
+     "engine/shutdown_guard.py:19"
+    ]
+   },
+   "user_overrides": {
+    "n": 31,
+    "first": [
+     "src/components/ReuseAndBundleView.tsx:197",
+     "src/components/IntranetSearchApp.tsx:1095",
+     "src/components/IntranetSearchApp.tsx:1099"
+    ]
+   },
+   "pause_resume": {
+    "n": 20,
+    "first": [
+     "src/components/IntranetSearchApp.tsx:16",
+     "src/components/IntranetSearchApp.tsx:57",
+     "src/components/IntranetSearchApp.tsx:161"
+    ]
+   },
+   "frontier_queue": {
+    "n": 28,
+    "first": [
+     "src/components/IntranetSearchApp.tsx:708",
+     "src/lib/types.ts:138",
+     "engine/crawler.py:7"
+    ]
+   },
+   "captcha": {
+    "n": 11,
+    "first": [
+     "src/components/IntranetSearchApp.tsx:1061",
+     "engine/cli.py:38",
+     "engine/db.py:1110"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 6,
+    "first": [
+     "src/components/NetworkAndAuditPanel.tsx:134",
+     "engine/shutdown_guard.py:34",
+     "engine/shutdown_guard.py:79"
+    ]
+   },
+   "subprocess": {
+    "n": 5,
+    "first": [
+     "src/lib/engine-bridge.ts:1",
+     "src/lib/engine-bridge.ts:43",
+     "engine/crawler.py:141"
+    ]
+   },
+   "bertina": {
+    "n": 27,
+    "first": [
+     "src/lib/types.ts:136",
+     "engine/cli.py:41",
+     "engine/cli.py:273"
+    ]
+   },
+   "rtl": {
+    "n": 2,
+    "first": [
+     "src/app/globals.css:43",
+     "src/app/layout.tsx:13"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:13"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 5,
+    "first": [
+     "engine/cli.py:20",
+     "engine/tagger.py:15",
+     "engine/tagger.py:33"
+    ]
+   },
+   "rate_limit": {
+    "n": 13,
+    "first": [
+     "engine/cli.py:203",
+     "engine/crawler.py:60",
+     "engine/crawler.py:65"
+    ]
+   },
+   "login_detect": {
+    "n": 5,
+    "first": [
+     "engine/cli.py:38",
+     "engine/verifier.py:157",
+     "engine/verifier.py:176"
+    ]
+   },
+   "aparat": {
+    "n": 1,
+    "first": [
+     "engine/dictionary_data.py:99"
+    ]
+   },
+   "bm25": {
+    "n": 1,
+    "first": [
+     "engine/db.py:1019"
+    ]
+   },
+   "check_history": {
+    "n": 7,
+    "first": [
+     "engine/db.py:5",
+     "engine/db.py:166",
+     "engine/db.py:181"
+    ]
+   },
+   "www_variant": {
+    "n": 3,
+    "first": [
+     "engine/db.py:41",
+     "engine/verifier.py:116",
+     "engine/verifier.py:117"
+    ]
+   }
+  },
+  "files": {
+   "code": 29,
+   "loc": 6819,
+   "test_loc": 641
+  },
+  "tables": [
+   "check_history",
+   "connection_audit",
+   "crawl_jobs",
+   "crawl_queue",
+   "links",
+   "pages",
+   "pages_fts",
+   "settings",
+   "shutdown_audit_events",
+   "sites",
+   "system_snapshots",
+   "t",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "offline_bundle/seeds/bootmortis_domains.txt",
+    "kb": 1768,
+    "lines": 127069
+   },
+   {
+    "path": "offline_bundle/seeds/awesome_iran_sites.json",
+    "kb": 281,
+    "lines": 9614
+   }
+  ],
+  "install_network": [],
+  "licenses": [],
+  "tests": [
+   "src/components/AcceptanceTestPanel.tsx:222",
+   "engine/acceptance_tests.py:419"
+  ]
+ },
+ "S-inkling-2-small": {
+  "vendored": {},
+  "patterns": {
+   "norm_zwnj": {
+    "n": 154,
+    "first": [
+     "src/components/ConnectivityBanner.tsx:26",
+     "src/components/ConnectivityBanner.tsx:28",
+     "src/components/StatusBadge.tsx:4"
+    ]
+   },
+   "user_overrides": {
+    "n": 15,
+    "first": [
+     "src/lib/effective.ts:1",
+     "src/lib/effective.ts:3",
+     "src/lib/effective.ts:9"
+    ]
+   },
+   "mark_working": {
+    "n": 33,
+    "first": [
+     "src/lib/effective.ts:6",
+     "src/lib/effective.ts:11",
+     "src/lib/search.ts:130"
+    ]
+   },
+   "filter_iframe": {
+    "n": 5,
+    "first": [
+     "src/lib/verify.ts:152",
+     "src/lib/verify.ts:153",
+     "src/lib/verify.ts:154"
+    ]
+   },
+   "playwright": {
+    "n": 6,
+    "first": [
+     "src/lib/verify.ts:268",
+     "src/lib/verify.ts:269",
+     "src/lib/dictionary.ts:11"
+    ]
+   },
+   "katana": {
+    "n": 5,
+    "first": [
+     "src/lib/verify.ts:268",
+     "src/app/about/page.tsx:12",
+     "src/app/about/page.tsx:26"
+    ]
+   },
+   "check_history": {
+    "n": 20,
+    "first": [
+     "src/lib/verify.ts:12",
+     "src/lib/verify.ts:281",
+     "src/lib/verify.ts:299"
+    ]
+   },
+   "www_variant": {
+    "n": 3,
+    "first": [
+     "src/lib/verify.ts:3",
+     "src/lib/verify.ts:173",
+     "src/app/about/page.tsx:17"
+    ]
+   },
+   "captcha": {
+    "n": 9,
+    "first": [
+     "src/lib/verify.ts:247",
+     "src/lib/html.ts:59",
+     "src/lib/html.ts:60"
+    ]
+   },
+   "trafilatura": {
+    "n": 2,
+    "first": [
+     "src/lib/html.ts:1",
+     "src/app/about/page.tsx:16"
+    ]
+   },
+   "login_detect": {
+    "n": 4,
+    "first": [
+     "src/lib/html.ts:64",
+     "src/lib/html.ts:67",
+     "src/lib/html.ts:69"
+    ]
+   },
+   "automaton_persist": {
+    "n": 3,
+    "first": [
+     "src/lib/tagger.ts:3",
+     "src/lib/tagger.ts:15",
+     "src/app/about/page.tsx:15"
+    ]
+   },
+   "wrong_tag": {
+    "n": 14,
+    "first": [
+     "src/lib/tagger.ts:83",
+     "src/db/schema.ts:128",
+     "src/app/api/sites/[id]/override/route.ts:12"
+    ]
+   },
+   "httpx_pd": {
+    "n": 4,
+    "first": [
+     "src/lib/dictionary.ts:11",
+     "src/app/about/page.tsx:10",
+     "src/app/about/page.tsx:26"
+    ]
+   },
+   "bertina": {
+    "n": 17,
+    "first": [
+     "src/lib/crawl.ts:408",
+     "src/lib/crawl.ts:409",
+     "src/lib/crawl.ts:415"
+    ]
+   },
+   "robots": {
+    "n": 21,
+    "first": [
+     "src/lib/crawl.ts:3",
+     "src/lib/crawl.ts:22",
+     "src/lib/crawl.ts:206"
+    ]
+   },
+   "rate_limit": {
+    "n": 23,
+    "first": [
+     "src/lib/crawl.ts:2",
+     "src/lib/crawl.ts:3",
+     "src/lib/crawl.ts:22"
+    ]
+   },
+   "pause_resume": {
+    "n": 23,
+    "first": [
+     "src/lib/crawl.ts:3",
+     "src/lib/crawl.ts:61",
+     "src/lib/crawl.ts:62"
+    ]
+   },
+   "frontier_queue": {
+    "n": 34,
+    "first": [
+     "src/lib/crawl.ts:4",
+     "src/lib/crawl.ts:10",
+     "src/lib/crawl.ts:40"
+    ]
+   },
+   "never_return": {
+    "n": 30,
+    "first": [
+     "src/lib/crawl.ts:91",
+     "src/lib/crawl.ts:92",
+     "src/lib/crawl.ts:156"
+    ]
+   },
+   "filter_subnet": {
+    "n": 3,
+    "first": [
+     "src/lib/settings.ts:16",
+     "src/lib/settings.ts:32",
+     "src/lib/settings.ts:42"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 1,
+    "first": [
+     "src/lib/settings.ts:31"
+    ]
+   },
+   "own_aho": {
+    "n": 1,
+    "first": [
+     "src/lib/ahocorasick.ts:19"
+    ]
+   },
+   "tsvector": {
+    "n": 3,
+    "first": [
+     "src/lib/search.ts:40",
+     "src/app/about/page.tsx:17",
+     "src/app/about/page.tsx:39"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 5,
+    "first": [
+     "src/lib/persian.ts:3",
+     "src/lib/persian.ts:21",
+     "src/lib/persian.ts:22"
+    ]
+   },
+   "stub_words": {
+    "n": 7,
+    "first": [
+     "src/app/globals.css:43",
+     "src/app/page.tsx:62",
+     "src/app/search/SearchClient.tsx:175"
+    ]
+   },
+   "rtl": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:28"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:28"
+    ]
+   },
+   "fts5": {
+    "n": 2,
+    "first": [
+     "src/app/about/page.tsx:17",
+     "src/app/about/page.tsx:39"
+    ]
+   },
+   "aparat": {
+    "n": 1,
+    "first": [
+     "src/app/about/page.tsx:29"
+    ]
+   },
+   "dnsx": {
+    "n": 1,
+    "first": [
+     "src/app/about/page.tsx:11"
+    ]
+   }
+  },
+  "files": {
+   "code": 42,
+   "loc": 3766,
+   "test_loc": 165
+  },
+  "tables": [
+   "check_history",
+   "crawl_jobs",
+   "frontier",
+   "links",
+   "matches",
+   "pages",
+   "settings",
+   "site_tags",
+   "sites",
+   "tag_suppressions",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "src/data/seed.json",
+    "kb": 1381,
+    "lines": 71514
+   }
+  ],
+  "install_network": [],
+  "licenses": [],
+  "tests": [
+   "scripts/acceptance.ts:165"
+  ]
+ },
+ "S-mistral-5-flash-max": {
+  "vendored": {
+   "./var": {
+    "mb": 26.5,
+    "files": 1634,
+    "native_so": 0,
+    "dist_info": 0
+   }
+  },
+  "patterns": {
+   "fts5": {
+    "n": 4,
+    "first": [
+     "src/components/jostar-app.tsx:333",
+     "src/components/jostar-app.tsx:420",
+     "engine/store.py:1"
+    ]
+   },
+   "force_or_trial_mode": {
+    "n": 2,
+    "first": [
+     "src/components/jostar-app.tsx:486",
+     "src/components/jostar-app.tsx:500"
+    ]
+   },
+   "bertina": {
+    "n": 11,
+    "first": [
+     "src/components/jostar-app.tsx:364",
+     "src/lib/offline-bundle.ts:51",
+     "engine/config.py:96"
+    ]
+   },
+   "norm_zwnj": {
+    "n": 55,
+    "first": [
+     "src/components/jostar-app.tsx:54",
+     "src/components/jostar-app.tsx:61",
+     "src/components/jostar-app.tsx:258"
+    ]
+   },
+   "rate_limit": {
+    "n": 16,
+    "first": [
+     "src/components/jostar-app.tsx:152",
+     "src/components/jostar-app.tsx:273",
+     "src/components/jostar-app.tsx:461"
+    ]
+   },
+   "pause_resume": {
+    "n": 34,
+    "first": [
+     "src/components/jostar-app.tsx:8",
+     "src/components/jostar-app.tsx:276",
+     "src/components/jostar-app.tsx:277"
+    ]
+   },
+   "httpx_pd": {
+    "n": 18,
+    "first": [
+     "src/components/jostar-app.tsx:420",
+     "src/components/jostar-app.tsx:471",
+     "src/components/jostar-app.tsx:474"
+    ]
+   },
+   "dnsx": {
+    "n": 10,
+    "first": [
+     "src/components/jostar-app.tsx:420",
+     "src/components/jostar-app.tsx:471",
+     "src/components/jostar-app.tsx:474"
+    ]
+   },
+   "katana": {
+    "n": 13,
+    "first": [
+     "src/components/jostar-app.tsx:420",
+     "src/components/jostar-app.tsx:471",
+     "src/components/jostar-app.tsx:474"
+    ]
+   },
+   "rtl": {
+    "n": 2,
+    "first": [
+     "src/components/jostar-app.tsx:491",
+     "src/app/layout.tsx:12"
+    ]
+   },
+   "stub_words": {
+    "n": 5,
+    "first": [
+     "src/components/jostar-app.tsx:345",
+     "src/components/jostar-app.tsx:433",
+     "src/components/jostar-app.tsx:435"
+    ]
+   },
+   "user_overrides": {
+    "n": 17,
+    "first": [
+     "src/components/jostar-app.tsx:250",
+     "src/components/jostar-app.tsx:385",
+     "src/components/jostar-app.tsx:386"
+    ]
+   },
+   "mark_working": {
+    "n": 19,
+    "first": [
+     "src/components/jostar-app.tsx:250",
+     "src/components/jostar-app.tsx:258",
+     "src/components/jostar-app.tsx:446"
+    ]
+   },
+   "wrong_tag": {
+    "n": 11,
+    "first": [
+     "src/components/jostar-app.tsx:250",
+     "src/components/jostar-app.tsx:253",
+     "src/components/jostar-app.tsx:385"
+    ]
+   },
+   "captcha": {
+    "n": 10,
+    "first": [
+     "src/components/jostar-app.tsx:401",
+     "src/components/jostar-app.tsx:433",
+     "src/components/jostar-app.tsx:486"
+    ]
+   },
+   "login_detect": {
+    "n": 9,
+    "first": [
+     "src/components/jostar-app.tsx:486",
+     "src/lib/api-helpers.ts:23",
+     "engine/config.py:50"
+    ]
+   },
+   "ssrf_guard": {
+    "n": 20,
+    "first": [
+     "src/lib/api-helpers.ts:26",
+     "src/lib/connectivity.ts:25",
+     "engine/config.py:74"
+    ]
+   },
+   "subprocess": {
+    "n": 4,
+    "first": [
+     "src/lib/engine-adapter.ts:3",
+     "engine/engine.py:109",
+     "engine/engine.py:111"
+    ]
+   },
+   "check_history": {
+    "n": 6,
+    "first": [
+     "src/lib/engine-adapter.ts:8",
+     "src/lib/engine-adapter.ts:94",
+     "src/db/schema.ts:38"
+    ]
+   },
+   "never_return": {
+    "n": 21,
+    "first": [
+     "src/lib/engine-adapter.ts:141",
+     "src/lib/data.ts:24",
+     "src/lib/data.ts:29"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 3,
+    "first": [
+     "src/lib/utils.ts:22",
+     "src/lib/utils.ts:23",
+     "engine/config.py:33"
+    ]
+   },
+   "frontier_queue": {
+    "n": 8,
+    "first": [
+     "src/lib/types.ts:34",
+     "src/db/schema.ts:72",
+     "engine/store.py:57"
+    ]
+   },
+   "aparat": {
+    "n": 1,
+    "first": [
+     "src/lib/offline-bundle.ts:24"
+    ]
+   },
+   "bale": {
+    "n": 1,
+    "first": [
+     "src/lib/offline-bundle.ts:25"
+    ]
+   },
+   "www_variant": {
+    "n": 15,
+    "first": [
+     "src/lib/offline-bundle.ts:23",
+     "src/lib/offline-bundle.ts:24",
+     "engine/config.py:112"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:12"
+    ]
+   },
+   "filter_subnet": {
+    "n": 3,
+    "first": [
+     "engine/engine.py:61",
+     "engine/engine.py:63",
+     "engine/engine.py:414"
+    ]
+   },
+   "filter_iframe": {
+    "n": 2,
+    "first": [
+     "engine/engine.py:412",
+     "engine/engine.py:413"
+    ]
+   },
+   "automaton_persist": {
+    "n": 2,
+    "first": [
+     "engine/engine.py:466",
+     "engine/engine.py:489"
+    ]
+   },
+   "pyahocorasick": {
+    "n": 3,
+    "first": [
+     "engine/engine.py:49",
+     "engine/engine.py:472",
+     "engine/engine.py:483"
+    ]
+   },
+   "playwright": {
+    "n": 7,
+    "first": [
+     "engine/engine.py:326",
+     "engine/engine.py:331",
+     "engine/engine.py:333"
+    ]
+   },
+   "trafilatura": {
+    "n": 5,
+    "first": [
+     "engine/engine.py:57",
+     "engine/engine.py:59",
+     "engine/engine.py:368"
+    ]
+   }
+  },
+  "files": {
+   "code": 31,
+   "loc": 3047,
+   "test_loc": 173
+  },
+  "tables": [
+   "app_settings",
+   "check_history",
+   "connection_events",
+   "crawl_jobs",
+   "links",
+   "outgoing_connections",
+   "pages",
+   "pages_fts",
+   "search_cache",
+   "sites",
+   "tags",
+   "user_overrides"
+  ],
+  "data_files": [
+   {
+    "path": "offline_bundle/initial/iran-hosted-domains.txt",
+    "kb": 1768,
+    "lines": 127069
+   },
+   {
+    "path": "engine/dictionary.txt",
+    "kb": 6,
+    "lines": 312
+   }
+  ],
+  "install_network": [],
+  "licenses": [],
+  "tests": [
+   "engine/test_acceptance.py:173"
+  ]
+ },
+ "S-muse-ember-max": {
+  "vendored": {},
+  "patterns": {
+   "norm_zwnj": {
+    "n": 183,
+    "first": [
+     "src/components/gate-banner.tsx:46",
+     "src/components/gate-banner.tsx:62",
+     "src/components/gate-banner.tsx:64"
+    ]
+   },
+   "bertina": {
+    "n": 17,
+    "first": [
+     "src/lib/seed-sites.ts:15",
+     "src/lib/seed-sites.ts:249",
+     "src/lib/crawler.ts:354"
+    ]
+   },
+   "aparat": {
+    "n": 1,
+    "first": [
+     "src/lib/seed-sites.ts:19"
+    ]
+   },
+   "bale": {
+    "n": 1,
+    "first": [
+     "src/lib/seed-sites.ts:31"
+    ]
+   },
+   "own_aho": {
+    "n": 2,
+    "first": [
+     "src/lib/aho.ts:16",
+     "src/lib/aho.ts:50"
+    ]
+   },
+   "frontier_queue": {
+    "n": 7,
+    "first": [
+     "src/lib/aho.ts:42",
+     "src/lib/aho.ts:46",
+     "src/lib/aho.ts:48"
+    ]
+   },
+   "tsvector": {
+    "n": 7,
+    "first": [
+     "src/lib/crawler.ts:218",
+     "src/lib/crawler.ts:229",
+     "src/lib/crawler.ts:312"
+    ]
+   },
+   "rate_limit": {
+    "n": 10,
+    "first": [
+     "src/lib/crawler.ts:383",
+     "src/lib/crawler.ts:496",
+     "src/lib/crawler.ts:555"
+    ]
+   },
+   "pause_resume": {
+    "n": 25,
+    "first": [
+     "src/lib/crawler.ts:566",
+     "src/lib/dictionary.ts:156",
+     "src/lib/jobs.ts:10"
+    ]
+   },
+   "katana": {
+    "n": 4,
+    "first": [
+     "src/lib/crawler.ts:19",
+     "src/app/architecture/page.tsx:37",
+     "src/app/architecture/page.tsx:38"
+    ]
+   },
+   "trafilatura": {
+    "n": 5,
+    "first": [
+     "src/lib/crawler.ts:19",
+     "src/db/schema.ts:97",
+     "src/app/architecture/page.tsx:43"
+    ]
+   },
+   "user_overrides": {
+    "n": 25,
+    "first": [
+     "src/lib/crawler.ts:7",
+     "src/lib/crawler.ts:163",
+     "src/lib/crawler.ts:164"
+    ]
+   },
+   "wrong_tag": {
+    "n": 16,
+    "first": [
+     "src/lib/crawler.ts:164",
+     "src/lib/tests.ts:341",
+     "src/db/schema.ts:23"
+    ]
+   },
+   "never_return": {
+    "n": 27,
+    "first": [
+     "src/lib/crawler.ts:306",
+     "src/lib/crawler.ts:313",
+     "src/lib/crawler.ts:338"
+    ]
+   },
+   "www_variant": {
+    "n": 2,
+    "first": [
+     "src/lib/gate.ts:65",
+     "src/lib/verifier.ts:145"
+    ]
+   },
+   "norm_yeh_kaf": {
+    "n": 9,
+    "first": [
+     "src/lib/normalize.ts:7",
+     "src/lib/normalize.ts:12",
+     "src/lib/normalize.ts:13"
+    ]
+   },
+   "filter_subnet": {
+    "n": 13,
+    "first": [
+     "src/lib/verifier.ts:30",
+     "src/lib/verifier.ts:31",
+     "src/lib/verifier.ts:33"
+    ]
+   },
+   "filter_iframe": {
+    "n": 10,
+    "first": [
+     "src/lib/verifier.ts:31",
+     "src/lib/verifier.ts:81",
+     "src/lib/verifier.ts:82"
+    ]
+   },
+   "check_history": {
+    "n": 18,
+    "first": [
+     "src/lib/verifier.ts:2",
+     "src/lib/verifier.ts:257",
+     "src/lib/verifier.ts:264"
+    ]
+   },
+   "mark_working": {
+    "n": 12,
+    "first": [
+     "src/lib/verifier.ts:272",
+     "src/lib/verifier.ts:277",
+     "src/db/schema.ts:23"
+    ]
+   },
+   "captcha": {
+    "n": 12,
+    "first": [
+     "src/lib/verifier.ts:49",
+     "src/lib/verifier.ts:50",
+     "src/lib/verifier.ts:51"
+    ]
+   },
+   "login_detect": {
+    "n": 11,
+    "first": [
+     "src/lib/verifier.ts:63",
+     "src/lib/verifier.ts:64",
+     "src/lib/verifier.ts:65"
+    ]
+   },
+   "foreign_dns_literal": {
+    "n": 2,
+    "first": [
+     "src/lib/settings.ts:8",
+     "src/app/settings/page.tsx:81"
+    ]
+   },
+   "dnsx": {
+    "n": 5,
+    "first": [
+     "src/lib/fetcher.ts:8",
+     "src/lib/fetcher.ts:83",
+     "src/app/architecture/page.tsx:25"
+    ]
+   },
+   "fts5": {
+    "n": 4,
+    "first": [
+     "src/db/schema.ts:16",
+     "src/db/schema.ts:101",
+     "src/app/architecture/page.tsx:61"
+    ]
+   },
+   "rtl": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:15"
+    ]
+   },
+   "lang_fa": {
+    "n": 1,
+    "first": [
+     "src/app/layout.tsx:15"
+    ]
+   },
+   "httpx_pd": {
+    "n": 3,
+    "first": [
+     "src/app/architecture/page.tsx:19",
+     "src/app/architecture/page.tsx:20",
+     "src/app/architecture/page.tsx:172"
+    ]
+   },
+   "stub_words": {
+    "n": 7,
+    "first": [
+     "src/app/search/page.tsx:99",
+     "src/app/tags/page.tsx:88",
+     "src/app/tags/page.tsx:94"
+    ]
+   },
+   "robots": {
+    "n": 1,
+    "first": [
+     "src/app/connections/page.tsx:115"
+    ]
+   }
+  },
+  "files": {
+   "code": 45,
+   "loc": 5508,
+   "test_loc": 116
+  },
+  "tables": [
+   "check_history",
+   "connections",
+   "crawl_jobs",
+   "dictionary",
+   "links",
+   "overrides",
+   "pages",
+   "settings",
+   "sites",
+   "tags",
+   "verify_jobs"
+  ],
+  "data_files": [],
+  "install_network": [],
+  "licenses": [],
+  "tests": [
+   "src/app/tests/page.tsx:103",
+   "src/app/api/tests/route.ts:13"
+  ]
+ }
+}

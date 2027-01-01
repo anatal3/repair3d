@@ -1,0 +1,9 @@
+{
+ "name": "mis",
+ "add_http": 403,
+ "add_answer": "{\"ok\": false, \"error\": \"برای جلوگیری از اتصال ناخواسته، آدرس‌های canary بین‌المللی پیکربندی نشده‌اند؛ نوشتن قفل است.\", \"connectivity\": {\"state\": \"unconfigured\", \"canWrite\": false, \"checkedAt\": null, \"message\": \"برای جلوگیری از اتصال ناخواسته، آدرس‌های canary بین‌المللی پیکربندی نشده‌اند؛ نوشتن قفل ا",
+ "stored": false,
+ "row": "null",
+ "crawl_answer": "{}",
+ "pass": true
+}

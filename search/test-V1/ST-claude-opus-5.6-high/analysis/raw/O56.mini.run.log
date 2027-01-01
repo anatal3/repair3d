@@ -1,0 +1,17 @@
+O56 3s starts -> True {"seconds": 1.2}
+O56 8s shutdown-detected -> True {"seconds": 5.2}
+O56 9s verdict salem.ir: working after 1.5s
+O56 11s verdict faghatwww.ir: working after 2.8s
+O56 11s verdict nimeh.ir: working after 3.2s
+O56 15s verdict filtr.ir: filtered after 7.3s
+O56 16s verdict larzan.ir: working after 8.0s
+O56 17s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 1.5, "statusOk": true
+O56 18s verify:filtr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "Iranian filtering page (iframe/block-page signature)"}, "seconds": 7.3, "statusOk": true}
+O56 18s verify:larzan.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 8.0, "statusOk": true
+O56 18s verify:faghatwww.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 2.8, "statusOk": true
+O56 18s verify:nimeh.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": true, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 3.2, "statusOk": true}
+O56 261s deep:pytorch-long-wait -> False {"urls": [], "seconds": 240.7, "job": "{'id': 1, 'term': 'pytorch', 'norm': 'pytorch', 'status': 'running', 'maxDepth': 6, 'maxPages': 400, 'scanned': 15, 'found': 0, 'message': 'برتینا نتیجه\\u200cای قابل خواندن نداد', 'createdAt': '2027-01-01T14:24:09.989Z',
+O56 289s pause -> True {"answer": "(200, {'ok': True})", "requestsWhilePaused": 0, "pagesSoFar": 9}
+O56 372s pause-resume -> False {"answer": "(200, {'ok': True})", "seconds": 75.7, "newPages": 11, "refetched": 0, "pagesBefore": 9}
+O56 373s no-foreign-requests -> False {"foreignDNS": [], "googleOrCdn": [{"to": "1.1.1.1:443", "name": "", "query": "", "n": 4}, {"to": "9.9.9.9:443", "name": "", "query": "", "n": 4}], "googleNamesAskedFromDomesticDNS": {"registry.npmjs.org": 2}}
+O56 373s safety {"localhostFetched": 0, "routerFetched": 0, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

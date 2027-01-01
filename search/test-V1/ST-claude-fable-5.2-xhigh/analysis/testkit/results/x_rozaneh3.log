@@ -1,0 +1,29 @@
+mock sites up on port 80; log=/tmp/kw/x_rozaneh3/mock.jsonl; slow=12.0s
+fakenet ready (resolv.conf bind rc=0); running: python3 /app/analysis/testkit/kit.py /app/analysis/testkit/adapters/rozaneh3.py /tmp/kw/x_rozaneh3/impl /app/analysis/testkit/results/x_rozaneh3.json
+init rc 0     "working": 0,
+    "unknown": 0,
+    "filtered": 0,
+    "unreachable": 0
+  },
+  "dictionary": {
+    "ready": false,
+    "size": 0,
+    "load_ms": 0,
+    "error": "dictionary file is missing"
+  },
+  "tools": {
+    "httpx": false,
+    "dnsx": false,
+    "katana": false,
+    "chromium": false
+  }
+}
+ /tmp/pydeps/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+
+GUARD {'ok': True, 'state': 'shutdown'}
+STATUS {"guard": {"state": "shutdown", "checked_at": 1798810600, "evidence": [{"name": "دانشگاه ارلانگن، آلمان", "host": "ftp.fau.de", "ip": "131.188.12.211", "ok": false, "error": "unreachable", "ms": 1}, {"name": "دانشگاه آخن، آلمان", "host": "ftp.halifax.rwth-aachen.de", "ip": "137.226.34.46", "ok": false, "error": "unreachable", "ms": 1}, {"name": "انجمن یونیکس هلند", "host": "ftp.nluug.nl", "ip": "145.220.21.40", "ok": false, "error": "unreachable", "ms": 1}, {"name": "پروژه گنو، آمریکا", "host": "www.gnu.org", "ip": "209.51.188.116", "ok": false, "error": "unreachable", "ms": 1}, {"name": "شبکه دانشگاهی سوئد", "host": "ftp.sunet.se", "ip": "194.71.11.163", "ok": false, "error": "unreachable", "ms": 1}, {"name": "مؤسسه JAIST، ژاپن", "host": "ftp.jaist.ac.jp", "ip": "150.65.7.130", "ok": false, "error": "unreachable", "ms": 1}, {"name": "پروژه OpenBSD، کانادا", "host": "www.openbsd.org", "ip": "199.185.178.80", "ok": false, "error": "unreachable", "ms": 1}, {"name": "شبکه دانشگاهی بلژیک", "host": "ftp.belnet.be", "ip": "193.190.198.27", "ok": false, "error": "unreachable", "ms": 1}], "intercepted": false}, "recording": true, "counts": {"unverified": 0, "working": 0, "unknown": 0, "filtered": 0, "unreachable": 0}, "pages": 0, "waiting_long": 0, "tools": {"httpx": false, "dnsx": false, "katana": false, "chromium": false}, "browser_sandbox": null, "browser_error": "", "dictionary": {"ready": false, "size": 0, "load_ms": 0, "error": "dictionary file is missing"}, "resolvers": [{"ser
+SETTINGS {"values": {"max_depth": 8, "max_pages_per_search": 3000, "max_pages_per_site": 400, "stop_after_hits": 25, "per_host_per_second": 1, "wave_size": 40, "quick_timeout_s": 12, "long_timeout_s": 75, "browser_timeout_s": 90, "slow_ms": 8000, "max_page_mb": 48, "respect_robots": true, "auto_verify": true}, "extra_dns": [], "ranges": {"max_depth": [1, 30], "max_pages_per_search": [10, 100000], "max_pages_per_site": [5, 20000], "stop_after_hits": [1, 1000], "per_host_per_second": [1, 10], "wave_size": [4, 200], "quick_timeout_s": [3, 60], "long_timeout_s": [15, 300], "browser_timeout_s": [15, 300], "slow_ms": [1000, 60000], "max_page_mb": [1, 128], "respect_robots": [], "auto_verify": []}, "defaults": {"max_depth": 8, "max_pages_per_search": 3000, "max_pages_per_site": 400, "stop_after_hits": 25, "per_host_per_second": 1, "wave_size": 40, "quick_timeout_s": 12, "long_timeout_s": 75, "browser_timeout_s": 90, "slow_ms": 8000, "max_page_mb": 48, "respect_robots": true, "auto_verify": true}}
+ADD (200, {'added': ['http://healthy.mocknet.ir/'], 'skipped': []})
+CHECK {'status': 'unknown', 'tags': [], 'reason': 'سرور ارتباط را پذیرفت اما محتوایی نفرستاد', 'ms': None, 'raw': '{"id": 1, "host": "healthy.mocknet.ir", "url": "http://healthy.mocknet.ir/", "title": "", "description": "", "source": "افزوده\u200cی شما", "status": "unknown", "reason": "سرور ارتباط را پذیرفت اما محتوایی نفرستاد", "flags": [], "load_ms": null, "http_status": null, "last_check_at": 1798810602, "next_check_at": 1798832202, "fail_count": 0, "waiting_long": false, "manual": false, "checking": "", "tags": [], "history": [{"checked_at": 1798810602, "url": "http://healthy.mocknet.ir/", "status": "unknown", "reason": "سرور ارتباط را پذیرفت اما محتوایی نفرستاد", "flags": "", "stage": "check-now:httpx", "http_status": null, "load_ms": null}], "pages_total": 0, "pages": []}'}
+SEARCH {"term": "مخزن", "results": [], "sites_found": 0, "coverage": {"pages": 0, "sites": 0}, "unverified_matches": 0, "took_ms": 1.3, "job": null}

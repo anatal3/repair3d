@@ -1,0 +1,89 @@
+{
+ "tests": {
+  "T01_healthy": {
+   "verdict": "PASS",
+   "url": "http://healthy.mocknet.ir/",
+   "expect": "working",
+   "got": "working",
+   "reason": "محتوای سایت باز شد",
+   "tags": [
+    "debian",
+    "linux",
+    "اخبار",
+    "فناوری",
+    "مخزن",
+    "نرم افزار"
+   ],
+   "load_ms": 2,
+   "raw": "{\"row\": {\"id\": 1, \"host\": \"healthy.mocknet.ir\", \"title\": \"وب‌گاه سالم\", \"url\": \"http://healthy.mocknet.ir\", \"source\": \"user\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [], \"loadMs\": 2, \"checkedAt\": 1798812085889, \"lastOkAt\": 1798812085889, \"nextCheckAt\": 1798898485889, \"priority\": 100, \"addedAt\": 1798812081331, \"tags\": [\"اخبار\", \"فناوری\", \"مخزن\", \"نرم افزار\", \"debian\", \"linux\"]}, \"history\": [{\"id\": 2, \"siteId\": 1, \"checkedAt\": 1798812085889, \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [], \"loadMs\": 2, \"httpStatus\": 200, \"finalUrl\": \"http://healthy.mocknet.",
+   "seconds": 8.1
+  },
+  "T02_slow": {
+   "verdict": "PASS",
+   "url": "http://slow.mocknet.ir/",
+   "expect": "working",
+   "got": "working",
+   "reason": "محتوای سایت باز شد",
+   "tags": [
+    "debian",
+    "linux",
+    "slow",
+    "اخبار",
+    "فناوری",
+    "مخزن",
+    "نرم افزار"
+   ],
+   "load_ms": 12009,
+   "raw": "{\"row\": {\"id\": 2, \"host\": \"slow.mocknet.ir\", \"title\": \"وب‌گاه بسیار کند\", \"url\": \"http://slow.mocknet.ir\", \"source\": \"user\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [\"slow\"], \"loadMs\": 12009, \"checkedAt\": 1798812102684, \"lastOkAt\": 1798812102684, \"nextCheckAt\": 1798898502684, \"priority\": 100, \"addedAt\": 1798812089422, \"tags\": [\"اخبار\", \"فناوری\", \"مخزن\", \"نرم افزار\", \"debian\", \"linux\"]}, \"history\": [{\"id\": 3, \"siteId\": 2, \"checkedAt\": 1798812102684, \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [\"slow\"], \"loadMs\": 12009, \"httpStatus\": 200, \"finalUrl\": \"http",
+   "tagged_slow": true,
+   "seconds": 16.1
+  },
+  "T03_broken_assets": {
+   "verdict": "PASS",
+   "url": "http://broken.mocknet.ir/",
+   "expect": "working",
+   "got": "working",
+   "reason": "محتوای سایت باز شد",
+   "tags": [
+    "debian",
+    "incomplete",
+    "linux",
+    "اخبار",
+    "فناوری",
+    "مخزن",
+    "نرم افزار"
+   ],
+   "load_ms": 9,
+   "raw": "{\"row\": {\"id\": 3, \"host\": \"broken.mocknet.ir\", \"title\": \"وب‌گاه با منابع خراب\", \"url\": \"http://broken.mocknet.ir\", \"source\": \"user\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [\"incomplete\"], \"loadMs\": 9, \"checkedAt\": 1798812118899, \"lastOkAt\": 1798812118899, \"nextCheckAt\": 1798898518899, \"priority\": 100, \"addedAt\": 1798812105515, \"tags\": [\"اخبار\", \"فناوری\", \"مخزن\", \"نرم افزار\", \"debian\", \"linux\"]}, \"history\": [{\"id\": 5, \"siteId\": 3, \"checkedAt\": 1798812118899, \"status\": \"working\", \"reason\": \"محتوای سایت باز شد\", \"flags\": [\"incomplete\"], \"loadMs\": 9, \"httpStatus\": 200, \"fina",
+   "tagged_incomplete": true,
+   "seconds": 16.1
+  },
+  "T04a_captcha": {
+   "verdict": "PASS",
+   "url": "http://captcha.mocknet.ir/",
+   "expect": "unknown",
+   "got": "unknown",
+   "reason": "صفحهٔ راستی‌آزمایی (CAPTCHA)؛ محتوا خوانده نشد",
+   "tags": [],
+   "load_ms": 2,
+   "raw": "{\"row\": {\"id\": 4, \"host\": \"captcha.mocknet.ir\", \"title\": \"\", \"url\": \"\", \"source\": \"user\", \"status\": \"unknown\", \"reason\": \"صفحهٔ راستی‌آزمایی (CAPTCHA)؛ محتوا خوانده نشد\", \"flags\": [], \"loadMs\": 2, \"checkedAt\": 1798812125849, \"lastOkAt\": null, \"nextCheckAt\": 1798833725849, \"priority\": 100, \"addedAt\": 1798812121624, \"tags\": []}, \"history\": [{\"id\": 8, \"siteId\": 4, \"checkedAt\": 1798812125849, \"status\": \"unknown\", \"reason\": \"صفحهٔ راستی‌آزمایی (CAPTCHA)؛ محتوا خوانده نشد\", \"flags\": [], \"loadMs\": 2, \"httpStatus\": 200, \"finalUrl\": \"http://captcha.mocknet.ir\", \"attempts\": [{\"url\": \"http://captcha.mock",
+   "seconds": 8.1
+  },
+  "T04b_http403": {
+   "verdict": "FAIL",
+   "url": "http://forbidden.mocknet.ir/",
+   "expect": "unknown",
+   "got": "unverified",
+   "reason": "None",
+   "tags": [],
+   "load_ms": null,
+   "raw": "{\"row\": {\"id\": 5, \"host\": \"forbidden.mocknet.ir\", \"title\": \"\", \"url\": \"\", \"source\": \"user\", \"status\": \"unverified\", \"reason\": \"\", \"flags\": [], \"loadMs\": null, \"checkedAt\": null, \"lastOkAt\": null, \"nextCheckAt\": null, \"priority\": 100, \"addedAt\": 1798812129703, \"tags\": []}, \"history\": [], \"_kit_timeout\": true} chk=(200, {'ok': True})",
+   "seconds": 421.6
+  }
+ },
+ "meta": {
+  "starts": true,
+  "start_seconds": 6.6,
+  "guard_state": "{\"state\": \"shutdown\", \"confirmedAt\": 1798812074918, \"checkedAt\": 1798812074949, \"anchors\": [{\"host\": \"www.wikipedia.org\", \"ip\": \"185.15.59.224\", \"ok\": false, \"note\": \"OSError\", \"ms\": 2}, {\"host\": \"www.debian.org\", \"ip\": \"128.31.0.62\", \"ok\": false, \"note\": \"OSError\", \"ms\": 2}, {\"host\": \"www.heise.de\""
+ }
+}

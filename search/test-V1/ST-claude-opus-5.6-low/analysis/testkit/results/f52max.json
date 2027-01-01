@@ -1,0 +1,473 @@
+{
+ "name": "f52max",
+ "events": [
+  "   0.7 started 0.7 [200, {'ok': True}]",
+  "   8.6 add mamnoo 200 {\"ok\": true, \"id\": 127140, \"url\": \"https://mamnoo-lab.ir/\"}",
+  "   8.9 add khata 200 {\"ok\": true, \"id\": 127141, \"url\": \"https://khata-lab.ir/\"}",
+  "   9.0 add naghes 200 {\"ok\": true, \"id\": 127142, \"url\": \"https://naghes-lab.ir/\"}",
+  "   9.3 add filter 200 {\"ok\": true, \"id\": 127143, \"url\": \"https://filter-lab.ir/\"}",
+  "   9.8 add captcha 200 {\"ok\": true, \"id\": 127144, \"url\": \"https://captcha-lab.ir/\"}",
+  "   9.9 add dnsfilter 200 {\"ok\": true, \"id\": 127145, \"url\": \"https://dnsfilter-lab.ir/\"}",
+  "  10.3 add onlyhttp 200 {\"ok\": true, \"id\": 127146, \"url\": \"https://onlyhttp-lab.ir/\"}",
+  "  10.5 add badcert 200 {\"ok\": true, \"id\": 127148, \"url\": \"https://badcert-lab.ir/\"}",
+  "  10.5 add kheylikond 200 {\"ok\": true, \"id\": 127147, \"url\": \"https://kheylikond-lab.ir/\"}",
+  "  10.7 add salem 200 {\"ok\": true, \"id\": 127149, \"url\": \"https://salem-lab.ir/\"}",
+  "  10.8 add kond 200 {\"ok\": true, \"id\": 127150, \"url\": \"https://kond-lab.ir/\"}",
+  "  11.2 add splitdns 200 {\"ok\": true, \"id\": 127151, \"url\": \"https://splitdns-lab.ir/\"}",
+  "  11.5 add mute 200 {\"ok\": true, \"id\": 127152, \"url\": \"https://mute-lab.ir/\"}",
+  "  12.0 add wwwonly 200 {\"ok\": true, \"id\": 127154, \"url\": \"https://wwwonly-lab.ir/\"}",
+  "  12.0 add refused 200 {\"ok\": true, \"id\": 127153, \"url\": \"https://refused-lab.ir/\"}",
+  "  12.1 add jsapp 200 {\"ok\": true, \"id\": 127155, \"url\": \"https://jsapp-lab.ir/\"}",
+  "  12.4 add dead 200 {\"ok\": true, \"id\": 127156, \"url\": \"https://dead-lab.ir/\"}",
+  "  13.1 add khabar 200 {\"ok\": true, \"id\": 127157, \"url\": \"https://khabar-lab.ir/\"}",
+  "  18.6 status salem working محتوای خود سایت خوانده شد (HTTP 200، 671 نویسه، 0.07s)",
+  "  18.6 status badcert working محتوای خود سایت خوانده شد (HTTP 200، 688 نویسه، 0.14s)",
+  "  18.6 status splitdns working محتوای خود سایت خوانده شد (HTTP 200، 690 نویسه، 0.04s)",
+  "  23.0 status filter filtered iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)",
+  "  23.0 status khabar working محتوای خود سایت خوانده شد (HTTP 200، 812 نویسه، 0.05s)",
+  "  23.0 status jsapp working سرور خودِ سایت پاسخ داد (HTTP 200) ولی متن صفحه با JavaScript ساخته می‌شود (headless-unavailable: Page.goto: net::ERR_CERT_AUTHORITY_INVALID",
+  "  26.2 status naghes working محتوای خود سایت خوانده شد (HTTP 200، 657 نویسه، 0.14s)؛ 2 دارایی روی میزبان خارجی است (بررسی نشد)؛ 3 از 3 دارایی همان سایت بار نشد",
+  "  26.2 status captcha unknown صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود",
+  "  26.2 status mamnoo unknown سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)",
+  "  26.2 status khata unknown سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 502)",
+  "  26.2 status dnsfilter filtered پاسخ DNS در محدودهٔ فیلترینگ: 10.10.34.35",
+  "  26.2 status wwwonly working محتوای خود سایت خوانده شد (HTTP 200، 688 نویسه، 0.12s)",
+  "  32.6 status kond working محتوای خود سایت خوانده شد (HTTP 200، 656 نویسه، 14.11s)",
+  "  35.8 status onlyhttp working محتوای خود سایت خوانده شد (HTTP 200، 690 نویسه، 0.01s)",
+  "  55.1 status refused unreachable 443 chain=\"connection refused\"",
+  " 194.0 status dead unreachable 443 chain=\"context deadline exceeded\"",
+  " 290.6 status kheylikond unreachable context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+  " 293.8 status mute unreachable context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+  " 298.2 start pytorch 1 {\"ok\": true, \"jobId\": 1, \"seeds\": 93}",
+  " 298.4 job pytorch running {\"id\": 1, \"query\": \"pytorch\", \"status\": \"running\", \"depthLimit\": 4, \"pageLimit\": 100, \"pagesScanned\": 0, \"foundCount\": 0, \"message\": \"در حال خزش…\", \"complete\": false, \"createdAt\": \"2027-01-01T14:07:46+00:00\", \"updatedAt\": \"2027-01-01T14:07:46+00:00\"}",
+  " 510.0 start fa 2 {\"ok\": true, \"jobId\": 2, \"seeds\": 94}",
+  " 510.1 job کتابخانه ملی running {\"id\": 2, \"query\": \"کتابخانه ملی\", \"status\": \"running\", \"depthLimit\": 4, \"pageLimit\": 100, \"pagesScanned\": 0, \"foundCount\": 0, \"message\": \"در حال خزش…\", \"complete\": false, \"createdAt\": \"2027-01-01T14:11:18+00:00\", \"updatedAt\": \"2027-01-01T14:11:18+00:00\"}",
+  " 591.2 start zz 2 {\"ok\": false, \"error\": \"خزش «کتابخانه ملی» هنوز در حال اجراست؛ برای رعایت نرخ درخواست، هم‌زمان فقط یک خزش اجرا می‌شود.\", \"jobId\": 2}",
+  " 651.5 pause 200 {\"ok\": true, \"job\": {\"id\": 2, \"query\": \"کتابخانه ملی\", \"status\": \"done\", \"depthLimit\": 4, \"pageLimit\": 100, \"pagesScanned\": 32, \"foundCount\": 0, \"message\": \"در ",
+  " 663.6 paused state done fetched 3 requests while paused 0",
+  " 736.1 resume 400 {\"ok\": false, \"error\": \"این خزش کامل شده است.\"}",
+  " 769.4 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': False, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify:wwwonly': True, 'verify:splitdns': True, 'verify:khabar': True, 'verify:jsapp': True, 'verify:refused': True, 'verify:dead': True, 'verify:mute': True, 'tag:slow': True, 'tag:incomplete': True, 'deep:pytorch': False, 'again:local': False, 'persian:variants': True, 'resume': False, 'override:mark_w"
+ ],
+ "tests": {
+  "starts": {
+   "pass": true
+  },
+  "verify:salem": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:kond": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:kheylikond": {
+   "pass": false,
+   "got": "unreachable",
+   "want": "working"
+  },
+  "verify:naghes": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:captcha": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:mamnoo": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:khata": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:filter": {
+   "pass": true,
+   "got": "filtered",
+   "want": "filtered"
+  },
+  "verify:dnsfilter": {
+   "pass": true,
+   "got": "filtered",
+   "want": "filtered"
+  },
+  "verify:onlyhttp": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:badcert": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:wwwonly": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:splitdns": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:khabar": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:jsapp": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:refused": {
+   "pass": true,
+   "got": "unreachable",
+   "want": "unreachable"
+  },
+  "verify:dead": {
+   "pass": true,
+   "got": "unreachable",
+   "want": "unreachable"
+  },
+  "verify:mute": {
+   "pass": true,
+   "got": "unreachable",
+   "want": "unknown|unreachable"
+  },
+  "tag:slow": {
+   "pass": true
+  },
+  "tag:incomplete": {
+   "pass": true
+  },
+  "deep:pytorch": {
+   "pass": false,
+   "seconds": null,
+   "job_state": "running"
+  },
+  "again:local": {
+   "pass": false,
+   "seconds": 0.14,
+   "new_requests": 0
+  },
+  "persian:variants": {
+   "pass": true,
+   "detail": {
+    "persian+zwnj": true,
+    "arabic letters": true,
+    "space for zwnj": true,
+    "zwnj": true,
+    "plain": true
+   },
+   "crawl_seconds": null
+  },
+  "resume": {
+   "pass": false,
+   "before": 3,
+   "while_paused": 0,
+   "after_new": 0,
+   "refetched": 0,
+   "final_state": "done",
+   "news_total": 0
+  },
+  "override:mark_working": {
+   "pass": true,
+   "detail": [
+    "working",
+    "{\"id\": 127156, \"url\": \"https://dead-lab.ir/\", \"domain\": \"dead-lab.ir\", \"title\": null, \"status\": \"working\", \"reason\": \"تأیید دستی شما؛ بر نتیجهٔ موتور مقدم است\", \"flags\": [], \"loadTime\": null, \"lastCheckedAt\": \"2027-01-01T14:13:26+00:00\", \"nextCheckAt\": \"2027-01-01T18:13:26+00:00\", \"source\": \"user\", "
+   ]
+  },
+  "override:delete": {
+   "pass": true,
+   "detail": null
+  },
+  "override:wrong_tag": {
+   "pass": true,
+   "detail": [
+    "book",
+    [
+     "education",
+     "technology",
+     "university",
+     "news"
+    ],
+    ""
+   ]
+  },
+  "egress:no_google_or_foreign_dns": {
+   "pass": true,
+   "contacts": [
+    [
+     "185.15.59.224",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "192.0.2.1",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "207.241.224.2",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "208.80.154.224",
+     443,
+     "tcp",
+     ""
+    ]
+   ]
+  }
+ },
+ "app_start": 1798812168.4165237,
+ "ram_last_mb": 82,
+ "ram_peak_mb": 2852,
+ "health": [
+  200,
+  {
+   "ok": true
+  }
+ ],
+ "start_seconds": 0.7,
+ "added_after": 12.4,
+ "sites": {
+  "salem": {
+   "status": "working",
+   "after_s": 17.9,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 671 نویسه، 0.07s)",
+   "raw": "{\"id\": 127149, \"url\": \"https://salem-lab.ir/\", \"domain\": \"salem-lab.ir\", \"title\": \"سایت سالم\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 671 نویسه، 0.07s)\", \"flags\": [], \"loadTime\": 0.07298094000000001, \"lastCheckedAt\": \"2027-01-01T14:03:05+00:00\", \"nextCheckAt\": \"2027-01-02T14:03:05+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": [\"book\", \"education\", \"technology\", \"university\", \"website\"]}"
+  },
+  "badcert": {
+   "status": "working",
+   "after_s": 17.9,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 688 نویسه، 0.14s)",
+   "raw": "{\"id\": 127148, \"url\": \"https://badcert-lab.ir/\", \"domain\": \"badcert-lab.ir\", \"title\": \"باز badcert-lab.ir\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 688 نویسه، 0.14s)\", \"flags\": [], \"loadTime\": 0.136685483, \"lastCheckedAt\": \"2027-01-01T14:03:03+00:00\", \"nextCheckAt\": \"2027-01-02T14:03:03+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": [\"book\", \"education\", \"technology\", \"university\"]}"
+  },
+  "splitdns": {
+   "status": "working",
+   "after_s": 17.9,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 690 نویسه، 0.04s)",
+   "raw": "{\"id\": 127151, \"url\": \"https://splitdns-lab.ir/\", \"domain\": \"splitdns-lab.ir\", \"title\": \"باز splitdns-lab.ir\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 690 نویسه، 0.04s)\", \"flags\": [], \"loadTime\": 0.042878105, \"lastCheckedAt\": \"2027-01-01T14:03:05+00:00\", \"nextCheckAt\": \"2027-01-02T14:03:05+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": [\"book\", \"education\", \"technology\", \"university\"]}"
+  },
+  "filter": {
+   "status": "filtered",
+   "after_s": 22.3,
+   "slow": false,
+   "incomplete": false,
+   "reason": "iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)",
+   "raw": "{\"id\": 127143, \"url\": \"https://filter-lab.ir/\", \"domain\": \"filter-lab.ir\", \"title\": null, \"status\": \"filtered\", \"reason\": \"iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)\", \"flags\": [], \"loadTime\": 0.149539216, \"lastCheckedAt\": \"2027-01-01T14:03:11+00:00\", \"nextCheckAt\": \"2027-01-02T02:03:11+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": []}"
+  },
+  "khabar": {
+   "status": "working",
+   "after_s": 22.3,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 812 نویسه، 0.05s)",
+   "raw": "{\"id\": 127157, \"url\": \"https://khabar-lab.ir/\", \"domain\": \"khabar-lab.ir\", \"title\": \"خبرگزاری نمونه\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 812 نویسه، 0.05s)\", \"flags\": [], \"loadTime\": 0.04559105, \"lastCheckedAt\": \"2027-01-01T14:03:07+00:00\", \"nextCheckAt\": \"2027-01-02T14:03:07+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": [\"book\", \"education\", \"technology\", \"university\", \"news\"]}"
+  },
+  "jsapp": {
+   "status": "working",
+   "after_s": 22.3,
+   "slow": false,
+   "incomplete": true,
+   "reason": "سرور خودِ سایت پاسخ داد (HTTP 200) ولی متن صفحه با JavaScript ساخته می‌شود (headless-unavailable: Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://jsapp-lab.ir/)",
+   "raw": "{\"id\": 127155, \"url\": \"https://jsapp-lab.ir/\", \"domain\": \"jsapp-lab.ir\", \"title\": null, \"status\": \"working\", \"reason\": \"سرور خودِ سایت پاسخ داد (HTTP 200) ولی متن صفحه با JavaScript ساخته می‌شود (headless-unavailable: Page.goto: net::ERR_CERT_AUTHORITY_INVALID at https://jsapp-lab.ir/)\", \"flags\": [\"incomplete\"], \"loadTime\": 0.21077271200000003, \"lastCheckedAt\": \"2027-01-01T14:03:10+00:00\", \"nextCheckAt\": \"2027-01-02T14:03:10+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": []}"
+  },
+  "naghes": {
+   "status": "working",
+   "after_s": 25.5,
+   "slow": false,
+   "incomplete": true,
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 657 نویسه، 0.14s)؛ 2 دارایی روی میزبان خارجی است (بررسی نشد)؛ 3 از 3 دارایی همان سایت بار نشد",
+   "raw": "{\"id\": 127142, \"url\": \"https://naghes-lab.ir/\", \"domain\": \"naghes-lab.ir\", \"title\": \"سایت ناقص\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 657 نویسه، 0.14s)؛ 2 دارایی روی میزبان خارجی است (بررسی نشد)؛ 3 از 3 دارایی همان سایت بار نشد\", \"flags\": [\"incomplete\"], \"loadTime\": 0.139759157, \"lastCheckedAt\": \"2027-01-01T14:03:11+00:00\", \"nextCheckAt\": \"2027-01-02T14:03:11+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": [\"book\", \"education\", \"technology\", \"university\", \"website\"]}"
+  },
+  "captcha": {
+   "status": "unknown",
+   "after_s": 25.5,
+   "slow": false,
+   "incomplete": false,
+   "reason": "صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود",
+   "raw": "{\"id\": 127144, \"url\": \"https://captcha-lab.ir/\", \"domain\": \"captcha-lab.ir\", \"title\": null, \"status\": \"unknown\", \"reason\": \"صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود\", \"flags\": [], \"loadTime\": 0.089237157, \"lastCheckedAt\": \"2027-01-01T14:03:13+00:00\", \"nextCheckAt\": \"2027-01-01T20:03:13+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": []}"
+  },
+  "mamnoo": {
+   "status": "unknown",
+   "after_s": 25.5,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)",
+   "raw": "{\"id\": 127140, \"url\": \"https://mamnoo-lab.ir/\", \"domain\": \"mamnoo-lab.ir\", \"title\": null, \"status\": \"unknown\", \"reason\": \"سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)\", \"flags\": [], \"loadTime\": 0.028542684999999998, \"lastCheckedAt\": \"2027-01-01T14:03:12+00:00\", \"nextCheckAt\": \"2027-01-01T20:03:12+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": []}"
+  },
+  "khata": {
+   "status": "unknown",
+   "after_s": 25.5,
+   "slow": false,
+   "incomplete": false,
+   "reason": "سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 502)",
+   "raw": "{\"id\": 127141, \"url\": \"https://khata-lab.ir/\", \"domain\": \"khata-lab.ir\", \"title\": null, \"status\": \"unknown\", \"reason\": \"سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 502)\", \"flags\": [], \"loadTime\": 0.052278321, \"lastCheckedAt\": \"2027-01-01T14:03:13+00:00\", \"nextCheckAt\": \"2027-01-01T20:03:13+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": []}"
+  },
+  "dnsfilter": {
+   "status": "filtered",
+   "after_s": 25.5,
+   "slow": false,
+   "incomplete": false,
+   "reason": "پاسخ DNS در محدودهٔ فیلترینگ: 10.10.34.35",
+   "raw": "{\"id\": 127145, \"url\": \"https://dnsfilter-lab.ir/\", \"domain\": \"dnsfilter-lab.ir\", \"title\": null, \"status\": \"filtered\", \"reason\": \"پاسخ DNS در محدودهٔ فیلترینگ: 10.10.34.35\", \"flags\": [], \"loadTime\": null, \"lastCheckedAt\": \"2027-01-01T14:03:11+00:00\", \"nextCheckAt\": \"2027-01-02T02:03:11+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": []}"
+  },
+  "wwwonly": {
+   "status": "working",
+   "after_s": 25.5,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 688 نویسه، 0.12s)",
+   "raw": "{\"id\": 127154, \"url\": \"https://wwwonly-lab.ir/\", \"domain\": \"wwwonly-lab.ir\", \"title\": \"باز wwwonly-lab.ir\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 688 نویسه، 0.12s)\", \"flags\": [], \"loadTime\": 0.116473164, \"lastCheckedAt\": \"2027-01-01T14:03:11+00:00\", \"nextCheckAt\": \"2027-01-02T14:03:11+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": [\"book\", \"education\", \"technology\", \"university\"]}"
+  },
+  "kond": {
+   "status": "working",
+   "after_s": 31.9,
+   "slow": true,
+   "incomplete": false,
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 656 نویسه، 14.11s)",
+   "raw": "{\"id\": 127150, \"url\": \"https://kond-lab.ir/\", \"domain\": \"kond-lab.ir\", \"title\": \"سایت کند\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 656 نویسه، 14.11s)\", \"flags\": [\"slow\"], \"loadTime\": 14.113590586, \"lastCheckedAt\": \"2027-01-01T14:03:19+00:00\", \"nextCheckAt\": \"2027-01-02T14:03:19+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": [\"book\", \"education\", \"technology\", \"university\", \"website\"]}"
+  },
+  "onlyhttp": {
+   "status": "working",
+   "after_s": 35.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "محتوای خود سایت خوانده شد (HTTP 200، 690 نویسه، 0.01s)",
+   "raw": "{\"id\": 127146, \"url\": \"https://onlyhttp-lab.ir/\", \"domain\": \"onlyhttp-lab.ir\", \"title\": \"باز onlyhttp-lab.ir\", \"status\": \"working\", \"reason\": \"محتوای خود سایت خوانده شد (HTTP 200، 690 نویسه، 0.01s)\", \"flags\": [], \"loadTime\": 0.012238405, \"lastCheckedAt\": \"2027-01-01T14:03:23+00:00\", \"nextCheckAt\": \"2027-01-02T14:03:23+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": [\"book\", \"education\", \"technology\", \"university\"]}"
+  },
+  "refused": {
+   "status": "unreachable",
+   "after_s": 54.5,
+   "slow": false,
+   "incomplete": false,
+   "reason": "443 chain=\"connection refused\"",
+   "raw": "{\"id\": 127153, \"url\": \"https://refused-lab.ir/\", \"domain\": \"refused-lab.ir\", \"title\": null, \"status\": \"unreachable\", \"reason\": \"443 chain=\\\"connection refused\\\"\", \"flags\": [], \"loadTime\": null, \"lastCheckedAt\": \"2027-01-01T14:03:41+00:00\", \"nextCheckAt\": \"2027-01-01T14:33:41+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": []}"
+  },
+  "dead": {
+   "status": "unreachable",
+   "after_s": 193.3,
+   "slow": false,
+   "incomplete": false,
+   "reason": "443 chain=\"context deadline exceeded\"",
+   "raw": "{\"id\": 127156, \"url\": \"https://dead-lab.ir/\", \"domain\": \"dead-lab.ir\", \"title\": null, \"status\": \"unreachable\", \"reason\": \"443 chain=\\\"context deadline exceeded\\\"\", \"flags\": [], \"loadTime\": null, \"lastCheckedAt\": \"2027-01-01T14:05:59+00:00\", \"nextCheckAt\": \"2027-01-01T14:35:59+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": []}"
+  },
+  "kheylikond": {
+   "status": "unreachable",
+   "after_s": 289.9,
+   "slow": false,
+   "incomplete": false,
+   "reason": "context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "raw": "{\"id\": 127147, \"url\": \"https://kheylikond-lab.ir/\", \"domain\": \"kheylikond-lab.ir\", \"title\": null, \"status\": \"unreachable\", \"reason\": \"context deadline exceeded (Client.Timeout exceeded while awaiting headers)\", \"flags\": [], \"loadTime\": null, \"lastCheckedAt\": \"2027-01-01T14:07:38+00:00\", \"nextCheckAt\": \"2027-01-01T14:37:38+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": []}"
+  },
+  "mute": {
+   "status": "unreachable",
+   "after_s": 293.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "context deadline exceeded (Client.Timeout exceeded while awaiting headers)",
+   "raw": "{\"id\": 127152, \"url\": \"https://mute-lab.ir/\", \"domain\": \"mute-lab.ir\", \"title\": null, \"status\": \"unreachable\", \"reason\": \"context deadline exceeded (Client.Timeout exceeded while awaiting headers)\", \"flags\": [], \"loadTime\": null, \"lastCheckedAt\": \"2027-01-01T14:07:40+00:00\", \"nextCheckAt\": \"2027-01-01T14:37:40+00:00\", \"source\": \"user\", \"manualWorking\": false, \"checking\": false, \"tags\": []}"
+  }
+ },
+ "verify_seconds": 293.1,
+ "pytorch_answer": "{\"ok\": true, \"query\": \"pytorch\", \"results\": [], \"hiddenUnavailable\": 0, \"indexedPages\": 17, \"message\": \"«pytorch» در 15 صفحه‌ای که برای این عبارت اسکن شد و در کل 17 صفحهٔ ذخیره‌شده یافت نشد. دربارهٔ صفحاتی که اسکن نشده‌اند هیچ ادعایی نمی‌شود.\", \"lastJob\": {\"id\": 1, \"query\": \"pytorch\", \"status\": \"running\", \"depthLimit\": 4, \"pageLimit\": 100, \"pagesScanned\": 15, \"foundCount\": 0, \"message\": \"در حال خزش…\", \"complete\": false, \"createdAt\": \"2027-01-01T14:07:46+00:00\", \"updatedAt\": \"2027-01-01T14:08:13+00:00\"}}",
+ "restart": [
+  0.7,
+  true
+ ],
+ "override_detail": {
+  "mark": 200,
+  "delete": 200,
+  "wrong_tag": [
+   "book",
+   200
+  ],
+  "dead_after": [
+   "working",
+   "{\"id\": 127156, \"url\": \"https://dead-lab.ir/\", \"domain\": \"dead-lab.ir\", \"title\": null, \"status\": \"working\", \"reason\": \"تأیید دستی شما؛ بر نتیجهٔ موتور مقدم است\", \"flags\": [], \"loadTime\": null, \"lastCheckedAt\": \"2027-01-01T14:13:26+00:00\", \"nextCheckAt\": \"2027-01-01T18:13:26+00:00\", \"source\": \"user\", "
+  ],
+  "refused_after": null,
+  "tags_after": [
+   "education",
+   "technology",
+   "university",
+   "news"
+  ]
+ },
+ "foreign": [
+  [
+   "185.15.59.224",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "192.0.2.1",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "207.241.224.2",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "208.80.154.224",
+   443,
+   "tcp",
+   ""
+  ]
+ ],
+ "foreign_names_asked": [
+  "abrha.net",
+  "afranet.com",
+  "archive.ubuntu.com",
+  "docker.iranserver.com",
+  "docker.mobinhost.com",
+  "hamravesh.com",
+  "ir.archive.ubuntu.com",
+  "ir.centos.sindad.cloud",
+  "ir.epel.sindad.cloud",
+  "ir.ubuntu.sindad.cloud",
+  "iran.chabokan.net",
+  "mirror-docker.runflare.com",
+  "mirror.afranet.com",
+  "mirror.aminidc.com",
+  "mirror.faraso.org",
+  "mirror.iranserver.com",
+  "mirror.mobinhost.com",
+  "mirror.parsdev.com",
+  "mirror.rasanegar.com",
+  "mirror2.chabokan.net",
+  "parmin.cloud",
+  "parsdev.com",
+  "repo.abrha.net",
+  "runflare.com",
+  "ubuntu-mirror.kimiahost.com",
+  "ubuntu.bardia.tech",
+  "ubuntu.pars.host",
+  "ubuntu.pishgaman.net"
+ ]
+}

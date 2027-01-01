@@ -1,0 +1,56 @@
+O56 3s starts -> True {"seconds": 1.2}
+O56 8s shutdown-detected -> True {"seconds": 5.3}
+O56 13s verdict salem.ir: working after 5.1s
+O56 15s verdict naghes.ir: working after 6.9s
+O56 15s verdict nimeh.ir: working after 7.4s
+O56 16s verdict jsonly.ir: working after 7.8s
+O56 16s verdict gavahi.ir: working after 8.5s
+O56 17s verdict larzan.ir: working after 8.8s
+O56 17s verdict faghatwww.ir: working after 9.0s
+O56 17s verdict kapcha.ir: unknown after 9.4s
+O56 18s verdict mamnoo.ir: unknown after 9.6s
+O56 18s verdict khata.ir: unknown after 10.0s
+O56 18s verdict filtr.ir: filtered after 10.3s
+O56 18s verdict dnsfiltr.ir: filtered after 10.5s
+O56 19s verdict vorood.ir: working after 11.3s
+O56 19s verdict maghale.ir: working after 11.5s
+O56 20s verdict nimfiltr.ir: working after 11.7s
+O56 20s verdict kotah.ir: working after 11.9s
+O56 20s verdict khata200.ir: unknown after 12.2s
+O56 32s verdict chekeh.ir: working after 23.9s
+O56 80s verdict kond.ir: working after 72.3s
+O56 144s no verdict after add, pressing check-now: ['khamoosh.ir', 'marde.ir']
+O56 185s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 5.1, "statusOk": true
+O56 185s verify:kond.ir -> True {"want": "working+slow", "got": {"status": "working", "slow": true, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 72.3, "statusOk":
+O56 185s verify:chekeh.ir -> True {"want": "working+slow", "got": {"status": "working", "slow": true, "incomplete": true, "tags": ["#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#دانشگاه", "#ورزش", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 23.9, "statusOk": 
+O56 186s verify:naghes.ir -> True {"want": "working+incomplete", "got": {"status": "working", "slow": false, "incomplete": true, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 6.9, "statu
+O56 186s verify:nimeh.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": true, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 7.4, "statusOk": true}
+O56 186s verify:jsonly.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": true, "tags": [], "reason": "page shell only (JavaScript site)"}, "seconds": 7.8, "statusOk": true}
+O56 186s verify:gavahi.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 8.5, "statusOk": true
+O56 187s verify:larzan.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 8.8, "statusOk": true
+O56 187s verify:faghatwww.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 9.0, "statusOk": true
+O56 187s verify:kapcha.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "CAPTCHA / anti-bot challenge"}, "seconds": 9.4, "statusOk": true}
+O56 187s verify:mamnoo.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "forbidden (403)"}, "seconds": 9.6, "statusOk": true}
+O56 187s verify:khata.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "server error 500"}, "seconds": 10.0, "statusOk": true}
+O56 188s verify:filtr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "Iranian filtering page (iframe/block-page signature)"}, "seconds": 10.3, "statusOk": true}
+O56 188s verify:dnsfiltr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "DNS returned a filtering address (10.10.34.0/24)"}, "seconds": 10.5, "statusOk": true}
+O56 188s verify:khamoosh.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56 188s verify:marde.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56 189s verify:vorood.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["#کتاب", "#فروشگاه", "#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#سلامت"], "reason": "HTTP 200"}, "seconds": 11.3, "statusOk": tr
+O56 189s verify:maghale.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 11.5, "statusOk": tru
+O56 189s verify:nimfiltr.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}, "seconds": 11.7, "statusOk": tru
+O56 189s verify:kotah.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 200"}, "seconds": 11.9, "statusOk": true}
+O56 190s verify:khata200.ir -> False {"want": "working", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "HTTP 404"}, "seconds": 12.2, "statusOk": false}
+O56 294s deep:pytorch-4-links -> False {"urls": [], "seconds": 100.9, "otherUrlsReturned": []}
+O56 298s search-again-local -> False {"ms": 7, "hits": [], "refetched": []}
+O56 298s persian-variants -> True {"variants": {"fa-ye-kaf": true, "arabic-ye-kaf": true, "space-for-zwnj": true, "joined": false, "single-fa": true, "ye": true}}
+O56 301s bertina -> True {"asked": 2, "resultFetched": 1, "seconds": 3.0}
+O56 304s directory-extraction -> True {"seconds": 3.7, "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "answer": "(200, {'url': 'http://fehrest.ir/'})"}
+O56 324s override:mark-working -> True {"now": "working", "afterRecheck": "working"}
+O56 324s override:wrong-tag -> True {"tag": "#دانشگاه", "now": true, "afterRecheck": true, "answer": "(200, {'ok': True})"}
+O56 324s override:delete -> True {"now": true, "afterReAdd": true, "answer": "(200, {'ok': True})", "reAdd": "(400, {'error': 'این نشانی قبلاً حذف شده و برنمی\\u200cگردد', 'connected': False})"}
+O56 326s recheck-revived -> True {"seconds": 0.6, "got": {"status": "working", "slow": true, "incomplete": false, "tags": ["#دانشگاه", "#ورزش", "#پایتون", "#لینوکس", "#اموزش", "#ایران", "#برنامه_نویسی", "#کتاب", "#سلامت", "#اقتصاد"], "reason": "HTTP 200"}}
+O56 355s pause -> False {"answer": "(404, {'_raw': '<!DOCTYPE html><html lang=\"fa\" dir=\"rtl\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"wid", "requestsWhilePaused": 8, "pagesSoFar": 20}
+O56 438s pause-resume -> False {"answer": "(404, {'_raw': '<!DOCTYPE html><html lang=\"fa\" dir=\"rtl\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"/><link", "seconds": 75.6, "newPages": 0, "refetched": 0, "pagesBefore": 20}
+O56 439s no-foreign-requests -> False {"foreignDNS": [], "googleOrCdn": [{"to": "151.101.0.1:443", "name": "registry.npmjs.org", "query": "", "n": 2}, {"to": "1.1.1.1:443", "name": "", "query": "", "n": 4}, {"to": "9.9.9.9:443", "name": "", "query": "", "n": 4}], "googleNamesAskedFromDomesticDNS":
+O56 439s safety {"localhostFetched": 0, "routerFetched": 0, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

@@ -1,0 +1,46 @@
+   0.8 started 0.8 [200, {'ok': True, 'engine': 'down'}]
+  20.9 add kond 200 {"added": 1, "problems": []}
+  20.9 add salem 200 {"added": 1, "problems": []}
+  20.9 add khata 200 {"added": 1, "problems": []}
+  20.9 add kheylikond 200 {"added": 1, "problems": []}
+  20.9 add filter 200 {"added": 1, "problems": []}
+  21.0 add captcha 200 {"added": 1, "problems": []}
+  21.0 add dnsfilter 200 {"added": 1, "problems": []}
+  21.0 add mamnoo 200 {"added": 1, "problems": []}
+  21.0 add onlyhttp 200 {"added": 1, "problems": []}
+  21.0 add badcert 200 {"added": 1, "problems": []}
+  21.0 add naghes 200 {"added": 1, "problems": []}
+  21.0 add khabar 200 {"added": 1, "problems": []}
+  21.0 add splitdns 200 {"added": 1, "problems": []}
+  21.0 add wwwonly 200 {"added": 1, "problems": []}
+  21.0 add jsapp 200 {"added": 1, "problems": []}
+  21.1 add mute 200 {"added": 1, "problems": []}
+  21.1 add refused 200 {"added": 1, "problems": []}
+  21.1 add dead 200 {"added": 1, "problems": []}
+  36.1 status kond working 14 ثانیه طول کشید
+  45.2 status salem working محتوای سایت باز شد
+  45.2 status naghes working 2 فایل از سرور دیگری می‌خواهد
+  45.2 status onlyhttp working محتوای سایت باز شد
+  45.2 status badcert working محتوای سایت باز شد
+  45.2 status splitdns working محتوای سایت باز شد
+  45.2 status khabar working محتوای سایت باز شد
+  48.2 status khata unknown سرور پشت‌صحنه‌اش پاسخ نمی‌دهد (HTTP 502)
+  54.2 status dnsfilter filtered دی‌ان‌اس آن را به صفحه‌ی فیلترینگ می‌فرستد
+  57.2 status captcha unknown صفحه‌ی ضدربات نشان می‌دهد
+  57.2 status filter filtered قاب (iframe) صفحه‌ی فیلترینگ تزریق شده است
+  57.2 status jsapp working محتوای سایت باز شد
+  63.2 status mamnoo unknown سرور اجازه‌ی دسترسی نداد (HTTP 403)
+  81.3 status wwwonly working محتوای سایت باز شد
+ 102.3 status refused unreachable سرورش به اتصال جواب نداد
+ 114.4 status kheylikond working 38 ثانیه طول کشید
+ 267.8 status dead unreachable در زمان مقرر پاسخ نداد
+ 285.8 status mute unknown اتصال برقرار شد ولی پاسخی نیامد
+ 285.9 start pytorch 1 {"id": 1}
+ 285.9 job pytorch running {"id": 1, "term": "pytorch", "state": "running", "note": null, "alive": false, "scanned": 0, "waiting": 0, "errors": 0, "robots": 0, "sitesHit": 0, "pagesHit": 0, "bertina": null, "current": "", "maxPages": 3000, "maxDepth": 8, "stopAfter": 5, "createdAt": 179
+ 300.7 start fa 2 {"id": 2}
+ 300.8 job کتابخانه ملی running {"id": 2, "term": "کتابخانه ملی", "state": "running", "note": null, "alive": false, "scanned": 0, "waiting": 0, "errors": 0, "robots": 0, "sitesHit": 0, "pagesHit": 0, "bertina": null, "current": "", "maxPages": 3000, "maxDepth": 8, "stopAfter": 5, "createdAt"
+ 381.9 start zz 3 {"id": 3}
+ 442.1 pause 200 {"ok": true}
+ 454.1 paused state paused fetched 0 requests while paused 0
+ 480.6 resume 200 {"ok": true}
+ 568.6 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': True, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify

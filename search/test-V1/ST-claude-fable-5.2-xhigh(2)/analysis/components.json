@@ -1,0 +1,1262 @@
+{
+ "generated_by": "analysis/build_tables.py",
+ "evidence_levels": {
+  "VERIFIED": "ran in analysis/testkit",
+  "READ": "code inspected only",
+  "CLAIMED": "README only"
+ },
+ "license_note": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+ "components": [
+  {
+   "id": "verify-b3",
+   "source_folder": "search/S-claude-opus-5.6-max(3)",
+   "paths": [
+    "engine/rozaneh/verify.py",
+    "engine/rozaneh/classify.py",
+    "engine/rozaneh/tools.py",
+    "engine/rozaneh/browser.py"
+   ],
+   "component": "A — verification engine",
+   "score": 5,
+   "dependencies": [
+    "dnsx",
+    "httpx (binary)",
+    "dnspython",
+    "playwright (optional)"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "base (no extraction)",
+   "evidence_level": "VERIFIED",
+   "evidence": "T1–T6c all PASS with the pinned binaries (testkit/results/S-claude-opus-5.6-max(3).json); without them T1–T3 fail (…no-pd-binaries.json). verify.py:101 quick(), :123 long(), :179 render(), :202 _check_assets(), :304 check_now()."
+  },
+  {
+   "id": "verify-peyda",
+   "source_folder": "search/S-claude-opus-5.6-max",
+   "paths": [
+    "engine/peyda/verify.py",
+    "engine/peyda/classify.py",
+    "engine/peyda/resolver.py"
+   ],
+   "component": "A — verification engine",
+   "score": 5,
+   "dependencies": [
+    "dnsx/httpx",
+    "dnspython"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "needs adapter (different db layer)",
+   "evidence_level": "VERIFIED",
+   "evidence": "T1–T6c all PASS (results/S-claude-opus-5.6-max.json)."
+  },
+  {
+   "id": "verify-roozaneh",
+   "source_folder": "search/S-claude-fable-5.2-high",
+   "paths": [
+    "engine/roozaneh/verify.py",
+    "engine/roozaneh/classify.py",
+    "engine/roozaneh/resolver.py"
+   ],
+   "component": "A — verification engine",
+   "score": 5,
+   "dependencies": [
+    "dnsx/httpx",
+    "dnspython",
+    "cryptography"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "needs adapter",
+   "evidence_level": "VERIFIED",
+   "evidence": "T1–T6c all PASS. verify.py:140 _quality() (slow/incomplete/bad-certificate marks), :157 _certificate(), :206 quick() 'Failures are NOT verdicts'. classify.py:30-52 structural vs. word markers, OONI block hosts."
+  },
+  {
+   "id": "guard-b3",
+   "source_folder": "search/S-claude-opus-5.6-max(3)",
+   "paths": [
+    "engine/rozaneh/guard.py",
+    "engine/rozaneh/egress.py",
+    "engine/config/guard_anchors.json",
+    "engine/config/blocked_hosts.txt",
+    "engine/config/resolvers.json"
+   ],
+   "component": "B — filtering + shutdown detection",
+   "score": 4.5,
+   "dependencies": [
+    "dnspython"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "base (no extraction)",
+   "evidence_level": "VERIFIED",
+   "evidence": "Shutdown recognised in the rig; T5a/T5b PASS; packet log: 18 domestic resolvers, 9 fixed-IP non-Google anchors on :443, no Google/CDN/foreign-DNS name or address (results/SUMMARY.json)."
+  },
+  {
+   "id": "guard-roozaneh",
+   "source_folder": "search/S-claude-fable-5.2-high",
+   "paths": [
+    "engine/roozaneh/guard.py",
+    "engine/roozaneh/gateway.py",
+    "engine/roozaneh/netinfo.py",
+    "engine/roozaneh/foreign-services.txt",
+    "engine/seed/ir-cidr.txt"
+   ],
+   "component": "B — filtering + shutdown detection",
+   "score": 4.5,
+   "dependencies": [
+    "cryptography"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "needs adapter",
+   "evidence_level": "VERIFIED",
+   "evidence": "guard.py:24 NO_CHECK_TIME (wrong laptop clock), :69 _intercepts() (detects a captive/intercepting network), :99 confirm(since). One leak seen: DNS lookup of fonts.googleapis.com while checking a page's assets."
+  },
+  {
+   "id": "crawler-b3",
+   "source_folder": "search/S-claude-opus-5.6-max(3)",
+   "paths": [
+    "engine/rozaneh/crawl.py",
+    "engine/rozaneh/extract.py",
+    "engine/rozaneh/urls.py",
+    "engine/rozaneh/indexer.py"
+   ],
+   "component": "C — deep crawler, queue, resume",
+   "score": 4.5,
+   "dependencies": [
+    "trafilatura",
+    "courlan",
+    "Protego",
+    "lxml"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "base (no extraction)",
+   "evidence_level": "VERIFIED",
+   "evidence": "T7 exact URL in 55.7 s, T8 zero new requests, T9 pause/resume PASS, 7 loop-trap pages. Own asyncio crawler (677 lines) — katana is not used for the crawl."
+  },
+  {
+   "id": "crawler-peyda",
+   "source_folder": "search/S-claude-opus-5.6-max",
+   "paths": [
+    "engine/peyda/spider.py",
+    "engine/peyda/jobs.py",
+    "engine/peyda/extract.py"
+   ],
+   "component": "C — deep crawler, queue, resume",
+   "score": 4.5,
+   "dependencies": [
+    "Scrapy",
+    "scrapy-playwright",
+    "Twisted"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "tightly coupled (Scrapy process + its db layer)",
+   "evidence_level": "VERIFIED",
+   "evidence": "T7 in 23.1 s, T9 PASS, only 1 loop-trap page fetched (best). jobs.py:107 replaces PYTHONPATH for the spider subprocess (packages must be in site-packages)."
+  },
+  {
+   "id": "section-anchor",
+   "source_folder": "search/S-claude-fable-5.2-high",
+   "paths": [
+    "engine/roozaneh/spider.py",
+    "engine/roozaneh/extract.py (pick of heading ids)"
+   ],
+   "component": "C — deep crawler, queue, resume",
+   "score": 4.5,
+   "dependencies": [
+    "Scrapy"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "needs adapter (port the idea: nearest heading id → url#id)",
+   "evidence_level": "VERIFIED",
+   "evidence": "hits row returned http://deep.mocksite.ir/mirror/pypi/simple/pkg-17/#wheels — exact page AND section."
+  },
+  {
+   "id": "bertina-b3",
+   "source_folder": "search/S-claude-opus-5.6-max(3)",
+   "paths": [
+    "engine/rozaneh/crawl.py (Bertina seeding)",
+    "engine/rozaneh/urls.py:130"
+   ],
+   "component": "D — Bertina adapter",
+   "score": 4.5,
+   "dependencies": [],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "base (no extraction)",
+   "evidence_level": "VERIFIED",
+   "evidence": "3 HTTPS requests reached the mock Bertina and its results were crawled. Real Bertina markup not tested by anyone."
+  },
+  {
+   "id": "initial-db-data",
+   "source_folder": "search/S-claude-opus-5.6-xhigh",
+   "paths": [
+    "offline_bundle/initial/*",
+    "engine/build_db.py",
+    "offline_bundle/dictionary.tsv"
+   ],
+   "component": "E — link/directory extraction, initial DB, sources",
+   "score": 5,
+   "dependencies": [],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "needs adapter (write rows into the base schema)",
+   "evidence_level": "VERIFIED",
+   "evidence": "First start built 136,623 sites from 7 sources (iran-hosted-domains 86,078 · +chocolate4u 40,981 · IrWatch 9,496 · Mirava 63 · awesome-iran 3 · chabokan 1 · 9craft 1) — daemon log of the run."
+  },
+  {
+   "id": "seed-builder",
+   "source_folder": "search/S-claude-opus-5.6-max",
+   "paths": [
+    "engine/tools/build_seed.py",
+    "engine/data/snapshots/*.tsv",
+    "engine/data/core.tsv"
+   ],
+   "component": "E — link/directory extraction, initial DB, sources",
+   "score": 3.5,
+   "dependencies": [],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "standalone",
+   "evidence_level": "READ",
+   "evidence": "Builder and snapshots exist; output files are not committed, so the engine does not start from the raw repo."
+  },
+  {
+   "id": "dictionary-data",
+   "source_folder": "search/S-claude-opus-5.6-xhigh",
+   "paths": [
+    "offline_bundle/dictionary.tsv (232,811 lines)",
+    "engine/build_dictionary.py",
+    "engine/tagger.py"
+   ],
+   "component": "F — tagging, dictionary, Persian normalization",
+   "score": 4.5,
+   "dependencies": [
+    "pyahocorasick"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "needs adapter (column format)",
+   "evidence_level": "VERIFIED",
+   "evidence": "Tags produced for crawled pages and Wrong-tag survived re-check (T10c PASS). Only implementation that ships a large dictionary in the repo."
+  },
+  {
+   "id": "tagger-peyda",
+   "source_folder": "search/S-claude-opus-5.6-max",
+   "paths": [
+    "engine/peyda/tagger.py",
+    "engine/peyda/text.py",
+    "engine/tools/build_dictionary.py"
+   ],
+   "component": "F — tagging, dictionary, Persian normalization",
+   "score": 4,
+   "dependencies": [
+    "pyahocorasick"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "standalone (69 lines)",
+   "evidence_level": "VERIFIED",
+   "evidence": "tagger.py:26-38 automaton saved to disk keyed by dictionary checksum; :43-58 title×5 / path×4 / headings×2 weighting. T10c and T11 PASS with a small dictionary."
+  },
+  {
+   "id": "persian-normalise",
+   "source_folder": "search/S-claude-fable-5.2-high",
+   "paths": [
+    "engine/roozaneh/text.py",
+    "engine/roozaneh/chars.json",
+    "src/lib/text.ts"
+   ],
+   "component": "F — tagging, dictionary, Persian normalization",
+   "score": 3.5,
+   "dependencies": [],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "standalone",
+   "evidence_level": "VERIFIED",
+   "evidence": "T11 PASS; one character table shared by Python and TypeScript; 'کتاب خانه' also finds 'کتابخانه' (src/lib/text.ts:26-28)."
+  },
+  {
+   "id": "schema-b3",
+   "source_folder": "search/S-claude-opus-5.6-max(3)",
+   "paths": [
+    "engine/rozaneh/db.py",
+    "engine/rozaneh/indexer.py",
+    "engine/rozaneh/server.py:101-138"
+   ],
+   "component": "G — schema, FTS5, overrides",
+   "score": 4.5,
+   "dependencies": [
+    "SQLite ≥ 3.35 with FTS5"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "base (no extraction)",
+   "evidence_level": "VERIFIED",
+   "evidence": "T10a/T10b PASS, T10c not testable (no dictionary shipped). Works on the sandbox's SQLite 3.40."
+  },
+  {
+   "id": "search-b3",
+   "source_folder": "search/S-claude-opus-5.6-max(3)",
+   "paths": [
+    "engine/rozaneh/search.py",
+    "engine/rozaneh/fa.py"
+   ],
+   "component": "H — search and ranking",
+   "score": 4.5,
+   "dependencies": [],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "base (no extraction)",
+   "evidence_level": "VERIFIED",
+   "evidence": "T8 PASS with zero new requests, T11 PASS (all four spellings)."
+  },
+  {
+   "id": "ui-b3",
+   "source_folder": "search/S-claude-opus-5.6-max(3)",
+   "paths": [
+    "src/components/*.tsx",
+    "src/lib/engine-route.ts",
+    "src/lib/engine-process.ts",
+    "src/app/api/engine/**"
+   ],
+   "component": "I — UI (Persian, RTL)",
+   "score": 4,
+   "dependencies": [
+    "Next.js 16",
+    "@fontsource-variable/vazirmatn (local)"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "base (no extraction)",
+   "evidence_level": "READ",
+   "evidence": "Type-checks (tsc exit 0). Not looked at in a browser: no visual verification for any implementation."
+  },
+  {
+   "id": "ui-sources-view",
+   "source_folder": "search/S-claude-opus-5.6-max(4)",
+   "paths": [
+    "src/components/sources-view.tsx",
+    "src/components/progress.tsx"
+   ],
+   "component": "I — UI (Persian, RTL)",
+   "score": 4,
+   "dependencies": [
+    "Next.js 16"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "needs adapter (different API shape)",
+   "evidence_level": "READ",
+   "evidence": "Separate sources page and live progress component; tsc exit 0."
+  },
+  {
+   "id": "bundle-r4",
+   "source_folder": "search/S-claude-opus-5.6-max(4)",
+   "paths": [
+    "bundle/fetch-runtime.sh",
+    "bundle/build-bundle.sh",
+    "bundle/install.sh",
+    "engine/rozaneh/wheels.py"
+   ],
+   "component": "J — offline bundle + installer",
+   "score": 4,
+   "dependencies": [
+    "python-build-standalone",
+    "node",
+    "chrome-headless-shell"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "needs adapter (paths)",
+   "evidence_level": "READ",
+   "evidence": "fetch-runtime.sh:12-21 every download pinned by SHA-256; install.sh has no network command; wheels.py unpacks bundled wheels without pip. Not executed (would download ≈300 MB)."
+  },
+  {
+   "id": "apparmor+deathsig",
+   "source_folder": "search/S-claude-opus-5.6-max(3)",
+   "paths": [
+    "bundle/apparmor-rozaneh",
+    "bundle/install.sh",
+    "engine/rozaneh/__main__.py:20-22"
+   ],
+   "component": "L — safety",
+   "score": 4.5,
+   "dependencies": [],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "base (no extraction)",
+   "evidence_level": "READ",
+   "evidence": "AppArmor profile for the engine; engine dies with its parent (PR_SET_PDEATHSIG); API token compared with hmac.compare_digest (server.py)."
+  },
+  {
+   "id": "unix-socket-api",
+   "source_folder": "search/S-claude-opus-5.6-max(4)",
+   "paths": [
+    "engine/rozaneh/api.py:281-327"
+   ],
+   "component": "L — safety",
+   "score": 4.5,
+   "dependencies": [],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "needs adapter",
+   "evidence_level": "VERIFIED",
+   "evidence": "API on a 0600 Unix socket, no TCP port at all; the kit drove every test through it."
+  },
+  {
+   "id": "rehearsal+audit",
+   "source_folder": "search/S-claude-opus-5.6-max",
+   "paths": [
+    "scripts/rehearsal.sh",
+    "scripts/audit-connections.sh",
+    "engine/tests/fake_iran.py",
+    "engine/tests/lab.py"
+   ],
+   "component": "M — tests + code quality",
+   "score": 4.5,
+   "dependencies": [],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "standalone",
+   "evidence_level": "READ",
+   "evidence": "Dress-rehearsal and connection-audit scripts; not executed."
+  },
+  {
+   "id": "ts-verify-fallback",
+   "source_folder": "search/S-claude-fable-5.1-max",
+   "paths": [
+    "src/lib/verify/checker.ts",
+    "src/lib/verify/classify.ts",
+    "src/lib/net/http.ts"
+   ],
+   "component": "A — verification engine",
+   "score": 4.5,
+   "dependencies": [
+    "Node 22",
+    "PostgreSQL (must be removed)"
+   ],
+   "license": "none stated anywhere in the repository (no LICENSE file in the repo root or in any implementation folder) — ask the owner before redistribution",
+   "dependency_licenses": "upstream licences as published, NOT re-checked in this session: httpx/dnsx/katana MIT · pyahocorasick BSD-3 · trafilatura Apache-2.0 · courlan Apache-2.0 · Protego BSD-3 · lxml BSD-3 · dnspython ISC · Scrapy BSD-3 · Playwright Apache-2.0 · selectolax MIT",
+   "extraction_difficulty": "tightly coupled (Drizzle/PostgreSQL sink)",
+   "evidence_level": "VERIFIED",
+   "evidence": "16/17 in the kit. Listed for ideas only: wrong storage, and its guard connects to 1.1.1.1 / 9.9.9.9 / 208.67.222.222 on :443."
+  }
+ ],
+ "scores": {
+  "S-claude-opus-5.6-max(3)": {
+   "A": {
+    "score": 5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "E": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 4,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 4.5,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 4,
+    "evidence": "READ"
+   }
+  },
+  "S-claude-opus-5.6-max": {
+   "A": {
+    "score": 5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "E": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0.5,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 4,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 4.5,
+    "evidence": "READ"
+   }
+  },
+  "S-claude-fable-5.2-high": {
+   "A": {
+    "score": 5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "E": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 4,
+    "evidence": "READ"
+   }
+  },
+  "S-claude-opus-5.6-max(2)": {
+   "A": {
+    "score": 5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "E": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 4,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 4,
+    "evidence": "READ"
+   }
+  },
+  "S-claude-opus-5.6-xhigh": {
+   "A": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "E": {
+    "score": 5,
+    "evidence": "VERIFIED"
+   },
+   "F": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "K": {
+    "score": 0.5,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 4,
+    "evidence": "READ"
+   }
+  },
+  "S-claude-opus-5.6-max(4)": {
+   "A": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "E": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 4,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 4,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 4.5,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 4,
+    "evidence": "READ"
+   }
+  },
+  "S-claude-fable-5.2-max": {
+   "A": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "E": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 2.5,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 3,
+    "evidence": "READ"
+   }
+  },
+  "S-gemini-4-carbon-high": {
+   "A": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "E": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "F": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0.5,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 3,
+    "evidence": "READ"
+   }
+  },
+  "S-claude-fable-5.1-max": {
+   "A": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "E": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 1,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   }
+  },
+  "S-muse-ember-max": {
+   "A": {
+    "score": 4.5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "E": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 2.5,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0.5,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 2,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   }
+  },
+  "S-claude-opus-5.6": {
+   "A": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "E": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 2,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 2,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   }
+  },
+  "S-claude-sonnet-5.6-high": {
+   "A": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 4,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "E": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 2,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 2,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   }
+  },
+  "S-inkling-2-small": {
+   "A": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 2.5,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "E": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 1.5,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 3.5,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0.5,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 2,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 2.5,
+    "evidence": "VERIFIED"
+   }
+  },
+  "S-gemini-3.8-flash-high": {
+   "A": {
+    "score": 1.5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 1.5,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 1,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 2,
+    "evidence": "READ"
+   },
+   "E": {
+    "score": 1.5,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 1.5,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 1,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 0,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0.5,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 1.5,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 1.5,
+    "evidence": "VERIFIED"
+   }
+  },
+  "S-mistral-5-flash-max": {
+   "A": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "B": {
+    "score": 3,
+    "evidence": "VERIFIED"
+   },
+   "C": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   },
+   "D": {
+    "score": 1.5,
+    "evidence": "READ"
+   },
+   "E": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "F": {
+    "score": 2.5,
+    "evidence": "VERIFIED"
+   },
+   "G": {
+    "score": 3.5,
+    "evidence": "VERIFIED"
+   },
+   "H": {
+    "score": 1.5,
+    "evidence": "VERIFIED"
+   },
+   "I": {
+    "score": 2.5,
+    "evidence": "READ"
+   },
+   "J": {
+    "score": 2,
+    "evidence": "READ"
+   },
+   "K": {
+    "score": 0.5,
+    "evidence": "READ"
+   },
+   "L": {
+    "score": 3,
+    "evidence": "READ"
+   },
+   "M": {
+    "score": 2,
+    "evidence": "VERIFIED"
+   }
+  }
+ }
+}

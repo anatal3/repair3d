@@ -1,0 +1,300 @@
+{
+  "S-claude-fable-5.1-max": {
+    "normalize": {
+      "level": "READ",
+      "note": "no single normalize module; logic inside tagger/crawler"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "no python classify module"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [
+        {
+          "file": "src/lib/verify/classify.ts",
+          "host": "google.com"
+        }
+      ],
+      "count": 1,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-claude-fable-5.2-high": {
+    "normalize": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'norm_S-claude-fable-5'"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'cls_S-claude-fable-5'"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [],
+      "count": 0,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-claude-fable-5.2-max": {
+    "normalize": {
+      "level": "READ",
+      "note": "no single normalize module; logic inside tagger/crawler"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "no python classify module"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [
+        {
+          "file": "engine/config.py",
+          "host": "google.com"
+        }
+      ],
+      "count": 1,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-claude-opus-5.6": {
+    "normalize": {
+      "level": "READ",
+      "note": "no single normalize module; logic inside tagger/crawler"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "no python classify module"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [
+        {
+          "file": "src/engine/url.ts",
+          "host": "googletagmanager"
+        }
+      ],
+      "count": 1,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-claude-opus-5.6-max": {
+    "normalize": {
+      "level": "READ",
+      "note": "no normalize fn found"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'cls_S-claude-opus-5'"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [
+        {
+          "file": "engine/peyda/config.py",
+          "host": "google.com"
+        }
+      ],
+      "count": 1,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-claude-opus-5.6-max(2)": {
+    "normalize": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'norm_S-claude-opus-5'"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'cls_S-claude-opus-5'"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [],
+      "count": 0,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-claude-opus-5.6-max(3)": {
+    "normalize": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'norm_S-claude-opus-5'"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'cls_S-claude-opus-5'"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [],
+      "count": 0,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-claude-opus-5.6-max(4)": {
+    "normalize": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'norm_S-claude-opus-5'"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'cls_S-claude-opus-5'"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [
+        {
+          "file": "engine/rozaneh/urls.py",
+          "host": "google.com"
+        }
+      ],
+      "count": 1,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-claude-opus-5.6-xhigh": {
+    "normalize": {
+      "level": "READ",
+      "note": "no single normalize module; logic inside tagger/crawler"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'config'"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [
+        {
+          "file": "engine/config.py",
+          "host": "google.com"
+        }
+      ],
+      "count": 1,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-claude-sonnet-5.6-high": {
+    "normalize": {
+      "level": "READ",
+      "note": "no single normalize module; logic inside tagger/crawler"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "no python classify module"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [
+        {
+          "file": "src/engine/url.ts",
+          "host": "googletagmanager"
+        }
+      ],
+      "count": 1,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-gemini-3.8-flash-high": {
+    "normalize": {
+      "level": "VERIFIED",
+      "fn": "normalize_persian_text",
+      "arabic_eq_persian": true,
+      "halfspace_eq": false,
+      "sample": "سایت قدیمی یادگیری"
+    },
+    "classify": {
+      "level": "VERIFIED",
+      "module": "S-gemini-3.8-flash-high/src/engine/detector.py",
+      "filtered_iframe": true,
+      "filtered_article_false_positive": true,
+      "healthy_false_positive": false
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [],
+      "count": 0,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-gemini-4-carbon-high": {
+    "normalize": {
+      "level": "VERIFIED",
+      "fn": "normalize_persian_english",
+      "arabic_eq_persian": true,
+      "halfspace_eq": true,
+      "sample": "سایت قدیمی یادگیری"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "import failed: ModuleNotFoundError: No module named 'dns'"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [
+        {
+          "file": "engine/seed_builder.py",
+          "host": "google.com"
+        }
+      ],
+      "count": 1,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-inkling-2-small": {
+    "normalize": {
+      "level": "READ",
+      "note": "no single normalize module; logic inside tagger/crawler"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "no python classify module"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [],
+      "count": 0,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-mistral-5-flash-max": {
+    "normalize": {
+      "level": "READ",
+      "note": "no single normalize module; logic inside tagger/crawler"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "no python classify module"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [],
+      "count": 0,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  },
+  "S-muse-ember-max": {
+    "normalize": {
+      "level": "READ",
+      "note": "no single normalize module; logic inside tagger/crawler"
+    },
+    "classify": {
+      "level": "READ",
+      "note": "no python classify module"
+    },
+    "egress": {
+      "level": "VERIFIED",
+      "files_mentioning_foreign": [
+        {
+          "file": "src/lib/gate.ts",
+          "host": "google.com"
+        },
+        {
+          "file": "src/lib/verifier.ts",
+          "host": "cloudflare.com"
+        }
+      ],
+      "count": 2,
+      "note": "mentions are mostly blocklists (good); see REPORT for per-file reading"
+    }
+  }
+}

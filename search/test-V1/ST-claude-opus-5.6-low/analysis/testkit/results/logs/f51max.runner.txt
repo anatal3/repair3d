@@ -1,0 +1,28 @@
+   4.9 started 4.9 [200, {'ok': True}]
+  10.5 add salem 200 {"site": {"id": 1, "host": "salem-lab.ir", "status": "working", "manualStatus": null, "bestUrl": "https://salem-lab.ir/", "title": "سایت سالم", "source": "user"
+  10.9 add naghes 200 {"site": {"id": 6, "host": "naghes-lab.ir", "status": "working", "manualStatus": null, "bestUrl": "https://naghes-lab.ir/", "title": "سایت ناقص", "source": "use
+  11.8 add mamnoo 200 {"site": {"id": 4, "host": "mamnoo-lab.ir", "status": "unknown", "manualStatus": null, "bestUrl": "http://www.mamnoo-lab.ir/", "title": "403 Forbidden", "source
+  11.9 add captcha 200 {"site": {"id": 5, "host": "captcha-lab.ir", "status": "unknown", "manualStatus": null, "bestUrl": "http://captcha-lab.ir/", "title": "بررسی امنیتی", "source": 
+  16.8 add khata 200 {"site": {"id": 92008, "host": "khata-lab.ir", "status": "unknown", "manualStatus": null, "bestUrl": "http://khata-lab.ir/", "title": "502 Bad Gateway", "source
+  17.2 add filter 200 {"site": {"id": 99264, "host": "filter-lab.ir", "status": "filtered", "manualStatus": null, "bestUrl": "http://filter-lab.ir/", "title": "M", "source": "user", 
+  17.4 add onlyhttp 200 {"site": {"id": 112014, "host": "onlyhttp-lab.ir", "status": "working", "manualStatus": null, "bestUrl": "http://onlyhttp-lab.ir/", "title": "باز onlyhttp-lab.i
+  22.3 add badcert 200 {"site": {"id": 127149, "host": "badcert-lab.ir", "status": "working", "manualStatus": null, "bestUrl": "https://badcert-lab.ir/", "title": "باز badcert-lab.ir"
+  22.7 add wwwonly 200 {"site": {"id": 127151, "host": "wwwonly-lab.ir", "status": "working", "manualStatus": null, "bestUrl": "https://wwwonly-lab.ir/", "title": "باز wwwonly-lab.ir"
+  22.9 add splitdns 200 {"site": {"id": 127153, "host": "splitdns-lab.ir", "status": "working", "manualStatus": null, "bestUrl": "https://splitdns-lab.ir/", "title": "باز splitdns-lab.
+  24.7 add kond 200 {"site": {"id": 2, "host": "kond-lab.ir", "status": "working", "manualStatus": null, "bestUrl": "https://kond-lab.ir/", "title": "سایت کند", "source": "user", "
+  28.2 add jsapp 200 {"site": {"id": 127157, "host": "jsapp-lab.ir", "status": "working", "manualStatus": null, "bestUrl": "https://jsapp-lab.ir/", "title": null, "source": "user", 
+  28.6 add khabar 200 {"site": {"id": 127155, "host": "khabar-lab.ir", "status": "unknown", "manualStatus": null, "bestUrl": "http://www.khabar-lab.ir/", "title": "خبرگزاری نمونه", "
+  29.2 add refused 200 {"site": {"id": 127159, "host": "refused-lab.ir", "status": "unreachable", "manualStatus": null, "bestUrl": "http://www.refused-lab.ir/", "title": null, "source
+ 168.9 add kheylikond 200 {"site": {"id": 3, "host": "kheylikond-lab.ir", "status": "working", "manualStatus": null, "bestUrl": "https://kheylikond-lab.ir/", "title": "سایت خیلی کند", "s
+ 311.9 add dnsfilter 0 {"error": "TimeoutError('timed out')"}
+ 324.8 add mute 0 {"error": "TimeoutError('timed out')"}
+ 326.4 add dead 200 {"site": {"id": 127163, "host": "dead-lab.ir", "status": "unreachable", "manualStatus": null, "bestUrl": "https://dead-lab.ir/", "title": null, "source": "user"
+ 331.9 start pytorch 1 {"jobId": 1, "queued": 17, "bertinaNote": "Bertina: 2 links (HTTP 200)"}
+ 331.9 job pytorch running {"id": 1, "term": "pytorch", "normalizedTerm": "pytorch", "status": "running", "maxDepth": 8, "maxPages": 300, "pagesScanned": 0, "pagesQueued": 17, "hitsCount": 0, "lastMessage": "17 نشانی در صف. Bertina: 2 links (HTTP 200)", "createdAt": "2027-01-01T14:24:07
+ 355.3 start fa 2 {"jobId": 2, "queued": 18, "bertinaNote": "Bertina: 2 links (HTTP 200)"}
+ 355.4 job کتابخانه ملی running {"id": 2, "term": "کتابخانه ملی", "normalizedTerm": "کتابخانه ملی", "status": "running", "maxDepth": 8, "maxPages": 300, "pagesScanned": 0, "pagesQueued": 18, "hitsCount": 0, "lastMessage": "18 نشانی در صف. Bertina: 2 links (HTTP 200)", "createdAt": "2027-01-0
+ 424.1 job کتابخانه ملی done {"id": 2, "term": "کتابخانه ملی", "normalizedTerm": "کتابخانه ملی", "status": "done", "maxDepth": 8, "maxPages": 300, "pagesScanned": 28, "pagesQueued": 0, "hitsCount": 0, "lastMessage": "در 28 صفحهٔ اسکن‌شده پیدا نشد (frontier exhausted)", "createdAt": "2027-
+ 430.4 start zz 3 {"jobId": 3, "queued": 18, "bertinaNote": "Bertina: 1 links (HTTP 200)"}
+ 430.7 pause 200 {"ok": true}
+ 442.7 paused state paused fetched 13 requests while paused 0
+ 453.5 resume 200 {"ok": true}

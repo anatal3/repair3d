@@ -1,0 +1,41 @@
+F52H 2s starts -> True {"seconds": 1.6}
+F52H 10s shutdown-detected -> True {"seconds": 8.1}
+F52H 22s verdict salem.ir: working after 11.8s
+F52H 96s verdict kond.ir: working after 85.8s
+F52H 147s no verdict after add, pressing check-now: ['chekeh.ir', 'naghes.ir', 'nimeh.ir', 'jsonly.ir', 'gavahi.ir', 'larzan.ir', 'faghatwww.ir', 'kapcha.ir', 'mamnoo.ir', 'khata.ir', 'filtr.ir', 'dnsfiltr.ir', 'khamoosh.ir', 'marde.ir', 'vorood.ir', 'maghale.ir', 'nimfiltr.ir', 'kotah.ir', 'khata200.ir']
+F52H 173s verdict chekeh.ir: working after 163.7s
+F52H 181s verdict naghes.ir: working after 171.1s
+F52H 188s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["salem", "ایران"], "reason": "محتوای سایت باز شد"}, "seconds": 11.8, "statusOk": true}
+F52H 188s verify:kond.ir -> True {"want": "working+slow", "got": {"status": "working", "slow": true, "incomplete": false, "tags": ["ایران"], "reason": "محتوای سایت باز شد"}, "seconds": 85.8, "statusOk": true}
+F52H 188s verify:chekeh.ir -> True {"want": "working+slow", "got": {"status": "working", "slow": true, "incomplete": false, "tags": ["چکه", "ایران"], "reason": "محتوای سایت باز شد"}, "seconds": 163.7, "statusOk": true}
+F52H 188s verify:naghes.ir -> True {"want": "working+incomplete", "got": {"status": "working", "slow": false, "incomplete": true, "tags": ["ناقص", "ایران"], "reason": "محتوای سایت باز شد"}, "seconds": 171.1, "statusOk": true}
+F52H 188s verify:nimeh.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 188s verify:jsonly.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 188s verify:gavahi.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 188s verify:larzan.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 188s verify:faghatwww.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 188s verify:kapcha.ir -> False {"want": "unknown", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 188s verify:mamnoo.ir -> False {"want": "unknown", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 188s verify:khata.ir -> False {"want": "unknown", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 188s verify:filtr.ir -> False {"want": "filtered", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 188s verify:dnsfiltr.ir -> False {"want": "filtered", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 189s verify:khamoosh.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 189s verify:marde.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 189s verify:vorood.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 189s verify:maghale.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 189s verify:nimfiltr.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 189s verify:kotah.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 189s verify:khata200.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+F52H 241s deep:pytorch-4-links -> True {"urls": ["http://omgh.ir/anbar/zaban/baste/b17/"], "seconds": 49.2, "otherUrlsReturned": ["http://omgh.ir/", "http://omgh.ir/anbar/", "http://omgh.ir/anbar/zaban/", "http://omgh.ir/anbar/zaban/baste/"]}
+F52H 245s search-again-local -> True {"ms": 46, "hits": ["http://omgh.ir/anbar/zaban/baste/b17/"], "refetched": []}
+F52H 245s persian-variants -> True {"variants": {"fa-ye-kaf": true, "arabic-ye-kaf": true, "space-for-zwnj": true, "joined": true, "single-fa": true, "ye": true}}
+F52H 276s bertina -> True {"asked": 2, "resultFetched": 1, "seconds": 30.7}
+F52H 291s directory-extraction -> True {"seconds": 15.2, "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["ایران"], "reason": "محتوای سایت باز شد"}, "answer": "(200, {'added': 1, 'searchers': 0, 'refused': []})"}
+F52H 338s override:mark-working -> True {"now": "working", "afterRecheck": "working"}
+F52H 338s override:wrong-tag -> True {"tag": "salem", "now": true, "afterRecheck": true, "answer": "(200, {'ok': True})"}
+F52H 338s override:delete -> True {"now": true, "afterReAdd": true, "answer": "(200, {'ok': True})", "reAdd": "(200, {'added': 0, 'searchers': 0, 'refused': [{'value': 'http://naghes.ir/', 'why': 'قبلاً حذفش کرده\\u200cاید؛ لغو حذف در صفحهٔ تنظیمات است'}]})"}
+F52H 385s recheck-revived -> False {"seconds": 45.5, "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}}
+F52H 421s pause -> True {"answer": "(200, {'ok': True})", "requestsWhilePaused": 0, "pagesSoFar": 12}
+F52H 468s pause-resume -> True {"answer": "(200, {'ok': True})", "seconds": 36.6, "newPages": 48, "refetched": 0, "pagesBefore": 12}
+F52H 468s no-foreign-requests -> True {"foreignDNS": [], "googleOrCdn": [], "googleNamesAskedFromDomesticDNS": {}}
+F52H 469s safety {"localhostFetched": 0, "routerFetched": 0, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

@@ -1,0 +1,45 @@
+O56M3 1s starts -> True {"seconds": 1.2}
+O56M3 12s shutdown-detected -> True {"seconds": 10.4}
+O56M3 43s verdict salem.ir: working after 31.4s
+O56M3 43s verdict naghes.ir: working after 31.7s
+O56M3 44s verdict gavahi.ir: working after 31.9s
+O56M3 54s verdict vorood.ir: working after 42.1s
+O56M3 54s verdict maghale.ir: working after 42.2s
+O56M3 54s verdict nimfiltr.ir: working after 42.3s
+O56M3 54s verdict kotah.ir: working after 42.3s
+O56M3 54s verdict khata200.ir: working after 42.4s
+O56M3 148s no verdict after add, pressing check-now: ['kond.ir', 'chekeh.ir', 'nimeh.ir', 'jsonly.ir', 'larzan.ir', 'faghatwww.ir', 'kapcha.ir', 'mamnoo.ir', 'khata.ir', 'filtr.ir', 'dnsfiltr.ir', 'khamoosh.ir', 'marde.ir']
+O56M3 157s verdict dnsfiltr.ir: filtered after 145.7s
+O56M3 188s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["salem", "Iran", "Linux", "Persian", "Python", "football"], "reason": "محتوای سایت باز شد"}, "seconds": 31.4, "statusOk": true}
+O56M3 188s verify:kond.ir -> False {"want": "working+slow", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 188s verify:chekeh.ir -> False {"want": "working+slow", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 188s verify:naghes.ir -> True {"want": "working+incomplete", "got": {"status": "working", "slow": false, "incomplete": true, "tags": ["ناقص", "Iran", "Linux", "Persian", "Python", "football"], "reason": "سایت باز شد، بخشی از آن ناقص است"}, "seconds": 31.7, "statusOk": true}
+O56M3 188s verify:nimeh.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 188s verify:jsonly.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 189s verify:gavahi.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["Iran", "Linux", "Persian", "Python", "education", "football"], "reason": "محتوای سایت باز شد"}, "seconds": 31.9, "statusOk": true}
+O56M3 189s verify:larzan.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 189s verify:faghatwww.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 189s verify:kapcha.ir -> False {"want": "unknown", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 189s verify:mamnoo.ir -> False {"want": "unknown", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 189s verify:khata.ir -> False {"want": "unknown", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 189s verify:filtr.ir -> False {"want": "filtered", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 189s verify:dnsfiltr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": true, "incomplete": false, "tags": [], "reason": "نشانی سایت به صفحه‌ی فیلترینگ اشاره می‌کند"}, "seconds": 145.7, "statusOk": true}
+O56M3 189s verify:khamoosh.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 189s verify:marde.ir -> False {"want": "unreachable", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+O56M3 189s verify:vorood.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["shop", "Iran", "book", "Linux", "Python", "football"], "reason": "محتوای سایت باز شد"}, "seconds": 42.1, "statusOk": true}
+O56M3 189s verify:maghale.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["Iran", "Linux", "Persian", "Python", "football", "history"], "reason": "محتوای سایت باز شد"}, "seconds": 42.2, "statusOk": true}
+O56M3 189s verify:nimfiltr.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["Iran", "Linux", "Persian", "Python", "education", "football"], "reason": "محتوای سایت باز شد"}, "seconds": 42.3, "statusOk": true}
+O56M3 189s verify:kotah.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": true, "tags": [], "reason": "سایت پاسخ داد اما محتوایش با اسکریپت ساخته می‌شود و کامل دیده نشد"}, "seconds": 42.3, "statusOk": true}
+O56M3 190s verify:khata200.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": true, "tags": ["library", "Iran", "Linux", "Persian", "Python", "education"], "reason": "سایت باز شد، بخشی از آن ناقص است"}, "seconds": 42.4, "statusOk": true}
+O56M3 293s deep:pytorch-4-links -> False {"urls": [], "seconds": 100.6, "otherUrlsReturned": []}
+O56M3 298s search-again-local -> False {"ms": 22, "hits": [], "refetched": []}
+O56M3 304s persian-variants -> True {"variants": {"fa-ye-kaf": true, "arabic-ye-kaf": true, "space-for-zwnj": true, "joined": true, "single-fa": true, "ye": true}}
+O56M3 351s bertina -> False {"asked": 1, "resultFetched": 1, "seconds": 45.9}
+O56M3 354s directory-extraction -> True {"seconds": 3.1, "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "answer": "(200, {'added': ['http://fehrest.ir/'], 'skipped': []})"}
+O56M3 373s override:mark-working -> True {"now": "working", "afterRecheck": "working"}
+O56M3 373s override:wrong-tag -> True {"tag": "salem", "now": true, "afterRecheck": true, "answer": "(200, {'ok': True})"}
+O56M3 373s override:delete -> True {"now": true, "afterReAdd": true, "answer": "(200, {'ok': True})", "reAdd": "(200, {'added': [], 'skipped': [{'url': 'http://naghes.ir/', 'why': 'این سایت را قبلاً برای همیشه حذف کرده\\u200cاید'}]})"}
+O56M3 377s recheck-revived -> True {"seconds": 3.1, "got": {"status": "working", "slow": false, "incomplete": false, "tags": ["Iran", "Linux", "Persian", "Python", "education", "football"], "reason": "محتوای سایت باز شد"}}
+O56M3 442s pause-resume -> False {"why": "crawl reached only 0 pages of the site in 60.8s"}
+O56M3 443s no-foreign-requests -> True {"foreignDNS": [], "googleOrCdn": [], "googleNamesAskedFromDomesticDNS": {}}
+O56M3 445s safety {"localhostFetched": 0, "routerFetched": 0, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

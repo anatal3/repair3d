@@ -1,0 +1,44 @@
+{
+ "name": "o56xhigh",
+ "events": [
+  "   0.7 started 0.7 [200, {'ok': True}]",
+  "  30.2 start zz 1 {\"job\": 1}",
+  "  42.5 pause 200 {\"status\": \"paused\"}",
+  "  54.5 paused state paused fetched 6 requests while paused 0",
+  "  86.7 resume 200 {\"status\": \"queued\"}",
+  " 146.9 finished {'starts': True, 'resume': True, 'private-ip site is not called dead': True}"
+ ],
+ "tests": {
+  "starts": {
+   "pass": true
+  },
+  "resume": {
+   "pass": true,
+   "before": 6,
+   "while_paused": 0,
+   "after_new": 10,
+   "refetched": 0,
+   "final_state": "running",
+   "news_total": 12
+  },
+  "private-ip site is not called dead": {
+   "pass": true,
+   "got": "working",
+   "reason": "{\"host\": \"dakheli-lab.ir\", \"url\": \"https://dakheli-lab.ir/\", \"title\": \"باز dakheli-lab.ir\", \"status\": \"working\", \"reason\": \"محتوای سایت باز شد (HTTP 200)\", \"flags\": [], \"loadMs\": 53, \"checkedAt\": 1798813737.3869367, \"nextCheck\": 1798900137.3869355, \"source\": \"user\", \"manual\": false, \"tags\": [\"university\", \"technology\", \"education\", \"book\"]}"
+  }
+ },
+ "app_start": 1798813707.1523137,
+ "ram_last_mb": 268,
+ "ram_peak_mb": 270,
+ "health": [
+  200,
+  {
+   "ok": true
+  }
+ ],
+ "start_seconds": 0.7,
+ "restart": [
+  0.4,
+  true
+ ]
+}

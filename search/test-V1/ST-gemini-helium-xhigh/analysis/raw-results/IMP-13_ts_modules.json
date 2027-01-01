@@ -1,0 +1,87 @@
+{
+  "id": "IMP-13",
+  "folder": "S-inkling-2-small",
+  "mode": "NODE_STRIP_TYPES_STDLIB",
+  "offline_app_start": {
+    "pass": false,
+    "reason": "no node_modules / requires PostgreSQL + undici"
+  },
+  "persian_normalize": {
+    "pass": true,
+    "exact_all": true,
+    "ya_ok": true,
+    "kaf_ok": true,
+    "zwnj_exact": true,
+    "rows": [
+      {
+        "a": "يادگيري",
+        "b": "یادگیری",
+        "na": "یادگیری",
+        "nb": "یادگیری",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كيفيت كتاب",
+        "b": "کیفیت کتاب",
+        "na": "کیفیت کتاب",
+        "nb": "کیفیت کتاب",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "برنامه‌نويسي",
+        "b": "برنامه نویسی",
+        "na": "برنامه نویسی",
+        "nb": "برنامه نویسی",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "دانش‌آموز",
+        "b": "دانش آموز",
+        "na": "دانش اموز",
+        "nb": "دانش اموز",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كلاس‌هاي پایتون",
+        "b": "کلاس های پایتون",
+        "na": "کلاس های پایتون",
+        "nb": "کلاس های پایتون",
+        "exact": true,
+        "soft": true
+      }
+    ]
+  },
+  "aho": {
+    "pass": false,
+    "count": 0,
+    "sample": [],
+    "has_disk_cache": true
+  },
+  "html_blocking": {
+    "healthy": {
+      "kind": null
+    },
+    "captcha": {
+      "kind": "captcha",
+      "detail": "/g-recaptcha/i"
+    },
+    "empty": {
+      "kind": "captcha",
+      "detail": "empty-body"
+    }
+  },
+  "extract_links_sample": [
+    {
+      "url": "http://x.ir/chain/1",
+      "anchor": "next"
+    },
+    {
+      "url": "http://10.10.34.1/b",
+      "anchor": "f"
+    }
+  ]
+}

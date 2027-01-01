@@ -1,0 +1,16 @@
+[PASS] T1 healthy page -> Working (0.7s) working
+[PASS] T2 very slow page -> Working + slow (14.7s) working
+[PASS] T3 broken assets -> Working + incomplete (1.68s) working
+[PASS] T4a CAPTCHA page with HTTP 403 -> Unknown (5.15s) unknown
+[PASS] T4b CAPTCHA page with HTTP 200 -> Unknown (5.18s) unknown
+[PASS] T5a filter page HTTP 200 + iframe 10.10.34.x -> Filtered (5.14s) filtered
+[PASS] T5b DNS answer inside 10.10.34.0/24 -> Filtered (5.15s) filtered
+[PASS] T6a server does not answer (refused) -> Unreachable (5.16s) unreachable
+[PASS] T6b name does not resolve -> Unreachable (4.81s) unreachable
+[PASS] T6c unreachable site is kept and re-checkable (6.85s) status=unreachable new_syn=8
+[FAIL] T7 'pytorch' four links deep -> exact URL (48.57s) exact URL NOT in answer
+[FAIL] T8 search again -> answered from local database (1.99s) found=False new_requests=0 seconds=0.39
+[PASS] T9 pause during a crawl, then resume (71.74s) before_pause=6 settled=7 after_7s_paused=7 after_resume=10
+[PASS] T10a Mark as working survives a re-check (1.3s) working
+[PASS] T10b Delete survives a re-check (1.7s) absent
+[PASS] T10c Wrong tag survives a re-check (1.53s) before=['exam', 'news', 'education', 'mail', 'programming', 'help'] after=['news', 'education', 'mail', 'progr

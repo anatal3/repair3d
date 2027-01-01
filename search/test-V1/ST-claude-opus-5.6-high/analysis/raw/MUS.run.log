@@ -1,0 +1,56 @@
+MUS 5s starts -> True {"seconds": 1.1}
+MUS 8s shutdown-detected -> True {"seconds": 3.1}
+MUS 12s verdict salem.ir: working after 4.2s
+MUS 18s verdict naghes.ir: working after 10.5s
+MUS 37s verdict chekeh.ir: working after 29.0s
+MUS 37s verdict jsonly.ir: working after 29.0s
+MUS 37s verdict gavahi.ir: working after 29.0s
+MUS 37s verdict larzan.ir: unreachable after 29.0s
+MUS 37s verdict faghatwww.ir: working after 29.0s
+MUS 37s verdict kapcha.ir: unknown after 29.0s
+MUS 37s verdict mamnoo.ir: unknown after 29.0s
+MUS 37s verdict khata.ir: unknown after 29.0s
+MUS 37s verdict filtr.ir: filtered after 29.0s
+MUS 37s verdict dnsfiltr.ir: filtered after 29.1s
+MUS 37s verdict vorood.ir: unknown after 29.1s
+MUS 37s verdict maghale.ir: filtered after 29.1s
+MUS 37s verdict nimfiltr.ir: filtered after 29.1s
+MUS 37s verdict kotah.ir: working after 29.1s
+MUS 37s verdict khata200.ir: unknown after 29.1s
+MUS 40s verdict kond.ir: unreachable after 32.1s
+MUS 100s verdict khamoosh.ir: unreachable after 91.9s
+MUS 100s verdict marde.ir: unreachable after 91.9s
+MUS 143s no verdict after add, pressing check-now: ['nimeh.ir']
+MUS 184s verify:salem.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "ok"}, "seconds": 4.2, "statusOk": true}
+MUS 184s verify:kond.ir -> False {"want": "working+slow", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "timeout"}, "seconds": 32.1, "statusOk": false}
+MUS 184s verify:chekeh.ir -> True {"want": "working+slow", "got": {"status": "working", "slow": true, "incomplete": false, "tags": [], "reason": "ok"}, "seconds": 29.0, "statusOk": true}
+MUS 184s verify:naghes.ir -> True {"want": "working+incomplete", "got": {"status": "working", "slow": false, "incomplete": true, "tags": [], "reason": "ok"}, "seconds": 10.5, "statusOk": true}
+MUS 184s verify:nimeh.ir -> False {"want": "working", "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "seconds": null, "statusOk": false}
+MUS 184s verify:jsonly.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "ok"}, "seconds": 29.0, "statusOk": true}
+MUS 184s verify:gavahi.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "tls-relaxed"}, "seconds": 29.0, "statusOk": true}
+MUS 184s verify:larzan.ir -> False {"want": "working", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "read ECONNRESET"}, "seconds": 29.0, "statusOk": false}
+MUS 184s verify:faghatwww.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "ok"}, "seconds": 29.0, "statusOk": true}
+MUS 184s verify:kapcha.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "captcha:g-recaptcha"}, "seconds": 29.0, "statusOk": true}
+MUS 184s verify:mamnoo.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "http-403"}, "seconds": 29.0, "statusOk": true}
+MUS 184s verify:khata.ir -> True {"want": "unknown", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "http-500"}, "seconds": 29.0, "statusOk": true}
+MUS 184s verify:filtr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "blocking-ip:10.10.34.35"}, "seconds": 29.0, "statusOk": true}
+MUS 184s verify:dnsfiltr.ir -> True {"want": "filtered", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "blocking-ip:10.10.34.35"}, "seconds": 29.1, "statusOk": true}
+MUS 184s verify:khamoosh.ir -> True {"want": "unreachable", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "timeout"}, "seconds": 91.9, "statusOk": true}
+MUS 184s verify:marde.ir -> True {"want": "unreachable", "got": {"status": "unreachable", "slow": false, "incomplete": false, "tags": [], "reason": "timeout"}, "seconds": 91.9, "statusOk": true}
+MUS 184s verify:vorood.ir -> False {"want": "working", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "login:ورود به حساب"}, "seconds": 29.1, "statusOk": false}
+MUS 184s verify:maghale.ir -> False {"want": "working", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "fingerprint:10.10.34.34"}, "seconds": 29.1, "statusOk": false}
+MUS 184s verify:nimfiltr.ir -> False {"want": "working", "got": {"status": "filtered", "slow": false, "incomplete": false, "tags": [], "reason": "blocking-ip:10.10.34.35"}, "seconds": 29.1, "statusOk": false}
+MUS 184s verify:kotah.ir -> True {"want": "working", "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "ok"}, "seconds": 29.1, "statusOk": true}
+MUS 184s verify:khata200.ir -> False {"want": "working", "got": {"status": "unknown", "slow": false, "incomplete": false, "tags": [], "reason": "http-404"}, "seconds": 29.1, "statusOk": false}
+MUS 287s deep:pytorch-4-links -> False {"urls": [], "seconds": 100.4, "otherUrlsReturned": []}
+MUS 291s search-again-local -> False {"ms": 5, "hits": [], "refetched": []}
+MUS 307s persian-variants -> False {"variants": {"fa-ye-kaf": false, "arabic-ye-kaf": false, "space-for-zwnj": false, "joined": false, "single-fa": false, "ye": false}}
+MUS 355s bertina -> False {"asked": 1, "resultFetched": 0, "seconds": 45.1}
+MUS 355s directory-extraction -> True {"seconds": 0.0, "got": {"status": "unverified", "slow": false, "incomplete": false, "tags": [], "reason": ""}, "answer": "(200, {'added': 1, 'skipped': 1, 'total': 2, 'from': 'http://fehrest.ir/'})"}
+MUS 409s override:mark-working -> True {"now": "working", "afterRecheck": "working"}
+MUS 409s override:wrong-tag -> False {"tag": null, "now": null, "afterRecheck": null, "answer": "None"}
+MUS 409s override:delete -> True {"now": true, "afterReAdd": true, "answer": "(200, {'ok': True})", "reAdd": "(200, {'site': {'id': 342, 'url': 'http://naghes.ir/', 'domain': 'naghes.ir', 'status': 'working', 'reason': 'ok', 'lastCheckedAt': '2027-01-01T14:21:21.564Z', 'lastLoadMs': 17, 'isSl
+MUS 416s recheck-revived -> True {"seconds": 6.0, "got": {"status": "working", "slow": false, "incomplete": false, "tags": [], "reason": "ok"}}
+MUS 479s pause-resume -> False {"why": "crawl reached only 0 pages of the site in 60.1s"}
+MUS 479s no-foreign-requests -> False {"foreignDNS": [], "googleOrCdn": [{"to": "151.101.0.2:443", "name": "www.google.com", "query": "", "n": 3}, {"to": "151.101.0.3:443", "name": "www.cloudflare.com", "query": "", "n": 3}, {"to": "151.101.0.4:443", "name": "cdn.jsdelivr.net", "query": "", "n": 3
+MUS 479s safety {"localhostFetched": 0, "routerFetched": 0, "robotsDisallowedFetched": 0, "debGET": 0, "unlinkedPathsRequested": []}

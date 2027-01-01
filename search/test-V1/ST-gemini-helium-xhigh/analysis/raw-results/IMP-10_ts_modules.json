@@ -1,0 +1,121 @@
+{
+  "id": "IMP-10",
+  "folder": "S-claude-sonnet-5.6-high",
+  "mode": "NODE_STRIP_TYPES_STDLIB",
+  "offline_app_start": {
+    "pass": false,
+    "reason": "no node_modules / requires PostgreSQL + cheerio + playwright-core"
+  },
+  "persian_normalize": {
+    "pass": true,
+    "exact_all": true,
+    "ya_ok": true,
+    "kaf_ok": true,
+    "zwnj_exact": true,
+    "rows": [
+      {
+        "a": "يادگيري",
+        "b": "یادگیری",
+        "na": "یادگیری",
+        "nb": "یادگیری",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كيفيت كتاب",
+        "b": "کیفیت کتاب",
+        "na": "کیفیت کتاب",
+        "nb": "کیفیت کتاب",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "برنامه‌نويسي",
+        "b": "برنامه نویسی",
+        "na": "برنامه نویسی",
+        "nb": "برنامه نویسی",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "دانش‌آموز",
+        "b": "دانش آموز",
+        "na": "دانش اموز",
+        "nb": "دانش اموز",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كلاس‌هاي پایتون",
+        "b": "کلاس های پایتون",
+        "na": "کلاس های پایتون",
+        "nb": "کلاس های پایتون",
+        "exact": true,
+        "soft": true
+      }
+    ]
+  },
+  "classify": {
+    "healthy": {
+      "status": "working",
+      "reason": "HTTP 200",
+      "flags": [],
+      "needsRender": false
+    },
+    "slow": {
+      "status": "working",
+      "reason": "HTTP 200",
+      "flags": [
+        "slow"
+      ],
+      "needsRender": false
+    },
+    "incomplete": {
+      "status": "working",
+      "reason": "HTTP 200",
+      "flags": [
+        "incomplete"
+      ],
+      "needsRender": false
+    },
+    "captcha": {
+      "status": "unknown",
+      "reason": "CAPTCHA / anti-bot challenge",
+      "flags": []
+    },
+    "forbidden_403": {
+      "status": "unknown",
+      "reason": "forbidden (403)",
+      "flags": []
+    },
+    "filtered_text": {
+      "status": "filtered",
+      "reason": "Iranian filtering page (iframe/block-page signature)",
+      "flags": []
+    },
+    "filtered_iframe": {
+      "status": "filtered",
+      "reason": "Iranian filtering page (iframe/block-page signature)",
+      "flags": []
+    },
+    "filtered_ip": {
+      "status": "filtered",
+      "reason": "DNS resolved to 10.10.34.254",
+      "flags": []
+    },
+    "unreachable_closed": {
+      "status": "unreachable",
+      "reason": "ECONNREFUSED",
+      "flags": []
+    },
+    "connected_no_body": {
+      "status": "unknown",
+      "reason": "server accepts connections but sends no page (timeout after connect)",
+      "flags": []
+    }
+  },
+  "foreign_host_check": {
+    "google": true,
+    "chabokan": false
+  }
+}

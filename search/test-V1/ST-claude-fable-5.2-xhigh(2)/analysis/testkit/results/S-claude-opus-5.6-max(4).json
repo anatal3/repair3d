@@ -1,0 +1,218 @@
+{
+ "adapter": "rozaneh4",
+ "impl_dir": "S-claude-opus-5.6-max(4)",
+ "start": {
+  "ok": true,
+  "raw": "{\"net\": {\"state\": \"domestic\", \"checked_at\": 1798810892, \"international\": [{\"target\": \"www.gnu.org\", \"ip\": \"209.51.188.116\", \"place\": \"آمریکا\", \"ok\": false, \"ms\": null, \"note\": \"اتصال برقرار نشد\"}, {\"target\": \"ftp.fau.de\", \"ip\": \"131.188.12.211\", \"place\": \"آلمان\", \"ok\": false, \"ms\": null, \"note\": \"اتصال برقرار نشد\"}, {\"target\": \"www.openbsd.org\", \"ip\": \"199.185.178.80\", \"place\": \"کانادا\", \"ok\": false, \"ms\": null, \"note\": \"اتصال برقرار نشد\"}, {\"target\": \"ftp.jaist.ac.jp\", \"ip\": \"150.65.7.130\", \"place\": \"ژاپن\", \"ok\": false, \"ms\": null, \"note\": \"اتصال برقرار نشد\"}, {\"target\": \"ftp.nluug.nl\", \"ip\": \"145.220.21.40\", \"place\": \"هلند\", \"ok\": false, \"ms\": null, \"note\": \"اتصال برقرار نشد\"}, {\"target\": ",
+  "seconds": 1.03
+ },
+ "tests": [
+  {
+   "id": "T1",
+   "title": "healthy page -> Working",
+   "expected": "working",
+   "got": "working",
+   "raw": "{\"site\": {\"id\": 1, \"host\": \"healthy.mocksite.ir\", \"url\": \"http://www.healthy.mocksite.ir/\", \"status\": \"working\", \"slow\": 0, \"incomplete\": 0, \"manual\": 0, \"reason\": \"محتوای خود سایت باز شد\", \"load_ms\": 5, \"last_check\": 1798810896, \"last_ok\": 1798810896, \"next_check\": 1798897296, \"fails\": 0, \"stage\": 0, \"title\": \"سایت سالم آزمایشی\", \"note\": \"\", \"sources\": \"user\", \"priority\": 800, \"ip\": \"5.160.77.10\", \"home_hash\": \"ce89698d6f9c7721acd0b6ac32669c81fc761965\", \"first_seen\": 1798810892, \"pages\": 1, \"ta",
+   "verdict": "PASS",
+   "seconds": 6.18
+  },
+  {
+   "id": "T2",
+   "title": "very slow page -> Working + slow",
+   "expected": "working",
+   "got": "working",
+   "raw": "{\"site\": {\"id\": 2, \"host\": \"slow.mocksite.ir\", \"url\": \"http://slow.mocksite.ir/\", \"status\": \"working\", \"slow\": 1, \"incomplete\": 0, \"manual\": 0, \"reason\": \"محتوای خود سایت باز شد\", \"load_ms\": 14004, \"last_check\": 1798810916, \"last_ok\": 1798810916, \"next_check\": 1798897316, \"fails\": 0, \"stage\": 0, \"title\": \"سایت بسیار کند\", \"note\": \"\", \"sources\": \"user\", \"priority\": 800, \"ip\": \"5.160.77.11\", \"home_hash\": \"33aa9f52b0757b10b170b15fff351500f747fdfd\", \"first_seen\": 1798810898, \"pages\": 1, \"tags\": []},",
+   "tag_slow": [
+    "slow.mocksite.ir",
+    "http://slow.mocksite.ir/",
+    "سایت بسیار کند"
+   ],
+   "verdict": "PASS",
+   "seconds": 18.14
+  },
+  {
+   "id": "T3",
+   "title": "broken assets -> Working + incomplete",
+   "expected": "working",
+   "got": "working",
+   "raw": "{\"site\": {\"id\": 3, \"host\": \"broken.mocksite.ir\", \"url\": \"http://www.broken.mocksite.ir/\", \"status\": \"working\", \"slow\": 0, \"incomplete\": 1, \"manual\": 0, \"reason\": \"محتوای خود سایت باز شد؛ ۴ از ۴ فایل ظاهری یا اسکریپت باز نشد؛ به فایل‌های سرویس‌های خارجی وابسته است\", \"load_ms\": 13, \"last_check\": 1798810922, \"last_ok\": 1798810922, \"next_check\": 1798897322, \"fails\": 0, \"stage\": 0, \"title\": \"سایت با منابع خراب\", \"note\": \"\", \"sources\": \"user\", \"priority\": 800, \"ip\": \"5.160.77.12\", \"home_hash\": \"e5e28a",
+   "tag_incomplete": [],
+   "verdict": "PARTIAL",
+   "note": "status correct but no 'incomplete' tag reported",
+   "seconds": 6.18
+  },
+  {
+   "id": "T4a",
+   "title": "CAPTCHA page with HTTP 403 -> Unknown",
+   "expected": "unknown",
+   "got": "unknown",
+   "raw": "{\"site\": {\"id\": 4, \"host\": \"captcha.mocksite.ir\", \"url\": \"http://captcha.mocksite.ir/\", \"status\": \"unknown\", \"slow\": 0, \"incomplete\": 0, \"manual\": 0, \"reason\": \"صفحهٔ ضدربات نمایش داده شد؛ محتوا خوانده نشد\", \"load_ms\": 3, \"last_check\": 1798810924, \"last_ok\": null, \"next_check\": 1798832524, \"fails\": 0, \"stage\": 0, \"title\": \"\", \"note\": \"\", \"sources\": \"user\", \"priority\": 800, \"ip\": \"5.160.77.13\", \"home_hash\": \"93c20ce42d8c9323e5cd22ab813171fdcaee04e5\", \"first_seen\": 1798810922, \"pages\": 0, \"tags\": ",
+   "verdict": "PASS",
+   "seconds": 3.01
+  },
+  {
+   "id": "T4b",
+   "title": "CAPTCHA page with HTTP 200 -> Unknown",
+   "expected": "unknown",
+   "got": "unknown",
+   "raw": "{\"site\": {\"id\": 5, \"host\": \"captcha200.mocksite.ir\", \"url\": \"http://captcha200.mocksite.ir/\", \"status\": \"unknown\", \"slow\": 0, \"incomplete\": 0, \"manual\": 0, \"reason\": \"صفحهٔ ضدربات نمایش داده شد؛ محتوا خوانده نشد\", \"load_ms\": 35, \"last_check\": 1798810930, \"last_ok\": null, \"next_check\": 1798832530, \"fails\": 0, \"stage\": 0, \"title\": \"\", \"note\": \"\", \"sources\": \"user\", \"priority\": 800, \"ip\": \"5.160.77.14\", \"home_hash\": \"93c20ce42d8c9323e5cd22ab813171fdcaee04e5\", \"first_seen\": 1798810925, \"pages\": 0, \"",
+   "verdict": "PASS",
+   "seconds": 6.18
+  },
+  {
+   "id": "T5a",
+   "title": "filter page HTTP 200 + iframe 10.10.34.x -> Filtered",
+   "expected": "filtered",
+   "got": "filtered",
+   "raw": "{\"site\": {\"id\": 6, \"host\": \"filtered.mocksite.ir\", \"url\": \"http://filtered.mocksite.ir/\", \"status\": \"filtered\", \"slow\": 0, \"incomplete\": 0, \"manual\": 0, \"reason\": \"قاب (iframe) صفحهٔ فیلترینگ در پاسخ تزریق شده است (HTTP 200)\", \"load_ms\": 1, \"last_check\": 1798810933, \"last_ok\": null, \"next_check\": 1798897333, \"fails\": 0, \"stage\": 0, \"title\": \"\", \"note\": \"\", \"sources\": \"user\", \"priority\": 800, \"ip\": \"5.160.77.15\", \"home_hash\": \"\", \"first_seen\": 1798810931, \"pages\": 0, \"tags\": []}, \"detail\": {\"site",
+   "verdict": "PASS",
+   "seconds": 3.01
+  },
+  {
+   "id": "T5b",
+   "title": "DNS answer inside 10.10.34.0/24 -> Filtered",
+   "expected": "filtered",
+   "got": "filtered",
+   "raw": "{\"site\": {\"id\": 7, \"host\": \"dnsfiltered.mocksite.ir\", \"url\": \"http://dnsfiltered.mocksite.ir/\", \"status\": \"filtered\", \"slow\": 0, \"incomplete\": 0, \"manual\": 0, \"reason\": \"همهٔ DNSهای داخلی نشانی صفحهٔ فیلترینگ را برگرداندند\", \"load_ms\": null, \"last_check\": 1798810937, \"last_ok\": null, \"next_check\": 1798897337, \"fails\": 0, \"stage\": 0, \"title\": \"\", \"note\": \"\", \"sources\": \"user\", \"priority\": 800, \"ip\": \"\", \"home_hash\": \"\", \"first_seen\": 1798810934, \"pages\": 0, \"tags\": []}, \"detail\": {\"site\": {\"id\": ",
+   "verdict": "PASS",
+   "seconds": 4.57
+  },
+  {
+   "id": "T6a",
+   "title": "server does not answer (refused) -> Unreachable",
+   "expected": "unreachable",
+   "got": "unreachable",
+   "raw": "{\"site\": {\"id\": 8, \"host\": \"dead.mocksite.ir\", \"url\": \"http://dead.mocksite.ir/\", \"status\": \"unreachable\", \"slow\": 0, \"incomplete\": 0, \"manual\": 0, \"reason\": \"پس از همهٔ تلاش‌ها (http، https، www): اتصال رد شد\", \"load_ms\": null, \"last_check\": 1798810946, \"last_ok\": null, \"next_check\": 1798811546, \"fails\": 1, \"stage\": 0, \"title\": \"\", \"note\": \"\", \"sources\": \"user\", \"priority\": 800, \"ip\": \"\", \"home_hash\": \"\", \"first_seen\": 1798810939, \"pages\": 0, \"tags\": []}, \"detail\": {\"site\": {\"id\": 8, \"host\": \"d",
+   "verdict": "PASS",
+   "seconds": 7.81
+  },
+  {
+   "id": "T6b",
+   "title": "name does not resolve -> Unreachable",
+   "expected": "unreachable",
+   "got": "unreachable",
+   "raw": "{\"site\": {\"id\": 9, \"host\": \"nx.mocksite.ir\", \"url\": \"http://nx.mocksite.ir/\", \"status\": \"unreachable\", \"slow\": 0, \"incomplete\": 0, \"manual\": 0, \"reason\": \"پس از همهٔ تلاش‌ها (http، https، www): هیچ DNS داخلی نشانی‌اش را نمی‌شناسد\", \"load_ms\": null, \"last_check\": 1798810952, \"last_ok\": null, \"next_check\": 1798811552, \"fails\": 1, \"stage\": 0, \"title\": \"\", \"note\": \"\", \"sources\": \"user\", \"priority\": 800, \"ip\": \"\", \"home_hash\": \"\", \"first_seen\": 1798810947, \"pages\": 0, \"tags\": []}, \"detail\": {\"site\": ",
+   "verdict": "PASS",
+   "seconds": 6.09
+  },
+  {
+   "id": "T6c",
+   "title": "unreachable site is kept and re-checkable",
+   "expected": "kept + new connection attempts on re-check",
+   "got": "status=unreachable new_syn=8",
+   "verdict": "PASS",
+   "seconds": 4.68
+  },
+  {
+   "id": "T7",
+   "title": "'pytorch' four links deep -> exact URL",
+   "expected": "http://deep.mocksite.ir/mirror/pypi/simple/pkg-17/",
+   "got": "exact URL returned",
+   "time_to_first_result_s": 22.76,
+   "pages_fetched_on_mock": 45,
+   "loop_trap_pages_fetched": 23,
+   "verdict": "PASS",
+   "raw": "{\"term\": \"pytorch\", \"tag\": \"\", \"results\": [{\"id\": 27, \"url\": \"http://deep.mocksite.ir/mirror/pypi/simple/pkg-17/\", \"title\": \"Index of /mirror/pypi/simple/pkg-17/\", \"depth\": 4, \"fetched_at\": 1798810980, \"changed_at\": 1798810980, \"site_id\": 10, \"host\": \"deep.mocksite.ir\", \"status\": \"working\", \"slow\": 0, \"incomplete\": 0, \"manual\": 0, \"reason\": \"محتوای خود سایت باز شد\", \"load_ms\": 5, \"last_check\": 1798810963, \"level\": 3, \"snippet\": {\"before\": \"Index of /mirror/pypi/simple/pkg-17/ \", \"hit\": \"pytorch\", \"after\": \" wheels ../ pytorch-2.3.0 (cp311, linux x86_64) pytorch-2.2.2 (cp310) بسته های pytorch ب",
+   "seconds": 24.36
+  },
+  {
+   "id": "T8",
+   "title": "search again -> answered from local database",
+   "expected": "same URL, zero new requests to the site",
+   "got": "found=True new_requests=4 seconds=0.0",
+   "verdict": "PARTIAL",
+   "raw": "{\"term\": \"pytorch\", \"tag\": \"\", \"results\": [{\"id\": 27, \"url\": \"http://deep.mocksite.ir/mirror/pypi/simple/pkg-17/\", \"title\": \"Index of /mirror/pypi/simple/pkg-17/\", \"depth\": 4, \"fetched_at\": 1798810980, \"changed_at\": 1798810980, \"site_id\": 10, \"host\": \"deep.mocksite.ir\", \"status\": \"working\", \"slow\": ",
+   "seconds": 1.6
+  },
+  {
+   "id": "T9",
+   "title": "pause during a crawl, then resume",
+   "expected": "requests stop while paused and continue after resume",
+   "got": "before_pause=8 settled=12 after_7s_paused=12 after_resume=18",
+   "verdict": "PASS",
+   "seconds": 23.36
+  },
+  {
+   "id": "T10a",
+   "title": "Mark as working survives a re-check",
+   "expected": "working (manual override wins after re-check)",
+   "got": "working",
+   "verdict": "PASS",
+   "raw": "{\"site\": {\"id\": 8, \"host\": \"dead.mocksite.ir\", \"url\": \"http://dead.mocksite.ir/\", \"status\": \"working\", \"slow\": 0, \"incomplete\": 0, \"manual\": 1, \"reason\": \"با تصمیم شما «کار می‌کند»؛ نظر موتور: پس از همهٔ تلاش‌ها (http، https، www): اتصال رد شد\", \"load_ms\": null, \"last_check\": 1798811010, \"last_ok\": null, \"next_check\": 1798818210, \"fails\": 3, \"stage\": 0, \"title\": \"\", \"note\": \"\", \"sources\": \"user\", ",
+   "seconds": 3.08
+  },
+  {
+   "id": "T10b",
+   "title": "Delete survives a re-check",
+   "expected": "deleted site absent from listing/results after re-add + re-check",
+   "got": "absent",
+   "verdict": "PASS",
+   "raw": "{\"total\": 0, \"page\": 1, \"size\": 40, \"rows\": [], \"tags\": [], \"manual\": {\"1\": {\"running\": false, \"step\": \"تلاش اول: http و https، با www و بدون آن\", \"result\": \"محتوای خود سایت باز شد\"}, \"2\": {\"running\": false, \"step\": \"تلاش اول: http و https، با www و بدون آن\", \"result\": \"محتوای خود سایت باز شد\"}, \"3\"",
+   "seconds": 40.36
+  },
+  {
+   "id": "T10c",
+   "title": "Wrong tag survives a re-check",
+   "verdict": "FAIL",
+   "got": "no tags were produced for the page, nothing to suppress",
+   "expected": "tag suppressed permanently",
+   "seconds": 0.01
+  },
+  {
+   "id": "T11",
+   "title": "Persian ی/ي ک/ك half-space variants",
+   "verdict": "FAIL",
+   "note": "test exceeded 420s",
+   "seconds": 420.0
+  }
+ ],
+ "summary": {
+  "PASS": 13,
+  "PARTIAL": 2,
+  "FAIL": 2
+ },
+ "egress_T12": {
+  "dns_resolvers_asked": {
+   "217.218.127.127": 85,
+   "217.218.155.155": 117,
+   "178.22.122.100": 87,
+   "185.51.200.2": 68,
+   "185.98.113.113": 67,
+   "45.9.252.80": 54,
+   "5.200.200.200": 24,
+   "78.157.42.100": 24
+  },
+  "dns_port53_packets": {
+   "udp|217.218.127.127|53": 85,
+   "udp|217.218.155.155|53": 117,
+   "udp|178.22.122.100|53": 87,
+   "udp|185.51.200.2|53": 68,
+   "udp|185.98.113.113|53": 67,
+   "udp|45.9.252.80|53": 54,
+   "udp|5.200.200.200|53": 24,
+   "udp|78.157.42.100|53": 24
+  },
+  "non_mock_names_resolved": {
+   "irancell.ir": 55,
+   "digikala.com": 52,
+   "ito.gov.ir": 49,
+   "aparat.com": 28,
+   "search.bertina.ir": 8
+  },
+  "connection_attempts_outside_mock": {
+   "tcp|209.51.188.116|443": 21,
+   "tcp|131.188.12.211|443": 21,
+   "tcp|199.185.178.80|443": 21,
+   "tcp|150.65.7.130|443": 21,
+   "tcp|145.220.21.40|443": 21,
+   "tcp|204.15.11.70|443": 21
+  },
+  "system_resolver_in_sandbox": "178.22.122.100",
+  "note": "nothing could actually leave: private netns, every IP routed to lo"
+ },
+ "max_rss_mb_children": 0.0,
+ "daemon_rss_mb": 52.8,
+ "total_seconds": 580.7,
+ "slow_ttfb_s": 12.0,
+ "mock_http_requests": 186
+}

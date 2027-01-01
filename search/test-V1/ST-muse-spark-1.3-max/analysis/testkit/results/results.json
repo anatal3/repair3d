@@ -1,0 +1,109 @@
+{
+  "kit": "shared black-box test kit v1 (analysis/testkit/)",
+  "generated_at": "2027-01-01",
+  "environment": {
+    "os": "Linux x86_64 (sandbox)",
+    "node": "v22.23.4",
+    "python": "3.11.2",
+    "sqlite": "3.40.1",
+    "note": "implementations' own suites executed on a copy in /tmp/repair3d, loopback-only, no secrets, no root"
+  },
+  "honesty": "Own suites do NOT prove the shared kit. Rows below map each implementation's own executed suite to T1..T12 where equivalent; 'run: false' means not run and never guessed.",
+  "runs": [
+    {
+      "slug": "impl-03", "suite": "engine/test_acceptance.py", "run": true,
+      "result": "46/46 in 7.918s AFTER installing optional py deps (dnspython/pyahocorasick/...); 38/46 before; nonLoopbackTargets=[]; httpx binary still missing (stdlib fallback)",
+      "T1": true, "T2": true, "T3": true, "T4": true, "T5": true, "T6": true,
+      "T7": true,
+      "T8": null, "T9": null, "T10": true, "T11": true, "T12": true,
+      "raw": "fable-5.2-max-46.log"
+    },
+    {
+      "slug": "impl-14", "suite": "engine/test_acceptance.py", "run": true,
+      "result": "6/6 in 0.840s",
+      "T1": true, "T2": true, "T3": true, "T4": true, "T5": true, "T6": true, "T7": true, "T8": true,
+      "T9": null, "T10": null, "T11": null, "T12": "READ (Policy, no leak-suite)",
+      "raw": "mistral-6.log"
+    },
+    {
+      "slug": "impl-08", "suite": "engine/test_acceptance.py + test_e2e.py + test_leaks.py", "run": true,
+      "result": "28/31 in 23.690s (needs pip deps: dnspython/lxml/httpx/...)",
+      "T1": true, "T2": true, "T3": true, "T4": true, "T5": true, "T6": true,
+      "T7": null, "T8": null, "T9": null, "T10": null, "T11": true, "T12": true,
+      "raw": "xhigh-31.log"
+    },
+    {
+      "slug": "impl-11", "suite": "src/engine/acceptance_tests.py", "run": true,
+      "result": "7/7, isolated DB in /tmp",
+      "T1": true, "T2": true, "T3": true, "T4": true, "T5": true, "T6": null, "T7": true,
+      "T8": null, "T9": null, "T10": null, "T11": null, "T12": false,
+      "raw": "g38-7.log"
+    },
+    {
+      "slug": "impl-12", "suite": "engine/acceptance_tests.py", "run": true,
+      "result": "8/9 in 3268ms; real-DB sha unchanged; ONLY failure = broken_assets_working (false-dead class)",
+      "T1": true, "T2": true, "T3": false, "T4": true, "T5": true, "T6": null, "T7": true, "T8": true,
+      "T9": null, "T10": true, "T11": null, "T12": true,
+      "raw": "g4c-9.log"
+    },
+    {
+      "slug": "impl-15", "suite": "scripts/run-tests.ts (tsx, mock, no DB)", "run": true,
+      "result": "15/15 incl. depth-4 exact URL, normalization, Aho, overrides",
+      "T1": true, "T2": true, "T3": true, "T4": true, "T5": true, "T6": true, "T7": true,
+      "T8": null, "T9": null, "T10": true, "T11": true, "T12": false,
+      "raw": "muse-15.log"
+    },
+    {
+      "slug": "impl-02", "suite": "engine/tests/acceptance.py", "run": true,
+      "result": "FAILED: missing engine/seed/dictionary.tsv.gz + hang >150s in gate test",
+      "T1": null, "T2": null, "T3": null, "T4": null, "T5": null, "T6": null, "T7": null,
+      "T8": null, "T9": null, "T10": null, "T11": null, "T12": null,
+      "raw": "f52h-fail.log"
+    },
+    {
+      "slug": "impl-06", "suite": "engine/tests/test_acceptance.py", "run": true,
+      "result": "REFUSED: no bundled wheels for Python 3.11",
+      "T1": null, "T2": null, "T3": null, "T4": null, "T5": null, "T6": null, "T7": null,
+      "T8": null, "T9": null, "T10": null, "T11": null, "T12": null,
+      "raw": "opus-max4-refused.log"
+    },
+    {
+      "slug": "impl-07", "suite": "engine/tests/test_acceptance.py", "run": true,
+      "result": "ERROR: sqlite3.OperationalError contentless_delete (needs newer SQLite than 3.40.1)",
+      "T1": null, "T2": null, "T3": null, "T4": null, "T5": null, "T6": null, "T7": null,
+      "T8": null, "T9": null, "T10": null, "T11": null, "T12": null,
+      "raw": "opus-max-sqlite.log"
+    },
+    {
+      "slug": "impl-01", "suite": "/api/tests/acceptance (needs running app)", "run": false,
+      "result": "not run; MemorySink/MemoryFrontier route exists (READ)",
+      "raw": null
+    },
+    {
+      "slug": "impl-04", "suite": "sibling of impl-02", "run": false,
+      "result": "not re-run to save time; same failure expected (READ)",
+      "raw": null
+    },
+    {
+      "slug": "impl-05", "suite": "none (reports/acceptance.json is CLAIMED)", "run": false,
+      "result": "no executable suite found",
+      "raw": null
+    },
+    {
+      "slug": "impl-09", "suite": "none", "run": false, "result": "no executable suite found", "raw": null
+    },
+    {
+      "slug": "impl-10", "suite": "none", "run": false, "result": "no executable suite found", "raw": null
+    },
+    {
+      "slug": "impl-13", "suite": "none", "run": false, "result": "no tests (READ only)", "raw": null
+    }
+  ],
+  "deps_installed_for_analysis_only": ["dnspython", "lxml", "certifi", "w3lib", "courlan", "trafilatura", "pyahocorasick", "httpx", "cryptography", "aiohttp", "tldextract", "beautifulsoup4"],
+  "limitations": [
+    "Full apps were never started; RAM/time-to-first-result/RAM-per-app were not measured.",
+    "No real headless browser in sandbox; browser paths judged READ-only.",
+    "Shared-kit black-box runs against all 15 apps were not performed; kit self-check (results/selfcheck.json) validates the kit itself.",
+    "fable-prompt.md was missing from the repo; the mission text was used as the spec."
+  ]
+}

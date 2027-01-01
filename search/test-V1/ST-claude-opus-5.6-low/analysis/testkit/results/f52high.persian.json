@@ -1,0 +1,34 @@
+{
+ "name": "f52high",
+ "events": [
+  "   0.8 started 0.8 [200, {'ok': True}]",
+  "  18.8 start fa 3 {\"id\": 3}",
+  " 170.2 finished {'starts': True, 'persian:variants': True}"
+ ],
+ "tests": {
+  "starts": {
+   "pass": true
+  },
+  "persian:variants": {
+   "pass": true,
+   "detail": {
+    "persian+zwnj": true,
+    "arabic letters": true,
+    "space for zwnj": true,
+    "zwnj": true,
+    "plain": true
+   },
+   "crawl_seconds": null
+  }
+ },
+ "app_start": 1798812921.6880648,
+ "ram_last_mb": 387,
+ "ram_peak_mb": 840,
+ "health": [
+  200,
+  {
+   "ok": true
+  }
+ ],
+ "start_seconds": 0.8
+}

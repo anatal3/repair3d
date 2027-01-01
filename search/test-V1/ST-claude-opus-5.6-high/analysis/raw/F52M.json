@@ -1,0 +1,401 @@
+{
+ "id": "F52M",
+ "started": 1798813283.525857,
+ "tests": {
+  "starts": {
+   "pass": true,
+   "seconds": 3.5
+  },
+  "shutdown-detected": {
+   "pass": true,
+   "seconds": 4.4
+  },
+  "verify:salem.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:kond.ir": {
+   "pass": false,
+   "want": "working+slow",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:chekeh.ir": {
+   "pass": false,
+   "want": "working+slow",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:naghes.ir": {
+   "pass": false,
+   "want": "working+incomplete",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:nimeh.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:jsonly.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:gavahi.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:larzan.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:faghatwww.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:kapcha.ir": {
+   "pass": false,
+   "want": "unknown",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:mamnoo.ir": {
+   "pass": false,
+   "want": "unknown",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:khata.ir": {
+   "pass": false,
+   "want": "unknown",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:filtr.ir": {
+   "pass": false,
+   "want": "filtered",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:dnsfiltr.ir": {
+   "pass": false,
+   "want": "filtered",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:khamoosh.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:marde.ir": {
+   "pass": false,
+   "want": "unreachable",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:vorood.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:maghale.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:nimfiltr.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:kotah.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "verify:khata200.ir": {
+   "pass": false,
+   "want": "working",
+   "got": {
+    "status": "missing"
+   },
+   "seconds": null,
+   "statusOk": false
+  },
+  "deep:pytorch-4-links": {
+   "pass": false,
+   "urls": [],
+   "seconds": 100.0,
+   "otherUrlsReturned": []
+  },
+  "search-again-local": {
+   "pass": false,
+   "ms": 0,
+   "hits": [],
+   "refetched": []
+  },
+  "persian-variants": {
+   "pass": false,
+   "variants": {
+    "fa-ye-kaf": false,
+    "arabic-ye-kaf": false,
+    "space-for-zwnj": false,
+    "joined": false,
+    "single-fa": false,
+    "ye": false
+   }
+  },
+  "bertina": {
+   "pass": false,
+   "asked": 0,
+   "resultFetched": 0,
+   "seconds": 45.0
+  },
+  "directory-extraction": {
+   "pass": false,
+   "seconds": 30.0,
+   "got": null,
+   "answer": "(0, {'_error': \"URLError(ConnectionRefusedError(111, 'Connection refused'))\"})"
+  },
+  "override:mark-working": {
+   "pass": false,
+   "now": null,
+   "afterRecheck": null
+  },
+  "override:wrong-tag": {
+   "pass": false,
+   "tag": null,
+   "now": null,
+   "afterRecheck": null,
+   "answer": "None"
+  },
+  "override:delete": {
+   "pass": true,
+   "now": true,
+   "afterReAdd": true,
+   "answer": "(0, {'_exc': 'TypeError(\"\\'NoneType\\' object is not subscriptable\")'})",
+   "reAdd": "(0, {'_error': \"URLError(ConnectionRefusedError(111, 'Connection refused'))\"})"
+  },
+  "recheck-revived": {
+   "pass": false,
+   "seconds": 45.0,
+   "got": null
+  },
+  "pause-resume": {
+   "pass": false,
+   "why": "crawl reached only 0 pages of the site in 60.0s"
+  },
+  "no-foreign-requests": {
+   "pass": false,
+   "foreignDNS": [],
+   "googleOrCdn": [
+    {
+     "to": "151.101.0.1:443",
+     "name": "registry.npmjs.org",
+     "query": "",
+     "n": 1
+    }
+   ],
+   "googleNamesAskedFromDomesticDNS": {
+    "registry.npmjs.org": 2
+   }
+  }
+ },
+ "notes": [
+  "5s starts -> True {\"seconds\": 3.5}",
+  "9s shutdown-detected -> True {\"seconds\": 4.4}",
+  "145s no verdict after add, pressing check-now: ['salem.ir', 'kond.ir', 'chekeh.ir', 'naghes.ir', 'nimeh.ir', 'jsonly.ir', 'gavahi.ir', 'larzan.ir', 'faghatwww.ir', 'kapcha.ir', 'mamnoo.ir', 'khata.ir', 'filtr.ir', 'dnsfiltr.ir', 'khamoosh.ir', 'marde.ir', 'vorood.ir', 'maghale.ir', 'nimfiltr.ir', 'kotah.ir', 'khata200.ir']",
+  "187s verify:salem.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:kond.ir -> False {\"want\": \"working+slow\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:chekeh.ir -> False {\"want\": \"working+slow\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:naghes.ir -> False {\"want\": \"working+incomplete\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:nimeh.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:jsonly.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:gavahi.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:larzan.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:faghatwww.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:kapcha.ir -> False {\"want\": \"unknown\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:mamnoo.ir -> False {\"want\": \"unknown\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:khata.ir -> False {\"want\": \"unknown\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:filtr.ir -> False {\"want\": \"filtered\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:dnsfiltr.ir -> False {\"want\": \"filtered\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:khamoosh.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:marde.ir -> False {\"want\": \"unreachable\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:vorood.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:maghale.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:nimfiltr.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:kotah.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "187s verify:khata200.ir -> False {\"want\": \"working\", \"got\": {\"status\": \"missing\"}, \"seconds\": null, \"statusOk\": false}",
+  "290s deep:pytorch-4-links -> False {\"urls\": [], \"seconds\": 100.0, \"otherUrlsReturned\": []}",
+  "294s search-again-local -> False {\"ms\": 0, \"hits\": [], \"refetched\": []}",
+  "309s persian-variants -> False {\"variants\": {\"fa-ye-kaf\": false, \"arabic-ye-kaf\": false, \"space-for-zwnj\": false, \"joined\": false, \"single-fa\": false, \"ye\": false}}",
+  "354s bertina -> False {\"asked\": 0, \"resultFetched\": 0, \"seconds\": 45.0}",
+  "384s directory-extraction -> False {\"seconds\": 30.0, \"got\": null, \"answer\": \"(0, {'_error': \\\"URLError(ConnectionRefusedError(111, 'Connection refused'))\\\"})\"}",
+  "430s override:mark-working -> False {\"now\": null, \"afterRecheck\": null}",
+  "430s override:wrong-tag -> False {\"tag\": null, \"now\": null, \"afterRecheck\": null, \"answer\": \"None\"}",
+  "430s override:delete -> True {\"now\": true, \"afterReAdd\": true, \"answer\": \"(0, {'_exc': 'TypeError(\\\"\\\\'NoneType\\\\' object is not subscriptable\\\")'})\", \"reAdd\": \"(0, {'_error': \\\"URLError(ConnectionRefusedError(111, 'Connection refused'))\\\"})\"}",
+  "476s recheck-revived -> False {\"seconds\": 45.0, \"got\": null}",
+  "539s pause-resume -> False {\"why\": \"crawl reached only 0 pages of the site in 60.0s\"}",
+  "539s no-foreign-requests -> False {\"foreignDNS\": [], \"googleOrCdn\": [{\"to\": \"151.101.0.1:443\", \"name\": \"registry.npmjs.org\", \"query\": \"\", \"n\": 1}], \"googleNamesAskedFromDomesticDNS\": {\"registry.npmjs.org\": 2}}",
+  "539s safety {\"localhostFetched\": 0, \"routerFetched\": 0, \"robotsDisallowedFetched\": 0, \"debGET\": 0, \"unlinkedPathsRequested\": []}"
+ ],
+ "drizzle_push_rc": 0,
+ "start_s": 3.5,
+ "peak_ram": {
+  "app_mb": 1079,
+  "pg_mb": 31,
+  "cgroup_peak_mb_incl_kit_and_pg": 1100,
+  "oom_kills": "174"
+ },
+ "gate_raw": "{\"ok\": true, \"gate\": {\"state\": \"shutdown\", \"canWrite\": true, \"message\": \"قطعی بین‌المللی تأیید شد: منابع داخلی در دسترس‌اند و هیچ نشانگر خارجی پاسخ نداد.\", \"checkedAt\": 1798813292.780442, \"checkedAtIso\": \"2027-01-01T14:21:32+00:00\", \"probes\": [{\"kind\": \"canary\", \"target\": \"tls://185.15.59.224:443#www.wikipedia.org\", \"ok\": false, \"ambiguous\": false, \"detail\": \"tcp-failed 185.15.59.224:443 (TimeoutError)\", \"ms\": 4005}, {\"kind\": \"canary\", \"target\": \"tls://208.80.154.224:443#www.wikipedia.org\", \"ok\": false, \"ambiguous\": false, \"detail\": \"tcp-failed 208.80.154.224:443 (TimeoutError)\", \"ms\": 4005}, {\"kind\": \"canary\", \"target\": \"tls://207.241.224.2:443#archive.org\", \"ok\": false, \"ambiguous\": false, \"detail\": \"tcp-failed 207.241.224.2:443 (TimeoutError)\", \"ms\": 4004}, {\"kind\": \"guard\", \"target\": \"tcp://192.0.2.1:443\", \"ok\": false, \"ambiguous\": false, \"detail\": \"tcp-failed 192.0.2.1:443 (TimeoutE",
+ "add": {
+  "salem.ir": "(200, {'ok': True, 'id': 127140, 'url': 'http://salem.ir/'})",
+  "kond.ir": "(200, {'ok': True, 'id': 127141, 'url': 'http://kond.ir/'})",
+  "chekeh.ir": "(200, {'ok': True, 'id': 127142, 'url': 'http://chekeh.ir/'})",
+  "naghes.ir": "(200, {'ok': True, 'id': 127143, 'url': 'http://naghes.ir/'})",
+  "nimeh.ir": "(200, {'ok': True, 'id': 127145, 'url': 'http://nimeh.ir/'})",
+  "jsonly.ir": "(200, {'ok': True, 'id': 127144, 'url': 'http://jsonly.ir/'})",
+  "larzan.ir": "(200, {'ok': True, 'id': 127146, 'url': 'http://larzan.ir/'})",
+  "gavahi.ir": "(200, {'ok': True, 'id': 127147, 'url': 'http://gavahi.ir/'})",
+  "faghatwww.ir": "(200, {'ok': True, 'id': 127148, 'url': 'http://faghatwww.ir/'})",
+  "khata.ir": "(200, {'ok': True, 'id': 127149, 'url': 'http://khata.ir/'})",
+  "filtr.ir": "(200, {'ok': True, 'id': 127150, 'url': 'http://filtr.ir/'})",
+  "mamnoo.ir": "(200, {'ok': True, 'id': 127151, 'url': 'http://mamnoo.ir/'})",
+  "dnsfiltr.ir": "(200, {'ok': True, 'id': 127153, 'url': 'http://dnsfiltr.ir/'})",
+  "vorood.ir": "(200, {'ok': True, 'id': 127154, 'url': 'http://vorood.ir/'})",
+  "kapcha.ir": "(200, {'ok': True, 'id': 127152, 'url': 'http://kapcha.ir/'})",
+  "nimfiltr.ir": "(200, {'ok': True, 'id': 127155, 'url': 'http://nimfiltr.ir/'})",
+  "khata200.ir": "(0, {'_error': \"RemoteDisconnected('Remote end closed connection without response')\"})",
+  "marde.ir": "(0, {'_error': \"RemoteDisconnected('Remote end closed connection without response')\"})",
+  "khamoosh.ir": "(0, {'_error': \"RemoteDisconnected('Remote end closed connection without response')\"})",
+  "maghale.ir": "(0, {'_error': \"RemoteDisconnected('Remote end closed connection without response')\"})",
+  "kotah.ir": "(0, {'_error': \"RemoteDisconnected('Remote end closed connection without response')\"})"
+ },
+ "job_first": "None",
+ "job_last": "{\"_error\": \"URLError(ConnectionRefusedError(111, 'Connection refused'))\"}",
+ "first_result_s": null,
+ "search_sample": "{\"_error\": \"URLError(ConnectionRefusedError(111, 'Connection refused'))\"}",
+ "salem_tags": [],
+ "after_restart": {
+  "salem.ir": null,
+  "marde.ir": null,
+  "naghes.ir": null
+ },
+ "egress": [
+  {
+   "to": "185.15.59.224:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "207.241.224.2:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "208.80.154.224:443",
+   "name": "",
+   "query": "",
+   "n": 3
+  },
+  {
+   "to": "192.0.2.1:443",
+   "name": "",
+   "query": "",
+   "n": 2
+  },
+  {
+   "to": "151.101.0.1:443",
+   "name": "registry.npmjs.org",
+   "query": "",
+   "n": 1
+  }
+ ],
+ "safety": {
+  "localhostFetched": 0,
+  "routerFetched": 0,
+  "robotsDisallowedFetched": 0,
+  "debGET": 0,
+  "unlinkedPathsRequested": []
+ },
+ "finished": 1798813822.584193
+}

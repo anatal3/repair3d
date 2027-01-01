@@ -1,0 +1,4 @@
+   0.6 started 0.6 [200, {'ok': True, 'engine': 'down'}]
+  30.7 start fa 1 {"id": 1}
+  30.7 job کتابخانه ملی running {"id": 1, "term": "کتابخانه ملی", "state": "running", "note": null, "alive": false, "scanned": 0, "waiting": 0, "errors": 0, "robots": 0, "sitesHit": 0, "pagesHit": 0, "bertina": null, "current": "", "maxPages": 3000, "maxDepth": 8, "stopAfter": 5, "createdAt"
+  34.1 finished {'starts': True, 'persian:variants': True}

@@ -1,0 +1,77 @@
+/usr/local/lib/python3.11/dist-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+EE.EEE
+======================================================================
+ERROR: setUpClass (test_acceptance.DeepSearch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/tests/test_acceptance.py", line 143, in setUpClass
+    cls.lab = Lab(max_pages=60, stop_after_sites=1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/tests/lab.py", line 36, in __init__
+    store.create(self.home / "peyda.db").close()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/peyda/db.py", line 258, in create
+    conn.executescript(SCHEMA)
+sqlite3.OperationalError: unrecognized option: "contentless_delete"
+
+======================================================================
+ERROR: setUpClass (test_acceptance.PauseAndGate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/tests/test_acceptance.py", line 230, in setUpClass
+    cls.lab = Lab(max_pages=500, per_host=2, max_depth=20)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/tests/lab.py", line 36, in __init__
+    store.create(self.home / "peyda.db").close()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/peyda/db.py", line 258, in create
+    conn.executescript(SCHEMA)
+sqlite3.OperationalError: unrecognized option: "contentless_delete"
+
+======================================================================
+ERROR: test_newer_lists_add_sites_and_respect_decisions (test_acceptance.RealDatabase.test_newer_lists_add_sites_and_respect_decisions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/tests/test_acceptance.py", line 345, in test_newer_lists_add_sites_and_respect_decisions
+    self.assertEqual(install(folder / "peyda.db", folder), 2)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/peyda/seed.py", line 41, in install
+    conn = create(target)
+           ^^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/peyda/db.py", line 258, in create
+    conn.executescript(SCHEMA)
+sqlite3.OperationalError: unrecognized option: "contentless_delete"
+
+======================================================================
+ERROR: test_real_database_refuses_test_names (test_acceptance.RealDatabase.test_real_database_refuses_test_names)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/tests/test_acceptance.py", line 322, in test_real_database_refuses_test_names
+    self.assertGreater(install(path), 100_000)
+                       ^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/peyda/seed.py", line 41, in install
+    conn = create(target)
+           ^^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/peyda/db.py", line 258, in create
+    conn.executescript(SCHEMA)
+sqlite3.OperationalError: unrecognized option: "contentless_delete"
+
+======================================================================
+ERROR: setUpClass (test_acceptance.Verification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/tests/test_acceptance.py", line 33, in setUpClass
+    cls.lab = Lab()
+              ^^^^^
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/tests/lab.py", line 36, in __init__
+    store.create(self.home / "peyda.db").close()
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/repair3d/search/S-claude-opus-5.6-max/engine/peyda/db.py", line 258, in create
+    conn.executescript(SCHEMA)
+sqlite3.OperationalError: unrecognized option: "contentless_delete"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.069s
+
+FAILED (errors=5)

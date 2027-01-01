@@ -1,0 +1,8 @@
+{
+ "tests": {},
+ "meta": {
+  "starts": true,
+  "start_seconds": 0.3,
+  "guard_state": "{\"outgoing\": [], \"tools\": {\"httpx\": true, \"dnsx\": true, \"katana\": true}, \"python\": {\"httpx\": true, \"dnspython\": true, \"pyahocorasick\": true, \"trafilatura\": true, \"beautifulsoup4\": true}, \"tagger\": \"pyahocorasick-persisted\", \"limitations\": [\"DNS blocking heuristics cannot prove reachability; content "
+ }
+}

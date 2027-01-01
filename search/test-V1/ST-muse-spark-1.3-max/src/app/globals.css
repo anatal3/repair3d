@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* No foreign fonts/CDN: system stack only (Vazirmatn if installed locally, else Tahoma/Noto). */
+body {
+  font-family: "Vazirmatn", "Noto Sans Arabic", "Noto Naskh Arabic", Tahoma, Arial, sans-serif;
+}
+
+code, pre, .mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+/* Markdown-ish rendering for deliverables */
+.doc-body h1 { font-size: 1.6rem; font-weight: 800; margin: 1.2rem 0 0.6rem; }
+.doc-body h2 { font-size: 1.25rem; font-weight: 800; margin: 1.4rem 0 0.5rem; border-bottom: 1px solid #e7e5e4; padding-bottom: 0.3rem; }
+.doc-body h3 { font-size: 1.05rem; font-weight: 700; margin: 1rem 0 0.4rem; }
+.doc-body p, .doc-body li { line-height: 2; }
+.doc-body ul { list-style: disc; padding-right: 1.4rem; }
+.doc-body ol { list-style: decimal; padding-right: 1.4rem; }
+.doc-body table { border-collapse: collapse; margin: 0.8rem 0; width: 100%; font-size: 0.82rem; display: block; overflow-x: auto; }
+.doc-body th, .doc-body td { border: 1px solid #d6d3d1; padding: 0.35rem 0.5rem; white-space: nowrap; }
+.doc-body th { background: #f5f5f4; }
+.doc-body pre { background: #1c1917; color: #e7e5e4; padding: 0.8rem; border-radius: 0.5rem; overflow-x: auto; text-align: left; }
+.doc-body code { background: #f5f5f4; padding: 0 0.3rem; border-radius: 0.25rem; font-size: 0.85em; }
+.doc-body pre code { background: transparent; padding: 0; }
+.doc-body blockquote { border-right: 3px solid #f59e0b; padding-right: 0.8rem; color: #57534e; margin: 0.6rem 0; }
+.doc-body hr { border: 0; border-top: 1px solid #e7e5e4; margin: 1.2rem 0; }

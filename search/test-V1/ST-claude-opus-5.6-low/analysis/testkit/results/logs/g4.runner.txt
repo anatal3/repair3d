@@ -1,0 +1,42 @@
+   0.8 started 0.8 [200, {'ok': True}]
+   6.7 add mamnoo 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+   6.8 add captcha 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+   6.8 add naghes 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+   6.8 add salem 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+   6.8 add kond 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+   6.8 add kheylikond 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  12.5 add khata 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  12.5 add dnsfilter 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  12.6 add filter 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  12.7 add wwwonly 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  12.7 add onlyhttp 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  12.7 add badcert 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  18.2 add splitdns 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  18.2 add khabar 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  18.3 add jsapp 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  18.4 add refused 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  18.4 add mute 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+  18.4 add dead 200 {"ok": true, "added_count": 1, "directory_extractions": [], "network": {"international_connected": false, "shutdown_confirmed": true, "recording_allowed": true,
+ 174.9 status salem working محتوای سایت با موفقیت باز شد
+ 174.9 status dnsfilter filtered پاسخ DNS در رنج فیلترینگ 10.10.34.0/24 (10.10.34.35)
+ 178.3 status naghes working محتوای سایت با موفقیت باز شد
+ 178.3 status badcert working محتوای سایت با موفقیت باز شد
+ 178.3 status splitdns working محتوای سایت با موفقیت باز شد
+ 178.3 status khabar working محتوای سایت با موفقیت باز شد
+ 178.3 status jsapp working محتوای سایت با موفقیت باز شد
+ 181.6 status captcha unknown صفحهٔ چالش امنیتی / CAPTCHA یا ضدربات شناسایی شد (محتوا قابل خواندن خودکار نیست)
+ 181.6 status mamnoo unknown دسترسی توسط فایروال/ضدربات محدود شده است (HTTP 403)
+ 181.6 status khata unknown سرور پاسخ داد اما خطای داخلی برگرداند (HTTP 502)
+ 181.6 status filter filtered تزریق iframe فیلترینگ با کد ۲۰۰ شناسایی شد (http://10.10.34.35?type=Invalid Site&policy=MainPolicy)
+ 181.6 status wwwonly working محتوای سایت با موفقیت باز شد
+ 181.6 status refused unreachable پس از تلاش با تمام پروتکل‌ها (http/https)، با/بدون www، چندین DNS داخلی و مرورگر بدون رابط گرافیکی پاسخی دریافت نشد
+ 184.9 status onlyhttp working محتوای سایت با موفقیت باز شد
+ 201.2 status kond working محتوای سایت با موفقیت باز شد — بارگذاری کند (14026ms)
+ 329.7 start pytorch 0aa4a3002406 {"ok": true, "job": {"id": "0aa4a3002406", "query": "pytorch", "normalized_query": "pytorch", "status": "running", "max_depth": 8, "max_pages": 300, "pages_scanned": 4, "matches_found": 0, "stop_on_fi
+ 408.2 job pytorch running {"ok": true, "job": {"id": "0aa4a3002406", "query": "pytorch", "normalized_query": "pytorch", "status": "running", "max_depth": 8, "max_pages": 300, "pages_scanned": 8, "matches_found": 0, "stop_on_first_exact": 0, "bertina_checked": 1, "warnings_json": "[]", 
+ 592.4 start fa 1b4225fb621c {"ok": true, "job": {"id": "1b4225fb621c", "query": "کتابخانه ملی", "normalized_query": "کتابخانه ملی", "status": "running", "max_depth": 8, "max_pages": 300, "
+ 671.4 job کتابخانه ملی running {"ok": true, "job": {"id": "1b4225fb621c", "query": "کتابخانه ملی", "normalized_query": "کتابخانه ملی", "status": "running", "max_depth": 8, "max_pages": 300, "pages_scanned": 8, "matches_found": 0, "stop_on_first_exact": 0, "bertina_checked": 1, "warnings_jso
+ 734.0 start zz e7e18210c9aa {"ok": true, "job": {"id": "e7e18210c9aa", "query": "zzqqxx", "normalized_query": "zzqqxx", "status": "running", "max_depth": 8, "max_pages": 300, "pages_scanne
+ 739.7 pause 200 {"ok": true, "job": {"id": "e7e18210c9aa", "query": "zzqqxx", "normalized_query": "zzqqxx", "status": "paused", "max_depth": 8, "max_pages": 300, "pages_scanned
+ 751.7 paused state ? fetched 13 requests while paused 0
+ 764.2 resume 200 {"ok": true, "job": {"id": "e7e18210c9aa", "query": "zzqqxx", "normalized_query": "zzqqxx", "status": "running", "max_depth": 8, "max_pages": 300, "pages_scanne

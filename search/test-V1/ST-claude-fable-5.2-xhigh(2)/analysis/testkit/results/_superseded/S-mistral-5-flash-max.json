@@ -1,0 +1,198 @@
+{
+ "adapter": "jostar_mistral",
+ "impl_dir": "S-mistral-5-flash-max",
+ "start": {
+  "ok": true,
+  "raw": "{\"ok\": true, \"automaton\": \"var/dictionary.automaton\", \"stats\": {\"working\": 6, \"unknown\": 2, \"unreachable\": 1, \"filtered\": 2, \"unverified\": 0, \"total\": 11, \"pages\": 6}, \"tagger\": \"pyahocorasick-persisted\"}",
+  "seconds": 0.26
+ },
+ "tests": [
+  {
+   "id": "T1",
+   "title": "healthy page -> Working",
+   "expected": "working",
+   "got": "unreachable",
+   "raw": "{\"url\": \"http://healthy.mocksite.ir/\", \"status\": \"unreachable\", \"reason\": \"source-not-allowlisted\", \"loadTime\": 0.0, \"attempts\": [{\"url\": \"http://healthy.mocksite.ir/\", \"status\": \"unreachable\", \"reason\": \"source-not-allowlisted\", \"loadTime\": 0.0, \"resolver\": \"178.22.122.100\", \"httpStatus\": 0, \"transport\": \"policy\"}, {\"url\": \"http://healthy.mocksite.ir/\", \"status\": \"unreachable\", \"reason\": \"source-not-allowlisted\", \"loadTime\": 0.0, \"resolver\": \"178.22.122.100\", \"httpStatus\": 0, \"transport\": \"poli",
+   "verdict": "FAIL",
+   "seconds": 1.1
+  },
+  {
+   "id": "T2",
+   "title": "very slow page -> Working + slow",
+   "expected": "working",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Not an Aho-Corasick automaton yet: call add_word to add some keys and call make_automaton to convert the trie to an automaton.\"}",
+   "tag_slow": [],
+   "verdict": "FAIL",
+   "seconds": 14.7
+  },
+  {
+   "id": "T3",
+   "title": "broken assets -> Working + incomplete",
+   "expected": "working",
+   "got": null,
+   "raw": "{\"ok\": false, \"error\": \"Not an Aho-Corasick automaton yet: call add_word to add some keys and call make_automaton to convert the trie to an automaton.\"}",
+   "tag_incomplete": [],
+   "verdict": "FAIL",
+   "seconds": 1.67
+  },
+  {
+   "id": "T4a",
+   "title": "CAPTCHA page with HTTP 403 -> Unknown",
+   "expected": "unknown",
+   "got": "unknown",
+   "raw": "{\"url\": \"http://captcha.mocksite.ir/\", \"status\": \"unknown\", \"reason\": \"CAPTCHA/anti-bot challenge; content not readable\", \"loadTime\": 0.0012368799998512259, \"attempts\": [{\"url\": \"http://captcha.mocksite.ir/\", \"status\": \"unknown\", \"reason\": \"CAPTCHA/anti-bot challenge; content not readable\", \"loadTime\": 0.001, \"resolver\": \"178.22.122.100\", \"httpStatus\": 403, \"transport\": \"pinned-http-fallback\"}, {\"url\": \"http://captcha.mocksite.ir/\", \"status\": \"unknown\", \"reason\": \"CAPTCHA/anti-bot challenge; con",
+   "verdict": "PASS",
+   "seconds": 5.21
+  },
+  {
+   "id": "T4b",
+   "title": "CAPTCHA page with HTTP 200 -> Unknown",
+   "expected": "unknown",
+   "got": "unknown",
+   "raw": "{\"url\": \"http://captcha200.mocksite.ir/\", \"status\": \"unknown\", \"reason\": \"CAPTCHA/anti-bot challenge; content not readable\", \"loadTime\": 0.0011236109999117616, \"attempts\": [{\"url\": \"http://captcha200.mocksite.ir/\", \"status\": \"unknown\", \"reason\": \"CAPTCHA/anti-bot challenge; content not readable\", \"loadTime\": 0.001, \"resolver\": \"178.22.122.100\", \"httpStatus\": 200, \"transport\": \"pinned-http-fallback\"}, {\"url\": \"http://captcha200.mocksite.ir/\", \"status\": \"unknown\", \"reason\": \"CAPTCHA/anti-bot chall",
+   "verdict": "PASS",
+   "seconds": 5.22
+  },
+  {
+   "id": "T5a",
+   "title": "filter page HTTP 200 + iframe 10.10.34.x -> Filtered",
+   "expected": "filtered",
+   "got": "filtered",
+   "raw": "{\"url\": \"http://filtered.mocksite.ir/\", \"status\": \"filtered\", \"reason\": \"filtering fingerprint or 10.10.34.0/24 address\", \"loadTime\": 0.0013237910000043485, \"attempts\": [{\"url\": \"http://filtered.mocksite.ir/\", \"status\": \"filtered\", \"reason\": \"filtering fingerprint or 10.10.34.0/24 address\", \"loadTime\": 0.001, \"resolver\": \"178.22.122.100\", \"httpStatus\": 200, \"transport\": \"pinned-http-fallback\"}, {\"url\": \"http://filtered.mocksite.ir/\", \"status\": \"filtered\", \"reason\": \"filtering fingerprint or 10.1",
+   "verdict": "PASS",
+   "seconds": 5.16
+  },
+  {
+   "id": "T5b",
+   "title": "DNS answer inside 10.10.34.0/24 -> Filtered",
+   "expected": "filtered",
+   "got": "filtered",
+   "raw": "{\"url\": \"http://dnsfiltered.mocksite.ir/\", \"status\": \"filtered\", \"reason\": \"filtering fingerprint or 10.10.34.0/24 address\", \"loadTime\": 0.0, \"attempts\": [{\"url\": \"http://dnsfiltered.mocksite.ir/\", \"status\": \"filtered\", \"reason\": \"filtering fingerprint or 10.10.34.0/24 address\", \"loadTime\": 0.0, \"resolver\": \"178.22.122.100\", \"httpStatus\": 0, \"transport\": \"dns\"}, {\"url\": \"http://dnsfiltered.mocksite.ir/\", \"status\": \"filtered\", \"reason\": \"filtering fingerprint or 10.10.34.0/24 address\", \"loadTime\"",
+   "verdict": "PASS",
+   "seconds": 5.06
+  },
+  {
+   "id": "T6a",
+   "title": "server does not answer (refused) -> Unreachable",
+   "expected": "unreachable",
+   "got": "working",
+   "raw": "{\"url\": \"http://dead.mocksite.ir/\", \"status\": \"working\", \"reason\": \"override: marked working by user\", \"loadTime\": 0.00013518000014300924, \"attempts\": []}",
+   "verdict": "FAIL",
+   "seconds": 0.64
+  },
+  {
+   "id": "T6b",
+   "title": "name does not resolve -> Unreachable",
+   "expected": "unreachable",
+   "got": "unreachable",
+   "raw": "{\"url\": \"http://nx.mocksite.ir/\", \"status\": \"unreachable\", \"reason\": \"dns-no-answer\", \"loadTime\": 0.0, \"attempts\": [{\"url\": \"http://nx.mocksite.ir/\", \"status\": \"unreachable\", \"reason\": \"dns-no-answer\", \"loadTime\": 0.0, \"resolver\": \"178.22.122.100\", \"httpStatus\": 0, \"transport\": \"dns\"}, {\"url\": \"http://nx.mocksite.ir/\", \"status\": \"unreachable\", \"reason\": \"dns-no-answer\", \"loadTime\": 0.0, \"resolver\": \"178.22.122.100\", \"httpStatus\": 0, \"transport\": \"dns\"}, {\"url\": \"http://www.nx.mocksite.ir/\", \"sta",
+   "verdict": "PASS",
+   "seconds": 5.24
+  },
+  {
+   "id": "T6c",
+   "title": "unreachable site is kept and re-checkable",
+   "expected": "kept + new connection attempts on re-check",
+   "got": "status=working new_syn=0",
+   "verdict": "FAIL",
+   "seconds": 2.73
+  },
+  {
+   "id": "T7",
+   "title": "'pytorch' four links deep -> exact URL",
+   "expected": "http://deep.mocksite.ir/mirror/pypi/simple/pkg-17/",
+   "got": "exact URL NOT in answer",
+   "time_to_first_result_s": 14.99,
+   "pages_fetched_on_mock": 1,
+   "loop_trap_pages_fetched": 0,
+   "verdict": "FAIL",
+   "raw": "{\"ok\": false, \"error\": \"Not an Aho-Corasick automaton yet: call add_word to add some keys and call make_automaton to convert the trie to an automaton.\"}",
+   "seconds": 16.59
+  },
+  {
+   "id": "T8",
+   "title": "search again -> answered from local database",
+   "expected": "same URL, zero new requests to the site",
+   "got": "found=False new_requests=0 seconds=15.49",
+   "verdict": "FAIL",
+   "raw": "{\"ok\": false, \"error\": \"Not an Aho-Corasick automaton yet: call add_word to add some keys and call make_automaton to convert the trie to an automaton.\"}",
+   "seconds": 17.15
+  },
+  {
+   "id": "T9",
+   "title": "pause during a crawl, then resume",
+   "expected": "requests stop while paused and continue after resume",
+   "got": "at_pause=1 after_5s_paused=1 after_resume=1",
+   "verdict": "FAIL",
+   "note": "",
+   "seconds": 71.34
+  },
+  {
+   "id": "T10a",
+   "title": "Mark as working survives a re-check",
+   "expected": "working (manual override wins after re-check)",
+   "got": "working",
+   "verdict": "PASS",
+   "raw": "{\"sites\": [{\"id\": 8, \"url\": \"http://dead.mocksite.ir/\", \"domain\": \"dead.mocksite.ir\", \"title\": null, \"status\": \"working\", \"reason\": \"override: marked working by user\", \"load_time\": 0.00013518000014300924, \"last_checked_at\": \"2027-01-01T13:32:14.623775+00:00\", \"source\": \"user\", \"deleted\": 0, \"manual_working\": 1, \"created_at\": \"2027-01-01T13:31:58.965761+00:00\", \"updated_at\": \"2027-01-01T13:37:23.83",
+   "seconds": 1.83
+  },
+  {
+   "id": "T10b",
+   "title": "Delete survives a re-check",
+   "expected": "deleted site absent from listing/results after re-add + re-check",
+   "got": "absent",
+   "verdict": "PASS",
+   "raw": "{\"sites\": []}",
+   "seconds": 1.77
+  },
+  {
+   "id": "T10c",
+   "title": "Wrong tag survives a re-check",
+   "verdict": "FAIL",
+   "got": "no tags were produced for the page, nothing to suppress",
+   "expected": "tag suppressed permanently",
+   "seconds": 0.25
+  },
+  {
+   "id": "T11",
+   "title": "Persian ی/ي ک/ك half-space variants",
+   "expected": "page stored with Arabic ي/ك + ZWNJ is found by all 4 spellings",
+   "got": {
+    "شبکه های عصبی": false,
+    "شبکه‌های عصبی": false,
+    "شبكه هاي عصبي": false,
+    "کتابخانه‌های یادگیری": false
+   },
+   "verdict": "FAIL",
+   "seconds": 73.0
+  }
+ ],
+ "summary": {
+  "FAIL": 10,
+  "PASS": 7
+ },
+ "egress_T12": {
+  "dns_resolvers_asked": {
+   "178.22.122.100": 197
+  },
+  "dns_port53_packets": {
+   "udp|178.22.122.100|53": 197
+  },
+  "non_mock_names_resolved": {
+   "iran.chabokan.net": 44,
+   "www.debian.org": 44,
+   "www.gnu.org": 44
+  },
+  "connection_attempts_outside_mock": {
+   "tcp|198.51.100.7|443": 88
+  },
+  "system_resolver_in_sandbox": "178.22.122.100",
+  "note": "nothing could actually leave: private netns, every IP routed to lo"
+ },
+ "max_rss_mb_children": 126.4,
+ "daemon_rss_mb": null,
+ "total_seconds": 229.9,
+ "slow_ttfb_s": 12.0,
+ "mock_http_requests": 74
+}

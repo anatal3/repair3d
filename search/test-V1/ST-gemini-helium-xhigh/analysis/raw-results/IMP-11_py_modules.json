@@ -1,0 +1,94 @@
+{
+  "id": "IMP-11",
+  "folder": "S-gemini-3.8-flash-high",
+  "mode": "MODULE_STDLIB_ONLY",
+  "offline_full_import": {
+    "ok": false,
+    "error": "ModuleNotFoundError: No module named 'ahocorasick'"
+  },
+  "persian_normalize": {
+    "pass": true,
+    "exact_all": false,
+    "ya_ok": true,
+    "kaf_ok": true,
+    "zwnj_exact": false,
+    "zwnj_soft": true,
+    "rows": [
+      {
+        "a": "يادگيري",
+        "b": "یادگیری",
+        "na": "یادگیری",
+        "nb": "یادگیری",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "كيفيت كتاب",
+        "b": "کیفیت کتاب",
+        "na": "کیفیت کتاب",
+        "nb": "کیفیت کتاب",
+        "exact": true,
+        "soft": true
+      },
+      {
+        "a": "برنامه‌نويسي",
+        "b": "برنامه نویسی",
+        "na": "برنامه‌نویسی",
+        "nb": "برنامه نویسی",
+        "exact": false,
+        "soft": true
+      },
+      {
+        "a": "دانش‌آموز",
+        "b": "دانش آموز",
+        "na": "دانش‌آموز",
+        "nb": "دانش آموز",
+        "exact": false,
+        "soft": true
+      },
+      {
+        "a": "كلاس‌هاي پایتون",
+        "b": "کلاس های پایتون",
+        "na": "کلاس‌های پایتون",
+        "nb": "کلاس های پایتون",
+        "exact": false,
+        "soft": true
+      }
+    ]
+  },
+  "detector": {
+    "ok": true,
+    "data": {
+      "ip_filter_hit": true,
+      "ip_filter_clean": false,
+      "filtered_text": [
+        true,
+        "آی‌فریم پالایش پیوندها در صفحه یافت شد"
+      ],
+      "filtered_iframe": [
+        true,
+        "آی‌فریم پالایش پیوندها در صفحه یافت شد"
+      ],
+      "healthy_not_filtered": [
+        false,
+        ""
+      ],
+      "captcha": [
+        true,
+        "شناسایی سامانه کپچا یا بررسی امنیتی ضد ربات"
+      ],
+      "forbidden_403": [
+        true,
+        "پاسخ امنیتی HTTP 403 (دسترسی محدود)"
+      ],
+      "healthy_not_captcha": [
+        false,
+        ""
+      ],
+      "slow_tags": [
+        "slow"
+      ],
+      "incomplete_tags": []
+    }
+  }
+}

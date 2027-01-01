@@ -1,0 +1,17 @@
+mock sites up on port 80; log=/tmp/kw/x_ts_f51/mock.jsonl; slow=12.0s
+fakenet ready (resolv.conf bind rc=0); running: python3 /app/analysis/testkit/kit.py /app/analysis/testkit/adapters/ts_f51.py /tmp/kw/x_ts_f51/impl /app/analysis/testkit/results/x_ts_f51.json
+GUARD {"error": "Failed query: select count(*)::int from \"pages\"\nparams: "}
+Traceback (most recent call last):
+  File "/app/analysis/testkit/kit.py", line 166, in main
+    A.explore()
+  File "/app/analysis/testkit/adapters/ts_f51.py", line 51, in explore
+    print("CHECK", check("http://healthy.mocknet.ir/")); print("SEARCH", short(api("GET", "/api/search?q=" + quote("مخزن"))[1], 900))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/analysis/testkit/adapters/ts_f51.py", line 20, in check
+    s = wait_for(lambda: _site(url), 30, what="site row " + str(ST.get("add"))[:300])
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/analysis/testkit/adapters/kitlib.py", line 68, in wait_for
+    raise TimeoutError(f"timeout waiting for {what}: {last!r}")
+TimeoutError: timeout waiting for site row (500, {'error': 'Failed query: select "id" from "user_overrides" where ("user_overrides"."kind" = $1 and "user_overrides"."target" = $2) limit $3\nparams: delete,healthy.mocknet.ir,1'}): None
+STATUS {"error": "Failed query: select count(*)::int from \"pages\"\nparams: "}
+ADD [500, {"error": "Failed query: select \"id\" from \"user_overrides\" where (\"user_overrides\".\"kind\" = $1 and \"user_overrides\".\"target\" = $2) limit $3\nparams: delete,healthy.mocknet.ir,1"}]

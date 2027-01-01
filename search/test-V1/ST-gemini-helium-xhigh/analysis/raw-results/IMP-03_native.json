@@ -1,0 +1,850 @@
+{
+  "id": "IMP-03",
+  "folder": "S-claude-fable-5.2-max",
+  "mode": "NATIVE_PY_API_STDLIB",
+  "tests": {
+    "healthy": {
+      "pass": true,
+      "status": "working",
+      "ms": 5.3,
+      "out": {
+        "ok": true,
+        "url": "http://127.0.0.1:45185/healthy",
+        "status": "working",
+        "engineStatus": "working",
+        "reason": "محتوای خود سایت خوانده شد (HTTP 200، 238 نویسه، 0.00s)",
+        "flags": [],
+        "loadTime": 0.003,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:45185/healthy",
+            "status": "working",
+            "reason": "محتوای خود سایت خوانده شد (HTTP 200، 238 نویسه، 0.00s)",
+            "httpStatus": 200,
+            "loadTime": 0.003,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          }
+        ]
+      }
+    },
+    "slow": {
+      "pass": true,
+      "status": "working",
+      "slow_tagged": true,
+      "ms": 2518.9,
+      "out": {
+        "ok": true,
+        "url": "http://127.0.0.1:45185/slow",
+        "status": "working",
+        "engineStatus": "working",
+        "reason": "محتوای خود سایت خوانده شد (HTTP 200، 114 نویسه، 2.50s)",
+        "flags": [
+          "slow"
+        ],
+        "loadTime": 2.502,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:45185/slow",
+            "status": "working",
+            "reason": "محتوای خود سایت خوانده شد (HTTP 200، 114 نویسه، 2.50s)",
+            "httpStatus": 200,
+            "loadTime": 2.502,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          }
+        ]
+      }
+    },
+    "incomplete": {
+      "pass": true,
+      "status": "working",
+      "incomplete_tagged": true,
+      "ms": 83.3,
+      "out": {
+        "ok": true,
+        "url": "http://127.0.0.1:45185/incomplete",
+        "status": "working",
+        "engineStatus": "working",
+        "reason": "محتوای خود سایت خوانده شد (HTTP 200، 203 نویسه، 0.00s)؛ 4 از 4 دارایی همان سایت بار نشد",
+        "flags": [
+          "incomplete"
+        ],
+        "loadTime": 0.001,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:45185/incomplete",
+            "status": "working",
+            "reason": "محتوای خود سایت خوانده شد (HTTP 200، 203 نویسه، 0.00s)",
+            "httpStatus": 200,
+            "loadTime": 0.001,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          }
+        ]
+      }
+    },
+    "captcha_403": {
+      "pass": true,
+      "captcha_status": "unknown",
+      "forbidden_status": "unknown",
+      "ms": 183.7,
+      "captcha_out": {
+        "ok": true,
+        "url": "http://127.0.0.1:45185/captcha",
+        "status": "unknown",
+        "engineStatus": "unknown",
+        "reason": "صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود",
+        "flags": [],
+        "loadTime": 0.002,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:45185/captcha",
+            "status": "unknown",
+            "reason": "صفحهٔ CAPTCHA / ضدربات؛ محتوا خوانده نشد و دور زده نمی‌شود",
+            "httpStatus": 200,
+            "loadTime": 0.002,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:45185/captcha",
+            "status": "unreachable",
+            "reason": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)",
+            "httpStatus": 0,
+            "loadTime": 0.037,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:45185/captcha",
+            "status": "unreachable",
+            "reason": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)",
+            "httpStatus": 0,
+            "loadTime": 0.035,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "http://127.0.0.1:45185/captcha",
+            "status": "skipped",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "httpStatus": 0,
+            "loadTime": 0,
+            "resolver": "-",
+            "transport": "playwright-headless-chromium"
+          }
+        ]
+      },
+      "forbidden_out": {
+        "ok": true,
+        "url": "http://127.0.0.1:45185/forbidden",
+        "status": "unknown",
+        "engineStatus": "unknown",
+        "reason": "سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)",
+        "flags": [],
+        "loadTime": 0.001,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:45185/forbidden",
+            "status": "unknown",
+            "reason": "سرور پاسخ داد ولی محتوا خوانده نشد (HTTP 403)",
+            "httpStatus": 403,
+            "loadTime": 0.001,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:45185/forbidden",
+            "status": "unreachable",
+            "reason": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)",
+            "httpStatus": 0,
+            "loadTime": 0.025,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:45185/forbidden",
+            "status": "unreachable",
+            "reason": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)",
+            "httpStatus": 0,
+            "loadTime": 0.023,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "http://127.0.0.1:45185/forbidden",
+            "status": "skipped",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "httpStatus": 0,
+            "loadTime": 0,
+            "resolver": "-",
+            "transport": "playwright-headless-chromium"
+          }
+        ]
+      }
+    },
+    "filtered": {
+      "pass": true,
+      "full_text_status": "filtered",
+      "iframe_only_status": "filtered",
+      "out1": {
+        "ok": true,
+        "url": "http://127.0.0.1:45185/filtered",
+        "status": "filtered",
+        "engineStatus": "filtered",
+        "reason": "iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)",
+        "flags": [],
+        "loadTime": 0.001,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:45185/filtered",
+            "status": "filtered",
+            "reason": "iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)",
+            "httpStatus": 200,
+            "loadTime": 0.001,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:45185/filtered",
+            "status": "unreachable",
+            "reason": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)",
+            "httpStatus": 0,
+            "loadTime": 0.023,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:45185/filtered",
+            "status": "unreachable",
+            "reason": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)",
+            "httpStatus": 0,
+            "loadTime": 0.023,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          }
+        ]
+      },
+      "out2": {
+        "ok": true,
+        "url": "http://127.0.0.1:45185/filtered-iframe",
+        "status": "filtered",
+        "engineStatus": "filtered",
+        "reason": "iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)",
+        "flags": [],
+        "loadTime": 0.001,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:45185/filtered-iframe",
+            "status": "filtered",
+            "reason": "iframe تزریق‌شده به نشانی فیلترینگ (10.10.34.0/24 / peyvandha.ir)",
+            "httpStatus": 200,
+            "loadTime": 0.001,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:45185/filtered-iframe",
+            "status": "unreachable",
+            "reason": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)",
+            "httpStatus": 0,
+            "loadTime": 0.025,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:45185/filtered-iframe",
+            "status": "unreachable",
+            "reason": "SSLError: [SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)",
+            "httpStatus": 0,
+            "loadTime": 0.024,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          }
+        ]
+      }
+    },
+    "unreachable": {
+      "pass": true,
+      "closed_status": "unreachable",
+      "hang_status": "unreachable",
+      "ms": 20165.0,
+      "closed_out": {
+        "ok": true,
+        "url": "http://127.0.0.1:47695/",
+        "status": "unreachable",
+        "engineStatus": "unreachable",
+        "reason": "ConnectionRefusedError: [Errno 111] Connection refused",
+        "flags": [],
+        "loadTime": null,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:47695/",
+            "status": "unreachable",
+            "reason": "ConnectionRefusedError: [Errno 111] Connection refused",
+            "httpStatus": 0,
+            "loadTime": 0.0,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "http://127.0.0.1:47695/",
+            "status": "unreachable",
+            "reason": "ConnectionRefusedError: [Errno 111] Connection refused",
+            "httpStatus": 0,
+            "loadTime": 0.0,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:47695/",
+            "status": "unreachable",
+            "reason": "ConnectionRefusedError: [Errno 111] Connection refused",
+            "httpStatus": 0,
+            "loadTime": 0.0,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:47695/",
+            "status": "unreachable",
+            "reason": "ConnectionRefusedError: [Errno 111] Connection refused",
+            "httpStatus": 0,
+            "loadTime": 0.0,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "http://127.0.0.1:47695/",
+            "status": "skipped",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "httpStatus": 0,
+            "loadTime": 0,
+            "resolver": "-",
+            "transport": "playwright-headless-chromium"
+          }
+        ]
+      },
+      "hang_out": {
+        "ok": true,
+        "url": "http://127.0.0.1:35355/",
+        "status": "unreachable",
+        "engineStatus": "unreachable",
+        "reason": "TimeoutError: timed out",
+        "flags": [],
+        "loadTime": null,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:35355/",
+            "status": "unreachable",
+            "reason": "TimeoutError: timed out",
+            "httpStatus": 0,
+            "loadTime": 5.005,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "http://127.0.0.1:35355/",
+            "status": "unreachable",
+            "reason": "TimeoutError: timed out",
+            "httpStatus": 0,
+            "loadTime": 5.005,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:35355/",
+            "status": "unreachable",
+            "reason": "TimeoutError: _ssl.c:975: The handshake operation timed out",
+            "httpStatus": 0,
+            "loadTime": 5.032,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:35355/",
+            "status": "unreachable",
+            "reason": "TimeoutError: _ssl.c:975: The handshake operation timed out",
+            "httpStatus": 0,
+            "loadTime": 5.036,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "http://127.0.0.1:35355/",
+            "status": "skipped",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "httpStatus": 0,
+            "loadTime": 0,
+            "resolver": "-",
+            "transport": "playwright-headless-chromium"
+          }
+        ]
+      }
+    },
+    "pytorch_depth4": {
+      "pass": true,
+      "time_to_first_ms": 204.5,
+      "exact_url_found": true,
+      "job": {
+        "ok": true,
+        "job": {
+          "id": 1,
+          "query": "pytorch",
+          "status": "done",
+          "depthLimit": 5,
+          "pageLimit": 25,
+          "pagesScanned": 10,
+          "foundCount": 1,
+          "message": "در 1 صفحه یافت شد؛ 10 صفحه اسکن شد.",
+          "complete": true,
+          "createdAt": "2027-01-01T13:22:30+00:00",
+          "updatedAt": "2027-01-01T13:22:30+00:00"
+        },
+        "results": [
+          {
+            "id": 7,
+            "url": "http://127.0.0.1:45185/chain/4/pytorch-wheels",
+            "exactUrl": "http://127.0.0.1:45185/chain/4/pytorch-wheels",
+            "title": "Index of /pytorch",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "pytorch wheels mirror local mirror directory containing pytorch 2.5.1 packages for ubuntu linux. بسته های pytorch برای یادگیری عمیق و هوش مصنوعی در این مسیر دقیق قرار دارند. بال …",
+            "matchIn": "url",
+            "depth": 4,
+            "status": "working",
+            "flags": [],
+            "loadTime": 0.0012145339999847238,
+            "crawledAt": "2027-01-01T13:22:30+00:00",
+            "siteId": 1,
+            "tags": [
+              "PyTorch",
+              "mirror",
+              "package",
+              "repository",
+              "Python"
+            ]
+          }
+        ],
+        "hiddenUnavailable": 0,
+        "indexedPages": 10,
+        "queue": {
+          "done": 10
+        },
+        "skipped": {}
+      },
+      "search": {
+        "ok": true,
+        "query": "pytorch",
+        "results": [
+          {
+            "id": 7,
+            "url": "http://127.0.0.1:45185/chain/4/pytorch-wheels",
+            "exactUrl": "http://127.0.0.1:45185/chain/4/pytorch-wheels",
+            "title": "Index of /pytorch",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "pytorch wheels mirror local mirror directory containing pytorch 2.5.1 packages for ubuntu linux. بسته های pytorch برای یادگیری عمیق و هوش مصنوعی در این مسیر دقیق قرار دارند. بال …",
+            "matchIn": "url",
+            "depth": 4,
+            "status": "working",
+            "flags": [],
+            "loadTime": 0.0012145339999847238,
+            "crawledAt": "2027-01-01T13:22:30+00:00",
+            "siteId": 1,
+            "tags": [
+              "PyTorch",
+              "mirror",
+              "package",
+              "repository",
+              "Python"
+            ]
+          }
+        ],
+        "hiddenUnavailable": 0,
+        "indexedPages": 10,
+        "message": "در 1 صفحه از 1 سایت یافت شد (از میان 10 صفحهٔ ذخیره‌شده).",
+        "lastJob": {
+          "id": 1,
+          "query": "pytorch",
+          "status": "done",
+          "depthLimit": 5,
+          "pageLimit": 25,
+          "pagesScanned": 10,
+          "foundCount": 1,
+          "message": "در 1 صفحه یافت شد؛ 10 صفحه اسکن شد.",
+          "complete": true,
+          "createdAt": "2027-01-01T13:22:30+00:00",
+          "updatedAt": "2027-01-01T13:22:30+00:00"
+        }
+      }
+    },
+    "repeat_search_local": {
+      "pass": true,
+      "search": {
+        "ok": true,
+        "query": "pytorch",
+        "results": [
+          {
+            "id": 7,
+            "url": "http://127.0.0.1:45185/chain/4/pytorch-wheels",
+            "exactUrl": "http://127.0.0.1:45185/chain/4/pytorch-wheels",
+            "title": "Index of /pytorch",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "pytorch wheels mirror local mirror directory containing pytorch 2.5.1 packages for ubuntu linux. بسته های pytorch برای یادگیری عمیق و هوش مصنوعی در این مسیر دقیق قرار دارند. بال …",
+            "matchIn": "url",
+            "depth": 4,
+            "status": "working",
+            "flags": [],
+            "loadTime": 0.0012145339999847238,
+            "crawledAt": "2027-01-01T13:22:30+00:00",
+            "siteId": 1,
+            "tags": [
+              "PyTorch",
+              "mirror",
+              "package",
+              "repository",
+              "Python"
+            ]
+          }
+        ],
+        "hiddenUnavailable": 0,
+        "indexedPages": 10,
+        "message": "در 1 صفحه از 1 سایت یافت شد (از میان 10 صفحهٔ ذخیره‌شده).",
+        "lastJob": {
+          "id": 1,
+          "query": "pytorch",
+          "status": "done",
+          "depthLimit": 5,
+          "pageLimit": 25,
+          "pagesScanned": 10,
+          "foundCount": 1,
+          "message": "در 1 صفحه یافت شد؛ 10 صفحه اسکن شد.",
+          "complete": true,
+          "createdAt": "2027-01-01T13:22:30+00:00",
+          "updatedAt": "2027-01-01T13:22:30+00:00"
+        }
+      }
+    },
+    "pause_resume": {
+      "pass": true,
+      "paused_status": {
+        "ok": true,
+        "job": {
+          "id": 1,
+          "query": "targettoken_resume",
+          "status": "paused",
+          "depthLimit": 12,
+          "pageLimit": 15,
+          "pagesScanned": 5,
+          "foundCount": 0,
+          "message": "متوقف شد: 5 صفحه اسکن شده و 1 نشانی در صف مانده است.",
+          "complete": false,
+          "createdAt": "2027-01-01T13:22:30+00:00",
+          "updatedAt": "2027-01-01T13:22:31+00:00"
+        },
+        "results": [],
+        "hiddenUnavailable": 0,
+        "indexedPages": 5,
+        "queue": {
+          "done": 5,
+          "pending": 1
+        },
+        "skipped": {}
+      },
+      "run1": {
+        "ok": true,
+        "job": {
+          "id": 1,
+          "query": "targettoken_resume",
+          "status": "paused",
+          "depthLimit": 12,
+          "pageLimit": 15,
+          "pagesScanned": 5,
+          "foundCount": 0,
+          "message": "متوقف شد: 5 صفحه اسکن شده و 1 نشانی در صف مانده است.",
+          "complete": false,
+          "createdAt": "2027-01-01T13:22:30+00:00",
+          "updatedAt": "2027-01-01T13:22:31+00:00"
+        },
+        "results": [],
+        "hiddenUnavailable": 0,
+        "indexedPages": 5,
+        "queue": {
+          "done": 5,
+          "pending": 1
+        },
+        "skipped": {}
+      },
+      "run2": {
+        "ok": true,
+        "job": {
+          "id": 1,
+          "query": "targettoken_resume",
+          "status": "done",
+          "depthLimit": 12,
+          "pageLimit": 15,
+          "pagesScanned": 10,
+          "foundCount": 1,
+          "message": "در 1 صفحه یافت شد؛ 10 صفحه اسکن شد.",
+          "complete": true,
+          "createdAt": "2027-01-01T13:22:30+00:00",
+          "updatedAt": "2027-01-01T13:22:33+00:00"
+        },
+        "results": [
+          {
+            "id": 10,
+            "url": "http://127.0.0.1:45185/crawl-slow/9",
+            "exactUrl": "http://127.0.0.1:45185/crawl-slow/9",
+            "title": "صفحه کند زنجیره 9",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "مرحله 9 محتوای آزمایش توقف و ادامه خزش. targettoken_resume",
+            "matchIn": "body",
+            "depth": 9,
+            "status": "working",
+            "flags": [],
+            "loadTime": 0.25153419200000826,
+            "crawledAt": "2027-01-01T13:22:33+00:00",
+            "siteId": 1,
+            "tags": []
+          }
+        ],
+        "hiddenUnavailable": 0,
+        "indexedPages": 10,
+        "queue": {
+          "done": 10
+        },
+        "skipped": {}
+      },
+      "search": {
+        "ok": true,
+        "query": "targettoken_resume",
+        "results": [
+          {
+            "id": 10,
+            "url": "http://127.0.0.1:45185/crawl-slow/9",
+            "exactUrl": "http://127.0.0.1:45185/crawl-slow/9",
+            "title": "صفحه کند زنجیره 9",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "مرحله 9 محتوای آزمایش توقف و ادامه خزش. targettoken_resume",
+            "matchIn": "body",
+            "depth": 9,
+            "status": "working",
+            "flags": [],
+            "loadTime": 0.25153419200000826,
+            "crawledAt": "2027-01-01T13:22:33+00:00",
+            "siteId": 1,
+            "tags": []
+          }
+        ],
+        "hiddenUnavailable": 0,
+        "indexedPages": 10,
+        "message": "در 1 صفحه از 1 سایت یافت شد (از میان 10 صفحهٔ ذخیره‌شده).",
+        "lastJob": {
+          "id": 1,
+          "query": "targettoken_resume",
+          "status": "done",
+          "depthLimit": 12,
+          "pageLimit": 15,
+          "pagesScanned": 10,
+          "foundCount": 1,
+          "message": "در 1 صفحه یافت شد؛ 10 صفحه اسکن شد.",
+          "complete": true,
+          "createdAt": "2027-01-01T13:22:30+00:00",
+          "updatedAt": "2027-01-01T13:22:33+00:00"
+        }
+      }
+    },
+    "overrides_persist": {
+      "pass": true,
+      "manual_working_survived": true,
+      "manual_working_out": {
+        "ok": true,
+        "url": "http://127.0.0.1:47695/",
+        "status": "working",
+        "engineStatus": "unreachable",
+        "reason": "تأیید دستی شما برقرار است (آخرین نتیجهٔ موتور: unreachable — ConnectionRefusedError: [Errno 111] Connection refused)",
+        "flags": [],
+        "loadTime": null,
+        "attempts": [
+          {
+            "url": "http://127.0.0.1:47695/",
+            "status": "unreachable",
+            "reason": "ConnectionRefusedError: [Errno 111] Connection refused",
+            "httpStatus": 0,
+            "loadTime": 0.0,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "http://127.0.0.1:47695/",
+            "status": "unreachable",
+            "reason": "ConnectionRefusedError: [Errno 111] Connection refused",
+            "httpStatus": 0,
+            "loadTime": 0.0,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:47695/",
+            "status": "unreachable",
+            "reason": "ConnectionRefusedError: [Errno 111] Connection refused",
+            "httpStatus": 0,
+            "loadTime": 0.0,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "https://127.0.0.1:47695/",
+            "status": "unreachable",
+            "reason": "ConnectionRefusedError: [Errno 111] Connection refused",
+            "httpStatus": 0,
+            "loadTime": 0.0,
+            "resolver": "127.0.0.1:5353",
+            "transport": "stdlib-pinned (fallback: httpx binary missing)"
+          },
+          {
+            "url": "http://127.0.0.1:47695/",
+            "status": "skipped",
+            "reason": "headless-unavailable: No module named 'playwright'",
+            "httpStatus": 0,
+            "loadTime": 0,
+            "resolver": "-",
+            "transport": "playwright-headless-chromium"
+          }
+        ]
+      },
+      "delete_survived_search": true,
+      "wrong_tag_suppressed": true,
+      "wrong_tag_tags": []
+    },
+    "persian_variants": {
+      "pass": true,
+      "arabic_ya": true,
+      "arabic_kaf": true,
+      "zwnj_space": true,
+      "q1": {
+        "ok": true,
+        "query": "يادگيري",
+        "results": [
+          {
+            "id": 1,
+            "url": "http://127.0.0.1:45185/persian",
+            "exactUrl": "http://127.0.0.1:45185/persian",
+            "title": "صفحه آزمایش نرمال‌سازی فارسی",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "یادگیری ماشین و برنامه نویسی پایتون این صفحه درباره کیفیت کتاب، هوش مصنوعی، یادگیری عمیق، دانشگاه تهران و مهندسی نرم افزار است. عبارت کلیدی نیم فاصله: کتاب خانه و دانش آموز و نر …",
+            "matchIn": "body",
+            "depth": 0,
+            "status": "working",
+            "flags": [],
+            "loadTime": 0.0009970269999826087,
+            "crawledAt": "2027-01-01T13:22:33+00:00",
+            "siteId": 1,
+            "tags": [
+              "Persian",
+              "book",
+              "software"
+            ]
+          }
+        ],
+        "hiddenUnavailable": 0,
+        "indexedPages": 1,
+        "message": "در 1 صفحه از 1 سایت یافت شد (از میان 1 صفحهٔ ذخیره‌شده).",
+        "lastJob": null
+      },
+      "q2": {
+        "ok": true,
+        "query": "كيفيت كتاب",
+        "results": [
+          {
+            "id": 1,
+            "url": "http://127.0.0.1:45185/persian",
+            "exactUrl": "http://127.0.0.1:45185/persian",
+            "title": "صفحه آزمایش نرمال‌سازی فارسی",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "یادگیری ماشین و برنامه نویسی پایتون این صفحه درباره کیفیت کتاب، هوش مصنوعی، یادگیری عمیق، دانشگاه تهران و مهندسی نرم افزار است. عبارت کلیدی نیم فاصله: کتاب خانه و دانش آموز و نرم افزار.",
+            "matchIn": "body",
+            "depth": 0,
+            "status": "working",
+            "flags": [],
+            "loadTime": 0.0009970269999826087,
+            "crawledAt": "2027-01-01T13:22:33+00:00",
+            "siteId": 1,
+            "tags": [
+              "Persian",
+              "book",
+              "software"
+            ]
+          }
+        ],
+        "hiddenUnavailable": 0,
+        "indexedPages": 1,
+        "message": "در 1 صفحه از 1 سایت یافت شد (از میان 1 صفحهٔ ذخیره‌شده).",
+        "lastJob": null
+      },
+      "q3": {
+        "ok": true,
+        "query": "برنامه نويسي",
+        "results": [
+          {
+            "id": 1,
+            "url": "http://127.0.0.1:45185/persian",
+            "exactUrl": "http://127.0.0.1:45185/persian",
+            "title": "صفحه آزمایش نرمال‌سازی فارسی",
+            "domain": "127.0.0.1",
+            "section": null,
+            "snippet": "یادگیری ماشین و برنامه نویسی پایتون این صفحه درباره کیفیت کتاب، هوش مصنوعی، یادگیری عمیق، دانشگاه تهران و مهندسی نرم افزار است. عبارت کلیدی نیم فاصله: کتاب خانه و دانش آموز و نرم افزار.",
+            "matchIn": "body",
+            "depth": 0,
+            "status": "working",
+            "flags": [],
+            "loadTime": 0.0009970269999826087,
+            "crawledAt": "2027-01-01T13:22:33+00:00",
+            "siteId": 1,
+            "tags": [
+              "Persian",
+              "book",
+              "software"
+            ]
+          }
+        ],
+        "hiddenUnavailable": 0,
+        "indexedPages": 1,
+        "message": "در 1 صفحه از 1 سایت یافت شد (از میان 1 صفحهٔ ذخیره‌شده).",
+        "lastJob": null
+      }
+    },
+    "no_foreign_egress": {
+      "pass": false,
+      "blocked_attempts": [
+        "DNS:185.15.59.224:443",
+        "DNS:208.80.154.224:443",
+        "DNS:207.241.224.2:443",
+        "DNS:192.0.2.1:443"
+      ]
+    }
+  },
+  "outgoing_blocked": [
+    "DNS:185.15.59.224:443",
+    "DNS:208.80.154.224:443",
+    "DNS:207.241.224.2:443",
+    "DNS:192.0.2.1:443"
+  ],
+  "offline_start": {
+    "pass": true,
+    "ms": 6.6,
+    "fts": "trigram",
+    "tagger_mode": "substring fallback (pyahocorasick missing)",
+    "tagger_terms": 544
+  },
+  "cli_blocks_loopback": true,
+  "peak_rss_kb": 68168,
+  "note": "IMP-03 search() reads SQLite FTS5 directly; crawl_start+run_job handles crawling. CLI refused loopback by design."
+}

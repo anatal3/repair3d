@@ -1,0 +1,56 @@
+.............F....FF...........
+======================================================================
+FAIL: test_16_javascript_only_site_in_chromium (__main__.Acceptance.test_16_javascript_only_site_in_chromium)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh-full/engine/test_acceptance.py", line 218, in test_16_javascript_only_site_in_chromium
+    self.assertEqual(r["status"], "working", r); self.assertEqual(r["attempts"][-1]["tool"], "chromium")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unknown' != 'working'
+- unknown
++ working
+ : {'host': 'jsonly.jtest.ir', 'status': 'unknown', 'reason': 'صفحه بدون متن است و به جاوااسکریپت نیاز دارد', 'flags': [], 'loadMs': 2, 'attempts': [{'url': 'http://jsonly.jtest.ir:33345/', 'tool': 'python-httpx', 'ip': '127.0.0.1', 'http': 200, 'seconds': 0.0, 'result': 'unknown', 'reason': 'صفحه بدون متن است و به جاوااسکریپت نیاز دارد'}, {'url': 'http://www.jsonly.jtest.ir:33345/', 'tool': 'python-httpx', 'ip': '127.0.0.1', 'http': 200, 'seconds': 0.0, 'result': 'unknown', 'reason': 'صفحه بدون متن است و به جاوااسکریپت نیاز دارد'}, {'url': 'https://jsonly.jtest.ir:33345/', 'tool': 'python-httpx', 'ip': '127.0.0.1', 'http': 0, 'seconds': 0.0, 'result': 'noanswer', 'reason': '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)'}, {'url': 'https://www.jsonly.jtest.ir:33345/', 'tool': 'python-httpx', 'ip': '127.0.0.1', 'http': 0, 'seconds': 0.0, 'result': 'noanswer', 'reason': '[SSL: WRONG_VERSION_NUMBER] wrong version number (_ssl.c:992)'}, {'url': 'http://jsonly.jtest.ir:33345/', 'tool': 'chromium', 'ip': '', 'http': 0, 'seconds': 0.0, 'result': 'noanswer', 'reason': 'مرورگر headless در دسترس نیست: در بسته نیست'}]}
+
+======================================================================
+FAIL: test_21_batch_with_real_dnsx_and_httpx (__main__.Acceptance.test_21_batch_with_real_dnsx_and_httpx)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh-full/engine/test_acceptance.py", line 247, in test_21_batch_with_real_dnsx_and_httpx
+    self.assertEqual(sorted(rest), ["captcha.jtest.ir", "dnsfiltered.jtest.ir", "nx.jtest.ir"])
+AssertionError: Lists differ: ['cap[30 chars]test.ir', 'healthy.jtest.ir', 'nx.jtest.ir', 'phrase.jtest.ir'] != ['cap[30 chars]test.ir', 'nx.jtest.ir']
+
+First differing element 2:
+'healthy.jtest.ir'
+'nx.jtest.ir'
+
+First list contains 2 additional elements.
+First extra element 3:
+'nx.jtest.ir'
+
++ ['captcha.jtest.ir', 'dnsfiltered.jtest.ir', 'nx.jtest.ir']
+- ['captcha.jtest.ir',
+-  'dnsfiltered.jtest.ir',
+-  'healthy.jtest.ir',
+-  'nx.jtest.ir',
+-  'phrase.jtest.ir']
+
+======================================================================
+FAIL: test_22_link_created_by_script_is_followed (__main__.Acceptance.test_22_link_created_by_script_is_followed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/work/sandbox/xhigh-full/engine/test_acceptance.py", line 254, in test_22_link_created_by_script_is_followed
+    self.assertEqual([x["url"] for x in a.search({"q": "ghalyan"})["results"]], [f"http://pdjs.jtest.ir:{self.port}/only/in/script"])
+AssertionError: Lists differ: [] != ['http://pdjs.jtest.ir:33345/only/in/script']
+
+Second list contains 1 additional elements.
+First extra element 0:
+'http://pdjs.jtest.ir:33345/only/in/script'
+
+- []
++ ['http://pdjs.jtest.ir:33345/only/in/script']
+
+----------------------------------------------------------------------
+Ran 31 tests in 23.252s
+
+FAILED (failures=3)
+{"ok": false, "passed": 28, "total": 31}

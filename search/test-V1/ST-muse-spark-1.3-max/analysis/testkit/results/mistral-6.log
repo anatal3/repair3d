@@ -1,0 +1,14 @@
+/usr/local/lib/python3.11/dist-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+test_01_healthy_is_working (__main__.AcceptanceTests.test_01_healthy_is_working) ... ok
+test_02_slow_is_working_and_tagged (__main__.AcceptanceTests.test_02_slow_is_working_and_tagged) ... ok
+test_03_broken_assets_are_working_and_incomplete (__main__.AcceptanceTests.test_03_broken_assets_are_working_and_incomplete) ... ok
+test_04_captcha_is_unknown (__main__.AcceptanceTests.test_04_captcha_is_unknown) ... ok
+test_05_filtering_http_200_is_filtered (__main__.AcceptanceTests.test_05_filtering_http_200_is_filtered) ... ok
+test_06_four_links_deep_exact_url_and_cache (__main__.AcceptanceTests.test_06_four_links_deep_exact_url_and_cache) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.169s
+
+OK
+{"passed": 6, "total": 6, "ok": true}

@@ -1,0 +1,48 @@
+   0.5 started 0.5 [200, {'ok': True}]
+   0.7 add mamnoo 200 {"site": {"id": 341, "url": "https://mamnoo-lab.ir/", "domain": "mamnoo-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": nu
+   0.7 add captcha 200 {"site": {"id": 342, "url": "https://captcha-lab.ir/", "domain": "captcha-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": 
+   0.7 add salem 200 {"site": {"id": 343, "url": "https://salem-lab.ir/", "domain": "salem-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": null
+   0.8 add naghes 200 {"site": {"id": 344, "url": "https://naghes-lab.ir/", "domain": "naghes-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": nu
+   0.8 add khata 200 {"site": {"id": 345, "url": "https://khata-lab.ir/", "domain": "khata-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": null
+   0.8 add filter 200 {"site": {"id": 346, "url": "https://filter-lab.ir/", "domain": "filter-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": nu
+   0.8 add onlyhttp 200 {"site": {"id": 348, "url": "https://onlyhttp-lab.ir/", "domain": "onlyhttp-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs"
+   0.9 add wwwonly 200 {"site": {"id": 350, "url": "https://wwwonly-lab.ir/", "domain": "wwwonly-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": 
+   0.9 add splitdns 200 {"site": {"id": 351, "url": "https://splitdns-lab.ir/", "domain": "splitdns-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs"
+   0.9 add badcert 200 {"site": {"id": 349, "url": "https://badcert-lab.ir/", "domain": "badcert-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": 
+   0.9 add refused 200 {"site": {"id": 354, "url": "https://refused-lab.ir/", "domain": "refused-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": 
+   0.9 add khabar 200 {"site": {"id": 352, "url": "https://khabar-lab.ir/", "domain": "khabar-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": nu
+   1.0 add jsapp 200 {"site": {"id": 353, "url": "https://jsapp-lab.ir/", "domain": "jsapp-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": null
+  14.7 add kond 200 {"site": {"id": 340, "url": "https://kond-lab.ir/", "domain": "kond-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": null, 
+  60.7 add kheylikond 200 {"site": {"id": 339, "url": "https://kheylikond-lab.ir/", "domain": "kheylikond-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoa
+  60.8 add dnsfilter 200 {"site": {"id": 347, "url": "https://dnsfilter-lab.ir/", "domain": "dnsfilter-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadM
+  61.0 add mute 200 {"site": {"id": 355, "url": "https://mute-lab.ir/", "domain": "mute-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": null, 
+  61.0 add dead 200 {"site": {"id": 356, "url": "https://dead-lab.ir/", "domain": "dead-lab.ir", "status": "unverified", "reason": null, "lastCheckedAt": null, "lastLoadMs": null, 
+  61.0 status salem working ok
+  61.0 status kond working ok
+  61.0 status kheylikond unreachable timeout
+  61.0 status naghes working ok
+  61.0 status captcha unknown captcha:g-recaptcha
+  61.0 status mamnoo unknown http-403
+  61.0 status khata unknown http-502
+  61.0 status filter filtered fingerprint:10.10.34.35
+  61.0 status dnsfilter unreachable timeout
+  61.0 status onlyhttp working ok
+  61.0 status badcert working tls-relaxed
+  61.0 status wwwonly working ok
+  61.0 status splitdns working ok
+  61.0 status khabar filtered fingerprint:filtering
+  61.0 status jsapp working ok
+  61.0 status refused unreachable connect ECONNREFUSED 5.160.10.200:80
+  61.0 status mute unreachable timeout
+  61.0 status dead unreachable timeout
+  61.0 start pytorch 1 {"jobId": 1}
+  61.0 job pytorch running {"id": 1, "term": "pytorch", "status": "running", "depthLimit": 8, "pageLimit": 300, "pagesScanned": 0, "found": [], "message": null, "createdAt": "2027-01-01T14:36:57.858Z", "updatedAt": "2027-01-01T14:36:57.858Z"}
+  85.7 job pytorch done {"id": 1, "term": "pytorch", "status": "done", "depthLimit": 8, "pageLimit": 300, "pagesScanned": 21, "found": [{"url": "https://anbar-lab.ir/repo/python/wheels/p/", "title": "پوشهٔ چارچوب یادگیری", "snippet": "پوشهٔ چارچوب یادگیری پوشهٔ چارچوب یادگیری\npytorc
+  93.1 start fa 5 {"jobId": 5}
+  93.1 job کتابخانه ملی running {"id": 5, "term": "کتابخانه ملی", "status": "running", "depthLimit": 8, "pageLimit": 300, "pagesScanned": 0, "found": [], "message": null, "createdAt": "2027-01-01T14:37:29.929Z", "updatedAt": "2027-01-01T14:37:29.929Z"}
+  95.8 job کتابخانه ملی done {"id": 5, "term": "کتابخانه ملی", "status": "done", "depthLimit": 8, "pageLimit": 300, "pagesScanned": 5, "found": [], "message": "not-found-in-5-pages", "createdAt": "2027-01-01T14:37:29.929Z", "updatedAt": "2027-01-01T14:37:30.908Z"}
+  97.7 start zz 13 {"jobId": 13}
+ 157.9 pause 200 {"ok": true, "status": "paused"}
+ 169.9 paused state paused fetched 1 requests while paused 0
+ 176.3 resume 200 {"ok": true, "status": "running"}
+ 323.1 finished {'starts': True, 'verify:salem': True, 'verify:kond': True, 'verify:kheylikond': False, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': False, 'verify:onlyhttp': True, 'verify:badcert': True, 'veri

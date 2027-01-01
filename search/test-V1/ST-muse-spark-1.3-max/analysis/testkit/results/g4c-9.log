@@ -1,0 +1,234 @@
+{
+  "all_passed": false,
+  "passed_count": 8,
+  "total_count": 9,
+  "duration_ms": 3273,
+  "real_db_sha256_before": "NOT_EXISTS",
+  "real_db_sha256_after": "NOT_EXISTS",
+  "assertions": [
+    {
+      "id": "healthy_working",
+      "title_fa": "صفحهٔ سالم باید «فعال (Working)» تشخیص داده شود",
+      "passed": true,
+      "actual": "working",
+      "expected": "working",
+      "details": "زمان بارگذاری: 1ms — تگ‌ها: اوبونتو, مستندات-فنی, پایتون"
+    },
+    {
+      "id": "slow_working",
+      "title_fa": "صفحهٔ بسیار کند باید «فعال (Working)» باشد و تگ #کند / #slow بگیرد",
+      "passed": true,
+      "actual": "working (tags=['slow', 'داکر-کانتینر', 'کند', 'کوبرنتیز'])",
+      "expected": "working + #کند/#slow",
+      "details": "زمان بارگذاری اندازه‌گیری‌شده: 2252ms"
+    },
+    {
+      "id": "broken_assets_working",
+      "title_fa": "صفحهٔ دارای فایل‌های جانبی شکسته باید «فعال (Working)» باشد و تگ #ناقص / #incomplete بگیرد",
+      "passed": false,
+      "actual": "working (broken_assets=0, tags=[])",
+      "expected": "working + #ناقص/#incomplete",
+      "details": "0 منبع جانبی خراب توسط مرورگر بدون رابط گرافیکی شناسایی شد ولی متن سایت حفظ گردید."
+    },
+    {
+      "id": "captcha_unknown",
+      "title_fa": "صفحهٔ دارای CAPTCHA باید «نامشخص (Unknown)» گزارش شود (بدون تلاش برای دور زدن)",
+      "passed": true,
+      "actual": "unknown",
+      "expected": "unknown",
+      "details": "صفحهٔ چالش امنیتی / CAPTCHA یا ضدربات شناسایی شد (محتوا قابل خواندن خودکار نیست)"
+    },
+    {
+      "id": "filtering_http_200_filtered",
+      "title_fa": "صفحهٔ فیلترینگ با کد HTTP 200 و آدرس 10.10.34.0/24 باید «فیلترشده (Filtered)» باشد و هرگز Working نشود",
+      "passed": true,
+      "actual": "HTTP200=filtered, DNS10.10.34.35=filtered",
+      "expected": "filtered",
+      "details": "تزریق iframe فیلترینگ با کد ۲۰۰ شناسایی شد (http://10.10.34.34/blockpage) | پاسخ DNS در رنج فیلترینگ 10.10.34.0/24 (10.10.34.35)"
+    },
+    {
+      "id": "deep_4_links_pytorch_exact_url",
+      "title_fa": "یافتن واژهٔ «pytorch» در عمق ۴ پیوند و بازگرداندن نشانی دقیق زیرپوشه (نه صفحهٔ اصلی)",
+      "passed": true,
+      "actual": "http://127.0.0.1:33299/d1-mirrors/d2-scientific/d3-wheels/d4-ai-packages/index.html#pytorch-folder",
+      "expected": "http://127.0.0.1:33299/d1-mirrors/d2-scientific/d3-wheels/d4-ai-packages/index.html#pytorch-folder",
+      "details": "تعداد صفحات پویش‌شده در خزش: 5"
+    },
+    {
+      "id": "opportunistic_index_and_honest_coverage",
+      "title_fa": "نمایه‌سازی فرصت‌طلبانهٔ صفحات میانی («numpy» در عمق ۲) و گزارش صادقانهٔ تعداد صفحات پویش‌شده",
+      "passed": true,
+      "actual": "numpy_hits=1, msg=عبارت «واژه_ناموجود_آزمایشی_۹۹۹» در 8 صفحهٔ پویش‌شده تا این لحظه یافت نشد. سامانه هرگز ادعا نمی‌کند این واژه در صفحات پویش‌نشدهٔ سایت‌ها وجود ندارد؛ برای ادامه، «جستجوی عمیق و خزش» را اجرا کنید.",
+      "expected": "یافتن فوری numpy + اعلام دقیق تعداد صفحات پویش‌شده",
+      "details": "http://127.0.0.1:33299/d1-mirrors/d2-scientific"
+    },
+    {
+      "id": "permanent_user_overrides",
+      "title_fa": "پایداری دائمی بازنویسی‌های کاربر («تگ اشتباه»، «علامت‌گذاری فعال» و «حذف همیشگی»)",
+      "passed": true,
+      "actual": "wrong_tag=True, mark_working=True, delete_permanent=True",
+      "expected": "True, True, True",
+      "details": "حذف سایت حتی پس از خزش مجدد بازنگشت و تایید دستی بر موتور غلبه کرد."
+    },
+    {
+      "id": "real_db_strict_isolation",
+      "title_fa": "عدم ورود هرگونه دادهٔ آزمایشی به پایگاه‌دادهٔ اصلی (بررسی هش SHA-256 قبل و بعد)",
+      "passed": true,
+      "actual": "sha256_equal=True, leaked_rows=0",
+      "expected": "sha256_equal=True, leaked_rows=0",
+      "details": "SHA-256 پایگاه‌دادهٔ اصلی ثابت ماند: NOT_EXISTS..."
+    }
+  ],
+  "outgoing_connections": [
+    {
+      "id": 12,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/captcha-gate",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 1,
+      "notes": ""
+    },
+    {
+      "id": 11,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/d1-mirrors/d2-scientific/d3-wheels/d4-ai-packages/index.html",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 1,
+      "notes": ""
+    },
+    {
+      "id": 10,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/d1-mirrors/d2-scientific/d3-wheels",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 1,
+      "notes": ""
+    },
+    {
+      "id": 9,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/d1-mirrors/d2-scientific",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 1,
+      "notes": ""
+    },
+    {
+      "id": 8,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/d1-mirrors",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 6,
+      "notes": ""
+    },
+    {
+      "id": 7,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 1,
+      "notes": ""
+    },
+    {
+      "id": 6,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "mock_dns",
+      "destination": "poisoned-censored.test",
+      "resolved_ip": "10.10.34.35",
+      "resolver_used": "mock-local-resolver",
+      "purpose": "آزمون محلی DNS",
+      "status": "ok",
+      "latency_ms": 1,
+      "notes": ""
+    },
+    {
+      "id": 5,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/filtered-200",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 1,
+      "notes": ""
+    },
+    {
+      "id": 4,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/captcha-gate",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 1,
+      "notes": ""
+    },
+    {
+      "id": 3,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/broken-assets",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 1,
+      "notes": ""
+    },
+    {
+      "id": 2,
+      "timestamp": "2027-01-01T13:38:27Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/very-slow",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 2252,
+      "notes": ""
+    },
+    {
+      "id": 1,
+      "timestamp": "2027-01-01T13:38:24Z",
+      "tool": "python.urllib",
+      "destination": "http://127.0.0.1:33299/healthy",
+      "resolved_ip": "",
+      "resolver_used": "",
+      "purpose": "دریافت محتوای HTML صفحه",
+      "status": "200",
+      "latency_ms": 1,
+      "notes": ""
+    }
+  ],
+  "honest_limitations_fa": [
+    "صفحات محافظت‌شده با CAPTCHA، ضدربات (۴۰۳/WAF) یا فرم ورود هرگز دور زده نمی‌شوند و صادقانه با وضعیت «نامشخص (Unknown)» نمایش می‌یابند.",
+    "سامانه هرگز ادعا نمی‌کند واژه‌ای در کل یک دامنه وجود ندارد؛ نتیجهٔ منفی صرفاً محدود به تعداد صفحات واقعاً پویش‌شده (N صفحه) است.",
+    "فایل‌های باینری و آرشیوی (.whl, .tar.gz, .deb, .exe, .apk) طبق قانون امنیتی هرگز دانلود یا اجرا نمی‌شوند و فقط نام آن‌ها از صفحهٔ فهرست نمایه می‌گردد.",
+    "در صورت شناسایی اتصال اینترنت بین‌الملل، سامانه هیچ حالت آزمایشی یا عادی ندارد و نوشتن در پایگاه‌دادهٔ اصلی را به طور کامل قفل می‌کند."
+  ]
+}

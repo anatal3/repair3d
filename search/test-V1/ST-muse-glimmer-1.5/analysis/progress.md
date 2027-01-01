@@ -1,0 +1,15 @@
+# Progress — analysis of search/ (15 implementations)
+- [x] Clone https://github.com/anatal3/repair3d @ fcbb80b (search-v1); 15 subfolders listed
+- [x] Inventory: sizes, file counts, vendored/offline_bundle audit
+- [x] Similarity: pairwise hashing — 2 near-duplicate pairs found
+- [x] Static READ: verify/classify, gate, FTS5/overrides, bertina, tagger, UI, install scripts, safety
+- [ ] RUN: pure classify/normalize harnesses against local mocks (sandbox copies only)
+- [ ] RUN: try 2-3 acceptance suites (sandbox copies, no root/secrets)
+- [ ] Write shared black-box test kit (analysis/testkit/) + raw results
+- [ ] REPORT.md (Persian) + ASSEMBLY_PLAN.md + components.json
+- [ ] Build viewer app (presentation only) + full validation
+- [x] RUN: classify harness 4 engines (roozaneh 7/7, xhigh 7/7, gemini-3.8 7/7, peyda 6/7 empty-200 bug)
+- [x] RUN: fable-5.2-max acceptance 46/46, xhigh 28/31, gemini-3.8 7/7, mistral 6/6, (3) NOT verified
+- [x] REPORT.md (Persian), ASSEMBLY_PLAN.md, components.json, testkit/ (mock_server, harness, raw results)
+- [x] Viewer app (presentation only, reads analysis/ at runtime)
+- [ ] Final validation: typegen / tsc / build / build_and_start

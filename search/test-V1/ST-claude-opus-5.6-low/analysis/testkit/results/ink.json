@@ -1,0 +1,778 @@
+{
+ "name": "ink",
+ "events": [
+  "   0.8 started 0.8 [200, {'ok': True}]",
+  "   9.0 add salem 201 {\"site\": {\"id\": 10217, \"url\": \"https://salem-lab.ir/\", \"domain\": \"salem-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"statu",
+  "   9.0 add captcha 201 {\"site\": {\"id\": 10221, \"url\": \"https://captcha-lab.ir/\", \"domain\": \"captcha-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"s",
+  "   9.0 add naghes 201 {\"site\": {\"id\": 10220, \"url\": \"https://naghes-lab.ir/\", \"domain\": \"naghes-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"sta",
+  "   9.1 add mamnoo 201 {\"site\": {\"id\": 10222, \"url\": \"https://mamnoo-lab.ir/\", \"domain\": \"mamnoo-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"sta",
+  "  14.1 add dnsfilter 201 {\"site\": {\"id\": 10225, \"url\": \"https://dnsfilter-lab.ir/\", \"domain\": \"dnsfilter-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\"",
+  "  14.1 add filter 201 {\"site\": {\"id\": 10224, \"url\": \"https://filter-lab.ir/\", \"domain\": \"filter-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"sta",
+  "  14.1 add khata 201 {\"site\": {\"id\": 10223, \"url\": \"https://khata-lab.ir/\", \"domain\": \"khata-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"statu",
+  "  14.2 add onlyhttp 201 {\"site\": {\"id\": 10226, \"url\": \"https://onlyhttp-lab.ir/\", \"domain\": \"onlyhttp-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", ",
+  "  19.2 add badcert 201 {\"site\": {\"id\": 10227, \"url\": \"https://badcert-lab.ir/\", \"domain\": \"badcert-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"s",
+  "  19.2 add splitdns 201 {\"site\": {\"id\": 10229, \"url\": \"https://splitdns-lab.ir/\", \"domain\": \"splitdns-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", ",
+  "  19.2 add wwwonly 201 {\"site\": {\"id\": 10228, \"url\": \"https://wwwonly-lab.ir/\", \"domain\": \"wwwonly-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"s",
+  "  19.5 add khabar 201 {\"site\": {\"id\": 10230, \"url\": \"https://khabar-lab.ir/\", \"domain\": \"khabar-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"sta",
+  "  24.3 add jsapp 201 {\"site\": {\"id\": 10231, \"url\": \"https://jsapp-lab.ir/\", \"domain\": \"jsapp-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"statu",
+  "  24.4 add refused 201 {\"site\": {\"id\": 10232, \"url\": \"https://refused-lab.ir/\", \"domain\": \"refused-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"s",
+  "  45.0 add kond 201 {\"site\": {\"id\": 10219, \"url\": \"https://kond-lab.ir/\", \"domain\": \"kond-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\"",
+  "  45.0 add kheylikond 201 {\"site\": {\"id\": 10218, \"url\": \"https://kheylikond-lab.ir/\", \"domain\": \"kheylikond-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"use",
+  "  60.3 add mute 201 {\"site\": {\"id\": 10233, \"url\": \"https://mute-lab.ir/\", \"domain\": \"mute-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\"",
+  "  61.9 add dead 201 {\"site\": {\"id\": 10234, \"url\": \"https://dead-lab.ir/\", \"domain\": \"dead-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\"",
+  "  61.9 status salem working ",
+  "  61.9 status kond unreachable هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها",
+  "  61.9 status kheylikond unreachable هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها",
+  "  61.9 status naghes working ",
+  "  61.9 status captcha unknown کپچا/پادبات — محتوا قابل خواندن نیست",
+  "  61.9 status mamnoo unknown HTTP 403 — دسترسی محدود/نیازمند ورود",
+  "  61.9 status khata unknown خطای سرور HTTP 502",
+  "  61.9 status filter filtered صفحهٔ فیلترینگ (fingerprint:10.10.34.) — HTTP 200",
+  "  61.9 status dnsfilter filtered آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100",
+  "  61.9 status onlyhttp working ",
+  "  61.9 status badcert working ",
+  "  61.9 status wwwonly unreachable DNS هیچ جوابی نداد (همهٔ resolverهای داخلی)",
+  "  61.9 status splitdns filtered آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100",
+  "  61.9 status khabar working ",
+  "  61.9 status jsapp working ناقص/بدون‌عنوان (incomplete)",
+  "  61.9 status refused unreachable هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها",
+  "  61.9 status mute unreachable هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها",
+  "  61.9 status dead unreachable هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها",
+  "  62.0 start pytorch 1 {\"jobId\": 1}",
+  "  62.0 job pytorch running {\"job\": {\"id\": 1, \"term\": \"pytorch\", \"status\": \"running\", \"maxDepth\": 8, \"maxPages\": 300, \"pagesCrawled\": 0, \"pagesMatched\": 0, \"message\": \"در صف اجرا…\", \"log\": [\"14:19:44 برتینا: 2 پیوند استخراج شد\", \"14:19:44 شروع خزش «pytorch» — 19 مبدأ\"], \"startedAt\": \"202",
+  " 273.4 start fa 2 {\"jobId\": 2}",
+  " 273.4 job کتابخانه ملی running {\"job\": {\"id\": 2, \"term\": \"کتابخانه ملی\", \"status\": \"running\", \"maxDepth\": 8, \"maxPages\": 300, \"pagesCrawled\": 0, \"pagesMatched\": 0, \"message\": \"در صف اجرا…\", \"log\": [\"14:23:15 برتینا: 2 پیوند استخراج شد\", \"14:23:15 شروع خزش «کتابخانه ملی» — 19 مبدأ\"], \"starte",
+  " 356.7 start zz 3 {\"jobId\": 3}",
+  " 368.3 pause 200 {\"ok\": true, \"status\": \"paused\"}",
+  " 380.3 paused state paused fetched 5 requests while paused 1",
+  " 390.0 resume 200 {\"ok\": true, \"status\": \"running\"}",
+  " 522.4 finished {'starts': True, 'verify:salem': True, 'verify:kond': False, 'verify:kheylikond': False, 'verify:naghes': True, 'verify:captcha': True, 'verify:mamnoo': True, 'verify:khata': True, 'verify:filter': True, 'verify:dnsfilter': True, 'verify:onlyhttp': True, 'verify:badcert': True, 'verify:wwwonly': False, 'verify:splitdns': False, 'verify:khabar': True, 'verify:jsapp': True, 'verify:refused': True, 'verify:dead': True, 'verify:mute': True, 'tag:slow': False, 'tag:incomplete': False, 'deep:pytorch': False, 'again:local': False, 'persian:variants': False, 'resume': False, 'override:"
+ ],
+ "tests": {
+  "starts": {
+   "pass": true
+  },
+  "verify:salem": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:kond": {
+   "pass": false,
+   "got": "unreachable",
+   "want": "working"
+  },
+  "verify:kheylikond": {
+   "pass": false,
+   "got": "unreachable",
+   "want": "working"
+  },
+  "verify:naghes": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:captcha": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:mamnoo": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:khata": {
+   "pass": true,
+   "got": "unknown",
+   "want": "unknown"
+  },
+  "verify:filter": {
+   "pass": true,
+   "got": "filtered",
+   "want": "filtered"
+  },
+  "verify:dnsfilter": {
+   "pass": true,
+   "got": "filtered",
+   "want": "filtered"
+  },
+  "verify:onlyhttp": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:badcert": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:wwwonly": {
+   "pass": false,
+   "got": "unreachable",
+   "want": "working"
+  },
+  "verify:splitdns": {
+   "pass": false,
+   "got": "filtered",
+   "want": "working"
+  },
+  "verify:khabar": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:jsapp": {
+   "pass": true,
+   "got": "working",
+   "want": "working"
+  },
+  "verify:refused": {
+   "pass": true,
+   "got": "unreachable",
+   "want": "unreachable"
+  },
+  "verify:dead": {
+   "pass": true,
+   "got": "unreachable",
+   "want": "unreachable"
+  },
+  "verify:mute": {
+   "pass": true,
+   "got": "unreachable",
+   "want": "unknown|unreachable"
+  },
+  "tag:slow": {
+   "pass": false
+  },
+  "tag:incomplete": {
+   "pass": false
+  },
+  "deep:pytorch": {
+   "pass": false,
+   "seconds": null,
+   "job_state": "running"
+  },
+  "again:local": {
+   "pass": false,
+   "seconds": 0.01,
+   "new_requests": 0
+  },
+  "persian:variants": {
+   "pass": false,
+   "detail": {
+    "persian+zwnj": false,
+    "arabic letters": false,
+    "space for zwnj": false,
+    "zwnj": false,
+    "plain": false
+   },
+   "crawl_seconds": null
+  },
+  "resume": {
+   "pass": false,
+   "before": 5,
+   "while_paused": 1,
+   "after_new": 4,
+   "refetched": 0,
+   "final_state": "running",
+   "news_total": 0
+  },
+  "override:mark_working": {
+   "pass": true,
+   "detail": [
+    "unreachable",
+    "{\"id\": 10234, \"url\": \"https://dead-lab.ir/\", \"domain\": \"dead-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"httpStatus\": null, \"loadTimeMs\": null, \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌"
+   ]
+  },
+  "override:delete": {
+   "pass": true,
+   "detail": null
+  },
+  "override:wrong_tag": {
+   "pass": false,
+   "detail": [
+    null,
+    [],
+    "no tag to test"
+   ]
+  },
+  "egress:no_google_or_foreign_dns": {
+   "pass": false,
+   "contacts": [
+    [
+     "1.1.1.1",
+     443,
+     "tcp",
+     ""
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "anbar-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "badcert-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "captcha-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "dead-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "dnsfilter-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "docker.mobinhost.com"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "farsi-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "filter-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "hamravesh.com"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "iran.chabokan.net"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "jamko.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "jsapp-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "kashf-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "khabar-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "khata-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "kheylikond-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "kond-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "mamnoo-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "maven.myket.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "mirror.iranserver.com"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "mirror.shatel.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "mute-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "naghes-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "onlyhttp-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "radio.9craft.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "refused-lab.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "repo-portal.ito.gov.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "repo.iut.ac.ir"
+    ],
+    [
+     "172.29.0.100",
+     53,
+     "udp",
+     "runflare.com"
+    ]
+   ]
+  }
+ },
+ "app_start": 1798813122.2323248,
+ "ram_last_mb": 88,
+ "ram_peak_mb": 102,
+ "health": [
+  200,
+  {
+   "ok": true
+  }
+ ],
+ "start_seconds": 0.8,
+ "added_after": 61.1,
+ "sites": {
+  "salem": {
+   "status": "working",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "",
+   "raw": "{\"id\": 10217, \"url\": \"https://salem-lab.ir/\", \"domain\": \"salem-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"working\", \"slow\": false, \"incomplete\": false, \"httpStatus\": 200, \"loadTimeMs\": 69, \"reason\": null, \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:18:51.235Z\", \"createdAt\": \"2027-01-01T14:18:46.068Z\", \"manualWorking\": false}"
+  },
+  "kond": {
+   "status": "unreachable",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها",
+   "raw": "{\"id\": 10219, \"url\": \"https://kond-lab.ir/\", \"domain\": \"kond-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"httpStatus\": null, \"loadTimeMs\": null, \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:19:27.175Z\", \"createdAt\": \"2027-01-01T14:18:46.113Z\", \"manualWorking\": false}"
+  },
+  "kheylikond": {
+   "status": "unreachable",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها",
+   "raw": "{\"id\": 10218, \"url\": \"https://kheylikond-lab.ir/\", \"domain\": \"kheylikond-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"httpStatus\": null, \"loadTimeMs\": null, \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:19:27.189Z\", \"createdAt\": \"2027-01-01T14:18:46.112Z\", \"manualWorking\": false}"
+  },
+  "naghes": {
+   "status": "working",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "",
+   "raw": "{\"id\": 10220, \"url\": \"https://naghes-lab.ir/\", \"domain\": \"naghes-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"working\", \"slow\": false, \"incomplete\": false, \"httpStatus\": 200, \"loadTimeMs\": 75, \"reason\": null, \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:18:51.257Z\", \"createdAt\": \"2027-01-01T14:18:46.113Z\", \"manualWorking\": false}"
+  },
+  "captcha": {
+   "status": "unknown",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "کپچا/پادبات — محتوا قابل خواندن نیست",
+   "raw": "{\"id\": 10221, \"url\": \"https://captcha-lab.ir/\", \"domain\": \"captcha-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"httpStatus\": 200, \"loadTimeMs\": 71, \"reason\": \"کپچا/پادبات — محتوا قابل خواندن نیست\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:18:51.259Z\", \"createdAt\": \"2027-01-01T14:18:46.114Z\", \"manualWorking\": false}"
+  },
+  "mamnoo": {
+   "status": "unknown",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "HTTP 403 — دسترسی محدود/نیازمند ورود",
+   "raw": "{\"id\": 10222, \"url\": \"https://mamnoo-lab.ir/\", \"domain\": \"mamnoo-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"httpStatus\": 403, \"loadTimeMs\": 80, \"reason\": \"HTTP 403 — دسترسی محدود/نیازمند ورود\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:18:51.265Z\", \"createdAt\": \"2027-01-01T14:18:46.122Z\", \"manualWorking\": false}"
+  },
+  "khata": {
+   "status": "unknown",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "خطای سرور HTTP 502",
+   "raw": "{\"id\": 10223, \"url\": \"https://khata-lab.ir/\", \"domain\": \"khata-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unknown\", \"slow\": false, \"incomplete\": false, \"httpStatus\": 502, \"loadTimeMs\": 52, \"reason\": \"خطای سرور HTTP 502\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:18:56.373Z\", \"createdAt\": \"2027-01-01T14:18:51.248Z\", \"manualWorking\": false}"
+  },
+  "filter": {
+   "status": "filtered",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "صفحهٔ فیلترینگ (fingerprint:10.10.34.) — HTTP 200",
+   "raw": "{\"id\": 10224, \"url\": \"https://filter-lab.ir/\", \"domain\": \"filter-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"httpStatus\": 200, \"loadTimeMs\": 51, \"reason\": \"صفحهٔ فیلترینگ (fingerprint:10.10.34.) — HTTP 200\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:18:56.373Z\", \"createdAt\": \"2027-01-01T14:18:51.278Z\", \"manualWorking\": false}"
+  },
+  "dnsfilter": {
+   "status": "filtered",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100",
+   "raw": "{\"id\": 10225, \"url\": \"https://dnsfilter-lab.ir/\", \"domain\": \"dnsfilter-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"httpStatus\": null, \"loadTimeMs\": null, \"reason\": \"آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:18:56.328Z\", \"createdAt\": \"2027-01-01T14:18:51.293Z\", \"manualWorking\": false}"
+  },
+  "onlyhttp": {
+   "status": "working",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "",
+   "raw": "{\"id\": 10226, \"url\": \"https://onlyhttp-lab.ir/\", \"domain\": \"onlyhttp-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"working\", \"slow\": false, \"incomplete\": false, \"httpStatus\": 200, \"loadTimeMs\": 4, \"reason\": null, \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:18:56.409Z\", \"createdAt\": \"2027-01-01T14:18:51.294Z\", \"manualWorking\": false}"
+  },
+  "badcert": {
+   "status": "working",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "",
+   "raw": "{\"id\": 10227, \"url\": \"https://badcert-lab.ir/\", \"domain\": \"badcert-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"working\", \"slow\": false, \"incomplete\": false, \"httpStatus\": 200, \"loadTimeMs\": 3, \"reason\": null, \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:19:01.407Z\", \"createdAt\": \"2027-01-01T14:18:56.342Z\", \"manualWorking\": false}"
+  },
+  "wwwonly": {
+   "status": "unreachable",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "DNS هیچ جوابی نداد (همهٔ resolverهای داخلی)",
+   "raw": "{\"id\": 10228, \"url\": \"https://wwwonly-lab.ir/\", \"domain\": \"wwwonly-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"httpStatus\": null, \"loadTimeMs\": null, \"reason\": \"DNS هیچ جوابی نداد (همهٔ resolverهای داخلی)\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:19:01.435Z\", \"createdAt\": \"2027-01-01T14:18:56.386Z\", \"manualWorking\": false}"
+  },
+  "splitdns": {
+   "status": "filtered",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100",
+   "raw": "{\"id\": 10229, \"url\": \"https://splitdns-lab.ir/\", \"domain\": \"splitdns-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"filtered\", \"slow\": false, \"incomplete\": false, \"httpStatus\": null, \"loadTimeMs\": null, \"reason\": \"آدرس دامنه در بازهٔ فیلترینگ (10.10.34.0/24) توسط 178.22.122.100\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:19:01.434Z\", \"createdAt\": \"2027-01-01T14:18:56.387Z\", \"manualWorking\": false}"
+  },
+  "khabar": {
+   "status": "working",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "",
+   "raw": "{\"id\": 10230, \"url\": \"https://khabar-lab.ir/\", \"domain\": \"khabar-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"working\", \"slow\": false, \"incomplete\": false, \"httpStatus\": 200, \"loadTimeMs\": 44, \"reason\": null, \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:19:01.735Z\", \"createdAt\": \"2027-01-01T14:18:56.422Z\", \"manualWorking\": false}"
+  },
+  "jsapp": {
+   "status": "working",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": true,
+   "reason": "ناقص/بدون‌عنوان (incomplete)",
+   "raw": "{\"id\": 10231, \"url\": \"https://jsapp-lab.ir/\", \"domain\": \"jsapp-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"working\", \"slow\": false, \"incomplete\": true, \"httpStatus\": 200, \"loadTimeMs\": 51, \"reason\": \"ناقص/بدون‌عنوان (incomplete)\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:19:06.486Z\", \"createdAt\": \"2027-01-01T14:19:01.416Z\", \"manualWorking\": false}"
+  },
+  "refused": {
+   "status": "unreachable",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها",
+   "raw": "{\"id\": 10232, \"url\": \"https://refused-lab.ir/\", \"domain\": \"refused-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"httpStatus\": null, \"loadTimeMs\": null, \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:19:06.594Z\", \"createdAt\": \"2027-01-01T14:19:01.440Z\", \"manualWorking\": false}"
+  },
+  "mute": {
+   "status": "unreachable",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها",
+   "raw": "{\"id\": 10233, \"url\": \"https://mute-lab.ir/\", \"domain\": \"mute-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"httpStatus\": null, \"loadTimeMs\": null, \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:19:42.477Z\", \"createdAt\": \"2027-01-01T14:19:01.446Z\", \"manualWorking\": false}"
+  },
+  "dead": {
+   "status": "unreachable",
+   "after_s": 61.1,
+   "slow": false,
+   "incomplete": false,
+   "reason": "هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها",
+   "raw": "{\"id\": 10234, \"url\": \"https://dead-lab.ir/\", \"domain\": \"dead-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"httpStatus\": null, \"loadTimeMs\": null, \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌ها\", \"deleted\": false, \"deletedAt\": null, \"lastCheckedAt\": \"2027-01-01T14:19:44.133Z\", \"createdAt\": \"2027-01-01T14:19:01.742Z\", \"manualWorking\": false}"
+  }
+ },
+ "verify_seconds": 61.1,
+ "pytorch_answer": "{\"term\": \"pytorch\", \"hits\": [], \"scannedPages\": 9, \"message\": \"«pytorch» در 9 صفحهٔ اسکن‌شده یافت نشد. برای پاسخ تازه، «خزش عمیق» را اجرا کنید.\"}",
+ "restart": [
+  0.7,
+  true
+ ],
+ "override_detail": {
+  "mark": 200,
+  "delete": 200,
+  "dead_after": [
+   "unreachable",
+   "{\"id\": 10234, \"url\": \"https://dead-lab.ir/\", \"domain\": \"dead-lab.ir\", \"name\": null, \"description\": null, \"category\": \"user\", \"source\": \"user\", \"status\": \"unreachable\", \"slow\": false, \"incomplete\": false, \"httpStatus\": null, \"loadTimeMs\": null, \"reason\": \"هیچ پاسخی از سرور دریافت نشد پس از همهٔ تلاش‌"
+  ],
+  "refused_after": null,
+  "tags_after": []
+ },
+ "foreign": [
+  [
+   "1.1.1.1",
+   443,
+   "tcp",
+   ""
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "anbar-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "badcert-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "captcha-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "dead-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "dnsfilter-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "docker.mobinhost.com"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "farsi-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "filter-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "hamravesh.com"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "iran.chabokan.net"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "jamko.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "jsapp-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "kashf-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "khabar-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "khata-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "kheylikond-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "kond-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "mamnoo-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "maven.myket.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "mirror.iranserver.com"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "mirror.shatel.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "mute-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "naghes-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "onlyhttp-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "radio.9craft.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "refused-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "repo-portal.ito.gov.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "repo.iut.ac.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "runflare.com"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "salem-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "splitdns-lab.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "www.arvancloud.ir"
+  ],
+  [
+   "172.29.0.100",
+   53,
+   "udp",
+   "wwwonly-lab.ir"
+  ],
+  [
+   "8.8.8.8",
+   443,
+   "tcp",
+   ""
+  ]
+ ],
+ "foreign_names_asked": [
+  "docker.mobinhost.com",
+  "hamravesh.com",
+  "iran.chabokan.net",
+  "mirror.iranserver.com",
+  "runflare.com"
+ ]
+}
