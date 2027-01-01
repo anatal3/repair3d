@@ -1,0 +1,27 @@
+--- a/src/export/pdf.ts
++++ b/src/export/pdf.ts
+@@ -345,10 +345,12 @@
+     c.fill(TAPE);
+     c.rect(L, 12, 180, 6, "f");
+     c.stroke(INK, 0.2);
+-    for (let i = 0; i <= 180; i++) c.line(L + i, 12, L + i, 12 + (i % 10 === 0 ? 4 : i % 5 === 0 ? 2.8 : 1.6));
++    // روی برگ کوچک‌تر از A4 این صفحه کوچک می‌شود و درجه‌ها دیگر میلی‌متر واقعی نیستند؛ آن‌جا نوار بدون درجه می‌ماند
++    if (roomy) for (let i = 0; i <= 180; i++) c.line(L + i, 12, L + i, 12 + (i % 10 === 0 ? 4 : i % 5 === 0 ? 2.8 : 1.6));
+     c.text(R, 28, title, 6.2, "r", INK, 0, true);
+     const who = [o.title, o.client].filter(Boolean).join("، ");
+-    c.text(R, 34.5, who, 3.6, "r", GREY);
++    // نام بلند کوچک می‌شود تا از لبهٔ برگ بیرون نزند و روی «برگ … از …» نیفتد
++    c.text(R, 34.5, who, Math.min(3.6, (176 - textWidth(`برگ ${fa(page, 0)} از ${fa(total, 0)}`, 3.6)) / textWidth(who, 1)), "r", GREY);
+     c.text(L, 28, o.date, 3.6, "l", GREY);
+     c.text(L, 34.5, `برگ ${fa(page, 0)} از ${fa(total, 0)}`, 3.6, "l", GREY);
+   };
+@@ -421,7 +423,8 @@
+     const c = new Canvas();
+     c.text(pw - 10, 17, "کالیبراسیون چاپ", 5, "r", INK, 0, true);
+     c.text(10, 17, `برگ ${fa(1, 0)} از ${fa(total, 0)}`, 3.6, "l", GREY);
+-    c.text(pw - 10, 24, [o.title, o.client].filter(Boolean).join("، "), 3.4, "r", GREY);
++    const who = [o.title, o.client].filter(Boolean).join("، ");
++    c.text(pw - 10, 24, who, Math.min(3.4, (pw - 20) / textWidth(who, 1)), "r", GREY); // نام بلند کوچک می‌شود تا از برگ بیرون نزند
+     if (ph >= 210) {
+       const right = Math.min(pw - 10, (pw + 140) / 2);
+       drawCalibration(c, (pw - 100) / 2, 30, right, 140, right - Math.max(10, (pw - 140) / 2) - 5);

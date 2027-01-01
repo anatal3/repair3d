@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "generatedAt": "2027-01-01T20:49:11.313Z",
+  "durationSeconds": 9.704,
+  "checks": [
+    "Persian RTL startup and default measurements",
+    "Live geometry responds to body measurements",
+    "Undo restores net drafting input",
+    "Fit controls change actual wearing ease",
+    "Table B remains separate from table A",
+    "Independent seam layer is rendered",
+    "Data-driven piece visibility",
+    "Canvas zoom and fit controls",
+    "Margin rulers, two-point measurement and panning follow actual SVG coordinates",
+    "Step-by-step teaching works on current pattern",
+    "Project persisted to PostgreSQL through Drizzle",
+    "Workspace cookie isolation and cross-origin write rejection",
+    "JSON backup download contains validated complete project",
+    "Backup restore restores dimensions and settings",
+    "Actual A3 vector PDF download after muslin acknowledgement",
+    "SVG export is independent of invalid PDF paper dimensions",
+    "Actual SVG vector download with calibration",
+    "Library reopen and reload preserve measurements",
+    "Executed release report is visible and downloadable",
+    "Guides, evidence and formula reference navigation",
+    "Server project deletion",
+    "No desktop browser runtime or hydration errors",
+    "390px mobile layout without horizontal overflow or runtime errors",
+    "file:// single HTML saves and exports PDF fully offline with zero HTTP requests"
+  ],
+  "runtimeErrors": [],
+  "failures": []
+}

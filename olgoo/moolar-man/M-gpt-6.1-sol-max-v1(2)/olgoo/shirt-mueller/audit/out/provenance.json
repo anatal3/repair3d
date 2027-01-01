@@ -1,0 +1,1030 @@
+{
+  "generated": "2027-01-01T21:05:53.530Z",
+  "labels": {
+    "document": "سند",
+    "source": "منبع",
+    "assumption": "فرض"
+  },
+  "presets": [
+    {
+      "table": "A",
+      "size": 50,
+      "fit": "regular",
+      "parameters": [
+        {
+          "key": "height",
+          "label": "قد کل",
+          "value": 177,
+          "kind": "document",
+          "note": "قد بدن از جدول انتخاب‌شده؛ بدون کفش."
+        },
+        {
+          "key": "chest",
+          "label": "دور سینه",
+          "value": 100,
+          "kind": "document",
+          "note": "اندازه بدن، بدون آزادی و جای دوخت."
+        },
+        {
+          "key": "waist",
+          "label": "دور کمر",
+          "value": 90,
+          "kind": "document",
+          "note": "در اندام شکم‌دار از برجسته‌ترین بخش شکم اندازه بگیرید."
+        },
+        {
+          "key": "hip",
+          "label": "دور باسن",
+          "value": 102,
+          "kind": "document",
+          "note": "روی برجسته‌ترین قسمت باسن، افقی اندازه بگیرید."
+        },
+        {
+          "key": "neck_girth",
+          "label": "دور گردن بدن",
+          "value": 40,
+          "kind": "assumption",
+          "note": "شروع از Cg/4 + 15، یک برآورد خطی حول نمونه سینه ۱۰۰ و گردن ۴۰؛ داده جدول A یا قاعده مولر نیست. پیش از برش، گردن را اندازه بگیرید."
+        },
+        {
+          "key": "sleeve_length",
+          "label": "قد آستین با مچ",
+          "value": 64,
+          "kind": "document",
+          "note": "از استخوان سرشانه تا مچ؛ پهنای مچ از این مقدار کم می‌شود."
+        },
+        {
+          "key": "wrist",
+          "label": "دور مچ بدن",
+          "value": 17.5,
+          "kind": "assumption",
+          "note": "شروع از 10 + 0.075 Cg برای فیلد مچ ناموجود در A؛ برآورد مهندسی برای شروع و کنترل دهانه، نه عدد جدول B. اندازه واقعی ارجح است."
+        },
+        {
+          "key": "upper_arm",
+          "label": "دور بازو",
+          "value": 33,
+          "kind": "assumption",
+          "note": "شروع از 0.3 Cg + 3 برای پر کردن فیلد بازوی ناموجود در A؛ برآورد مهندسی و قابل جایگزینی با اندازه واقعی، نه داده جدول B."
+        },
+        {
+          "key": "back_waist",
+          "label": "قد بالاتنه پشت بدن",
+          "value": 44.25,
+          "kind": "document",
+          "note": "شروع از Bh/4؛ اندازه مستقیم بدن ارجح است. آزادی جدا اضافه می‌شود."
+        },
+        {
+          "key": "front_waist",
+          "label": "قد بالاتنه جلو بدن",
+          "value": 44.25,
+          "kind": "assumption",
+          "note": "اندازه مستقیم از کنار گردن تا کمر جلو؛ مقدار شروع برابر قد پشت است. اختلاف جلو/پشت، ارتفاع شانه جلو را اصلاح می‌کند؛ اعتبار تن‌خور نیازمند متقال است."
+        },
+        {
+          "key": "scye_depth",
+          "label": "عمق حلقه بدن",
+          "value": 22,
+          "kind": "document",
+          "note": "شروع از Cg/10 + 12؛ با اندازه مستقیم و نوار مقوایی مقایسه شود."
+        },
+        {
+          "key": "back_width",
+          "label": "نیم‌عرض پشت بدن",
+          "value": 19,
+          "kind": "document",
+          "note": "نصف عرض کتف اندازه‌گیری‌شده. شروع از فرمول قطعه‌ای با مرز ۱۱۲."
+        },
+        {
+          "key": "neckline_girth",
+          "label": "هدف دور خط یقه",
+          "value": 43.5,
+          "kind": "assumption",
+          "note": "هدف آغازین برابر گردن + ۳٫۵ است؛ انتخابی برای شروع حل هندسی، نه سایز تجاری یقه یا ستون جدول A. با هدف دور یقه بسته و متقال تنظیم شود."
+        },
+        {
+          "key": "shirt_length",
+          "label": "قد پیراهن",
+          "value": 74.5,
+          "kind": "source",
+          "note": "Bh/2 - 14؛ متن قابل جست‌وجوی کتاب بازه ۱۳ تا ۱۵ را ذکر می‌کند؛ نسخه چاپی تطبیق نشده است.",
+          "url": "https://dokumen.pub/fundamentals-menswear.html"
+        },
+        {
+          "key": "front_balance",
+          "label": "اضافه قد جلوی شکم",
+          "value": 0,
+          "kind": "assumption",
+          "note": "اضافه قد در وسط جلو، صفر در پهلو. بلوک مهندسی آزمایشی است، نه بازتولید بلوک رسمی شکم‌دار."
+        },
+        {
+          "key": "shoulder_length",
+          "label": "طول خالص سرشانه",
+          "value": 15.5,
+          "kind": "assumption",
+          "note": "شروع از Cg/10 + 5.5 برای لباس، نه طول شانه بدن؛ با اندازه واقعی و متقال اصلاح شود."
+        },
+        {
+          "key": "shoulder_drop",
+          "label": "افت سرشانه",
+          "value": 2,
+          "kind": "source",
+          "note": "افت ۲ سانتی‌متر در نمونه پیراهن گشاد رسمی؛ تعمیم به این بلوک قابل ویرایش است.",
+          "url": "https://www.muellerundsohn.com/allgemein/grundschnitt-weites-hemd/"
+        },
+        {
+          "key": "front_drop",
+          "label": "افت شانه جلو",
+          "value": 3.5,
+          "kind": "assumption",
+          "note": "۳٫۵ سانتی‌متر برای شروع تعادل جلو؛ عدد عمومی رسمی برای این بلوک در دسترس نیست."
+        },
+        {
+          "key": "shoulder_shift",
+          "label": "انتقال شانه به جلو",
+          "value": 2,
+          "kind": "document",
+          "note": "۲ سانتی‌متر، عمود بر خط شانه؛ طول دو شانه عیناً برابر می‌ماند."
+        },
+        {
+          "key": "back_neck_rise",
+          "label": "بالاآمدگی یقه پشت",
+          "value": 2,
+          "kind": "source",
+          "note": "۲ سانتی‌متر در ترسیم رسمی پیراهن گشاد؛ در اینجا به‌عنوان مقدار آغازین استفاده شده است.",
+          "url": "https://www.muellerundsohn.com/allgemein/grundschnitt-weites-hemd/"
+        },
+        {
+          "key": "back_neck_extra",
+          "label": "افزونه عرض یقه پشت",
+          "value": 1,
+          "kind": "assumption",
+          "note": "یک سانتی‌متر، اقتباس از نمونه شکم‌دار؛ برای این بلوک با تنظیم طول یقه همراه است."
+        },
+        {
+          "key": "hip_depth",
+          "label": "فاصله کمر تا باسن",
+          "value": 20,
+          "kind": "assumption",
+          "note": "۲۰ سانتی‌متر؛ با فاصله اندازه‌گیری‌شده روی بدن جایگزین شود."
+        },
+        {
+          "key": "hem_rise",
+          "label": "بالاآمدگی پایین پهلو",
+          "value": 3,
+          "kind": "assumption",
+          "note": "۳ سانتی‌متر برای هلال پایین پیراهن؛ پهلوهای جلو و پشت هم‌طول‌اند."
+        },
+        {
+          "key": "neck_shape",
+          "label": "ضریب قوس یقه جلو",
+          "value": 0.5523,
+          "kind": "assumption",
+          "note": "ضریب کنترل بزیه ۰٫۵۵۲۳؛ گودی جلو عددی حل می‌شود تا هدف دور خط یقه حفظ شود."
+        },
+        {
+          "key": "armhole_shape",
+          "label": "ضریب قوس حلقه",
+          "value": 1,
+          "kind": "assumption",
+          "note": "کنترل انحنای بزیه؛ مختصات کامل بلوک رسمی چاپی تطبیق نشده است."
+        },
+        {
+          "key": "half_chest_ease",
+          "label": "آزادی نصف سینه",
+          "value": 7.5,
+          "kind": "document",
+          "note": "جذب: ۴ تا ۶؛ معمولی: ۶٫۵ تا ۸٫۵؛ آزاد: حدود ۹ سانتی‌متر."
+        },
+        {
+          "key": "waist_ease",
+          "label": "آزادی کل کمر",
+          "value": 14,
+          "kind": "assumption",
+          "note": "به‌ترتیب ۱۰، ۱۴ و ۱۸ برای سه فرم؛ هدف صریح دور تمام‌شده و قابل ویرایش است."
+        },
+        {
+          "key": "half_hip_ease",
+          "label": "آزادی نصف باسن",
+          "value": 8,
+          "kind": "document",
+          "note": "حد محافظه‌کارانه سند: حداقل ۸ روی نصف دور، معادل ۱۶ روی کل. عمومی بودن این حد از منبع اولیه تأیید نشده است."
+        },
+        {
+          "key": "back_ease_share",
+          "label": "سهم آزادی پشت",
+          "value": 0.27,
+          "kind": "assumption",
+          "note": "توزیع مهندسی آزادی: ۲۷٪ پشت، ۶۰٪ حلقه، باقی سینه. جمع همیشه کنترل می‌شود."
+        },
+        {
+          "key": "scye_ease_share",
+          "label": "سهم آزادی حلقه",
+          "value": 0.6,
+          "kind": "assumption",
+          "note": "با سهم پشت باید کمتر از ۱ باشد؛ باقیمانده سهم سینه است."
+        },
+        {
+          "key": "depth_ease",
+          "label": "آزادی عمق حلقه",
+          "value": 3,
+          "kind": "source",
+          "note": "۲ برای جذب و ۳ برای معمولی/آزاد، از جدول متن عمومی کتاب؛ تطبیق نسخه چاپی نشده است.",
+          "url": "https://dokumen.pub/fundamentals-menswear.html"
+        },
+        {
+          "key": "arm_depth_deduction",
+          "label": "کسر عمق نهایی حلقه",
+          "value": 0.5,
+          "kind": "document",
+          "note": "از عمق نهایی همراه آزادی، صفر تا یک سانتی‌متر کم می‌شود."
+        },
+        {
+          "key": "back_length_ease",
+          "label": "آزادی قد بالاتنه",
+          "value": 2,
+          "kind": "source",
+          "note": "۱ برای جذب و ۲ برای معمولی/آزاد در جدول پیراهن کتاب؛ با اندازه بدن مخلوط نمی‌شود.",
+          "url": "https://dokumen.pub/fundamentals-menswear.html"
+        },
+        {
+          "key": "cap_deduction",
+          "label": "کسر ارتفاع تاج",
+          "value": 5,
+          "kind": "assumption",
+          "note": "Ch = Ac/3 - k. فقط k=6 برای جذب تخت در سند است؛ معمولی k=5 و آزاد k=6 انتخاب مهندسی در بازه ۴ تا ۶ متن عمومی کتاب‌اند."
+        },
+        {
+          "key": "cap_ease",
+          "label": "خورد کل تاج آستین",
+          "value": 0,
+          "kind": "assumption",
+          "note": "پیش‌فرض صفر برای دوخت تخت پیراهن؛ هر نیمه جداگانه به حلقه خودش تطبیق داده می‌شود."
+        },
+        {
+          "key": "upper_arm_ease",
+          "label": "حداقل آزادی بازو",
+          "value": 5,
+          "kind": "assumption",
+          "note": "حداقل ۵ سانتی‌متر روی کل بازو برای پارچه بدون کش؛ کنترل هندسی، نه تضمین حرکت."
+        },
+        {
+          "key": "yoke_depth",
+          "label": "عمق یوک",
+          "value": 10,
+          "kind": "document",
+          "note": "نمونه ۱۰ سانتی‌متری سند؛ با بلوک ۷ سانتی‌متری کتاب یکی نیست."
+        },
+        {
+          "key": "yoke_grain_angle",
+          "label": "زاویه راه‌پارچه یوک",
+          "value": 90,
+          "kind": "assumption",
+          "note": "۹۰ درجه نسبت به CB؛ یوک عرضی. صفر یعنی موازی CB. طرح پارچه و جهت مقاومت با نمونه کنترل شود."
+        },
+        {
+          "key": "cuff_grain_angle",
+          "label": "زاویه راه‌پارچه مچ",
+          "value": 90,
+          "kind": "assumption",
+          "note": "۹۰ درجه نسبت به ارتفاع مچ، یعنی موازی ضلع بلند. برای هماهنگی راه و طرح قابل ویرایش است."
+        },
+        {
+          "key": "collar_grain_angle",
+          "label": "زاویه راه‌پارچه یقه",
+          "value": 90,
+          "kind": "assumption",
+          "note": "۹۰ درجه نسبت به CB برای پایه و برگردان؛ انتخاب برش عرضی، نه ادعای قاعده قطعی مولر."
+        },
+        {
+          "key": "placket_width",
+          "label": "عرض نهایی سجاف",
+          "value": 3,
+          "kind": "document",
+          "note": "۳ سانتی‌متر؛ هم‌پوشانی نصف این عرض است. روش دوختنی جدا در این برنامه فرض مهندسی است."
+        },
+        {
+          "key": "first_button",
+          "label": "فاصله اولین دکمه",
+          "value": 6,
+          "kind": "document",
+          "note": "۶ سانتی‌متر پایین‌تر از یقه روی CF؛ نمونه رسمی ۱۰ ژوئیه ۲۰۲۳."
+        },
+        {
+          "key": "button_spacing",
+          "label": "فاصله دکمه‌ها",
+          "value": 9.5,
+          "kind": "document",
+          "note": "۹٫۵ سانتی‌متر؛ صفحه رسمی دیگری ۹٫۲ دارد، عدد ۹٫۵ مطابق مرجع مشخص انتخاب شد."
+        },
+        {
+          "key": "cuff_height",
+          "label": "پهنای تمام‌شده مچ",
+          "value": 6,
+          "kind": "source",
+          "note": "۶ سانتی‌متر در مدل رسمی ۶۰۳۷؛ یک انتخاب مدل، نه قاعده همه پیراهن‌ها.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        {
+          "key": "button_diameter",
+          "label": "قطر دکمه",
+          "value": 1,
+          "kind": "assumption",
+          "note": "۱ سانتی‌متر برای شروع؛ دایره چاپ‌شده قطر واقعی انتخابی است، نه فقط نماد مرکز."
+        },
+        {
+          "key": "buttonhole_length",
+          "label": "طول جادکمه",
+          "value": 1.2,
+          "kind": "assumption",
+          "note": "۱٫۲ سانتی‌متر؛ حداقل ۱ میلی‌متر بیشتر از قطر دکمه. ضخامت دکمه و پارچه با نمونه کنترل شود."
+        },
+        {
+          "key": "last_button_margin",
+          "label": "فاصله آخرین دکمه از پایین",
+          "value": 5,
+          "kind": "assumption",
+          "note": "حداقل ۵ سانتی‌متر از پایین CF؛ همان حد برای بدنه و سجاف جدا استفاده می‌شود."
+        },
+        {
+          "key": "wrist_ease",
+          "label": "آزادی دور مچ",
+          "value": 4,
+          "kind": "assumption",
+          "note": "۴ سانتی‌متر روی دور بسته مچ؛ روی هم‌گرد جدا از طول اتصال است."
+        },
+        {
+          "key": "cuff_overlap",
+          "label": "روی‌هم‌گرد مچ",
+          "value": 2.5,
+          "kind": "assumption",
+          "note": "۲٫۵ سانتی‌متر امتداد آزاد؛ جزو طول دوخت دهانه آستین نیست."
+        },
+        {
+          "key": "pleat_intake",
+          "label": "گودی هر پیلی آستین",
+          "value": 2.5,
+          "kind": "document",
+          "note": "دو پیلی، هرکدام ۲٫۵ سانتی‌متر؛ روی هندسه دهانه رسم می‌شوند."
+        },
+        {
+          "key": "slit_length",
+          "label": "طول چاک آستین",
+          "value": 12,
+          "kind": "source",
+          "note": "۱۲ سانتی‌متر در مدل رسمی ۶۰۳۷؛ برج و زیرپلاکت، بازسازی مهندسی‌اند.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        {
+          "key": "tower_width",
+          "label": "عرض تمام‌شده برج",
+          "value": 2.5,
+          "kind": "assumption",
+          "note": "۲٫۵ سانتی‌متر؛ الگوی باز با خط تا، چاک و سقف مثلثی."
+        },
+        {
+          "key": "slit_offset",
+          "label": "فاصله چاک از لبه پشت آستین",
+          "value": 3.5,
+          "kind": "assumption",
+          "note": "۳٫۵ سانتی‌متر از انتهای پشت دهانه؛ مستقل از عبارت ناقص ۲٫۵ سانتی‌متری سند است."
+        },
+        {
+          "key": "tower_extension",
+          "label": "امتداد بالای برج",
+          "value": 3,
+          "kind": "assumption",
+          "note": "۳ سانتی‌متر بالاتر از چاک؛ شکل سقف مهندسی و قابل تغییر است."
+        },
+        {
+          "key": "underlap_width",
+          "label": "عرض تمام‌شده زیرپلاکت",
+          "value": 1.5,
+          "kind": "assumption",
+          "note": "۱٫۵ سانتی‌متر، عرض باز دو برابر با خط تای میانی."
+        },
+        {
+          "key": "stand_height",
+          "label": "ارتفاع پایه یقه پشت",
+          "value": 3.2,
+          "kind": "source",
+          "note": "۳٫۲ سانتی‌متر در مدل رسمی ۶۰۳۷؛ پایه جدا و برگردان جدا.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        {
+          "key": "stand_front_height",
+          "label": "ارتفاع پایه یقه جلو",
+          "value": 2.7,
+          "kind": "source",
+          "note": "۲٫۷ سانتی‌متر در مدل ۶۰۳۷؛ برش عرضی جلو ساده‌سازی مهندسی دارد.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        {
+          "key": "collar_roll",
+          "label": "بالاآمدگی پایه یقه",
+          "value": 0.7,
+          "kind": "document",
+          "note": "۰٫۷ سانتی‌متر در CB؛ منحنی از نقطه یک‌چهارم خط مبنا می‌گذرد."
+        },
+        {
+          "key": "collar_front_raise",
+          "label": "بالاآمدگی یقه جلو",
+          "value": 1.4,
+          "kind": "document",
+          "note": "۱٫۴ سانتی‌متر از نمونه یقه تاکسیدو؛ در پایه جدا قابل ویرایش است."
+        },
+        {
+          "key": "collar_width",
+          "label": "پهنای برگردان یقه",
+          "value": 4.2,
+          "kind": "source",
+          "note": "۴٫۲ سانتی‌متر در مدل ۶۰۳۷؛ فرم نوک و اتصال این برنامه مهندسی و نیازمند متقال است.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        {
+          "key": "collar_tip",
+          "label": "بیرون‌رفت نوک یقه",
+          "value": 1.5,
+          "kind": "assumption",
+          "note": "۱٫۵ سانتی‌متر؛ فرم یقه باز با امکان تغییر مستقیم."
+        },
+        {
+          "key": "stand_overlap",
+          "label": "روی‌هم‌گرد پایه یقه",
+          "value": 1.5,
+          "kind": "document",
+          "note": "۱٫۵ سانتی‌متر؛ از طول دوخت اصلی یقه جداست."
+        },
+        {
+          "key": "pocket_width",
+          "label": "عرض جیب",
+          "value": 11.5,
+          "kind": "source",
+          "note": "۱۱٫۵ سانتی‌متر از نمونه سافاری رسمی؛ به‌عنوان اندازه مدل در این پیراهن انتخاب شده است.",
+          "url": "https://www.muellerundsohn.com/allgemein/schnittkonstruktion-safari-hemd/"
+        },
+        {
+          "key": "pocket_height",
+          "label": "قد جیب",
+          "value": 11,
+          "kind": "source",
+          "note": "قد جانبی ۱۱ سانتی‌متر در نمونه سافاری؛ نوک ۲ سانتی‌متری اینجا فرض است.",
+          "url": "https://www.muellerundsohn.com/allgemein/schnittkonstruktion-safari-hemd/"
+        },
+        {
+          "key": "pocket_offset",
+          "label": "فاصله جیب از وسط جلو",
+          "value": 6,
+          "kind": "source",
+          "note": "۶ سانتی‌متر از CF؛ دهانه ۱ سانتی‌متر بالای خط سینه. روی جلوی چپ پوشنده.",
+          "url": "https://www.muellerundsohn.com/allgemein/schnittkonstruktion-safari-hemd/"
+        },
+        {
+          "key": "pocket_point",
+          "label": "ارتفاع نوک پایین جیب",
+          "value": 2,
+          "kind": "assumption",
+          "note": "۲ سانتی‌متر برای نوک پنج‌ضلعی؛ صفر برای جیب تخت."
+        },
+        {
+          "key": "abdomen_deduction",
+          "label": "کسر عرض شکم",
+          "value": 0.75,
+          "kind": "document",
+          "note": "از Wg/4 مقدار ۰٫۵ تا ۱ کم می‌شود؛ مقدار مؤثر از Cw کمتر نمی‌شود."
+        },
+        {
+          "key": "seam_main",
+          "label": "جای دوخت عمومی",
+          "value": 1,
+          "kind": "assumption",
+          "note": "۱ سانتی‌متر؛ فقط در لایه مستقل پس از اتمام تمام محاسبات خالص."
+        },
+        {
+          "key": "seam_curve",
+          "label": "جای دوخت منحنی‌ها",
+          "value": 0.7,
+          "kind": "assumption",
+          "note": "۰٫۷ سانتی‌متر برای یقه و حلقه؛ قابل ویرایش مستقل."
+        },
+        {
+          "key": "seam_hem",
+          "label": "جای تو پایین لباس",
+          "value": 2,
+          "kind": "assumption",
+          "note": "۲ سانتی‌متر افست هندسی؛ روش تا زدن و جمع‌شدگی پارچه با متقال کنترل شود."
+        }
+      ]
+    },
+    {
+      "table": "B",
+      "size": 50,
+      "fit": "regular",
+      "parameters": [
+        {
+          "key": "height",
+          "label": "قد کل",
+          "value": 179,
+          "kind": "document",
+          "note": "قد بدن از جدول انتخاب‌شده؛ بدون کفش."
+        },
+        {
+          "key": "chest",
+          "label": "دور سینه",
+          "value": 100,
+          "kind": "document",
+          "note": "اندازه بدن، بدون آزادی و جای دوخت."
+        },
+        {
+          "key": "waist",
+          "label": "دور کمر",
+          "value": 90,
+          "kind": "document",
+          "note": "در اندام شکم‌دار از برجسته‌ترین بخش شکم اندازه بگیرید."
+        },
+        {
+          "key": "hip",
+          "label": "دور باسن",
+          "value": 102,
+          "kind": "document",
+          "note": "روی برجسته‌ترین قسمت باسن، افقی اندازه بگیرید."
+        },
+        {
+          "key": "neck_girth",
+          "label": "دور گردن بدن",
+          "value": 40,
+          "kind": "document",
+          "note": "با دور خط یقه متفاوت است. جدول A این ستون را ندارد."
+        },
+        {
+          "key": "sleeve_length",
+          "label": "قد آستین با مچ",
+          "value": 64,
+          "kind": "document",
+          "note": "از استخوان سرشانه تا مچ؛ پهنای مچ از این مقدار کم می‌شود."
+        },
+        {
+          "key": "wrist",
+          "label": "دور مچ بدن",
+          "value": 17.4,
+          "kind": "document",
+          "note": "فقط در جدول B موجود است؛ مقدار آغازین A یک فرض مستقل است."
+        },
+        {
+          "key": "upper_arm",
+          "label": "دور بازو",
+          "value": 33,
+          "kind": "document",
+          "note": "فقط در جدول B موجود است؛ برای کنترل حداقل گشادی آستین."
+        },
+        {
+          "key": "back_waist",
+          "label": "قد بالاتنه پشت بدن",
+          "value": 44.75,
+          "kind": "document",
+          "note": "شروع از Bh/4؛ اندازه مستقیم بدن ارجح است. آزادی جدا اضافه می‌شود."
+        },
+        {
+          "key": "front_waist",
+          "label": "قد بالاتنه جلو بدن",
+          "value": 44.75,
+          "kind": "assumption",
+          "note": "اندازه مستقیم از کنار گردن تا کمر جلو؛ مقدار شروع برابر قد پشت است. اختلاف جلو/پشت، ارتفاع شانه جلو را اصلاح می‌کند؛ اعتبار تن‌خور نیازمند متقال است."
+        },
+        {
+          "key": "scye_depth",
+          "label": "عمق حلقه بدن",
+          "value": 22,
+          "kind": "document",
+          "note": "شروع از Cg/10 + 12؛ با اندازه مستقیم و نوار مقوایی مقایسه شود."
+        },
+        {
+          "key": "back_width",
+          "label": "نیم‌عرض پشت بدن",
+          "value": 19,
+          "kind": "document",
+          "note": "نصف عرض کتف اندازه‌گیری‌شده. شروع از فرمول قطعه‌ای با مرز ۱۱۲."
+        },
+        {
+          "key": "neckline_girth",
+          "label": "هدف دور خط یقه",
+          "value": 43.5,
+          "kind": "document",
+          "note": "دور خط یقه، نه دور گردن. مقدار B از همان جدول؛ در A برابر گردن + ۳٫۵، فرض قابل ویرایش است."
+        },
+        {
+          "key": "shirt_length",
+          "label": "قد پیراهن",
+          "value": 75.5,
+          "kind": "source",
+          "note": "Bh/2 - 14؛ متن قابل جست‌وجوی کتاب بازه ۱۳ تا ۱۵ را ذکر می‌کند؛ نسخه چاپی تطبیق نشده است.",
+          "url": "https://dokumen.pub/fundamentals-menswear.html"
+        },
+        {
+          "key": "front_balance",
+          "label": "اضافه قد جلوی شکم",
+          "value": 0,
+          "kind": "assumption",
+          "note": "اضافه قد در وسط جلو، صفر در پهلو. بلوک مهندسی آزمایشی است، نه بازتولید بلوک رسمی شکم‌دار."
+        },
+        {
+          "key": "shoulder_length",
+          "label": "طول خالص سرشانه",
+          "value": 15.5,
+          "kind": "assumption",
+          "note": "شروع از Cg/10 + 5.5 برای لباس، نه طول شانه بدن؛ با اندازه واقعی و متقال اصلاح شود."
+        },
+        {
+          "key": "shoulder_drop",
+          "label": "افت سرشانه",
+          "value": 2,
+          "kind": "source",
+          "note": "افت ۲ سانتی‌متر در نمونه پیراهن گشاد رسمی؛ تعمیم به این بلوک قابل ویرایش است.",
+          "url": "https://www.muellerundsohn.com/allgemein/grundschnitt-weites-hemd/"
+        },
+        {
+          "key": "front_drop",
+          "label": "افت شانه جلو",
+          "value": 3.5,
+          "kind": "assumption",
+          "note": "۳٫۵ سانتی‌متر برای شروع تعادل جلو؛ عدد عمومی رسمی برای این بلوک در دسترس نیست."
+        },
+        {
+          "key": "shoulder_shift",
+          "label": "انتقال شانه به جلو",
+          "value": 2,
+          "kind": "document",
+          "note": "۲ سانتی‌متر، عمود بر خط شانه؛ طول دو شانه عیناً برابر می‌ماند."
+        },
+        {
+          "key": "back_neck_rise",
+          "label": "بالاآمدگی یقه پشت",
+          "value": 2,
+          "kind": "source",
+          "note": "۲ سانتی‌متر در ترسیم رسمی پیراهن گشاد؛ در اینجا به‌عنوان مقدار آغازین استفاده شده است.",
+          "url": "https://www.muellerundsohn.com/allgemein/grundschnitt-weites-hemd/"
+        },
+        {
+          "key": "back_neck_extra",
+          "label": "افزونه عرض یقه پشت",
+          "value": 1,
+          "kind": "assumption",
+          "note": "یک سانتی‌متر، اقتباس از نمونه شکم‌دار؛ برای این بلوک با تنظیم طول یقه همراه است."
+        },
+        {
+          "key": "hip_depth",
+          "label": "فاصله کمر تا باسن",
+          "value": 20,
+          "kind": "assumption",
+          "note": "۲۰ سانتی‌متر؛ با فاصله اندازه‌گیری‌شده روی بدن جایگزین شود."
+        },
+        {
+          "key": "hem_rise",
+          "label": "بالاآمدگی پایین پهلو",
+          "value": 3,
+          "kind": "assumption",
+          "note": "۳ سانتی‌متر برای هلال پایین پیراهن؛ پهلوهای جلو و پشت هم‌طول‌اند."
+        },
+        {
+          "key": "neck_shape",
+          "label": "ضریب قوس یقه جلو",
+          "value": 0.5523,
+          "kind": "assumption",
+          "note": "ضریب کنترل بزیه ۰٫۵۵۲۳؛ گودی جلو عددی حل می‌شود تا هدف دور خط یقه حفظ شود."
+        },
+        {
+          "key": "armhole_shape",
+          "label": "ضریب قوس حلقه",
+          "value": 1,
+          "kind": "assumption",
+          "note": "کنترل انحنای بزیه؛ مختصات کامل بلوک رسمی چاپی تطبیق نشده است."
+        },
+        {
+          "key": "half_chest_ease",
+          "label": "آزادی نصف سینه",
+          "value": 7.5,
+          "kind": "document",
+          "note": "جذب: ۴ تا ۶؛ معمولی: ۶٫۵ تا ۸٫۵؛ آزاد: حدود ۹ سانتی‌متر."
+        },
+        {
+          "key": "waist_ease",
+          "label": "آزادی کل کمر",
+          "value": 14,
+          "kind": "assumption",
+          "note": "به‌ترتیب ۱۰، ۱۴ و ۱۸ برای سه فرم؛ هدف صریح دور تمام‌شده و قابل ویرایش است."
+        },
+        {
+          "key": "half_hip_ease",
+          "label": "آزادی نصف باسن",
+          "value": 8,
+          "kind": "document",
+          "note": "حد محافظه‌کارانه سند: حداقل ۸ روی نصف دور، معادل ۱۶ روی کل. عمومی بودن این حد از منبع اولیه تأیید نشده است."
+        },
+        {
+          "key": "back_ease_share",
+          "label": "سهم آزادی پشت",
+          "value": 0.27,
+          "kind": "assumption",
+          "note": "توزیع مهندسی آزادی: ۲۷٪ پشت، ۶۰٪ حلقه، باقی سینه. جمع همیشه کنترل می‌شود."
+        },
+        {
+          "key": "scye_ease_share",
+          "label": "سهم آزادی حلقه",
+          "value": 0.6,
+          "kind": "assumption",
+          "note": "با سهم پشت باید کمتر از ۱ باشد؛ باقیمانده سهم سینه است."
+        },
+        {
+          "key": "depth_ease",
+          "label": "آزادی عمق حلقه",
+          "value": 3,
+          "kind": "source",
+          "note": "۲ برای جذب و ۳ برای معمولی/آزاد، از جدول متن عمومی کتاب؛ تطبیق نسخه چاپی نشده است.",
+          "url": "https://dokumen.pub/fundamentals-menswear.html"
+        },
+        {
+          "key": "arm_depth_deduction",
+          "label": "کسر عمق نهایی حلقه",
+          "value": 0.5,
+          "kind": "document",
+          "note": "از عمق نهایی همراه آزادی، صفر تا یک سانتی‌متر کم می‌شود."
+        },
+        {
+          "key": "back_length_ease",
+          "label": "آزادی قد بالاتنه",
+          "value": 2,
+          "kind": "source",
+          "note": "۱ برای جذب و ۲ برای معمولی/آزاد در جدول پیراهن کتاب؛ با اندازه بدن مخلوط نمی‌شود.",
+          "url": "https://dokumen.pub/fundamentals-menswear.html"
+        },
+        {
+          "key": "cap_deduction",
+          "label": "کسر ارتفاع تاج",
+          "value": 5,
+          "kind": "assumption",
+          "note": "Ch = Ac/3 - k. فقط k=6 برای جذب تخت در سند است؛ معمولی k=5 و آزاد k=6 انتخاب مهندسی در بازه ۴ تا ۶ متن عمومی کتاب‌اند."
+        },
+        {
+          "key": "cap_ease",
+          "label": "خورد کل تاج آستین",
+          "value": 0,
+          "kind": "assumption",
+          "note": "پیش‌فرض صفر برای دوخت تخت پیراهن؛ هر نیمه جداگانه به حلقه خودش تطبیق داده می‌شود."
+        },
+        {
+          "key": "upper_arm_ease",
+          "label": "حداقل آزادی بازو",
+          "value": 5,
+          "kind": "assumption",
+          "note": "حداقل ۵ سانتی‌متر روی کل بازو برای پارچه بدون کش؛ کنترل هندسی، نه تضمین حرکت."
+        },
+        {
+          "key": "yoke_depth",
+          "label": "عمق یوک",
+          "value": 10,
+          "kind": "document",
+          "note": "نمونه ۱۰ سانتی‌متری سند؛ با بلوک ۷ سانتی‌متری کتاب یکی نیست."
+        },
+        {
+          "key": "yoke_grain_angle",
+          "label": "زاویه راه‌پارچه یوک",
+          "value": 90,
+          "kind": "assumption",
+          "note": "۹۰ درجه نسبت به CB؛ یوک عرضی. صفر یعنی موازی CB. طرح پارچه و جهت مقاومت با نمونه کنترل شود."
+        },
+        {
+          "key": "cuff_grain_angle",
+          "label": "زاویه راه‌پارچه مچ",
+          "value": 90,
+          "kind": "assumption",
+          "note": "۹۰ درجه نسبت به ارتفاع مچ، یعنی موازی ضلع بلند. برای هماهنگی راه و طرح قابل ویرایش است."
+        },
+        {
+          "key": "collar_grain_angle",
+          "label": "زاویه راه‌پارچه یقه",
+          "value": 90,
+          "kind": "assumption",
+          "note": "۹۰ درجه نسبت به CB برای پایه و برگردان؛ انتخاب برش عرضی، نه ادعای قاعده قطعی مولر."
+        },
+        {
+          "key": "placket_width",
+          "label": "عرض نهایی سجاف",
+          "value": 3,
+          "kind": "document",
+          "note": "۳ سانتی‌متر؛ هم‌پوشانی نصف این عرض است. روش دوختنی جدا در این برنامه فرض مهندسی است."
+        },
+        {
+          "key": "first_button",
+          "label": "فاصله اولین دکمه",
+          "value": 6,
+          "kind": "document",
+          "note": "۶ سانتی‌متر پایین‌تر از یقه روی CF؛ نمونه رسمی ۱۰ ژوئیه ۲۰۲۳."
+        },
+        {
+          "key": "button_spacing",
+          "label": "فاصله دکمه‌ها",
+          "value": 9.5,
+          "kind": "document",
+          "note": "۹٫۵ سانتی‌متر؛ صفحه رسمی دیگری ۹٫۲ دارد، عدد ۹٫۵ مطابق مرجع مشخص انتخاب شد."
+        },
+        {
+          "key": "cuff_height",
+          "label": "پهنای تمام‌شده مچ",
+          "value": 6,
+          "kind": "source",
+          "note": "۶ سانتی‌متر در مدل رسمی ۶۰۳۷؛ یک انتخاب مدل، نه قاعده همه پیراهن‌ها.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        {
+          "key": "button_diameter",
+          "label": "قطر دکمه",
+          "value": 1,
+          "kind": "assumption",
+          "note": "۱ سانتی‌متر برای شروع؛ دایره چاپ‌شده قطر واقعی انتخابی است، نه فقط نماد مرکز."
+        },
+        {
+          "key": "buttonhole_length",
+          "label": "طول جادکمه",
+          "value": 1.2,
+          "kind": "assumption",
+          "note": "۱٫۲ سانتی‌متر؛ حداقل ۱ میلی‌متر بیشتر از قطر دکمه. ضخامت دکمه و پارچه با نمونه کنترل شود."
+        },
+        {
+          "key": "last_button_margin",
+          "label": "فاصله آخرین دکمه از پایین",
+          "value": 5,
+          "kind": "assumption",
+          "note": "حداقل ۵ سانتی‌متر از پایین CF؛ همان حد برای بدنه و سجاف جدا استفاده می‌شود."
+        },
+        {
+          "key": "wrist_ease",
+          "label": "آزادی دور مچ",
+          "value": 4,
+          "kind": "assumption",
+          "note": "۴ سانتی‌متر روی دور بسته مچ؛ روی هم‌گرد جدا از طول اتصال است."
+        },
+        {
+          "key": "cuff_overlap",
+          "label": "روی‌هم‌گرد مچ",
+          "value": 2.5,
+          "kind": "assumption",
+          "note": "۲٫۵ سانتی‌متر امتداد آزاد؛ جزو طول دوخت دهانه آستین نیست."
+        },
+        {
+          "key": "pleat_intake",
+          "label": "گودی هر پیلی آستین",
+          "value": 2.5,
+          "kind": "document",
+          "note": "دو پیلی، هرکدام ۲٫۵ سانتی‌متر؛ روی هندسه دهانه رسم می‌شوند."
+        },
+        {
+          "key": "slit_length",
+          "label": "طول چاک آستین",
+          "value": 12,
+          "kind": "source",
+          "note": "۱۲ سانتی‌متر در مدل رسمی ۶۰۳۷؛ برج و زیرپلاکت، بازسازی مهندسی‌اند.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        {
+          "key": "tower_width",
+          "label": "عرض تمام‌شده برج",
+          "value": 2.5,
+          "kind": "assumption",
+          "note": "۲٫۵ سانتی‌متر؛ الگوی باز با خط تا، چاک و سقف مثلثی."
+        },
+        {
+          "key": "slit_offset",
+          "label": "فاصله چاک از لبه پشت آستین",
+          "value": 3.5,
+          "kind": "assumption",
+          "note": "۳٫۵ سانتی‌متر از انتهای پشت دهانه؛ مستقل از عبارت ناقص ۲٫۵ سانتی‌متری سند است."
+        },
+        {
+          "key": "tower_extension",
+          "label": "امتداد بالای برج",
+          "value": 3,
+          "kind": "assumption",
+          "note": "۳ سانتی‌متر بالاتر از چاک؛ شکل سقف مهندسی و قابل تغییر است."
+        },
+        {
+          "key": "underlap_width",
+          "label": "عرض تمام‌شده زیرپلاکت",
+          "value": 1.5,
+          "kind": "assumption",
+          "note": "۱٫۵ سانتی‌متر، عرض باز دو برابر با خط تای میانی."
+        },
+        {
+          "key": "stand_height",
+          "label": "ارتفاع پایه یقه پشت",
+          "value": 3.2,
+          "kind": "source",
+          "note": "۳٫۲ سانتی‌متر در مدل رسمی ۶۰۳۷؛ پایه جدا و برگردان جدا.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        {
+          "key": "stand_front_height",
+          "label": "ارتفاع پایه یقه جلو",
+          "value": 2.7,
+          "kind": "source",
+          "note": "۲٫۷ سانتی‌متر در مدل ۶۰۳۷؛ برش عرضی جلو ساده‌سازی مهندسی دارد.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        {
+          "key": "collar_roll",
+          "label": "بالاآمدگی پایه یقه",
+          "value": 0.7,
+          "kind": "document",
+          "note": "۰٫۷ سانتی‌متر در CB؛ منحنی از نقطه یک‌چهارم خط مبنا می‌گذرد."
+        },
+        {
+          "key": "collar_front_raise",
+          "label": "بالاآمدگی یقه جلو",
+          "value": 1.4,
+          "kind": "document",
+          "note": "۱٫۴ سانتی‌متر از نمونه یقه تاکسیدو؛ در پایه جدا قابل ویرایش است."
+        },
+        {
+          "key": "collar_width",
+          "label": "پهنای برگردان یقه",
+          "value": 4.2,
+          "kind": "source",
+          "note": "۴٫۲ سانتی‌متر در مدل ۶۰۳۷؛ فرم نوک و اتصال این برنامه مهندسی و نیازمند متقال است.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        {
+          "key": "collar_tip",
+          "label": "بیرون‌رفت نوک یقه",
+          "value": 1.5,
+          "kind": "assumption",
+          "note": "۱٫۵ سانتی‌متر؛ فرم یقه باز با امکان تغییر مستقیم."
+        },
+        {
+          "key": "stand_overlap",
+          "label": "روی‌هم‌گرد پایه یقه",
+          "value": 1.5,
+          "kind": "document",
+          "note": "۱٫۵ سانتی‌متر؛ از طول دوخت اصلی یقه جداست."
+        },
+        {
+          "key": "pocket_width",
+          "label": "عرض جیب",
+          "value": 11.5,
+          "kind": "source",
+          "note": "۱۱٫۵ سانتی‌متر از نمونه سافاری رسمی؛ به‌عنوان اندازه مدل در این پیراهن انتخاب شده است.",
+          "url": "https://www.muellerundsohn.com/allgemein/schnittkonstruktion-safari-hemd/"
+        },
+        {
+          "key": "pocket_height",
+          "label": "قد جیب",
+          "value": 11,
+          "kind": "source",
+          "note": "قد جانبی ۱۱ سانتی‌متر در نمونه سافاری؛ نوک ۲ سانتی‌متری اینجا فرض است.",
+          "url": "https://www.muellerundsohn.com/allgemein/schnittkonstruktion-safari-hemd/"
+        },
+        {
+          "key": "pocket_offset",
+          "label": "فاصله جیب از وسط جلو",
+          "value": 6,
+          "kind": "source",
+          "note": "۶ سانتی‌متر از CF؛ دهانه ۱ سانتی‌متر بالای خط سینه. روی جلوی چپ پوشنده.",
+          "url": "https://www.muellerundsohn.com/allgemein/schnittkonstruktion-safari-hemd/"
+        },
+        {
+          "key": "pocket_point",
+          "label": "ارتفاع نوک پایین جیب",
+          "value": 2,
+          "kind": "assumption",
+          "note": "۲ سانتی‌متر برای نوک پنج‌ضلعی؛ صفر برای جیب تخت."
+        },
+        {
+          "key": "abdomen_deduction",
+          "label": "کسر عرض شکم",
+          "value": 0.75,
+          "kind": "document",
+          "note": "از Wg/4 مقدار ۰٫۵ تا ۱ کم می‌شود؛ مقدار مؤثر از Cw کمتر نمی‌شود."
+        },
+        {
+          "key": "seam_main",
+          "label": "جای دوخت عمومی",
+          "value": 1,
+          "kind": "assumption",
+          "note": "۱ سانتی‌متر؛ فقط در لایه مستقل پس از اتمام تمام محاسبات خالص."
+        },
+        {
+          "key": "seam_curve",
+          "label": "جای دوخت منحنی‌ها",
+          "value": 0.7,
+          "kind": "assumption",
+          "note": "۰٫۷ سانتی‌متر برای یقه و حلقه؛ قابل ویرایش مستقل."
+        },
+        {
+          "key": "seam_hem",
+          "label": "جای تو پایین لباس",
+          "value": 2,
+          "kind": "assumption",
+          "note": "۲ سانتی‌متر افست هندسی؛ روش تا زدن و جمع‌شدگی پارچه با متقال کنترل شود."
+        }
+      ]
+    }
+  ]
+}

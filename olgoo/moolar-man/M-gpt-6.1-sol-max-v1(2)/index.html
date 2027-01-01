@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-offline-file="./public/offline.html">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#355f46" />
+    <title>الگو | استودیوی پیراهن مولر</title>
+    <style>
+      #olgoo-startup-placeholder {
+        box-sizing: border-box;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 24px;
+        background: #f5f5ef;
+        color: #355f46;
+        font-family: Tahoma, Arial, sans-serif;
+        line-height: 2;
+        direction: rtl;
+      }
+      #olgoo-startup-placeholder > div {
+        max-width: 580px;
+        width: 100%;
+      }
+      #olgoo-startup-placeholder strong {
+        display: block;
+        font-size: 40px;
+        margin-bottom: 20px;
+      }
+      #olgoo-startup-placeholder h1 {
+        font-size: 22px;
+        margin: 0 0 12px;
+      }
+      #olgoo-startup-placeholder p {
+        font-size: 13px;
+        color: #7c886e;
+        margin: 0 0 22px;
+      }
+      #olgoo-startup-placeholder a {
+        display: inline-block;
+        color: #fffdf5;
+        background: #355f46;
+        padding: 9px 17px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 12px;
+      }
+      #olgoo-startup-error {
+        display: block;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        color: #9a7653;
+        font-size: 11px;
+        margin-top: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <main id="olgoo-startup-placeholder" role="status">
+        <div>
+          <strong>الگو</strong>
+          <h1>در حال آماده‌سازی استودیو</h1>
+          <p id="olgoo-startup-message">
+            اگر بارگذاری انجام نشد، نسخه مستقل را باز کنید. اطلاعات ذخیره‌شده
+            شما حذف نمی‌شود.
+          </p>
+          <a id="olgoo-offline-link" href="./public/offline.html"
+            >باز کردن نسخه مستقل</a
+          ><small id="olgoo-startup-error" dir="ltr"></small
+          ><noscript
+            ><p>
+              برای اجرای استودیو، جاوااسکریپت مرورگر باید فعال باشد.
+            </p></noscript
+          >
+        </div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script data-olgoo-startup>
+      (function () {
+        var source = Array.prototype.some.call(document.scripts, function (s) {
+          return s.getAttribute("type") === "module" && !!s.getAttribute("src");
+        });
+        var file = window.location.protocol === "file:";
+        var target =
+          source && file
+            ? document.documentElement.getAttribute("data-offline-file")
+            : source
+              ? "/offline.html"
+              : "./offline.html";
+        var link = document.getElementById("olgoo-offline-link");
+        link.href = target;
+        window.__OLGOO_OFFLINE_URL__ = link.href;
+        window.addEventListener(
+          "error",
+          function (event) {
+            if (!document.getElementById("olgoo-startup-placeholder")) return;
+            document.getElementById("olgoo-startup-message").textContent =
+              "بارگذاری فایل اصلی انجام نشد. نسخه مستقل را باز کنید؛ داده‌های قبلی دست‌نخورده‌اند.";
+            document.getElementById("olgoo-startup-error").textContent =
+              event.message || "Application module could not be loaded.";
+          },
+          true,
+        );
+        if (!("noModule" in document.createElement("script"))) {
+          document.getElementById("olgoo-startup-message").textContent =
+            "برای اجرای برنامه از نسخه به‌روز Chrome، Firefox یا Safari استفاده کنید.";
+          return;
+        }
+        if (
+          source &&
+          (file || window.origin === "null") &&
+          window.location.href !== link.href
+        ) {
+          window.location.replace(link.href);
+          return;
+        }
+        window.setTimeout(function () {
+          if (
+            source &&
+            !file &&
+            document.getElementById("olgoo-startup-placeholder") &&
+            window.location.href !== link.href
+          )
+            window.location.replace(link.href);
+        }, 8000);
+      })();
+    </script>
+  </body>
+</html>

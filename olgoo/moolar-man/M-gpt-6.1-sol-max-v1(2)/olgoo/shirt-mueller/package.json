@@ -1,0 +1,37 @@
+{
+  "name": "olgoo-shirt-mueller",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node build.mjs --dev",
+    "build": "tsc --noEmit && node build.mjs",
+    "audit": "node audit/run.mjs && node audit/pdf-labels.mjs",
+    "test:browser": "node audit/browser.mjs",
+    "audit:core": "node audit/run.mjs",
+    "audit:pdf": "node audit/pdf-labels.mjs",
+    "test:startup": "node audit/startup.mjs"
+  },
+  "description": "Offline Persian mens shirt drafting studio",
+  "type": "module",
+  "dependencies": {
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.577.0",
+    "react": "19.2.6",
+    "react-dom": "19.2.6"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^0.1.100",
+    "@playwright/test": "^1.58.2",
+    "@tailwindcss/vite": "^4.1.17",
+    "@types/node": "^22.19.17",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.1",
+    "pdfjs-dist": "5.5.207",
+    "tailwindcss": "^4.1.17",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vite": "7.3.8",
+    "vite-plugin-singlefile": "^2.3.0"
+  },
+  "private": true
+}

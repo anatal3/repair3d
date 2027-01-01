@@ -1,0 +1,14 @@
+import { firefox } from "playwright-core";
+import { readFileSync } from "node:fs";
+const exe = process.env.HOME + "/.cache/ms-playwright/firefox-1589/firefox/firefox";
+const file = process.argv[2] ?? "audit/out-base-a4.pdf";
+const b64 = readFileSync(file).toString("base64");
+const dotmap = JSON.parse(readFileSync("audit/dotmap.json", "utf8"));
+const browser = await firefox.launch({ executablePath: exe, headless: true });
+const page = await browser.newPage();
+await page.goto("http://127.0.0.1:8321/audit/ffsample.html");
+const out = await page.evaluate(({ b, m }) => window.sample(b, m), { b: b64, m: dotmap });
+const zero = out.filter((d) => d.painted === 0);
+console.log(`${file}: نقاط ${out.length}؛ بدون حتی یک پیکسل: ${zero.length}`);
+console.log(out.map((d) => `برگ ${d.page}: ${d.painted}/${d.tot}`).join(" | "));
+await browser.close();

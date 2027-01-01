@@ -1,0 +1,386 @@
+
+آزمون مستقل الگوکش — 2000 مجموعه‌اندازه (seed 20260101)، هر کدام بدون و با جای دوخت = 4000 الگو برای هر نسخه
+ستون «پایه» فقط وقتی پر است که پوشهٔ نسخهٔ پایه کنار final-v2 باشد.
+
+■ مجموعه‌های آزمون
+   variants                 پایه=       4000   نهایی=       4000
+   seamVariants             پایه=       2000   نهایی=       2000
+■ ۱) کارور جلو با پنس بسته (خطای بیش از ۰٫۵ میلی‌متر)
+   chestMeasured            پایه=       4000   نهایی=       4000
+   chestFail                پایه=       3790   نهایی=       1738
+   chestFailTipInside       پایه=       1492   نهایی=       1490
+   chestFailOther           پایه=       2298   نهایی=        248
+   chestMaxErrMm            پایه=   971.4429   نهایی=   971.4429
+   chestFail_realistic      پایه=        842   نهایی=         40
+   chestFail_broad          پایه=       1718   نهایی=        922
+   chestFail_extreme        پایه=        858   نهایی=        548
+   chestFail_targeted       پایه=        372   نهایی=        228
+   chestFailRealisticTipInside پایه=         42   نهایی=         36
+■ ۳) حلقهٔ پشت باریک‌تر از پهنای پشت
+   backNarrow               پایه=       1428   نهایی=       1362
+   backNarrowFixable        پایه=         18   نهایی=          —
+   backNarrowTipInside      پایه=       1410   نهایی=       1362
+   backWarned               پایه=          0   نهایی=       1362
+■ ۲) خط برش با جای دوخت (بدون خودبریدگی و زائده)
+   cutBadExportable         پایه=         28   نهایی=          7
+   cutBad                   پایه=       1517   نهایی=       1587
+   cutOpen                  پایه=          0   نهایی=          0
+   cutCross                 پایه=       1449   نهایی=       1531
+   cutOverlap               پایه=         67   نهایی=         77
+   cutSpikes                پایه=        690   نهایی=        533
+   cutFar                   پایه=        295   نهایی=        302
+   defaultCutBad            پایه=          0   نهایی=          0
+■ خط دور الگو (خط دوخت)
+   outlineCross             پایه=        598   نهایی=        668
+   outlineSpike             پایه=       1936   نهایی=       1982
+   outlineBrokenExportable  پایه=        300   نهایی=        103
+   outlineBrokenBlocked     پایه=       1724   نهایی=       1967
+■ ۹) کاپ آستین
+   capOk                    پایه=       2288   نهایی=       2250
+   capFalseOk               پایه=        220   نهایی=        128
+   capMaxErrMm              پایه=   406.9631   نهایی=     0.2269
+   capNotOk                 پایه=       1712   نهایی=       1750
+■ ۴ و ۵) ردیف قرمز و مسدود شدن خروجی
+   blocked                  پایه=       3030   نهایی=       3425
+   blockedHard              پایه=       1994   نهایی=       2255
+   blockedOther             پایه=       1036   نهایی=       1170
+   geomBlocked              پایه=          —   نهایی=        756
+   geomBlockedImpossible    پایه=          —   نهایی=        490
+   geomBlockedOther         پایه=          —   نهایی=        266
+   bad_cap                  پایه=       1824   نهایی=       1750
+   bad_chest                پایه=          —   نهایی=       1738
+   bad_dropجلو              پایه=          —   نهایی=        154
+   bad_dropپشت              پایه=          —   نهایی=         62
+   bad_fit                  پایه=        742   نهایی=        790
+   bad_gB                   پایه=        226   نهایی=        240
+   bad_gBP                  پایه=        708   نهایی=        716
+   bad_gH                   پایه=         58   نهایی=         62
+   bad_gW                   پایه=         36   نهایی=         36
+   bad_geom                 پایه=          —   نهایی=        756
+   bad_sa                   پایه=       1451   نهایی=       1567
+   bad_sh                   پایه=        128   نهایی=        154
+■ ۱۱) افت سرشانهٔ جلو بیشتر از طول سرشانه
+   dyfOverSh                پایه=        164   نهایی=        164
+   dyfBlocked               پایه=        160   نهایی=        164
+   dyfMsgOk                 پایه=          0   نهایی=        152
+   dybOverSh                پایه=         66   نهایی=         66
+■ ۸) بدون لایهٔ قابل چاپ
+   pdfExportThrew           پایه=          —   نهایی=          3
+   pdfBadNumber             پایه=          3   نهایی=          —
+   svgThrew                 پایه=          —   نهایی=          1
+   svgBadNumber             پایه=          1   نهایی=          —
+   svgEmptyFile             پایه=          1   نهایی=          —
+   emptyLayersBlocks        پایه=          0   نهایی=          0
+   emptyLayersMsg           پایه=          0   نهایی=          1
+   pieceEmptyBlocks         پایه=          0   نهایی=          0
+   pieceEmptyMsg            پایه=          0   نهایی=          1
+   gateMissing              پایه=          1   نهایی=          —
+   gateBadBlocks            پایه=          —   نهایی=          1
+   gateEmptyBlocks          پایه=          —   نهایی=          1
+   gatePieceEmptyBlocks     پایه=          —   نهایی=          1
+   gateCleanAllows          پایه=          —   نهایی=          1
+■ ۴) پنجرهٔ خروجی
+   badBlocksPdf             پایه=          0   نهایی=          1
+   badBlocksSvg             پایه=          0   نهایی=          1
+   warnAllows               پایه=          1   نهایی=          1
+   cleanAllows              پایه=          1   نهایی=          1
+   bodyShown                پایه=          0   نهایی=          1
+■ ۶) نقطه‌ها در PDF
+   dotsZeroLength           پایه=       5230   نهایی=          —
+   dotsFilled               پایه=          —   نهایی=       5235
+   dotsOnPage               پایه=         18   نهایی=         18
+■ ۷) متن‌ها داخل کادر خودشان
+   textOverlap              پایه=         44   نهایی=          —
+   textBoxOutside           پایه=         21   نهایی=          —
+■ ۱۲) مقیاس ۱:۱
+   pdfFiles                 پایه=         19   نهایی=         16
+   pdfPages                 پایه=        714   نهایی=        698
+   calibSquares             پایه=         19   نهایی=         16
+   calibMaxErrMm            پایه=     0.0000   نهایی=     0.0000
+   ruler50                  پایه=        651   نهایی=        644
+   ruler50MaxErrMm          پایه=     0.0000   نهایی=     0.0000
+   pagesRendered            پایه=         40   نهایی=         40
+■ ۱۳) رفتارهای حفظ‌شده
+   parseNumOk               پایه=         12   نهایی=         12
+
+■ الگوی پیش‌فرض (سانتی‌متر؛ از خروجی خود برنامه)
+   D            پایه=  23.5000   نهایی=  23.5000
+   AH           پایه=  45.0164   نهایی=  46.7911
+   armLenB      پایه=  24.7389   نهایی=  24.7389
+   armLenF      پایه=  20.2775   نهایی=  22.0521
+   neckLenB     پایه=   8.7302   نهایی=   8.7302
+   neckLenF     پایه=  11.9486   نهایی=  11.9486
+   chestGap     پایه=   4.6199   نهایی=   4.0422
+   theta        پایه=  17.5364   نهایی=  17.5364
+   cutY         پایه=       73   نهایی=       73
+   hemX         پایه=  32.7500   نهایی=  32.7500
+   Sb           پایه=    22.97, 4   نهایی=    22.97, 4
+   Cb           پایه=   20, 11.75   نهایی=   20, 11.75
+   S            پایه= 28.71, 9.13   نهایی= 28.71, 9.13
+   S0           پایه=    21.08, 5   نهایی=    21.08, 5
+   Cf           پایه=22.62, 17.39   نهایی=22.04, 20.02
+   BP           پایه= 11.5, 31.81   نهایی= 11.5, 31.81
+   U            پایه= 28.75, 23.5   نهایی= 28.75, 23.5
+   Wp           پایه=   26.05, 44   نهایی=   26.05, 44
+   کارور بسته (مستقل)   پایه=350.7280 mm  نهایی=360 mm   (هدف 360)
+   پهنای پشت روی حلقه   پایه=400 mm  نهایی=400 mm   (پهنای پشت 390، نقطهٔ ۶ = 400)
+   آستین {"ok":true,"W":42,"h":10.616138680460342,"a":1.8595147564984913,"capLenB":25.93891867667986,"capLenF":22.852135978736257}  | پایه {"ok":true,"W":42,"h":8.934209784362437,"a":2.767179430989529,"capLenB":25.93891867667986,"capLenF":21.077500798630595}
+
+■ نمونه‌ها
+  [final] chestFail:
+     0/plain kind=broad got=25.52 want=56.83 sh=18.11 tipX=27.11/28.415 bw=11.4
+     0/seam kind=broad got=25.52 want=56.83 sh=18.11 tipX=27.11/28.415 bw=11.4
+     4/plain kind=broad got=15.57 want=26.24 sh=8.7 tipX=10.59/13.12 bw=15.9
+     4/seam kind=broad got=15.57 want=26.24 sh=8.7 tipX=10.59/13.12 bw=15.9
+     12/plain kind=broad got=25.07 want=56.12 sh=10.16 tipX=13.43/28.06 bw=7.6
+     12/seam kind=broad got=25.07 want=56.12 sh=10.16 tipX=13.43/28.06 bw=7.6
+     15/plain kind=broad got=38.09 want=48.86 sh=18.81 tipX=24.39/24.43 bw=15.1
+     15/seam kind=broad got=38.09 want=48.86 sh=18.81 tipX=24.39/24.43 bw=15.1
+  [final] chestFailTipInside:
+     0/plain S0=27.11 chest/2=28.415
+     0/seam S0=27.11 chest/2=28.415
+     4/plain S0=10.59 chest/2=13.12
+     4/seam S0=10.59 chest/2=13.12
+     12/plain S0=13.43 chest/2=28.06
+     12/seam S0=13.43 chest/2=28.06
+     15/plain S0=24.39 chest/2=24.43
+     15/seam S0=24.39 chest/2=24.43
+  [final] blocked:
+     0/plain [fit,cap,chest]
+     0/seam [fit,cap,chest,sa]
+     2/seam [sa]
+     3/seam [sa]
+     4/plain [cap,chest,geom]
+     4/seam [cap,chest,geom,sa]
+     5/plain [gBP,cap]
+     5/seam [gBP,cap,sa]
+  [final] cutBad:
+     0/seam open=0 cross=1 ov=0 spike=0 far=0 cut=shirt cb=false hem=3.97 main=1.09 | back:cross@20.6,12.8|20.5,12.8 front:cross@54.8,12.9|54.7,12.9
+     2/seam open=0 cross=1 ov=0 spike=1 far=0 cut=hip cb=false hem=4.32 main=2.41 | back:cross@43.3,39.5|43.3,39.5 back:spur180°@43.3,39.4 front:cross@85.0,31.8|85.1,31.9|56.4,39.5|56.4,39.5 front:spur180°@56.4,39.4
+     3/seam open=0 cross=1 ov=0 spike=1 far=0 cut=hip cb=false hem=2.04 main=1.87 | back:cross@35.9,42.3|35.8,42.3 back:spur180°@35.9,40.7 front:cross@85.0,35.0|85.0,35.0|69.4,42.3|69.4,42.3 front:spur180°@69.3,40.7
+     4/seam open=0 cross=1 ov=0 spike=1 far=1 cut=shirt cb=false hem=4.23 main=1.52 | back:cross@41.6,43.2|41.6,43.2 back:spur180°@41.6,42.6 front:cross@110.3,58.8|108.9,43.8|104.1,60.4|88.8,13.3 front:spur174°@121.6,114.4
+     6/seam open=0 cross=1 ov=0 spike=0 far=0 cut=waist cb=false hem=3.73 main=1.56 | back:cross@7.0,-0.7|7.2,-1.2 front:cross@56.3,25.0|56.3,25.0
+     7/seam open=0 cross=0 ov=0 spike=1 far=1 cut=waist cb=false hem=2.58 main=1.76 | sleeve:spur149°@163.7,61.1
+     8/seam open=0 cross=1 ov=0 spike=0 far=0 cut=waist cb=false hem=2.94 main=2.26 | front:cross@56.4,16.2|56.4,16.2
+     10/seam open=0 cross=1 ov=0 spike=0 far=0 cut=dress cb=false hem=5.93 main=0.76 | front:cross@54.2,25.1|54.2,25.1
+  [final] backBelowPoint6:
+     2/plain 48.86 tip=24.43 C=28.91
+     2/seam 48.86 tip=24.43 C=28.91
+     4/plain 28.82 tip=14.41 C=20.32
+     4/seam 28.82 tip=14.41 C=20.32
+     8/plain 53.83 tip=26.92 C=30.35
+     8/seam 53.83 tip=26.92 C=30.35
+     11/plain 41.93 tip=20.97 C=29.61
+     11/seam 41.93 tip=20.97 C=29.61
+  [final] backNarrow:
+     2/plain 48.86/56.83 Sb=24.43 C=28.91
+     2/seam 48.86/56.83 Sb=24.43 C=28.91
+     4/plain 28.82/39.65 Sb=14.41 C=20.32
+     4/seam 28.82/39.65 Sb=14.41 C=20.32
+     8/plain 53.83/59.7 Sb=26.92 C=30.35
+     8/seam 53.83/59.7 Sb=26.92 C=30.35
+     11/plain 41.93/58.22 Sb=20.97 C=29.61
+     11/seam 41.93/58.22 Sb=20.97 C=29.61
+  [final] blockedOther:
+     2/seam [sa] broad fit=off cut=hip hb=null
+     3/seam [sa] targeted fit=off cut=hip hb=null
+     6/plain [fit] realistic fit=low cut=waist hb=null
+     6/seam [fit,sa] realistic fit=low cut=waist hb=null
+     7/seam [sa] broad fit=off cut=waist hb=null
+     9/plain [cap] broad fit=off cut=hip hb=null
+     9/seam [cap,sa] broad fit=off cut=hip hb=null
+     10/seam [sa] realistic fit=off cut=dress hb=103.39
+  [final] outlineBrokenExportable:
+     3/plain
+     7/plain
+     67/plain
+     121/plain
+     127/plain
+     138/plain
+     147/plain
+     174/plain
+  [final] outlineCross:
+     4/plain
+     4/seam
+     14/plain
+     14/seam
+     17/plain
+     17/seam
+     20/plain
+     20/seam
+  [final] geomBlockedOther:
+     14/plain bust=171.46 back=40.27 chest=44.4 sh=17.82 neck=48.57 bl=34.45 sbp=35.24 bps=26.74 fit=off other=[gB,gBP,cap,geom]
+     14/seam bust=171.46 back=40.27 chest=44.4 sh=17.82 neck=48.57 bl=34.45 sbp=35.24 bps=26.74 fit=off other=[gB,gBP,cap,geom,sa]
+     17/plain bust=180 back=24 chest=22.72 sh=20 neck=59.36 bl=30 sbp=48 bps=35.52 fit=off other=[gB,gBP,geom]
+     17/seam bust=180 back=24 chest=22.72 sh=20 neck=59.36 bl=30 sbp=48 bps=35.52 fit=off other=[gB,gBP,geom,sa]
+     31/plain bust=177.6 back=59.28 chest=22.72 sh=19.76 neck=60 bl=30.6 sbp=18.6 bps=12 fit=low other=[gH,fit,cap,geom]
+     31/seam bust=177.6 back=59.28 chest=22.72 sh=19.76 neck=60 bl=30.6 sbp=18.6 bps=12 fit=low other=[gH,fit,cap,geom,sa]
+     34/plain bust=175.54 back=26.42 chest=39.4 sh=12.32 neck=59.26 bl=35.95 sbp=18.33 bps=14.84 fit=off other=[cap,geom]
+     34/seam bust=175.54 back=26.42 chest=39.4 sh=12.32 neck=59.26 bl=35.95 sbp=18.33 bps=14.84 fit=off other=[cap,geom,sa]
+  [final] capFalseOk:
+     22/plain errB=0.000mm errF=0.001mm
+     22/seam errB=0.000mm errF=0.001mm
+     45/plain errB=0.000mm errF=0.002mm
+     45/seam errB=0.000mm errF=0.002mm
+     50/plain errB=0.000mm errF=0.001mm
+     50/seam errB=0.000mm errF=0.001mm
+     59/plain errB=0.000mm errF=0.001mm
+     59/seam errB=0.000mm errF=0.001mm
+  [final] chestFailOther:
+     37/plain got=34.335 want=36.32 kind=broad fit=off S0=18.75
+     37/seam got=34.335 want=36.32 kind=broad fit=off S0=18.75
+     66/plain got=14.042 want=57.28 kind=extreme fit=ok S0=31.10
+     66/seam got=14.042 want=57.28 kind=extreme fit=ok S0=31.10
+     84/plain got=42.430 want=47.41 kind=broad fit=off S0=25.96
+     84/seam got=42.430 want=47.41 kind=broad fit=off S0=25.96
+     114/plain got=51.200 want=58 kind=extreme fit=ok S0=30.04
+     114/seam got=51.200 want=58 kind=extreme fit=ok S0=30.04
+  [final] cutBadExportable:
+     375/seam cross=1 ov=0 spike=0 far=0 | back:cross@25.4,24.3|25.4,24.4
+     956/seam cross=1 ov=0 spike=0 far=0 | back:cross@16.1,40.9|16.0,40.9
+     1254/seam cross=0 ov=0 spike=1 far=1 | sleeve:spur138°@145.3,41.7
+     1284/seam cross=0 ov=0 spike=1 far=0 | back:spur180°@0.0,66.6
+     1561/seam cross=0 ov=0 spike=0 far=1 |
+     1698/seam cross=0 ov=0 spike=1 far=1 | sleeve:spur155°@170.6,25.8
+     1899/seam cross=0 ov=0 spike=0 far=1 |
+  [final] pdfExportThrew:
+     empty-layers-A4: برای قطعهٔ «پشت» هیچ خطی برای چاپ انتخاب نشده است.
+     shirt-only-A4: برای قطعهٔ «آستین» هیچ خطی برای چاپ انتخاب نشده است.
+     waist-only-A4: برای قطعهٔ «آستین» هیچ خطی برای چاپ انتخاب نشده است.
+  [base] chestFail:
+     0/plain kind=broad got=25.52 want=56.83 sh=18.11 tipX=27.11/28.415 bw=11.4
+     0/seam kind=broad got=25.52 want=56.83 sh=18.11 tipX=27.11/28.415 bw=11.4
+     1/plain kind=realistic got=32.61 want=33.36 sh=14.59 tipX=21.14/16.68 bw=9.9
+     1/seam kind=realistic got=32.61 want=33.36 sh=14.59 tipX=21.14/16.68 bw=9.9
+     2/plain kind=broad got=33.89 want=36.89 sh=16.09 tipX=22.00/18.445 bw=15.5
+     2/seam kind=broad got=33.89 want=36.89 sh=16.09 tipX=22.00/18.445 bw=15.5
+     3/plain kind=targeted got=29.91 want=34.27 sh=14.46 tipX=19.42/17.135 bw=18.1
+     3/seam kind=targeted got=29.91 want=34.27 sh=14.46 tipX=19.42/17.135 bw=18.1
+  [base] chestFailTipInside:
+     0/plain S0=27.11 chest/2=28.415
+     0/seam S0=27.11 chest/2=28.415
+     4/plain S0=10.59 chest/2=13.12
+     4/seam S0=10.59 chest/2=13.12
+     12/plain S0=13.43 chest/2=28.06
+     12/seam S0=13.43 chest/2=28.06
+     15/plain S0=24.39 chest/2=24.43
+     15/seam S0=24.39 chest/2=24.43
+  [base] outlineCross:
+     0/plain
+     0/seam
+     4/plain
+     4/seam
+     14/plain
+     14/seam
+     15/plain
+     15/seam
+  [base] blocked:
+     0/plain [fit,cap]
+     0/seam [fit,cap,sa]
+     2/seam [sa]
+     3/seam [sa]
+     4/plain [cap]
+     4/seam [cap,sa]
+     5/plain [gBP,cap]
+     5/seam [gBP,cap,sa]
+  [base] cutBad:
+     0/seam open=0 cross=1 ov=0 spike=0 far=0 cut=shirt cb=false hem=3.97 main=1.09 | back:cross@20.6,12.8|20.5,12.8 front:cross@44.0,6.0|39.8,8.9|38.2,10.0|38.1,10.1
+     2/seam open=0 cross=1 ov=0 spike=1 far=0 cut=hip cb=false hem=4.32 main=2.41 | back:cross@43.3,39.5|43.3,39.5 back:spur180°@43.3,39.4 front:cross@80.0,24.8|80.0,24.8|56.4,39.5|56.4,39.5 front:spur180°@80.0,24.4
+     3/seam open=0 cross=1 ov=0 spike=1 far=0 cut=hip cb=false hem=2.04 main=1.87 | back:cross@35.9,42.3|35.8,42.3 back:spur180°@35.9,40.7 front:cross@69.4,42.3|69.4,42.3 front:spur180°@69.3,40.7
+     4/seam open=0 cross=1 ov=0 spike=1 far=1 cut=shirt cb=false hem=4.23 main=1.52 | back:cross@41.6,43.2|41.6,43.2 back:spur180°@41.6,42.6 front:cross@110.3,58.8|108.9,43.8|104.1,60.4|88.8,13.3 front:spur174°@121.6,114.4
+     6/seam open=0 cross=1 ov=0 spike=1 far=0 cut=waist cb=false hem=3.73 main=1.56 | back:cross@7.0,-0.6|7.0,-1.0 front:cross@52.2,13.7|52.2,13.7 front:spur180°@52.2,13.4
+     7/seam open=0 cross=1 ov=0 spike=1 far=1 cut=waist cb=false hem=2.58 main=1.76 | front:cross@91.4,28.4|91.4,28.4 front:spur180°@91.4,28.3 sleeve:spur140°@162.0,61.1
+     10/seam open=0 cross=1 ov=0 spike=1 far=0 cut=dress cb=false hem=5.93 main=0.76 | front:cross@50.9,18.3|50.9,18.3 front:spur180°@50.9,18.2
+     12/seam open=0 cross=1 ov=0 spike=0 far=0 cut=shirt cb=true hem=4.52 main=2.36 | back:cross@36.2,28.9|36.2,28.6 front:cross@95.3,8.3|95.3,8.2|78.9,28.9|78.9,28.6
+  [base] chestFailOther:
+     1/plain got=32.606 want=33.36 kind=realistic fit=off S0=21.14
+     1/seam got=32.606 want=33.36 kind=realistic fit=off S0=21.14
+     2/plain got=33.886 want=36.89 kind=broad fit=off S0=22.00
+     2/seam got=33.886 want=36.89 kind=broad fit=off S0=22.00
+     3/plain got=29.909 want=34.27 kind=targeted fit=off S0=19.42
+     3/seam got=29.909 want=34.27 kind=targeted fit=off S0=19.42
+     5/plain got=35.484 want=36.07 kind=realistic fit=ok S0=21.39
+     5/seam got=35.484 want=36.07 kind=realistic fit=ok S0=21.39
+  [base] backBelowPoint6:
+     2/plain 48.45 tip=24.43 C=28.91
+     2/seam 48.45 tip=24.43 C=28.91
+     3/plain 40.30 tip=21.48 C=20.36
+     3/seam 40.30 tip=21.48 C=20.36
+     4/plain 27.35 tip=14.41 C=20.32
+     4/seam 27.35 tip=14.41 C=20.32
+     8/plain 53.38 tip=26.75 C=30.35
+     8/seam 53.38 tip=26.75 C=30.35
+  [base] backNarrow:
+     2/plain 48.45/56.83 Sb=24.43 C=28.91
+     2/seam 48.45/56.83 Sb=24.43 C=28.91
+     4/plain 27.35/39.65 Sb=14.41 C=20.32
+     4/seam 27.35/39.65 Sb=14.41 C=20.32
+     8/plain 53.38/59.7 Sb=26.75 C=30.35
+     8/seam 53.38/59.7 Sb=26.75 C=30.35
+     11/plain 41.31/58.22 Sb=20.97 C=29.61
+     11/seam 41.31/58.22 Sb=20.97 C=29.61
+  [base] blockedOther:
+     2/seam [sa] broad fit=off cut=hip hb=null
+     3/seam [sa] targeted fit=off cut=hip hb=null
+     6/plain [cap] realistic fit=ok cut=waist hb=null
+     6/seam [cap,sa] realistic fit=ok cut=waist hb=null
+     7/seam [sa] broad fit=off cut=waist hb=null
+     9/plain [cap] broad fit=off cut=hip hb=null
+     9/seam [cap,sa] broad fit=off cut=hip hb=null
+     10/seam [sa] realistic fit=off cut=dress hb=103.39
+  [base] outlineBrokenExportable:
+     3/plain
+     7/plain
+     12/plain
+     32/plain
+     32/seam
+     45/plain
+     47/plain
+     54/plain
+  [base] capFalseOk:
+     16/plain errB=0.000mm errF=0.002mm
+     16/seam errB=0.000mm errF=0.002mm
+     22/plain errB=0.001mm errF=0.009mm
+     22/seam errB=0.001mm errF=0.009mm
+     69/plain errB=406.963mm errF=0.001mm
+     69/seam errB=406.963mm errF=0.001mm
+     77/plain errB=130.729mm errF=0.001mm
+     77/seam errB=130.729mm errF=0.001mm
+  [base] cutBadExportable:
+     108/seam cross=0 ov=0 spike=1 far=1 | sleeve:spur139°@147.0,25.8
+     236/seam cross=1 ov=0 spike=1 far=0 | back:cross@12.6,0.8|14.0,2.5|14.1,2.5|15.5,4.2 back:spur180°@14.0,2.5
+     375/seam cross=1 ov=0 spike=0 far=0 | back:cross@25.4,24.7|25.4,24.8
+     418/seam cross=1 ov=0 spike=1 far=0 | back:cross@9.1,1.1|12.1,2.8|12.1,2.8|15.1,4.5 back:spur180°@12.1,2.8
+     438/seam cross=1 ov=0 spike=0 far=0 | back:cross@20.2,32.4|20.2,32.4 front:cross@65.4,32.1|65.4,32.2
+     515/seam cross=0 ov=0 spike=0 far=1 |
+     666/seam cross=1 ov=0 spike=0 far=0 | back:cross@25.8,69.6|25.8,72.3 front:cross@46.4,69.6|46.4,72.3
+     703/seam cross=0 ov=0 spike=1 far=1 | sleeve:spur135°@171.7,37.6
+  [base] backNarrowFixable:
+     430/plain 35.68/35.96
+     430/seam 35.68/35.96
+     703/plain 26.66/27.29
+     703/seam 26.66/27.29
+     832/plain 32.98/34.33
+     832/seam 32.98/34.33
+     909/plain 30.71/31.47
+     909/seam 30.71/31.47
+  [base] textBoxOutside:
+     longname-A4 p1 [-51.4,31.6,195.2,35.6] page 210x297
+     longname-A4 p2 [-51.4,31.6,195.2,35.6] page 210x297
+     longname-A4 p3 [-51.4,31.6,195.2,35.6] page 210x297
+     longname-A3 p1 [-7.9,31.6,238.7,35.6] page 297x420
+     longname-A3 p2 [-7.9,31.6,238.7,35.6] page 297x420
+     longname-A3 p3 [-7.9,31.6,238.7,35.6] page 297x420
+  [base] textOverlap:
+     longname-A4 p1 58.3mm² at y=33.6
+     longname-A4 p2 61.6mm² at y=33.6
+     longname-A4 p3 63.4mm² at y=33.6
+     longname-A3 p1 57.4mm² at y=33.6
+     longname-A3 p2 60.7mm² at y=33.6
+     longname-A3 p3 62.6mm² at y=33.6
+  [base] pdfBadNumber:
+     empty-layers-A4
+     shirt-only-A4
+     waist-only-A4
+
+فایل‌های ساخته‌شده: audit/out

@@ -1,0 +1,241 @@
+--- a/src/./core/audit.ts
++++ b/src/./core/audit.ts
+@@ -1,4 +1,4 @@
+-import { d1 } from "./bezier";
++import { type P, at, d1, dist } from "./bezier";
+ import { type Draft, minRadius, sewnWidth } from "./draft";
+ import { fa } from "./format";
+ import type { Scene } from "./scene";
+@@ -20,6 +20,35 @@
+ const TOL = 0.05; // نیم میلی‌متر
+ const near = (a: number, b: number) => Math.abs(a - b) <= TOL;
+ 
++/** خط دور هر قطعه باید بسته و بدون خودبریدگی باشد؛ الگوی خراب را نمی‌شود برید */
++function outlineBroken(d: Draft): string | null {
++  for (const [piece, name] of [["back", "پشت"], ["front", "جلو"], ["sleeve", "آستین"]] as const) {
++    const segs = d.edges[piece].flatMap((e) => e.segs);
++    const pts: P[] = [];
++    for (let i = 0; i < segs.length; i++) {
++      const s = segs[i];
++      if (dist(s.b, segs[(i + 1) % segs.length].a) > 0.01) return `خط دور ${name} بسته نمی‌شود.`;
++      const k = s.k === "L" ? 1 : 24;
++      for (let j = 1; j <= k; j++) pts.push(at(s, j / k));
++    }
++    const n = pts.length;
++    for (let i = 0; i < n; i++) {
++      for (let j = i + 2; j < n; j++) {
++        if (i === 0 && j === n - 1) continue;
++        const p = pts[i], p2 = pts[(i + 1) % n], q = pts[j], q2 = pts[(j + 1) % n];
++        const rx = p2.x - p.x, ry = p2.y - p.y, sx = q2.x - q.x, sy = q2.y - q.y;
++        const det = rx * sy - ry * sx;
++        if (Math.abs(det) < 1e-12) continue;
++        const dx = q.x - p.x, dy = q.y - p.y;
++        const t = (dx * sy - dy * sx) / det;
++        const u = (dx * ry - dy * rx) / det;
++        if (t > 1e-5 && t < 1 - 1e-5 && u > 1e-5 && u < 1 - 1e-5) return `خط دور ${name} خودش را قطع کرده است.`;
++      }
++    }
++  }
++  return null;
++}
++
+ /** کنترل نهایی (جایگزین auditHTML): همهٔ عددها از روی هندسهٔ کشیده‌شده خوانده می‌شوند، نه از روی فرمول ورودی. */
+ export function auditDraft(d: Draft, scene: Scene): AuditRow[] {
+   const { M, E, b, s, fit } = d;
+@@ -147,6 +176,12 @@
+       level: scene.seamTight || r <= d.S.seam.curve ? "bad" : "ok",
+       note: scene.seamTight || r <= d.S.seam.curve ? "جای دوخت یقه و حلقه از شعاع منحنی بیشتر است و لبهٔ برش می‌شکند. آن را ۱ سانت یا کمتر کن." : undefined,
+     });
++  }  const broken = outlineBroken(d);
++  if (broken) {
++    push({
++      id: "geom", group: "تعادل درزها", label: "خط دور الگو", value: "بسته نیست یا خودش را بریده", target: "بسته و ساده", level: "bad",
++      note: `${broken} این الگو را نبُر؛ اندازه‌های بدن (به‌ویژه دور سینه، قد بالاتنه و گودی اضافهٔ حلقه) را بررسی کن.`,
++    });
+   }
+   return rows;
+ }
+--- a/src/./core/draft.ts
++++ b/src/./core/draft.ts
+@@ -217,8 +217,10 @@
+   const apexB = add(lerp(k1, k2, 0.5), downB, 7);
+   const neckB = cubic(pt(0, nd), pt(nw * 0.62, nd), add(N, downB, nd * 0.94), N);
+   const Cb = pt(M.back / 2 + 0.5, D / 2);
++  // دستگیرهٔ اول حلقه از خط پهنای پشت به داخل نمی‌رود؛ وگرنه حلقه بالای آن خط از پهنای پشت تنگ‌تر می‌شود
++  const hb = Sb.x > Cb.x ? Math.min(dist(Sb, Cb) * 0.36, (Sb.x - Cb.x) / Math.max(1e-9, -downB.x)) : dist(Sb, Cb) * 0.36;
+   const armB = [
+-    cubic(Sb, add(Sb, downB, dist(Sb, Cb) * 0.36), add(Cb, pt(0, -D * 0.13)), Cb),
++    cubic(Sb, add(Sb, downB, hb), add(Cb, pt(0, -D * 0.13)), Cb),
+     cubic(Cb, add(Cb, pt(0, (D - Cb.y) * 0.56)), add(U, pt(-(U.x - Cb.x) * 0.62, 0)), U),
+   ];
+   const dartB: WaistDart = { x: (M.back / 2 + 0.5) / 2, w: wdB, top: dartTop(D, bl, D + 2), bot: bl + Math.min(14, M.wh - 3) };
+--- a/src/./core/fields.ts
++++ b/src/./core/fields.ts
+@@ -58,11 +58,11 @@
+   {
+     title: "قدها",
+     fields: [
+-      { key: "bl", label: "قد بالاتنه", hint: "پشت گردن تا کمر", min: 30, max: 60 },
++      { key: "bl", label: "قد بالاتنه", hint: "از کنار گردن روی سرشانه تا کمر", min: 30, max: 60 },
+       { key: "sbp", label: "سرشانه تا نوک سینه", hint: "از پای گردن تا نوک سینه", min: 18, max: 48 },
+       { key: "wh", label: "کمر تا باسن", hint: "روی پهلو", min: 12, max: 36 },
+-      { key: "dress", label: "قد لباس", hint: "از پشت گردن", min: 40, max: 160 },
+-      { key: "shirt", label: "قد شومیز", hint: "از پشت گردن", min: 40, max: 160 },
++      { key: "dress", label: "قد لباس", hint: "از کنار گردن روی سرشانه، رو به پایین", min: 40, max: 160 },
++      { key: "shirt", label: "قد شومیز", hint: "از کنار گردن روی سرشانه، رو به پایین", min: 40, max: 160 },
+       { key: "sl", label: "قد آستین", hint: "سرشانه تا مچ", min: 20, max: 80 },
+     ],
+   },
+--- a/src/./core/scene.ts
++++ b/src/./core/scene.ts
+@@ -6,7 +6,7 @@
+   type Box, type P, type Seg, add, emptyBox, grow, line, mapSeg, pathBox, pt, xAtY,
+ } from "./bezier";
+ import { type Draft, type WaistDart, cbGap, xOnLeg } from "./draft";
+-import { fa } from "./format";
++import { fa, faRaw } from "./format";
+ import { seamActive, seamPath } from "./seam";
+ 
+ export type Piece = "back" | "front" | "sleeve";
+@@ -131,8 +131,8 @@
+   /** x خط وسط هر قطعه در تراز y؛ پشت با درز وسط پشت از صفر فاصله می‌گیرد */
+   const x0 = (piece: Piece, y: number) => (piece === "back" ? cbGap(b, y) : 0);
+   const cbOn = b.cb > 0.01;
+-  const DRESS = `قد لباس ${fa(M.dress, 0)}`;
+-  const SHIRT = `قد شومیز ${fa(M.shirt, 0)}`;
++  const DRESS = `قد لباس ${faRaw(M.dress)}`;
++  const SHIRT = `قد شومیز ${faRaw(M.shirt)}`;
+ 
+   const waistDart = (piece: Piece, step: string, w: WaistDart) => {
+     if (w.w <= 0.01) return;
+@@ -236,7 +236,7 @@
+   lengths("back", "b8");
+   const gB = (B.dart.x + b.Wp.x) / 2 - 1.5;
+   const gBot = Math.min(d.cutY - 5, b.bl + b.hipY - b.bl - 6);
+-  ln("back", "grain", "b8", pt(gB, b.D + 4), pt(gB, Math.max(b.D + 14, b.bl - 4)), "grain");
++  ln("back", "grain", "b8", pt(gB, b.D + 4), pt(gB, Math.min(d.cutY - 1, Math.max(b.D + 14, b.bl - 4))), "grain");
+ 
+   // ————— جلو —————
+   const F = b.front;
+@@ -275,7 +275,7 @@
+   waistDart("front", "f7", F.dart);
+   lengths("front", "f8");
+   const gF = (F.dart.x + b.Wp.x) / 2 - 1;
+-  ln("front", "grain", "f8", pt(gF, b.D + 5), pt(gF, Math.max(b.D + 15, b.bl - 4)), "grain");
++  ln("front", "grain", "f8", pt(gF, b.D + 5), pt(gF, Math.min(d.cutY - 1, Math.max(b.D + 15, b.bl - 4))), "grain");
+ 
+   // ————— آستین —————
+   ln("sleeve", "guide", "s1", pt(0, s.h), pt(s.W, s.h), "guide");
+--- a/src/./core/seam.ts
++++ b/src/./core/seam.ts
+@@ -109,7 +109,21 @@
+     const x = meet(ea, a.t1, sb, b.t0);
+     if (!x) continue;
+     if (cross > 0) {
+-      if (dist(x, b.v) <= MITER * Math.max(a.d, b.d, 0.01)) join[i] = [x];
++      // اگر محل برخورد پشتِ انتهای a یا جلوتر از ابتدای b باشد، امتداد دادن یک زائدهٔ رفت‌وبرگشتی می‌سازد؛ همان‌جا کوتاه می‌شود
++      const la = a.segs[a.segs.length - 1];
++      const lb = b.segs[0];
++      const back = (x.x - ea.x) * a.t1.x + (x.y - ea.y) * a.t1.y;
++      const ahead = (x.x - sb.x) * b.t0.x + (x.y - sb.y) * b.t0.y;
++      let cut = false;
++      if (back < -1e-9 && la.k === "L" && dist(la.a, ea) > -back) {
++        a.segs[a.segs.length - 1] = line(la.a, x);
++        cut = true;
++      }
++      if (ahead > 1e-9 && lb.k === "L" && dist(sb, lb.b) > ahead) {
++        b.segs[0] = line(x, lb.b);
++        cut = true;
++      }
++      if (!cut && dist(x, b.v) <= MITER * Math.max(a.d, b.d, 0.01)) join[i] = [x];
+       continue; // گوشهٔ خیلی تیز: پخ
+     }
+     // گوشهٔ تو رفته
+--- a/src/./export/pdf.ts
++++ b/src/./export/pdf.ts
+@@ -266,8 +266,9 @@
+   for (const it of items) {
+     if (it.t === "text") c.text(it.p.x, it.p.y, it.text, TEXT_MM[it.size], it.align, textColor(it), it.rot);
+     else if (it.t === "dot") {
+-      c.stroke(colorOf(it), 1.5);
+-      c.line(it.p.x, it.p.y, it.p.x, it.p.y); // خط به طول صفر با سر گرد = نقطه
++      // دایرهٔ توپر به قطر ۱٫۵ میلی‌متر؛ «خط به طول صفر با سر گرد» را pdf.js (نمایشگر PDF فایرفاکس) نمی‌کشد
++      c.fill(colorOf(it));
++      disc(c, it.p.x, it.p.y, 0.75);
+     } else {
+       const st = STROKE_MM[it.stroke];
+       c.stroke(colorOf(it), st.w, st.dash);
+@@ -277,6 +278,12 @@
+   }
+ }
+ 
++/** دایرهٔ توپر به شعاع r */
++function disc(c: Canvas, x: number, y: number, r: number) {
++  const k = r * 0.5523;
++  c.raw(`${n(x + r)} ${n(y)} m ${n(x + r)} ${n(y + k)} ${n(x + k)} ${n(y + r)} ${n(x)} ${n(y + r)} c ${n(x - k)} ${n(y + r)} ${n(x - r)} ${n(y + k)} ${n(x - r)} ${n(y)} c ${n(x - r)} ${n(y - k)} ${n(x - k)} ${n(y - r)} ${n(x)} ${n(y - r)} c ${n(x + k)} ${n(y - r)} ${n(x + r)} ${n(y - k)} ${n(x + r)} ${n(y)} c h f`);
++}
++
+ function crossMark(c: Canvas, x: number, y: number) {
+   c.stroke(INK, 0.2);
+   c.line(x - 4, y, x + 4, y);
+@@ -351,7 +358,8 @@
+     }
+     c.text(R, 28, title, 6.2, "r", INK, 0, true);
+     const who = [o.title, o.client].filter(Boolean).join("، ");
+-    c.text(R, 34.5, who, 3.6, "r", GREY);
++    // نام بلند کوچک می‌شود تا از لبهٔ برگ بیرون نزند و روی شمارهٔ برگ نیفتد
++    c.text(R, 34.5, who, Math.min(3.6, (175 - textWidth(`برگ ${fa(page, 0)} از ${fa(total, 0)}`, 3.6)) / textWidth(who, 1)), "r", GREY);
+     c.text(L, 28, o.date, 3.6, "l", GREY);
+     c.text(L, 34.5, `برگ ${fa(page, 0)} از ${fa(total, 0)}`, 3.6, "l", GREY);
+   };
+@@ -477,7 +485,9 @@
+         const th = y0 + (t.row + 1) * sy + (t.row < p.rows - 1 ? ov : 2 * ov) - ty;
+         c.stroke(GREY, 0.2);
+         c.rect(tx, ty, tw, th);
+-        if (t.page) c.text(tx + tw - 1.2, ty + 4.6, fa(t.page, 0), 4, "r", INK, 0, true);
++        // در خانهٔ ریز، شماره کوچک می‌شود تا در خانهٔ خودش بماند
++        const fs = Math.min(4, (tw - 2.4) / textWidth(fa(t.page, 0), 1), th / 1.45);
++        if (t.page) c.text(tx + tw - 1.2, ty + 4.6 * (fs / 4), fa(t.page, 0), fs, "r", INK, 0, true);
+         else c.text(tx + tw / 2, ty + th / 2, "خالی", 2.8, "c", GREY);
+       }
+     });
+--- a/src/./pages/AuthPage.tsx
++++ b/src/./pages/AuthPage.tsx
+@@ -45,7 +45,7 @@
+         <Logo />
+         <div className="my-auto w-full max-w-sm py-8 lg:py-12">
+           <h1 className="text-[28px] leading-[1.5] font-extrabold sm:text-[32px]">الگوی پایه را با اندازه‌های خودت بکش</h1>
+-          <p className="mt-2 text-ink-2">پشت، جلو و آستین، مرحله‌به‌مرحله. چاپ یک‌به‌یک روی A4 یا A3، بدون اینترنت.</p>
++          <p className="mt-2 text-ink-2">پشت، جلو و آستین، مرحله‌به‌مرحله. چاپ یک‌به‌یک روی A4، A3 یا کاغذ دلخواه، بدون اینترنت.</p>
+ 
+           <form onSubmit={submit} className="mt-7 space-y-4" noValidate>
+             {mode === "up" && (
+--- a/src/./studio/ExportDialog.tsx
++++ b/src/./studio/ExportDialog.tsx
+@@ -44,7 +44,7 @@
+   const warns = audit.filter((r) => r.level === "warn");
+ 
+   const pdf = async () => {
+-    if (!paper) return;
++    if (!paper || blockers.length > 0) return;
+     setBusy(true);
+     setErr(null);
+     try {
+@@ -128,7 +128,7 @@
+               <p className="num mt-2 text-ink-2">{fa(pages, 0)} برگ: {fa(summary, 0)} برگ خلاصه و {fa(pages - summary, 0)} برگ الگو</p>
+             </div>
+           )}
+-          <button type="button" className="btn btn-main mt-4 w-full" disabled={busy || !pieces.length || !paper} onClick={pdf}>
++          <button type="button" className="btn btn-main mt-4 w-full" disabled={busy || !pieces.length || !paper || blockers.length > 0} onClick={pdf}>
+             <Icon name="download" />{busy ? "در حال ساختن…" : "گرفتن PDF"}
+           </button>
+           {err && <p role="alert" className="mt-2 text-bad">{err}</p>}
+@@ -147,7 +147,7 @@
+           <p className="mt-3 text-[14px] leading-6 text-ink-2">
+             {text === "outline" ? "متن فارسی به مسیر تبدیل می‌شود و در ایلاستریتور و کورل به هم نمی‌ریزد." : text === "live" ? "متن قابل ویرایش می‌ماند. در ایلاستریتور موتور Middle Eastern را روشن کن." : "فقط خط‌ها؛ مناسب برش لیزری."}
+           </p>
+-          <button type="button" className="btn btn-line mt-4 w-full" disabled={!pieces.length} onClick={svg}><Icon name="download" />گرفتن SVG</button>
++          <button type="button" className="btn btn-line mt-4 w-full" disabled={!pieces.length || blockers.length > 0} onClick={svg}><Icon name="download" />گرفتن SVG</button>
+           <p className="mt-2 text-[13px] leading-6 text-muted">واحد فایل میلی‌متر است. اگر برنامه پرسید، ۹۶ DPI را انتخاب کن.</p>
+         </section>
+       </div>

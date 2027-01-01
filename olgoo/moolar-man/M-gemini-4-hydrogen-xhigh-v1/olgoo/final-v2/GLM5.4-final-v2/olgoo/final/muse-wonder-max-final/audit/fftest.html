@@ -1,0 +1,33 @@
+<!doctype html><html><body><script>
+window.__b64 = null;
+async function run(b64) {
+  const pdfjs = await import("/node_modules/pdfjs-dist/build/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/node_modules/pdfjs-dist/build/pdf.worker.min.mjs";
+  const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const doc = await pdfjs.getDocument({ data: bytes }).promise;
+  const results = [];
+  for (let pn = 4; pn <= Math.min(doc.numPages, 30); pn++) {
+    const pg = await doc.getPage(pn);
+    const scale = 3;
+    const vp = pg.getViewport({ scale });
+    const cv = document.createElement("canvas");
+    cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+    await pg.render({ canvasContext: ctx, viewport: vp }).promise;
+    const img = ctx.getImageData(0, 0, cv.width, cv.height).data;
+    const colors = [[29, 90, 166], [188, 47, 74], [12, 116, 88]];
+    let discs = 0; const W = cv.width, H = cv.height;
+    for (let y = 0; y + 10 <= H; y += 5) for (let x = 0; x + 10 <= W; x += 5) {
+      let cnt = 0;
+      for (let j = 0; j < 10; j += 2) for (let i = 0; i < 10; i += 2) {
+        const o = ((y + j) * W + (x + i)) * 4;
+        if (colors.some(([r, g, b]) => Math.abs(img[o] - r) < 40 && Math.abs(img[o + 1] - g) < 40 && Math.abs(img[o + 2] - b) < 40)) cnt++;
+      }
+      if (cnt >= 22) discs++;
+    }
+    results.push({ page: pn, discs });
+  }
+  return { numPages: doc.numPages, results };
+}
+</script></body></html>

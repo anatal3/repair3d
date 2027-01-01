@@ -1,0 +1,112 @@
+@import "@fontsource-variable/vazirmatn";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn Variable", Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --color-paper: #f5f0e6;
+  --color-sheet: #fffdf8;
+  --color-ink: #17202e;
+  --color-ink-2: #3d4959;
+  --color-muted: #5b6877;
+  --color-rule: #d9d0bf;
+  --color-tape: #ffcb2e;
+  --color-tape-deep: #8a5a00;
+
+  --color-ok: #0c7458;
+  --color-ok-bg: #e2f1ea;
+  --color-warn: #8a5a00;
+  --color-warn-bg: #fdf0c8;
+  --color-bad: #a8261f;
+  --color-bad-bg: #fae3df;
+  --color-note: #1d5aa6;
+  --color-note-bg: #e3ecf8;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.95;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* کاغذ الگو: شبکهٔ کم‌رنگ */
+.grid-paper {
+  background-image:
+    linear-gradient(to right, rgb(23 32 46 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(23 32 46 / 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* نوار متر خیاطی؛ فقط تزئینی است و مقیاس ندارد */
+.tape {
+  background-color: var(--color-tape);
+  background-image:
+    repeating-linear-gradient(to left, rgb(23 32 46 / 0.85) 0 1.5px, transparent 1.5px 60px),
+    repeating-linear-gradient(to left, rgb(23 32 46 / 0.6) 0 1px, transparent 1px 12px);
+  background-size:
+    60px 100%,
+    12px 45%;
+  background-repeat: repeat-x;
+  background-position: top right;
+}
+
+code,
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background-color: rgb(23 32 46 / 0.07);
+  border-radius: 4px;
+  padding: 0.1em 0.38em;
+  white-space: nowrap;
+}
+
+/* رقم‌های فارسی با پهنای طبیعی خواناترند؛ این کلاس فقط جهت عدد را نگه می‌دارد */
+.num {
+  font-variant-numeric: normal;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background-color: var(--color-tape);
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+    font-size: 12px;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

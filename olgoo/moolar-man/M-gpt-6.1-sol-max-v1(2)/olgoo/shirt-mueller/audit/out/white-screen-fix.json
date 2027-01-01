@@ -1,0 +1,19 @@
+{
+  "generated": "2027-01-01T21:59:12.428Z",
+  "reproducedBefore": [
+    "Source HTML opened using file:// leaves #root empty",
+    "Opaque-origin iframe blocks external application modules",
+    "Paused entrance animations keep workspace opacity at zero"
+  ],
+  "fixed": true,
+  "startupTests": 15,
+  "browserTests": 17,
+  "failed": 0,
+  "rootBuild": "passed",
+  "standaloneBuild": "passed",
+  "typecheck": "passed",
+  "persistentArtifact": "offline.html",
+  "publicOfflineRoute": "/offline.html",
+  "artifactBytes": 1546721,
+  "savedData": "No storage clearing or automatic reset; raw-data recovery tested"
+}

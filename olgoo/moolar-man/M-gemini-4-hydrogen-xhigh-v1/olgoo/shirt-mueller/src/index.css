@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-weight: 100 900;
+  font-display: block;
+  src: url("@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-weight: 100 900;
+  font-display: block;
+  src: url("@fontsource-variable/vazirmatn/files/vazirmatn-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2012-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215, U+221A, U+FEFF;
+}
+
+@theme {
+  --font-sans: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  --color-ink: #17202e;
+  --color-ink-2: #3c4959;
+  --color-muted: #586575;
+  --color-rule: #d3dadf;
+  --color-field: #a9b4be;
+  --color-table: #e6ebed;
+  --color-paper: #ffffff;
+  --color-wash: #f3f6f7;
+  --color-tape: #ffcb2e;
+  --color-tape-2: #f3b900;
+  --color-back: #1d5aa6;
+  --color-front: #bc2f4a;
+  --color-sleeve: #0c7458;
+  --color-ok: #0c7458;
+  --color-warn: #835500;
+  --color-warn-bg: #fff3d0;
+  --color-bad: #b3261e;
+  --color-bad-bg: #fdecea;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-table);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.75;
+  }
+  button, a, label, summary {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  button:not(:disabled), summary {
+    cursor: pointer;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  input, select, textarea {
+    font-size: 16px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-4 text-[15px] font-semibold whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-main {
+    @apply bg-tape text-ink hover:bg-tape-2;
+  }
+  .btn-line {
+    @apply border border-field bg-paper text-ink hover:border-ink hover:bg-wash;
+  }
+  .btn-quiet {
+    @apply text-ink-2 hover:bg-ink/7 hover:text-ink;
+  }
+  .btn-bad {
+    @apply bg-bad text-white hover:bg-[#8f1d16];
+  }
+  .icon-btn {
+    @apply inline-flex size-11 shrink-0 items-center justify-center rounded-md text-ink-2 transition-colors duration-150 hover:bg-ink/7 hover:text-ink disabled:opacity-40;
+  }
+  .input {
+    @apply min-h-11 w-full rounded-md border border-field bg-paper px-3 text-ink transition-colors hover:border-ink-2 aria-invalid:border-bad aria-invalid:bg-bad-bg;
+  }
+  .dots {
+    background-color: var(--color-paper);
+    background-image: radial-gradient(circle, #c3ccd3 0.8px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .tape {
+    background-color: var(--color-tape);
+    background-image:
+      repeating-linear-gradient(to left, var(--color-ink) 0 1px, transparent 1px 50px),
+      repeating-linear-gradient(to left, var(--color-ink) 0 1px, transparent 1px 10px);
+    background-size: 100% 10px, 100% 5px;
+    background-repeat: no-repeat;
+  }
+  .switch {
+    @apply relative h-6 w-10 shrink-0 cursor-pointer appearance-none rounded-full bg-field transition-colors duration-150 checked:bg-ink;
+  }
+  .switch::after {
+    content: "";
+    @apply absolute top-0.5 right-0.5 size-5 rounded-full bg-paper transition-transform duration-150;
+  }
+  .switch:checked::after {
+    transform: translateX(-16px);
+  }
+  .check {
+    @apply size-5 shrink-0 cursor-pointer accent-ink;
+  }
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-field) transparent;
+}
+dialog {
+  margin: auto;
+}
+dialog::backdrop {
+  background: rgb(23 32 46 / 0.55);
+}
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+.draw path {
+  stroke-dasharray: 1;
+  animation: draw 0.9s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+.rise {
+  animation: rise 0.2s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .draw path, .rise { animation: none; }
+  .draw path { stroke-dasharray: none; }
+  * { transition-duration: 0s !important; }
+}
+.print-note {
+  display: none;
+}
+@media print {
+  #root > :not(.print-note) { display: none; }
+  .print-note { display: block; padding: 20mm; }
+}

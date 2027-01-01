@@ -1,0 +1,22 @@
+#!/usr/bin/env node
+import { build } from "vite";
+import { mkdir, copyFile, stat, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
+process.chdir(root);
+await build({ configFile: path.join(root, "olgoo/shirt-mueller/vite.config.ts") });
+const source = path.join(root, "olgoo/shirt-mueller/dist/index.html");
+const sections = ["OLGOO SHIRT MUELLER — THIRD-PARTY NOTICES\nReference architecture: anatal3/repair3d, commit 830888c9d7c91ad053ccf75b72800a78a437c778.\n"];
+for (const name of ["react", "react-dom", "scheduler", "lucide-react", "@fontsource-variable/vazirmatn"]) sections.push(`${name}\n${"=".repeat(60)}\n${await readFile(path.join(root, "node_modules", name, "LICENSE"), "utf8")}`);
+const clipper = await readFile(path.join(root, "node_modules/clipper-lib/clipper.js"), "utf8");
+sections.push(`clipper-lib\n${[...clipper.matchAll(/\/\*[\s\S]*?\*\//g)].slice(0, 2).map(m => m[0]).join("\n")}\n${await readFile(path.join(root, "olgoo/shirt-mueller/docs/BOOST-LICENSE.txt"), "utf8")}`);
+const notices = sections.join("\n\n"), licenseBlock = `<script type="text/plain" id="olgoo-third-party-notices">${notices.replace(/<\/script/gi, "<\\/script")}</script>`;
+let html = await readFile(source, "utf8");
+html = html.replace("</body>", `${licenseBlock}</body>`);
+if (/<script[^>]+src=|<link[^>]+rel=["']stylesheet/i.test(html)) throw new Error("Standalone output still depends on external scripts or styles");
+await writeFile(source, html);
+await writeFile(path.join(root, "olgoo/shirt-mueller/docs/third-party-notices.txt"), notices);
+await mkdir(path.join(root, "public/offline"), { recursive: true });
+await copyFile(source, path.join(root, "public/offline/shirt-mueller.html"));
+console.log(`Standalone offline HTML including licenses: ${(await stat(source)).size} bytes. Copied to public/offline/shirt-mueller.html`);

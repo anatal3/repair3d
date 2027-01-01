@@ -1,0 +1,9 @@
+خط‌های تغییرکرده در برابر پایه (شمارهٔ فایل نهایی)
+src/core/audit.ts: 1، 23–51، 179–184
+src/core/draft.ts: 220–221، 223
+src/core/fields.ts: 61، 64–65
+src/core/scene.ts: 9، 134–135، 239، 278
+src/core/seam.ts: 112–126
+src/export/pdf.ts: 269–271، 281–286، 361–362، 488–490
+src/pages/AuthPage.tsx: 48
+src/studio/ExportDialog.tsx: 47، 131، 150

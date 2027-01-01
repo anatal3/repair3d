@@ -1,0 +1,76 @@
+{
+  "generated": "2027-01-01T21:59:12.319Z",
+  "tests": 17,
+  "failed": 0,
+  "uncaughtErrors": [],
+  "results": [
+    {
+      "name": "Default RTL studio, all 13 pieces and no horizontal overflow",
+      "pass": true
+    },
+    {
+      "name": "Size tables A and B stay separate",
+      "pass": true
+    },
+    {
+      "name": "Persian decimal input, live geometry, undo and redo",
+      "pass": true
+    },
+    {
+      "name": "Invalid input blocks stale-geometry export",
+      "pass": true
+    },
+    {
+      "name": "Fit range failure disables PDF even after consent",
+      "pass": true
+    },
+    {
+      "name": "Layers, live rulers, zoom, and two-point measuring tool",
+      "pass": true
+    },
+    {
+      "name": "Data-driven piece focus, visibility, search and categories",
+      "pass": true
+    },
+    {
+      "name": "Optional pocket and seam layer do not mutate the net pattern",
+      "pass": true
+    },
+    {
+      "name": "Step-by-step teaching drives the actual scene",
+      "pass": true
+    },
+    {
+      "name": "Provenance and sources are inspectable for every numeric field",
+      "pass": true
+    },
+    {
+      "name": "Project rename and numeric edits survive reload",
+      "pass": true
+    },
+    {
+      "name": "Project creation and duplication produce independent identities",
+      "pass": true
+    },
+    {
+      "name": "Backup download, malformed import rejection, non-destructive restore",
+      "pass": true
+    },
+    {
+      "name": "Real browser PDF/SVG downloads and empty-selection print guard",
+      "pass": true
+    },
+    {
+      "name": "Responsive 390/768/1024 widths do not overflow",
+      "pass": true
+    },
+    {
+      "name": "Corrupt storage is not overwritten and its raw backup is recoverable",
+      "pass": true
+    },
+    {
+      "name": "Single-file build actually runs offline from file://",
+      "pass": true
+    }
+  ]
+}

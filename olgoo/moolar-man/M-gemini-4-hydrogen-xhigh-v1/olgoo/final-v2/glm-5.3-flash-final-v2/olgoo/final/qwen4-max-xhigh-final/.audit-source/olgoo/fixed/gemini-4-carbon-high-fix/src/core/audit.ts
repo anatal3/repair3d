@@ -1,0 +1,237 @@
+import { type Seg, at, curvature, d1 } from "./bezier";
+import { type Draft, sewnWidth } from "./draft";
+import { fa } from "./format";
+import type { Scene } from "./scene";
+import { seamActive } from "./seam";
+
+export type Level = "ok" | "warn" | "bad";
+export interface AuditRow {
+  id: string;
+  group: "دورها" | "حلقه و آستین" | "تعادل درزها";
+  label: string;
+  value: string;
+  target: string;
+  level: Level;
+  /** چه شد و چه باید کرد؛ فقط وقتی لازم است */
+  note?: string;
+  action?: "fitArm" | "enableCb";
+}
+
+const TOL = 0.05; // نیم میلی‌متر
+const near = (a: number, b: number) => Math.abs(a - b) <= TOL;
+
+function concaveRadius(segs: Seg[]): number {
+  let k = 0;
+  for (const s of segs) if (s.k === "C") for (let i = 0; i <= 60; i++) k = Math.max(k, -curvature(s, i / 60));
+  return k > 0 ? 1 / k : Infinity;
+}
+
+function outlineBad(d: Draft): string | null {
+  for (const [piece, name] of [["back", "پشت"], ["front", "جلو"], ["sleeve", "آستین"]] as const) {
+    const segs = d.edges[piece].flatMap((e) => e.segs);
+    const pts: { a: { x: number; y: number }; b: { x: number; y: number } }[] = [];
+    for (let i = 0; i < segs.length; i++) {
+      const s = segs[i];
+      const next = segs[(i + 1) % segs.length].a;
+      if (Math.hypot(s.b.x - next.x, s.b.y - next.y) > 0.01) return `خط دور الگوی ${name} باز مانده است.`;
+      const k = s.k === "L" ? 1 : 24;
+      let prev = s.a;
+      for (let j = 1; j <= k; j++) {
+        const cur = at(s, j / k);
+        if (Math.hypot(cur.x - prev.x, cur.y - prev.y) > 1e-6) pts.push({ a: prev, b: cur });
+        prev = cur;
+      }
+    }
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 2; j < pts.length; j++) {
+        if (i === 0 && j === pts.length - 1) continue;
+        const { a: p, b: p2 } = pts[i];
+        const { a: q, b: q2 } = pts[j];
+        const rx = p2.x - p.x, ry = p2.y - p.y;
+        const sx = q2.x - q.x, sy = q2.y - q.y;
+        const det = rx * sy - ry * sx;
+        if (Math.abs(det) < 1e-10) continue;
+        const dx = q.x - p.x, dy = q.y - p.y;
+        const t = (dx * sy - dy * sx) / det;
+        const u = (dx * ry - dy * rx) / det;
+        if (t > 1e-5 && t < 1 - 1e-5 && u > 1e-5 && u < 1 - 1e-5) return `خط دور الگوی ${name} خودش را قطع کرده است.`;
+      }
+    }
+  }
+  return null;
+}
+
+/** کنترل نهایی (جایگزین auditHTML): همهٔ عددها از روی هندسهٔ کشیده‌شده خوانده می‌شوند، نه از روی فرمول ورودی. */
+export function auditDraft(d: Draft, scene: Scene): AuditRow[] {
+  const { M, E, b, s, fit } = d;
+  const rows: AuditRow[] = [];
+  const push = (r: AuditRow) => rows.push(r);
+
+  /*
+   * دور سینه روی خط حلقه (y = D)
+   *   girth(y) = 2 · [ xپهلو(y) − پنس‌کمرپشت(y) ] + 2 · [ xپهلو(y) − پنس‌کمرجلو(y) ]
+   * xپهلو(y) تقاطع واقعی منحنی پهلو با تراز y است و ضریب ۲ برای دو نیمهٔ راست و چپ.
+   * در y = D هیچ پنس کمری باز نیست، پس حاصل باید دقیقاً «دور سینه + آزادی» شود.
+   * پنس سینهٔ سرشانه عمداً کم نمی‌شود: دهانهٔ آن فضای برجستگی سینه است و قرارداد متریک
+   * عرض کادر را روی همین خط می‌سنجد. فرمول قدیمی 2*(Qb+Qb) از ورودی حساب می‌کرد، نه از الگو.
+   */
+  const girth = (y: number) => 2 * sewnWidth(d, "back", y) + 2 * sewnWidth(d, "front", y);
+  const gB = girth(b.D);
+  push({ id: "gB", group: "دورها", label: "دور سینه روی خط حلقه", value: fa(gB, 2), target: fa(M.bust + E.eb, 2), level: near(gB, M.bust + E.eb) ? "ok" : "bad" });
+
+  // دور واقعی همان‌جا که سینه برجسته است: پهلو کمی تو رفته و پنس کمر پشت شروع شده است.
+  const gBP = girth(b.front.BP.y);
+  const real = gBP - M.bust;
+  push({
+    id: "gBP", group: "دورها", label: "دور واقعی در تراز نوک سینه", value: fa(gBP, 2), target: `بیش از ${fa(M.bust + 3, 1)}`,
+    level: real >= 3 ? "ok" : real >= 0 ? "warn" : "bad",
+    note: real >= 3 ? undefined : `آزادی واقعی روی نوک سینه فقط ${fa(real)} سانت است. آزادی سینه یا آزادی کمر را بیشتر کن.`,
+  });
+
+  // کمر از فرمول بسته: پشت (پهلو − تورفتگی وسط پشت − پنس) و جلو (پهلو − پنس)، هر کدام دو نیمه
+  const gW = 2 * (b.Wp.x - b.cb - b.wdB) + 2 * (b.Wp.x - b.wdF);
+  const gWm = girth(b.bl);
+  push({ id: "gW", group: "دورها", label: "دور کمر با پنس بسته", value: fa(gWm, 2), target: fa(M.waist + E.ew, 2), level: near(gW, gWm) && near(gWm, M.waist + E.ew) ? "ok" : "bad" });
+  const gH = girth(b.hipY);
+  push({ id: "gH", group: "دورها", label: "دور باسن", value: fa(gH, 2), target: fa(M.hip + E.eh, 2), level: near(gH, M.hip + E.eh) ? "ok" : "bad" });
+  const neck = 2 * (b.back.neckLen + b.front.neckLen);
+  push({
+    id: "neck", group: "دورها", label: "دور یقه", value: fa(neck, 2), target: `از ${fa(M.neck, 1)} تا ${fa(M.neck + 2, 1)}`,
+    level: neck >= M.neck - 0.5 && neck <= M.neck + 2 ? "ok" : "warn",
+    note: neck < M.neck - 0.5 ? "یقه از دور گردن کوچک‌تر است؛ گودی یقه را بیشتر کن." : neck > M.neck + 2 ? "یقه از گردن بازتر است. اگر یقهٔ باز نمی‌خواهی، گودی را کم کن." : undefined,
+  });
+
+  // ——— fitArm ———
+  if (fit.status === "ok") {
+    const odd = fit.ed < 0 || fit.ed > 7;
+    push({
+      id: "fit", group: "حلقه و آستین", label: "تطبیق حلقه با بدن", value: `گودی ${fa(fit.ed, 2)}`, target: `حلقه ${fa(fit.target, 1)}`,
+      level: odd ? "warn" : "ok",
+      note: odd ? "برای رسیدن به این دور حلقه، گودی غیرعادی شد. دور حلقه را دوباره اندازه بگیر." : undefined,
+    });
+  } else if (fit.status !== "off") {
+    push({
+      id: "fit", group: "حلقه و آستین", label: "تطبیق حلقه با بدن", value: "انجام نشد", target: `حلقه ${fa(fit.target, 1)}`, level: "bad",
+      note: fit.status === "invalid"
+        ? "جست‌وجو همگرا نشد. قد بالاتنه و دور سینه را بررسی کن. الگو با گودی دستی خودت کشیده شده است."
+        : `${fit.status === "low" ? "کوچک‌ترین" : "بزرگ‌ترین"} حلقهٔ ممکن با این قد بالاتنه ${fa(fit.got)} سانت است و به ${fa(fit.target)} نمی‌رسد. الگو با گودی دستی خودت (${fa(fit.ed)}) کشیده شده است.`,
+    });
+  }
+  const gap = b.AH - M.ah;
+  push({
+    id: "ah", group: "حلقه و آستین", label: "دور حلقهٔ الگو", value: fa(b.AH, 2), target: `بدن ${fa(M.ah, 1)}`,
+    level: Math.abs(gap) <= 1 ? "ok" : "warn",
+    note: Math.abs(gap) <= 1 ? undefined : `حلقهٔ الگو ${fa(Math.abs(gap))} سانت ${gap < 0 ? "کوچک‌تر" : "بزرگ‌تر"} از اندازهٔ بدن است.`,
+    action: Math.abs(gap) > 1 && fit.status === "off" ? "fitArm" : undefined,
+  });
+
+  if (!s.ok) {
+    const shortSl = s.W < b.AH + E.cap && M.sl - 8 < Math.min(b.back.armLen + 0.6 * E.cap, b.front.armLen + 0.4 * E.cap);
+    push({
+      id: "cap", group: "حلقه و آستین", label: "خورد آستین", value: "جور نشد", target: fa(E.cap, 1), level: "bad",
+      note: shortSl
+        ? `قد آستین (${fa(M.sl)}) برای ارتفاع کاپ کوتاه است. قد آستین یا آزادی بازو را بیشتر کن. این آستین را نبُر.`
+        : `پهنای آستین (${fa(s.W)}) برای حلقهٔ ${fa(b.AH)} زیاد است. آزادی بازو را کم کن یا گودی حلقه را بیشتر کن. این آستین را نبُر.`,
+    });
+  } else {
+    const ease = s.capLenB + s.capLenF - b.AH;
+    push({ id: "cap", group: "حلقه و آستین", label: "خورد آستین", value: fa(ease, 2), target: fa(E.cap, 2), level: near(ease, E.cap) ? "ok" : "bad" });
+    const r = s.h / b.AH;
+    push({
+      id: "ratio", group: "حلقه و آستین", label: "ارتفاع کاپ به حلقه", value: `${fa(s.h, 1)} (${fa(r * 100, 0)}٪)`, target: "۲۲٪ تا ۳۴٪",
+      level: r >= 0.22 && r <= 0.34 ? "ok" : "warn",
+      note: r < 0.22 ? `کاپ کوتاه است و زیر بغل چین می‌افتد. ${fit.status === "off" && M.ah > b.AH ? "تطبیق حلقه را روشن کن یا آزادی بازو را کم کن." : "آزادی بازو را کم کن یا گودی حلقه را بیشتر کن."}` : r > 0.34 ? "کاپ بلند است و حرکت دست را محدود می‌کند. آزادی بازو را بیشتر کن." : undefined,
+      action: r < 0.22 && fit.status === "off" && M.ah > b.AH ? "fitArm" : undefined,
+    });
+  }
+
+  // ——— تعادل درزها ———
+  const shB = Math.hypot(b.back.k1.x - b.back.N.x, b.back.k1.y - b.back.N.y) + Math.hypot(b.back.Sb.x - b.back.k2.x, b.back.Sb.y - b.back.k2.y);
+  const shF = Math.hypot(b.front.K.x - b.front.H.x, b.front.K.y - b.front.H.y) + Math.hypot(b.front.S.x - b.front.K2.x, b.front.S.y - b.front.K2.y);
+  push({ id: "sh", group: "تعادل درزها", label: "سرشانه: پشت و جلو با پنس بسته", value: `${fa(shB, 2)} و ${fa(shF, 2)}`, target: fa(M.sh, 2), level: near(shB, shF) ? "ok" : "bad" });
+  const chest = 2 * (b.front.C.x - b.chestGap);
+  push({ id: "chest", group: "تعادل درزها", label: "کارور جلو با پنس بسته", value: fa(chest, 2), target: fa(M.chest, 2), level: near(chest, M.chest) ? "ok" : "bad" });
+
+  // گوشهٔ حلقه در سرشانه: جمع دو زاویه باید ۱۸۰ باشد تا حلقه در درز سرشانه نشکند.
+  const ang = (ax: number, ay: number, bx: number, by: number) =>
+    (Math.acos((ax * bx + ay * by) / (Math.hypot(ax, ay) * Math.hypot(bx, by))) * 180) / Math.PI;
+  const tb = d1(b.back.arm[0], 0);
+  const tf = d1(b.front.arm[0], 0);
+  const true180 = ang(tb.x, tb.y, b.back.N.x - b.back.Sb.x, b.back.N.y - b.back.Sb.y) + ang(tf.x, tf.y, b.front.K2.x - b.front.S.x, b.front.K2.y - b.front.S.y);
+  push({ id: "true", group: "تعادل درزها", label: "صافی حلقه روی درز سرشانه", value: `${fa(true180, 1)}°`, target: "۱۸۰°", level: Math.abs(true180 - 180) < 2 ? "ok" : "warn" });
+
+  /*
+   * شیب پهلو: بیرون‌رفتگی از کمر تا باسن = flare. اگر درز وسط پشت روشن باشد، موتور بخشی از گشادی را
+   * به وسط پشت (cb) و اگر جا بماند به دو پنس می‌دهد. princessNeeded یعنی با هر دو سقف هم جا نشد.
+   */
+  const steep = d.maxSlope > 18;
+  const cbOn = b.cb > 0.01;
+  const left = b.princessNeeded > 0.01;
+  const hasFlare = b.flare > 0;
+  let slopeNote: string | undefined;
+  if (b.flare < 0) {
+    slopeNote = `باسن (${fa(M.hip + E.eh)}) از کمر الگو باریک‌تر است و پهلو از کمر به داخل می‌رود. اندازهٔ باسن و کمر را بررسی کن.`;
+  } else if (d.S.cbSeam && left) {
+    slopeNote = `حتی با ${cbOn ? `${fa(b.cb)} سانت درز وسط پشت و ` : ""}پنس‌های پرشده، ${fa(b.princessNeeded)} سانت گیر کمر باقی مانده؛ از برش عصایی یا دو پنس استفاده کن.`;
+  } else if (steep) {
+    slopeNote = `پهلو از کمر تا باسن ${fa(b.flare)} سانت بیرون می‌رود. ${d.S.cbSeam ? "" : "درز وسط پشت را روشن کن تا بخشی از آن به وسط پشت برود، یا از برش عصایی استفاده کن. "}در پارچهٔ خشک یک درز پهلو این‌قدر گشادی را نمی‌کشد.`;
+  } else if (cbOn) {
+    slopeNote = `${fa(b.cb)} سانت از گشادی پهلو به درز وسط پشت رفت${b.dartExtra > 0.01 ? ` و ${fa(b.dartExtra)} سانت هم به پنس‌های کمر` : ""}. پشت را دو تکه ببر.`;
+  }
+  push({
+    id: "slope", group: "تعادل درزها", label: "تندترین شیب پهلو", value: `${fa(d.maxSlope, 1)}°`, target: "تا ۱۸°", level: steep ? "warn" : "ok",
+    note: slopeNote,
+    action: steep && !cbOn && !d.S.cbSeam && hasFlare ? "enableCb" : undefined,
+  });
+
+  if (seamActive(d.S.seam)) {
+    const r = concaveRadius([b.back.neck, b.front.neck, ...b.back.arm, ...b.front.arm, ...s.capB, ...s.capF]);
+    push({
+      id: "sa", group: "تعادل درزها", label: "تنگ‌ترین منحنی و جای دوخت", value: `شعاع ${fa(r)}`, target: `بیش از ${fa(d.S.seam.curve)}`,
+      level: scene.seamTight || r <= d.S.seam.curve ? "bad" : "ok",
+      note: scene.seamTight || r <= d.S.seam.curve ? "جای دوخت منحنی از شعاع تنگ‌ترین قوس بیشتر است و لبهٔ برش می‌شکند. آن را ۱ سانت یا کمتر کن." : undefined,
+    });
+  }
+  const cross = outlineBad(d);
+  if (cross) {
+    push({
+      id: "geom", group: "تعادل درزها", label: "سلامت خط دور الگو", value: "متقاطع/باز", target: "بسته و ساده", level: "bad",
+      note: `${cross} اندازه‌ها و گودی حلقه را بررسی کن و این الگو را نبُر.`,
+    });
+  }
+  return rows;
+}
+
+/** ناسازگاری اندازه‌های بدن با هم؛ معمولاً یعنی یک اندازه اشتباه گرفته یا جابه‌جا نوشته شده است. */
+export function checkBody(d: Draft): { key: string; msg: string }[] {
+  const { M, E, b } = d;
+  const out: { key: string; msg: string }[] = [];
+  const add = (c: boolean, key: string, msg: string) => c && out.push({ key, msg });
+  add(M.back > M.bust / 2, "back", "پهنای پشت از نصف دور سینه بیشتر است.");
+  add(M.chest > M.bust / 2, "chest", "کارور جلو از نصف دور سینه بیشتر است.");
+  add(M.bps > M.chest, "bps", "فاصلهٔ سینه از کارور جلو بیشتر است.");
+  add(M.sbp < M.bl * 0.5, "sbp", "سرشانه تا نوک سینه از نصف قد بالاتنه کمتر است.");
+  add(M.sbp + 5.5 > M.bl, "sbp", "نوک سینه خیلی نزدیک کمر است؛ پنس کمر جلو کوتاه می‌ماند.");
+  add(M.wrist + E.ec > M.arm + E.ea, "wrist", "مچ آستین از بازو پهن‌تر است.");
+  add(M.waist > M.hip + 10, "waist", "دور کمر خیلی بیشتر از باسن است.");
+  add(M.hb !== null && M.hb > M.bust, "hb", "دور بالاسینه از دور سینه بیشتر است.");
+  add(b.back.C.x >= b.Qb - 2, "back", "پهنای پشت تقریباً به پهلو می‌رسد و جایی برای حلقه نمی‌ماند.");
+  add(b.front.C.x >= b.Qb - 2, "chest", "کارور جلو با دهانهٔ پنس تقریباً به پهلو می‌رسد و جایی برای حلقه نمی‌ماند.");
+  add(b.D > b.bl - 4, "bl", "گودی حلقه به خط کمر خیلی نزدیک است و پنس کمر جا نمی‌گیرد.");
+  add(M.dress < M.bl || M.shirt < M.bl, "dress", "یکی از قدها از قد بالاتنه کوتاه‌تر است.");
+  return out;
+}
+
+/** فرمول‌هایی که عددشان تجربی یا سلیقه‌ای است و باید روی متقال دیده شوند. */
+export const MUSLIN: { id: string; title: string; how: string }[] = [
+  { id: "square", title: "مقیاس چاپ", how: "هر دو ضلع مربع ۱۰×۱۰ را اندازه بگیر. اختلاف بیش از ۱ میلی‌متر یعنی چاپ روی ۱۰۰٪ نبوده است." },
+  { id: "depth", title: "گودی حلقه: سینه ÷ ۵ + آزادی", how: "دور حلقهٔ دوخته را با اندازهٔ بدن بسنج. بالا آوردن دست تا ۹۰ درجه نباید تنه را بالا بکشد." },
+  { id: "dart", title: "دهانهٔ پنس سینه از جدول", how: "جدول برای کاپ B است. اگر بالای سینه یا جلوی حلقه کیسه افتاد، «اصلاح پنس سینه» را کم یا زیاد کن." },
+  { id: "bp", title: "جای نوک سینه و پایان پنس", how: "نوک پنس دوخته باید ۲ تا ۲٫۵ سانت مانده به نوک سینه تمام شود." },
+  { id: "slope", title: "افت سرشانه: حلقه ÷ ۵", how: "چین مورب از گردن به سمت بازو یعنی شیب شانهٔ بدن با الگو فرق دارد." },
+  { id: "bustease", title: "آزادی واقعی در تراز نوک سینه", how: "پارچه روی نوک سینه نباید بکشد؛ عدد آن در کنترل نهایی هست." },
+  { id: "split", title: "تقسیم کاهش کمر: ۴۵٪ پهلو و ۵۵٪ پنس", how: "اگر پشت کمر کیسه دارد، «اختلاف پنس کمر» را بیشتر کن." },
+  { id: "hip", title: "منحنی پهلو از کمر تا باسن", how: "موج یا کشیدگی روی باسن یعنی بخشی از گشادی باید به وسط پشت یا برش عصایی برود." },
+  { id: "balance", title: "تعادل قد جلو و پشت", how: "خط کمر و لبهٔ پایین باید افقی بایستند. برای سینهٔ برجسته شاید ۱ تا ۱٫۵ سانت قد جلو لازم باشد." },
+  { id: "capease", title: "خورد آستین و تقسیم ۶۰ به ۴۰", how: "خورد باید بدون چین جا برود. پارچهٔ خشک خورد کمتری می‌خواهد." },
+];

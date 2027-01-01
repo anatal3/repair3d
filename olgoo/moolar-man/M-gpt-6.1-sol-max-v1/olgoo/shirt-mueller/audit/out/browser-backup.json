@@ -1,0 +1,384 @@
+{
+  "format": "olgoo-shirt-mueller",
+  "version": 1,
+  "exportedAt": "2027-01-01T20:49:05.041Z",
+  "projects": [
+    {
+      "version": 1,
+      "id": "9c104f75-1acb-4abb-b3f3-5d0f67f32614",
+      "name": "پیراهن آزمون کارگاه",
+      "table": "B",
+      "size": 54,
+      "fit": "regular",
+      "m": {
+        "height": 181,
+        "chest": 108,
+        "waist": 100,
+        "hip": 108,
+        "neck_girth": 42,
+        "neckline_girth": 45.5,
+        "sleeve_length": 65,
+        "shirt_length": 78,
+        "back_waist_length": 45.25,
+        "front_waist_length": 45.25,
+        "shoulder_length": 15.3,
+        "shoulder_drop": 3.5,
+        "bicep_girth": 35,
+        "wrist_girth": 18,
+        "waist_to_hip": 20,
+        "measured_scye_depth": 0,
+        "measured_back_width": 0,
+        "front_neck_depth": 9.75,
+        "back_neck_depth": 2
+      },
+      "p": {
+        "chest_half_ease": 7.5,
+        "waist_ease": 14,
+        "hip_ease": 14,
+        "bicep_ease": 4,
+        "cuff_ease": 5,
+        "cap_ease": 0.5,
+        "cap_subtract": 5,
+        "scye_ease": 1,
+        "scye_raise": 0.5,
+        "shoulder_shift": 2,
+        "yoke_depth": 10,
+        "cuff_height": 6,
+        "cuff_overlap": 2.5,
+        "pleat_intake": 2.5,
+        "pleat_count": 2,
+        "slit_length": 12,
+        "slit_offset": 7,
+        "tower_width": 2.5,
+        "underplacket_width": 3,
+        "placket_width": 3,
+        "overlap": 1.5,
+        "first_button": 6,
+        "button_spacing": 9.5,
+        "buttonhole_length": 1.3,
+        "collar_roll": 0.7,
+        "stand_height": 3.2,
+        "stand_front_height": 2.7,
+        "collar_width": 4.2,
+        "collar_tip": 1.5,
+        "hem_drop": 2,
+        "pocket_width": 13,
+        "pocket_height": 14,
+        "belly_share": 0.35,
+        "seam_main": 1,
+        "seam_hem": 2.5,
+        "back_ease_share": 0.25,
+        "scye_ease_share": 0.6,
+        "armhole_back_shape": 1,
+        "armhole_front_shape": 1.5,
+        "cap_front_shape": 0.55,
+        "cap_back_shape": 0.65,
+        "cap_front_ease_share": 0.4,
+        "front_notch_distance": 6,
+        "back_notch_distance": 6.5,
+        "collar_fall_roll": 1.2,
+        "stand_front_rise": 1.4,
+        "neck_curve_factor": 0.55228475,
+        "neck_min_ease": 1,
+        "abdomen_deduction": 0.75,
+        "pocket_cf_distance": 8.5,
+        "pocket_top_drop": 2.5
+      },
+      "provenance": {
+        "m.height": {
+          "kind": "document",
+          "reason": "از سند پیوست کاربر؛ متن کامل صفحهٔ ۴۹ به‌طور مستقل در دسترس نیست."
+        },
+        "m.chest": {
+          "kind": "document",
+          "reason": "اندازهٔ بدن، بدون آزادی؛ متر افقی زیر بغل."
+        },
+        "m.waist": {
+          "kind": "document",
+          "reason": "اندازهٔ بدن در کمر طبیعی؛ شکم را داخل نکشید."
+        },
+        "m.hip": {
+          "kind": "document",
+          "reason": "برجسته‌ترین قسمت نشیمن، بدون آزادی."
+        },
+        "m.neck_girth": {
+          "kind": "document",
+          "reason": "دور گردن بدن؛ با دور خط یقه متفاوت است. جدول A این ستون را ندارد."
+        },
+        "m.sleeve_length": {
+          "kind": "document",
+          "reason": "از سرشانه تا مچ؛ ارتفاع مچ از الگوی آستین کم می‌شود."
+        },
+        "m.shirt_length": {
+          "kind": "assumption",
+          "reason": "پیش‌فرض مستقل: ۰٫۴۳ قد کل، گرد شده؛ از مهرهٔ گردن تا پایین وسط پشت. روی بدن اندازه بگیرید."
+        },
+        "m.back_waist_length": {
+          "kind": "document",
+          "reason": "پیش‌فرض قد کل ÷ ۴؛ اندازهٔ واقعی بدن اولویت دارد."
+        },
+        "m.front_waist_length": {
+          "kind": "assumption",
+          "reason": "ابتدا برابر قد پشت. اختلاف با قد پشت به افزونهٔ طول CF زیر حلقه تبدیل می‌شود، نه جابه‌جایی شانه؛ بازسازی مهندسی و نیازمند پرو است."
+        },
+        "m.shoulder_length": {
+          "kind": "assumption",
+          "reason": "پیش‌فرض: سینه ÷ ۱۰ + ۴٫۵. اندازهٔ گردن تا استخوان سرشانه را جایگزین کنید."
+        },
+        "m.shoulder_drop": {
+          "kind": "assumption",
+          "reason": "افت عمودی ۳٫۵؛ طول مورب هر دو شانه دقیقاً از اندازهٔ سرشانه ساخته می‌شود."
+        },
+        "m.bicep_girth": {
+          "kind": "document",
+          "reason": "در A: برآورد مستقل ۰٫۲ سینه + ۱۳. در B: دادهٔ سند. اندازهٔ بدن توصیه می‌شود."
+        },
+        "m.wrist_girth": {
+          "kind": "document",
+          "reason": "جدول A فاقد این اندازه است؛ مقدار آغازین مستقل ۱۷٫۵ + ۰٫۱(سایز−۵۰)."
+        },
+        "m.neckline_girth": {
+          "kind": "document",
+          "reason": "A: گردن + ۳٫۵ به‌عنوان مرجع مستقل. B: ستون Ng سند. فقط برای مقایسه؛ یقه از هندسهٔ واقعی تنه ساخته می‌شود."
+        },
+        "m.waist_to_hip": {
+          "kind": "assumption",
+          "reason": "شروع از ۲۰؛ فاصلهٔ عمودی کمر طبیعی تا خط باسن را روی بدن بسنجید."
+        },
+        "m.measured_scye_depth": {
+          "kind": "document",
+          "reason": "صفر یعنی فرمول سینه ÷ ۱۰ + ۱۲؛ در غیر این صورت اندازهٔ بدن با نوار مقوایی استفاده می‌شود."
+        },
+        "m.measured_back_width": {
+          "kind": "document",
+          "reason": "صفر یعنی فرمول خام. مقدار غیرصفر، عرض کامل کتف بین دو حلقه است؛ در محاسبه نصف می‌شود."
+        },
+        "m.front_neck_depth": {
+          "kind": "assumption",
+          "reason": "پیش‌فرض گردن ÷ ۶ + ۲٫۷۵. شکل ربع‌بیضی بازسازی مهندسی است؛ مختصات صفحهٔ ۴۹ نیست."
+        },
+        "m.back_neck_depth": {
+          "kind": "assumption",
+          "reason": "گودی ۲ از خط پایه؛ پس از جابه‌جایی موازی شانه، منحنی پشت دوباره ساخته می‌شود."
+        },
+        "p.chest_half_ease": {
+          "kind": "document",
+          "reason": "جذب ۴–۶، معمولی ۶٫۵–۸٫۵ و آزاد حدود ۹؛ روی کل دور دو برابر است."
+        },
+        "p.waist_ease": {
+          "kind": "assumption",
+          "reason": "شروع جذب ۱۰، معمولی ۱۴، آزاد ۱۸؛ صرفاً هدف تمام‌شدهٔ قابل ویرایش."
+        },
+        "p.hip_ease": {
+          "kind": "assumption",
+          "reason": "ابهام سند حل‌نشده در منبع اولیه؛ ۱۶ روی کل دور قانون اجباری نیست. شروع ۱۰ / ۱۴ / ۱۸ و آزمون متقال."
+        },
+        "p.bicep_ease": {
+          "kind": "assumption",
+          "reason": "حداقل هدف عرض بازو؛ اگر با حلقه و تاج سازگار نباشد، صدور خروجی مسدود می‌شود."
+        },
+        "p.cuff_ease": {
+          "kind": "assumption",
+          "reason": "۵ برای راحتی مچ؛ هم‌پوشانی مچ جدا افزوده می‌شود."
+        },
+        "p.cap_ease": {
+          "kind": "assumption",
+          "reason": "شروع ۰٫۵ برای پارچهٔ پیراهنی؛ به جلو ۴۰٪ و پشت ۶۰٪، فقط بالای چرت‌ها تخصیص می‌یابد."
+        },
+        "p.cap_subtract": {
+          "kind": "assumption",
+          "reason": "فقط مقدار ۶ برای تاج تخت جذب از سند است؛ معمولی ۵ و آزاد ۷ فرض مهندسی‌اند، نه فرمول تأییدشدهٔ مولر."
+        },
+        "p.scye_ease": {
+          "kind": "assumption",
+          "reason": "جذب ۰، معمولی ۱، آزاد ۲؛ پارامتر طراحی و نیازمند پرو."
+        },
+        "p.scye_raise": {
+          "kind": "document",
+          "reason": "عمق نهایی حلقهٔ پیراهن: Sd منهای ۰ تا ۱؛ پیش‌فرض ۰٫۵."
+        },
+        "p.shoulder_shift": {
+          "kind": "document",
+          "reason": "انتقال موازی ۲ از سند؛ در این بازسازی جهت عمودی استفاده می‌شود، نه افست عمود بر شانه."
+        },
+        "p.yoke_depth": {
+          "kind": "document",
+          "reason": "نمونهٔ ۱۰ از سند؛ محل برش یوک افقی است و دو لبه از یک مسیر مشترک ساخته می‌شوند."
+        },
+        "p.cuff_height": {
+          "kind": "source",
+          "reason": "۶ در نمونهٔ رسمی پیراهن رگلان آزاد؛ برای این مدل اقتباس شده است.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        "p.cuff_overlap": {
+          "kind": "assumption",
+          "reason": "۲٫۵؛ از دهانهٔ دوخت جدا است. محل دکمه و جادکمه مشخص می‌شود."
+        },
+        "p.pleat_intake": {
+          "kind": "source",
+          "reason": "دو پیلی با گودی ۲٫۵ در مقالهٔ رسمی؛ قابل تغییر برای پرو.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        "p.pleat_count": {
+          "kind": "source",
+          "reason": "دو پیلی در نمونهٔ رسمی.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        "p.slit_length": {
+          "kind": "source",
+          "reason": "چاک ۱۲ در نمونهٔ رسمی پیراهن آزاد.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        "p.slit_offset": {
+          "kind": "assumption",
+          "reason": "۷ از لبهٔ مچِ پشت؛ جملهٔ ناقص ۲٫۵ سند به قانون عمومی تبدیل نشده است."
+        },
+        "p.tower_width": {
+          "kind": "assumption",
+          "reason": "۲٫۵ تمام‌شده؛ پوستهٔ بازشده دو پهنا + ۲، با نوک ۲٫۵ و خط اتصال به طول چاک."
+        },
+        "p.underplacket_width": {
+          "kind": "assumption",
+          "reason": "نوار بازشدهٔ ۳، با خط تای وسط؛ هندسهٔ اجرایی باید در متقال آزموده شود."
+        },
+        "p.placket_width": {
+          "kind": "document",
+          "reason": "۳؛ روکش چپ سه پهنا، روکش راست دو پهنا. روکش‌ها به لبهٔ موجود وصل می‌شوند و به دور لباس افزوده نمی‌شوند."
+        },
+        "p.overlap": {
+          "kind": "document",
+          "reason": "۱٫۵ در هر جلو؛ اندازه‌گیری دورها همواره تا CF و بدون شمارش هم‌پوشانی است."
+        },
+        "p.first_button": {
+          "kind": "document",
+          "reason": "۶ زیر نقطهٔ یقه روی CF؛ منطبق با مقالهٔ رسمی تاکسیدو.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-dress-shirts-for-musicians-conductors/"
+        },
+        "p.button_spacing": {
+          "kind": "document",
+          "reason": "۹٫۵ در مدل تاکسیدو؛ فاصلهٔ ۹٫۲ مدل پیلی‌دار دیگری است و مخلوط نشده است.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-dress-shirts-for-musicians-conductors/"
+        },
+        "p.buttonhole_length": {
+          "kind": "assumption",
+          "reason": "۱٫۳؛ با قطر دکمه و ضخامت پارچه تطبیق دهید."
+        },
+        "p.collar_roll": {
+          "kind": "document",
+          "reason": "۰٫۷ در پشت و ۱٫۴ در جلو؛ طول نهایی فقط با جابه‌جایی CB تصحیح می‌شود."
+        },
+        "p.stand_height": {
+          "kind": "source",
+          "reason": "۳٫۲ در نمونهٔ رسمی یقهٔ دو تکه.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        "p.stand_front_height": {
+          "kind": "source",
+          "reason": "۲٫۷ در نمونهٔ رسمی یقهٔ دو تکه؛ یقهٔ تاکسیدو مدل متفاوتی است.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        "p.collar_width": {
+          "kind": "source",
+          "reason": "۴٫۲ از مقالهٔ رسمی؛ شکل نوک و کنترل‌های بزیهٔ این برنامه فرض مهندسی است.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        "p.collar_tip": {
+          "kind": "assumption",
+          "reason": "۱٫۵؛ فرم برگردان آزمایشی است و جای مختصات منتشرنشدهٔ مولر را نمی‌گیرد."
+        },
+        "p.hem_drop": {
+          "kind": "assumption",
+          "reason": "۲ در وسط پشت؛ قد پیراهن شامل این افت است."
+        },
+        "p.pocket_width": {
+          "kind": "assumption",
+          "reason": "شروع ۱۳؛ جیب وصله‌ای پنج‌ضلعی مستقل با محل نصب روی جلوی چپ."
+        },
+        "p.pocket_height": {
+          "kind": "assumption",
+          "reason": "شروع ۱۴؛ نوک جیب ۲ بالاتر از اضلاع است. سجاف بالای جیب در لایهٔ جای دوخت اعمال می‌شود."
+        },
+        "p.belly_share": {
+          "kind": "assumption",
+          "reason": "جابجایی ثابت عرض از پشت به جلو = max(کمر−سینه،۰) × سهم ÷ ۴. این بلوک رسمی اندام شکم‌دار نیست."
+        },
+        "p.seam_main": {
+          "kind": "assumption",
+          "reason": "۱؛ فقط پس از ساخت الگوی خالص، با افست مستقل اضافه می‌شود. روی خط دولا صفر است."
+        },
+        "p.seam_hem": {
+          "kind": "assumption",
+          "reason": "۲٫۵؛ پوش هندسی مستقل، در راستای عمودی پایین تنه و بالای جیب."
+        },
+        "p.neck_min_ease": {
+          "kind": "assumption",
+          "reason": "حداقل ۱ روی کل خط یقه برای جلوگیری از یقهٔ تنگ؛ با تغییر گودی یقه کنترل کنید، نه با افزایش پنهان طول پایه."
+        },
+        "p.abdomen_deduction": {
+          "kind": "document",
+          "reason": "Abw = Wg/4 − ۰٫۵ تا ۱؛ اگر از Cw کمتر شد همان Cw در راهنما استفاده می‌شود."
+        },
+        "p.pocket_cf_distance": {
+          "kind": "assumption",
+          "reason": "۸٫۵ از CF تا لبهٔ داخلی جیب؛ محل نهایی باید روی متقال تعیین شود."
+        },
+        "p.pocket_top_drop": {
+          "kind": "assumption",
+          "reason": "۲٫۵ پایین‌تر از خط سینه؛ سراسر جیب باید در مرز واقعی جلوی چپ بگنجد."
+        },
+        "p.back_ease_share": {
+          "kind": "assumption",
+          "reason": "شروع ۰٫۲۵ از آزادی نصف سینه؛ سهم جلو باقی‌ماندهٔ پشت و حلقه است."
+        },
+        "p.scye_ease_share": {
+          "kind": "assumption",
+          "reason": "شروع ۰٫۶؛ مجموع سهم پشت و حلقه باید کمتر از ۱ باشد."
+        },
+        "p.armhole_back_shape": {
+          "kind": "assumption",
+          "reason": "۱ از خط کارور به داخل؛ بزیهٔ دو قسمتی با مماس افقی در زیر بغل، بازسازی مهندسی است."
+        },
+        "p.armhole_front_shape": {
+          "kind": "assumption",
+          "reason": "۱٫۵ از خط راهنمای جلو؛ برای پرو قابل ویرایش است."
+        },
+        "p.cap_front_shape": {
+          "kind": "assumption",
+          "reason": "ارتفاع کنترل زیر بغلِ جلو نسبت به ارتفاع تاج؛ عرض مجدداً از طول دوخت حل می‌شود."
+        },
+        "p.cap_back_shape": {
+          "kind": "assumption",
+          "reason": "ارتفاع کنترل سمت پشت نسبت به ارتفاع تاج؛ تفاوت جلو و پشت آگاهانه است."
+        },
+        "p.cap_front_ease_share": {
+          "kind": "assumption",
+          "reason": "شروع ۴۰٪ خورد برای جلو و باقی برای پشت؛ زیر چرت‌ها خورد صفر می‌ماند."
+        },
+        "p.front_notch_distance": {
+          "kind": "assumption",
+          "reason": "طول کمانی ۶ روی هر دو خط دوخت، نه فاصلهٔ مستقیم."
+        },
+        "p.back_notch_distance": {
+          "kind": "assumption",
+          "reason": "طول کمانی ۶٫۵ روی حلقه و تاج؛ چرت دوم علامت تشخیص پشت است."
+        },
+        "p.collar_fall_roll": {
+          "kind": "source",
+          "reason": "۱٫۲ از نمونهٔ یقهٔ رسمی؛ شکل منحنی این پیاده‌سازی فرض است.",
+          "url": "https://www.muellerundsohn.com/en/allgemein/pattern-construction-for-shirts/"
+        },
+        "p.stand_front_rise": {
+          "kind": "document",
+          "reason": "۱٫۴ از سند و نمونهٔ تاکسیدو؛ در یقهٔ دو تکهٔ این برنامه اقتباس شده است."
+        },
+        "p.neck_curve_factor": {
+          "kind": "assumption",
+          "reason": "تقریب بزیهٔ ربع‌بیضی با ۰٫۵۵۲۲۸۴۷۵؛ هندسهٔ بازسازی، نه مختصات منتشرنشدهٔ کتاب."
+        }
+      },
+      "seamEnabled": true,
+      "pocketEnabled": true,
+      "updatedAt": "2027-01-01T20:49:04.794Z"
+    }
+  ]
+}

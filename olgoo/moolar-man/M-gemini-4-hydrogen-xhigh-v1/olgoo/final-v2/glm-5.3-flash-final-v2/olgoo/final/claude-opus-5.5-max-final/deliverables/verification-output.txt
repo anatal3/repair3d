@@ -1,0 +1,56 @@
+== geo.mjs (final)
+DEFAULT {"bad":[],"AH":"44.660","shoulder":"0.000","capEaseErr":"0.000","closeErr":"0.000","chestTarget":36,"chestClosedPoint":"36.000","chestClosedMin":"35.528","app":"۳۶٫۰۰ ok","dipB":"0.000","dipF":"0.000"}
+BUST122 chest42.5 42.500 39.784 ۴۲٫۵۰ ok
+indep {"n":700,"red":215,"nan":0,"cross":0,"crossNoRed":0,"open":0,"sh":0,"cap":0,"sides":0,"chestShort05":0,"worstChest":7.105427357601002e-15,"dipB":78,"dipF":17,"dipBmax":0.567300930915767,"dipFmax":0.8780193196273416,"inBmax":2.9829833310654337,"inFmax":0.8780193196273416}
+corr {"n":700,"red":89,"nan":0,"cross":0,"crossNoRed":0,"open":0,"sh":0,"cap":0,"sides":0,"chestShort05":0,"worstChest":7.105427357601002e-15,"dipB":142,"dipF":5,"dipBmax":0.7165123688103172,"dipFmax":0.36481165810213056,"inBmax":4.289639124783047,"inFmax":0.36481165810213056}
+full {"n":700,"red":530,"nan":0,"cross":86,"crossNoRed":0,"open":0,"sh":0,"cap":22,"sides":0,"chestShort05":0,"worstChest":1.4210854715202004e-14,"dipB":82,"dipF":69,"dipBmax":0.9120233459020248,"dipFmax":2.635102094279123,"inBmax":14.683431831033808,"inFmax":14.921736217143053}
+
+== repro.mjs base vs final
+-- base
+longname "A4" min ink x on summary pages (mm): -44.91
+longname {"w":148,"h":210} min ink x on summary pages (mm): -31.65
+map pages: 104
+grain below cut edge (cut=waist): 55 lines in 400 bodies, worst 3.42 cm
+length labels for shirt 72.5 / dress 101.5: قد شومیز ۷۳ | قد لباس ۱۰۲
+map numbers wider/taller than their cell: {"w":148,"h":210} 41 of 100 scale 0.0501
+map numbers wider/taller than their cell: "A4" 0 of 57 scale 0.0470
+-- final
+longname "A4" min ink x on summary pages (mm): 15.00
+longname {"w":148,"h":210} min ink x on summary pages (mm): 10.17
+map pages: 104
+grain below cut edge (cut=waist): 0 lines in 400 bodies, worst 0.00 cm
+length labels for shirt 72.5 / dress 101.5: قد شومیز ۷۲٫۵ | قد لباس ۱۰۱٫۵
+map numbers wider/taller than their cell: {"w":148,"h":210} 41 of 100 scale 0.0501
+map numbers wider/taller than their cell: "A4" 0 of 57 scale 0.0470
+
+== sabcheck.mjs (planted errors)
+sabotage 1: square 100.300x100.000, sizeErr 0.000 mm -> CAUGHT
+sabotage 2: square 100.000x100.000, sizeErr 0.200 mm -> CAUGHT
+sabotage 3: red rows in app audit: sh=۱۴٫۰۰ و ۱۴٫۳۰ -> CAUGHT
+sabotage 4: red rows in app audit: chest=۳۵٫۵۲ -> CAUGHT
+
+== t8.mjs (final), sections 1-2
+۱) A4/A3 نهایی در برابر old-v1: 0 فایل بایت‌به‌بایت یکسان، 22 متفاوت
+   default/A4: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   default/A3: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   seam/A4: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   seam/A3: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   seam+cb+fit/A4: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   seam+cb+fit/A3: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   dress/A4: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   dress/A3: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   waistcut/A4: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   waistcut/A3: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   plain/A4: 208 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   plain/A3: 104 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   small/A4: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   small/A3: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   big/A4: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   big/A3: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   backonly/A4: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   backonly/A3: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   hb/A4: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   hb/A3: 0 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   longname/A4: 1 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+   longname/A3: 1 خط متفاوت؛ فقط ماتریس اندازهٔ خط نام: false
+۲) جاروب نهایی: {"files":211,"pages":5841,"tilePages":5116,"sizeErr":0.000016388888980145566,"multiSize":0,"scaleErr":2.5056579033844173e-10,"sq":2.5000318260026688e-8,"sqOut":0,"rulerErr":0,"rulers":5116,"asm":0.0010000000003174137,"lost":0,"inkLost":0,"bboxOut":0,"inkErr":0.0024856657568357965,"refPts":9686257,"inkPts":15968029,"notes":0,"extra":0,"tapeFalse":0,"tapeTrue":279,"tapePlain":0,"minX":10.0000000025,"bad":0}

@@ -1,0 +1,1246 @@
+{
+  "generatedAt": "2027-01-01T20:46:00.709Z",
+  "durationSeconds": 105.871,
+  "status": "passed",
+  "geometryCases": 237,
+  "geometryAssertions": 27390,
+  "tilePlans": 15390,
+  "pdfDocuments": 200,
+  "pdfPages": 7223,
+  "pdfAssertions": 49115,
+  "guardAssertions": 9,
+  "totalGeometryCases": 237,
+  "maxErrorsCm": {
+    "chest": 0,
+    "waist": 1.4210854715202004e-14,
+    "hip": 1.4210854715202004e-14,
+    "halfEase": 0,
+    "abdomen": 0,
+    "frontBalance": 0,
+    "collarBody": 4.778399897986674e-12,
+    "collarFall": 1.4548362514688051e-11,
+    "cap": 2.0716512949547905e-9,
+    "capFront": 1.0527756444389524e-10,
+    "capBack": 2.0088037899768096e-9,
+    "capHeight": 4.0248693267130875e-11,
+    "cuff": 3.552713678800501e-15,
+    "cuffWrist": 0,
+    "closedCuff": 0,
+    "standClosureCF": 0,
+    "pairedSeam": 0,
+    "frontNotch": 9.194119421351843e-7,
+    "backNotch": 2.5007947002109177e-7
+  },
+  "threshold112": {
+    "at112": {
+      "back": 21.400000000000002,
+      "scye": 13.200000000000001,
+      "front": 21.400000000000002
+    },
+    "above112": {
+      "back": 21.7000001,
+      "scye": 13.2000001,
+      "front": 21.1000003
+    },
+    "backJump": 0.3000000999999983,
+    "frontJump": -0.29999970000000076,
+    "policy": "literal piecewise formulas, no silent smoothing"
+  },
+  "pdfResults": [
+    {
+      "case": "A-44-slim-cut",
+      "paper": "A4",
+      "pages": 46,
+      "bytes": 1287504
+    },
+    {
+      "case": "A-44-slim-cut",
+      "paper": "A3",
+      "pages": 27,
+      "bytes": 822482
+    },
+    {
+      "case": "A-44-slim-cut",
+      "paper": "500x700",
+      "pages": 17,
+      "bytes": 582948
+    },
+    {
+      "case": "A-44-regular-cut",
+      "paper": "A4",
+      "pages": 46,
+      "bytes": 1289148
+    },
+    {
+      "case": "A-44-regular-cut",
+      "paper": "A3",
+      "pages": 27,
+      "bytes": 824140
+    },
+    {
+      "case": "A-44-regular-cut",
+      "paper": "500x700",
+      "pages": 17,
+      "bytes": 584594
+    },
+    {
+      "case": "A-44-loose-cut",
+      "paper": "A4",
+      "pages": 46,
+      "bytes": 1287277
+    },
+    {
+      "case": "A-44-loose-cut",
+      "paper": "A3",
+      "pages": 29,
+      "bytes": 880969
+    },
+    {
+      "case": "A-44-loose-cut",
+      "paper": "500x700",
+      "pages": 17,
+      "bytes": 582782
+    },
+    {
+      "case": "A-46-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1390407
+    },
+    {
+      "case": "A-46-slim-cut",
+      "paper": "A3",
+      "pages": 31,
+      "bytes": 925882
+    },
+    {
+      "case": "A-46-slim-cut",
+      "paper": "500x700",
+      "pages": 18,
+      "bytes": 613699
+    },
+    {
+      "case": "A-46-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1391531
+    },
+    {
+      "case": "A-46-regular-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 983871
+    },
+    {
+      "case": "A-46-regular-cut",
+      "paper": "500x700",
+      "pages": 18,
+      "bytes": 614787
+    },
+    {
+      "case": "A-46-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1389565
+    },
+    {
+      "case": "A-46-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 981904
+    },
+    {
+      "case": "A-46-loose-cut",
+      "paper": "500x700",
+      "pages": 18,
+      "bytes": 612830
+    },
+    {
+      "case": "A-48-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1382619
+    },
+    {
+      "case": "A-48-slim-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 977536
+    },
+    {
+      "case": "A-48-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 658758
+    },
+    {
+      "case": "A-48-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1383200
+    },
+    {
+      "case": "A-48-regular-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 978194
+    },
+    {
+      "case": "A-48-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 659340
+    },
+    {
+      "case": "A-48-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1382030
+    },
+    {
+      "case": "A-48-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 976990
+    },
+    {
+      "case": "A-48-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 676683
+    },
+    {
+      "case": "A-50-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1386824
+    },
+    {
+      "case": "A-50-slim-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 980278
+    },
+    {
+      "case": "A-50-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 660085
+    },
+    {
+      "case": "A-50-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1388270
+    },
+    {
+      "case": "A-50-regular-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 981731
+    },
+    {
+      "case": "A-50-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 661514
+    },
+    {
+      "case": "A-50-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1386323
+    },
+    {
+      "case": "A-50-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 979788
+    },
+    {
+      "case": "A-50-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 678339
+    },
+    {
+      "case": "A-52-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1387986
+    },
+    {
+      "case": "A-52-slim-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 981062
+    },
+    {
+      "case": "A-52-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 660749
+    },
+    {
+      "case": "A-52-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1389293
+    },
+    {
+      "case": "A-52-regular-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 982285
+    },
+    {
+      "case": "A-52-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 662026
+    },
+    {
+      "case": "A-52-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1387628
+    },
+    {
+      "case": "A-52-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 980690
+    },
+    {
+      "case": "A-52-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 679048
+    },
+    {
+      "case": "A-54-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1391397
+    },
+    {
+      "case": "A-54-slim-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 982899
+    },
+    {
+      "case": "A-54-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 661719
+    },
+    {
+      "case": "A-54-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1393000
+    },
+    {
+      "case": "A-54-regular-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 984503
+    },
+    {
+      "case": "A-54-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 663326
+    },
+    {
+      "case": "A-54-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1391096
+    },
+    {
+      "case": "A-54-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 982619
+    },
+    {
+      "case": "A-54-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 680170
+    },
+    {
+      "case": "A-56-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1390856
+    },
+    {
+      "case": "A-56-slim-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 997317
+    },
+    {
+      "case": "A-56-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 661666
+    },
+    {
+      "case": "A-56-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1391956
+    },
+    {
+      "case": "A-56-regular-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 998405
+    },
+    {
+      "case": "A-56-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 662733
+    },
+    {
+      "case": "A-56-loose-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1599448
+    },
+    {
+      "case": "A-56-loose-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 997448
+    },
+    {
+      "case": "A-56-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 680562
+    },
+    {
+      "case": "A-58-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1383394
+    },
+    {
+      "case": "A-58-slim-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 992454
+    },
+    {
+      "case": "A-58-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 658816
+    },
+    {
+      "case": "A-58-regular-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1591968
+    },
+    {
+      "case": "A-58-regular-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 993675
+    },
+    {
+      "case": "A-58-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 660019
+    },
+    {
+      "case": "A-58-loose-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1590354
+    },
+    {
+      "case": "A-58-loose-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 992071
+    },
+    {
+      "case": "A-58-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 676979
+    },
+    {
+      "case": "A-60-slim-cut",
+      "paper": "A4",
+      "pages": 60,
+      "bytes": 1634708
+    },
+    {
+      "case": "A-60-slim-cut",
+      "paper": "A3",
+      "pages": 36,
+      "bytes": 1053809
+    },
+    {
+      "case": "A-60-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 659939
+    },
+    {
+      "case": "A-60-regular-cut",
+      "paper": "A4",
+      "pages": 60,
+      "bytes": 1635851
+    },
+    {
+      "case": "A-60-regular-cut",
+      "paper": "A3",
+      "pages": 36,
+      "bytes": 1054968
+    },
+    {
+      "case": "A-60-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 661137
+    },
+    {
+      "case": "A-60-loose-cut",
+      "paper": "A4",
+      "pages": 60,
+      "bytes": 1634218
+    },
+    {
+      "case": "A-60-loose-cut",
+      "paper": "A3",
+      "pages": 36,
+      "bytes": 1053331
+    },
+    {
+      "case": "A-60-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 678107
+    },
+    {
+      "case": "A-62-slim-cut",
+      "paper": "A4",
+      "pages": 60,
+      "bytes": 1635397
+    },
+    {
+      "case": "A-62-slim-cut",
+      "paper": "A3",
+      "pages": 36,
+      "bytes": 1054289
+    },
+    {
+      "case": "A-62-slim-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 678706
+    },
+    {
+      "case": "A-62-regular-cut",
+      "paper": "A4",
+      "pages": 60,
+      "bytes": 1636802
+    },
+    {
+      "case": "A-62-regular-cut",
+      "paper": "A3",
+      "pages": 36,
+      "bytes": 1055706
+    },
+    {
+      "case": "A-62-regular-cut",
+      "paper": "500x700",
+      "pages": 23,
+      "bytes": 733135
+    },
+    {
+      "case": "A-62-loose-cut",
+      "paper": "A4",
+      "pages": 64,
+      "bytes": 1719824
+    },
+    {
+      "case": "A-62-loose-cut",
+      "paper": "A3",
+      "pages": 36,
+      "bytes": 1053798
+    },
+    {
+      "case": "A-62-loose-cut",
+      "paper": "500x700",
+      "pages": 23,
+      "bytes": 731175
+    },
+    {
+      "case": "A-64-slim-cut",
+      "paper": "A4",
+      "pages": 60,
+      "bytes": 1641144
+    },
+    {
+      "case": "A-64-slim-cut",
+      "paper": "A3",
+      "pages": 36,
+      "bytes": 1057502
+    },
+    {
+      "case": "A-64-slim-cut",
+      "paper": "500x700",
+      "pages": 23,
+      "bytes": 733633
+    },
+    {
+      "case": "A-64-regular-cut",
+      "paper": "A4",
+      "pages": 64,
+      "bytes": 1727651
+    },
+    {
+      "case": "A-64-regular-cut",
+      "paper": "A3",
+      "pages": 36,
+      "bytes": 1058830
+    },
+    {
+      "case": "A-64-regular-cut",
+      "paper": "500x700",
+      "pages": 23,
+      "bytes": 735001
+    },
+    {
+      "case": "A-64-loose-cut",
+      "paper": "A4",
+      "pages": 64,
+      "bytes": 1725889
+    },
+    {
+      "case": "A-64-loose-cut",
+      "paper": "A3",
+      "pages": 36,
+      "bytes": 1057119
+    },
+    {
+      "case": "A-64-loose-cut",
+      "paper": "500x700",
+      "pages": 23,
+      "bytes": 733282
+    },
+    {
+      "case": "B-44-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1398842
+    },
+    {
+      "case": "B-44-slim-cut",
+      "paper": "A3",
+      "pages": 31,
+      "bytes": 930647
+    },
+    {
+      "case": "B-44-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 664698
+    },
+    {
+      "case": "B-44-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1400616
+    },
+    {
+      "case": "B-44-regular-cut",
+      "paper": "A3",
+      "pages": 31,
+      "bytes": 932444
+    },
+    {
+      "case": "B-44-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 666493
+    },
+    {
+      "case": "B-44-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1398694
+    },
+    {
+      "case": "B-44-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 987680
+    },
+    {
+      "case": "B-44-loose-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 664577
+    },
+    {
+      "case": "B-46-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1399489
+    },
+    {
+      "case": "B-46-slim-cut",
+      "paper": "A3",
+      "pages": 31,
+      "bytes": 931609
+    },
+    {
+      "case": "B-46-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 665646
+    },
+    {
+      "case": "B-46-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1400587
+    },
+    {
+      "case": "B-46-regular-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 989625
+    },
+    {
+      "case": "B-46-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 666692
+    },
+    {
+      "case": "B-46-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1398654
+    },
+    {
+      "case": "B-46-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 987702
+    },
+    {
+      "case": "B-46-loose-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 664784
+    },
+    {
+      "case": "B-48-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1392738
+    },
+    {
+      "case": "B-48-slim-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 984222
+    },
+    {
+      "case": "B-48-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 662718
+    },
+    {
+      "case": "B-48-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1393361
+    },
+    {
+      "case": "B-48-regular-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 984915
+    },
+    {
+      "case": "B-48-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 663339
+    },
+    {
+      "case": "B-48-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1392172
+    },
+    {
+      "case": "B-48-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 983692
+    },
+    {
+      "case": "B-48-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 680860
+    },
+    {
+      "case": "B-50-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1396535
+    },
+    {
+      "case": "B-50-slim-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 986603
+    },
+    {
+      "case": "B-50-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 663931
+    },
+    {
+      "case": "B-50-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1397984
+    },
+    {
+      "case": "B-50-regular-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 988063
+    },
+    {
+      "case": "B-50-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 665359
+    },
+    {
+      "case": "B-50-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1396044
+    },
+    {
+      "case": "B-50-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 986135
+    },
+    {
+      "case": "B-50-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 682416
+    },
+    {
+      "case": "B-52-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1397449
+    },
+    {
+      "case": "B-52-slim-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 987165
+    },
+    {
+      "case": "B-52-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 664584
+    },
+    {
+      "case": "B-52-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1398822
+    },
+    {
+      "case": "B-52-regular-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 988462
+    },
+    {
+      "case": "B-52-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 665928
+    },
+    {
+      "case": "B-52-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1397190
+    },
+    {
+      "case": "B-52-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 986866
+    },
+    {
+      "case": "B-52-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 683241
+    },
+    {
+      "case": "B-54-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1400056
+    },
+    {
+      "case": "B-54-slim-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 988500
+    },
+    {
+      "case": "B-54-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 664807
+    },
+    {
+      "case": "B-54-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1402161
+    },
+    {
+      "case": "B-54-regular-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 990637
+    },
+    {
+      "case": "B-54-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 666904
+    },
+    {
+      "case": "B-54-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1400181
+    },
+    {
+      "case": "B-54-loose-cut",
+      "paper": "A3",
+      "pages": 33,
+      "bytes": 988632
+    },
+    {
+      "case": "B-54-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 683877
+    },
+    {
+      "case": "B-56-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1398529
+    },
+    {
+      "case": "B-56-slim-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 1002347
+    },
+    {
+      "case": "B-56-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 664454
+    },
+    {
+      "case": "B-56-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1400126
+    },
+    {
+      "case": "B-56-regular-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 1003897
+    },
+    {
+      "case": "B-56-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 666013
+    },
+    {
+      "case": "B-56-loose-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1398958
+    },
+    {
+      "case": "B-56-loose-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 1002747
+    },
+    {
+      "case": "B-56-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 683806
+    },
+    {
+      "case": "B-58-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1392651
+    },
+    {
+      "case": "B-58-slim-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 998581
+    },
+    {
+      "case": "B-58-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 662420
+    },
+    {
+      "case": "B-58-regular-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1393597
+    },
+    {
+      "case": "B-58-regular-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 999514
+    },
+    {
+      "case": "B-58-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 663346
+    },
+    {
+      "case": "B-58-loose-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1601389
+    },
+    {
+      "case": "B-58-loose-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 998340
+    },
+    {
+      "case": "B-58-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 680866
+    },
+    {
+      "case": "B-60-slim-cut",
+      "paper": "A4",
+      "pages": 50,
+      "bytes": 1394213
+    },
+    {
+      "case": "B-60-slim-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 999462
+    },
+    {
+      "case": "B-60-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 662809
+    },
+    {
+      "case": "B-60-regular-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1604942
+    },
+    {
+      "case": "B-60-regular-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 1000917
+    },
+    {
+      "case": "B-60-regular-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 664195
+    },
+    {
+      "case": "B-60-loose-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1603639
+    },
+    {
+      "case": "B-60-loose-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 999590
+    },
+    {
+      "case": "B-60-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 681735
+    },
+    {
+      "case": "B-62-slim-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1604218
+    },
+    {
+      "case": "B-62-slim-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 1000318
+    },
+    {
+      "case": "B-62-slim-cut",
+      "paper": "500x700",
+      "pages": 20,
+      "bytes": 663717
+    },
+    {
+      "case": "B-62-regular-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1605924
+    },
+    {
+      "case": "B-62-regular-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 1001952
+    },
+    {
+      "case": "B-62-regular-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 684067
+    },
+    {
+      "case": "B-62-loose-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1603662
+    },
+    {
+      "case": "B-62-loose-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 999743
+    },
+    {
+      "case": "B-62-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 681932
+    },
+    {
+      "case": "B-64-slim-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1609580
+    },
+    {
+      "case": "B-64-slim-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 1003480
+    },
+    {
+      "case": "B-64-slim-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 684611
+    },
+    {
+      "case": "B-64-regular-cut",
+      "paper": "A4",
+      "pages": 58,
+      "bytes": 1610709
+    },
+    {
+      "case": "B-64-regular-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 1004647
+    },
+    {
+      "case": "B-64-regular-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 685756
+    },
+    {
+      "case": "B-64-loose-cut",
+      "paper": "A4",
+      "pages": 61,
+      "bytes": 1663032
+    },
+    {
+      "case": "B-64-loose-cut",
+      "paper": "A3",
+      "pages": 34,
+      "bytes": 1002812
+    },
+    {
+      "case": "B-64-loose-cut",
+      "paper": "500x700",
+      "pages": 21,
+      "bytes": 683935
+    }
+  ],
+  "failures": [],
+  "limitations": [
+    "Independent path lengths use composite Simpson integration (512 subintervals); net self-intersection uses 80 samples per cubic. Cut lines are actual offset polygon edges.",
+    "PDF tests inspect physical units, actual curve operators, Form BBox, calibration and complete tile-union coverage. No physical printer or paper measurements were performed.",
+    "Toile, fit, fabric behaviour, true p.49 Müller coordinates, official belly block, complete placket folding and tower-placket sewing remain unverified.",
+    "Hip ease is an editable engineering choice, not a verified universal Müller minimum."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "generated": "2027-01-01T21:05:55.007Z",
+  "failed": 0,
+  "checkedLabels": 256,
+  "checkedSamples": 26456,
+  "headerPages": 534,
+  "results": [
+    {
+      "fixture": "A4",
+      "pages": 50,
+      "pieces": 13,
+      "checkedLabelLines": 32
+    },
+    {
+      "fixture": "A3",
+      "pages": 32,
+      "pieces": 13,
+      "checkedLabelLines": 32
+    },
+    {
+      "fixture": "custom-350x500",
+      "pages": 23,
+      "pieces": 13,
+      "checkedLabelLines": 32
+    },
+    {
+      "fixture": "custom-148x210",
+      "pages": 91,
+      "pieces": 13,
+      "checkedLabelLines": 32
+    },
+    {
+      "fixture": "custom-210x148",
+      "pages": 99,
+      "pieces": 13,
+      "checkedLabelLines": 32
+    },
+    {
+      "fixture": "large-B64-loose",
+      "pages": 15,
+      "pieces": 13,
+      "checkedLabelLines": 32
+    },
+    {
+      "fixture": "custom-148x210-margin20",
+      "pages": 133,
+      "pieces": 13,
+      "checkedLabelLines": 32
+    },
+    {
+      "fixture": "custom-210x148-margin12",
+      "pages": 107,
+      "pieces": 13,
+      "checkedLabelLines": 32
+    }
+  ],
+  "method": "Actual PDF.js text transforms, embedded-font ascent/descent bounds, and union of actual tile clipping rectangles. Bounds are conservative and sampled at <=1 mm."
+}

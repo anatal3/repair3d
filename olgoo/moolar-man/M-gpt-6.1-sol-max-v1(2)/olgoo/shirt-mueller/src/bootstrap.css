@@ -1,0 +1,126 @@
+.olgoo-bootstrap {
+  box-sizing: border-box;
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+  background: #f5f5ef;
+  color: #364c36;
+  font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+  line-height: 2;
+}
+.olgoo-bootstrap-content {
+  width: 600px;
+  max-width: 100%;
+}
+.olgoo-bootstrap-brand {
+  font-size: 42px;
+  font-weight: 700;
+  color: #355f46;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.olgoo-bootstrap-brand > span {
+  width: 7px;
+  height: 7px;
+  background: #a1aa7e;
+  border-radius: 50%;
+}
+.olgoo-bootstrap-eyebrow {
+  font-size: 12px;
+  color: #8c987e;
+  margin: 5px 0 28px;
+}
+.olgoo-bootstrap h1 {
+  font-size: 24px;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+.olgoo-bootstrap p:not(.olgoo-bootstrap-eyebrow) {
+  font-size: 14px;
+  margin: 0;
+  color: #76816a;
+}
+.olgoo-bootstrap small {
+  display: block;
+  font-size: 11px;
+  color: #99a28d;
+  margin-top: 30px;
+}
+.olgoo-bootstrap-progress {
+  width: 100%;
+  height: 3px;
+  background: #e1e7d7;
+  overflow: hidden;
+  margin-top: 25px;
+}
+.olgoo-bootstrap-progress > span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: #799366;
+  animation: olgoo-loading 1.7s ease-in-out infinite alternate;
+}
+.olgoo-bootstrap-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+  align-items: center;
+}
+.olgoo-bootstrap-actions button,
+.olgoo-bootstrap-actions a {
+  box-sizing: border-box;
+  border: 1px solid #ccd6bf;
+  border-radius: 6px;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  background: #fcfdf6;
+  color: #526f44;
+}
+.olgoo-bootstrap-actions button:first-child {
+  background: #355f46;
+  color: #fffdf3;
+  border-color: #355f46;
+}
+.olgoo-bootstrap-details {
+  margin-top: 24px;
+  border-top: 1px solid #dde4d3;
+  padding-top: 15px;
+  color: #82916f;
+  font-size: 12px;
+}
+.olgoo-bootstrap-details summary {
+  cursor: pointer;
+}
+.olgoo-bootstrap-details pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 12px 0;
+  color: #96714f;
+  font-family: monospace;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.olgoo-bootstrap .olgoo-bootstrap-notice {
+  margin-top: 18px !important;
+  font-size: 12px !important;
+}
+@keyframes olgoo-loading {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-180%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .olgoo-bootstrap-progress > span {
+    animation: none;
+  }
+}

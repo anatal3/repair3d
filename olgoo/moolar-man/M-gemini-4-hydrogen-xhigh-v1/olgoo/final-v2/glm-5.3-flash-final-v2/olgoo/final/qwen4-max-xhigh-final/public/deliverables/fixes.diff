@@ -1,0 +1,467 @@
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/audit.ts src/core/audit.ts
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/audit.ts	2026-12-27 12:21:34.702392370 +0000
++++ src/core/audit.ts	2026-12-27 13:51:41.538392370 +0000
+@@ -1,9 +1,56 @@
+-import { d1 } from "./bezier";
++import { type P, type Seg, at, d1, dist, mapSeg, pt, rotate } from "./bezier";
+ import { type Draft, minRadius, sewnWidth } from "./draft";
+ import { fa } from "./format";
+ import type { Scene } from "./scene";
+ import { seamActive } from "./seam";
+ 
++/** کنترل خودِ مسیر بسته؛ مراقب است حتی اگر خطای عددی دیگری دیده نشد، خط برش معتبر بماند. */
++function pathProblem(segs: Seg[], name: string): string | null {
++  const lines: [P, P][] = [];
++  for (let i = 0; i < segs.length; i++) {
++    const s = segs[i];
++    if (dist(s.b, segs[(i + 1) % segs.length].a) > 0.0001) return `خط دور ${name} بسته نیست.`;
++    let a = s.a;
++    for (let j = 1; j <= (s.k === "L" ? 1 : 24); j++) {
++      const b = at(s, j / (s.k === "L" ? 1 : 24));
++      if (dist(a, b) > 1e-7) lines.push([a, b]);
++      a = b;
++    }
++  }
++  for (let i = 1; i < lines.length; i++) {
++    const [a, b] = lines[i - 1], [c, d] = lines[i];
++    const u = { x: b.x - a.x, y: b.y - a.y }, v = { x: d.x - c.x, y: d.y - c.y };
++    const len = dist(a, b) * dist(c, d);
++    if (len > 1e-8 && (u.x * v.x + u.y * v.y) / len < -0.999999 && Math.min(dist(a, b), dist(c, d)) > 0.001) return `خط ${name} روی خودش برگشته است.`;
++  }
++  const cross = (a: P, b: P, c: P) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
++  for (let i = 0; i < lines.length; i++) {
++    const [a, b] = lines[i];
++    for (let j = i + 2; j < lines.length; j++) {
++      if (i === 0 && j === lines.length - 1) continue;
++      const [c, d] = lines[j];
++      if (Math.max(a.x, b.x) < Math.min(c.x, d.x) || Math.max(c.x, d.x) < Math.min(a.x, b.x) || Math.max(a.y, b.y) < Math.min(c.y, d.y) || Math.max(c.y, d.y) < Math.min(a.y, b.y)) continue;
++      const det = (b.x - a.x) * (d.y - c.y) - (b.y - a.y) * (d.x - c.x);
++      if (Math.abs(det) < 1e-12) continue;
++      const t = cross(a, c, d) / det, u = cross(c, a, b) / det;
++      if (t > 1e-5 && t < 1 - 1e-5 && u > 1e-5 && u < 1 - 1e-5) return `خط ${name} خودش را قطع کرده است.`;
++    }
++  }
++  return null;
++}
++function geometryProblem(d: Draft, scene: Scene): string | null {
++  for (const [piece, name] of [["back", "پشت"], ["front", "جلو"], ["sleeve", "آستین"]] as const) {
++    const issue = pathProblem(d.edges[piece].flatMap((e) => e.segs), name);
++    if (issue) return issue;
++    const cut = scene.items.filter((it) => it.piece === piece && it.t === "path" && it.stroke === "cut").flatMap((it) => it.t === "path" ? it.segs : []);
++    if (cut.length) {
++      const issue = pathProblem(cut.map((s) => mapSeg(s, (p) => pt(p.x / 10, p.y / 10))), `برش ${name}`);
++      if (issue) return issue;
++    }
++  }
++  return null;
++}
++
+ export type Level = "ok" | "warn" | "bad";
+ export interface AuditRow {
+   id: string;
+@@ -87,7 +134,7 @@
+   if (!s.ok) {
+     push({
+       id: "cap", group: "حلقه و آستین", label: "خورد آستین", value: "جور نشد", target: fa(E.cap, 1), level: "bad",
+-      note: `پهنای آستین (${fa(s.W)}) برای حلقهٔ ${fa(b.AH)} زیاد است. آزادی بازو را کم کن یا گودی حلقه را بیشتر کن. این آستین را نبُر.`,
++      note: `کاپ با حلقهٔ ${fa(b.AH)} و خورد ${fa(E.cap)} جور نشد. پهنای آستین (${fa(s.W)})، قد آستین و گودی حلقه را بررسی کن. این آستین را نبُر.`,
+     });
+   } else {
+     const ease = s.capLenB + s.capLenF - b.AH;
+@@ -105,7 +152,8 @@
+   const shB = Math.hypot(b.back.k1.x - b.back.N.x, b.back.k1.y - b.back.N.y) + Math.hypot(b.back.Sb.x - b.back.k2.x, b.back.Sb.y - b.back.k2.y);
+   const shF = Math.hypot(b.front.K.x - b.front.H.x, b.front.K.y - b.front.H.y) + Math.hypot(b.front.S.x - b.front.K2.x, b.front.S.y - b.front.K2.y);
+   push({ id: "sh", group: "تعادل درزها", label: "سرشانه: پشت و جلو با پنس بسته", value: `${fa(shB, 2)} و ${fa(shF, 2)}`, target: fa(M.sh, 2), level: near(shB, shF) ? "ok" : "bad" });
+-  const chest = 2 * (b.front.C.x - b.chestGap);
++  const closedChest = rotate(b.front.C, b.front.BP, -b.theta);
++  const chest = 2 * closedChest.x;
+   push({ id: "chest", group: "تعادل درزها", label: "کارور جلو با پنس بسته", value: fa(chest, 2), target: fa(M.chest, 2), level: near(chest, M.chest) ? "ok" : "bad" });
+ 
+   // گوشهٔ حلقه در سرشانه: جمع دو زاویه باید ۱۸۰ باشد تا حلقه در درز سرشانه نشکند.
+@@ -148,6 +196,8 @@
+       note: scene.seamTight || r <= d.S.seam.curve ? "جای دوخت یقه و حلقه از شعاع منحنی بیشتر است و لبهٔ برش می‌شکند. آن را ۱ سانت یا کمتر کن." : undefined,
+     });
+   }
++  const geometry = geometryProblem(d, scene);
++  if (geometry) push({ id: "geometry", group: "تعادل درزها", label: "سلامت خط الگو و برش", value: "نامعتبر", target: "بسته و بدون تقاطع", level: "bad", note: `${geometry} اندازه‌ها، گودی حلقه و جای دوخت را بررسی کن. این الگو را نبُر.` });
+   return rows;
+ }
+ 
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/draft.ts src/core/draft.ts
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/draft.ts	2026-12-27 12:21:34.702392370 +0000
++++ src/core/draft.ts	2026-12-27 13:13:45.550392370 +0000
+@@ -218,7 +218,7 @@
+   const neckB = cubic(pt(0, nd), pt(nw * 0.62, nd), add(N, downB, nd * 0.94), N);
+   const Cb = pt(M.back / 2 + 0.5, D / 2);
+   const armB = [
+-    cubic(Sb, add(Sb, downB, dist(Sb, Cb) * 0.36), add(Cb, pt(0, -D * 0.13)), Cb),
++    cubic(Sb, pt(Math.max(Math.min(Sb.x, Cb.x), Sb.x + downB.x * dist(Sb, Cb) * 0.36), Sb.y + downB.y * dist(Sb, Cb) * 0.36), add(Cb, pt(0, -D * 0.13)), Cb),
+     cubic(Cb, add(Cb, pt(0, (D - Cb.y) * 0.56)), add(U, pt(-(U.x - Cb.x) * 0.62, 0)), U),
+   ];
+   const dartB: WaistDart = { x: (M.back / 2 + 0.5) / 2, w: wdB, top: dartTop(D, bl, D + 2), bot: bl + Math.min(14, M.wh - 3) };
+@@ -236,12 +236,13 @@
+   const downF = pt(-uf.y, uf.x);
+   const neckF = cubic(pt(0, fnd), pt(nw * 0.6, fnd), add(H, downF, fnd * 0.5), H);
+   const chestY = 0.74 * D;
+-  // کارور با پنس بسته اندازه گرفته می‌شود؛ پس دهانهٔ واقعی پنس در همان تراز به آن اضافه می‌شود.
++  // کارور با پنس بسته اندازه گرفته می‌شود؛ جبران چرخش حول نوک سینه، نه فقط فاصلهٔ افقی دو ساق.
+   const chestGap = Math.max(0, xOnLeg(K2, BP, chestY) - xOnLeg(K, BP, chestY));
+-  const Cf = pt(M.chest / 2 + chestGap, chestY);
++  const chestX = BP.x + (M.chest / 2 - BP.x + (BP.y - chestY) * Math.sin(theta)) / Math.cos(theta);
++  const Cf = pt(chestX, chestY);
+   const inF = rotate(downF, pt(0, 0), theta);
+   const armF = [
+-    cubic(S, add(S, inF, dist(S, Cf) * 0.4), add(Cf, pt(0, -Math.max(1, chestY - S.y) * 0.42)), Cf),
++    cubic(S, pt(Math.max(Math.min(S.x, Cf.x), S.x + inF.x * dist(S, Cf) * 0.4), S.y + inF.y * dist(S, Cf) * 0.4), add(Cf, pt(0, -Math.max(1, chestY - S.y) * 0.42)), Cf),
+     cubic(Cf, add(Cf, pt(0, (D - chestY) * 0.6)), add(U, pt(-(U.x - Cf.x) * 0.6, 0)), U),
+   ];
+   const dartF: WaistDart = { x: BP.x, w: wdF, top: dartTop(D, bl, BP.y + 2.5), bot: bl + Math.min(12, M.wh - 3) };
+@@ -413,9 +414,10 @@
+   }
+   const capB = capBack(ax, h);
+   const capF = capFront(W - ax, h).map((s) => cubicShift(s, ax));
++  const capLenB = pathLen(capB), capLenF = pathLen(capF);
+   const mid = W / 2;
+   return {
+-    ok, W, h, a: ax - W / 2, wrist, len: M.sl, capB, capF, capLenB: pathLen(capB), capLenF: pathLen(capF),
++    ok: ok && Math.abs(capLenB + capLenF - tB - tF) < 1e-6, W, h, a: ax - W / 2, wrist, len: M.sl, capB, capF, capLenB, capLenF,
+     top: pt(ax, 0), Ub: pt(0, h), Uf: pt(W, h), Wb: pt(mid - wrist / 2, M.sl), Wf: pt(mid + wrist / 2, M.sl),
+     elbowY: h + (M.sl - h) / 2 - 2,
+   };
+@@ -495,6 +497,8 @@
+   const capFrev = [...s.capF].reverse().map(reverse);
+ 
+   const maxSlope = lowSideSlope(b.flare, M.wh);
++  const notchB = NOTCH_BACK.filter((v) => v < Math.min(b.back.armLen, s.capLenB) - 2);
++  const notchF = NOTCH_FRONT.filter((v) => v < Math.min(b.front.armLen, s.capLenF) - 2);
+ 
+   return {
+     M, E, S, fit, b, s, cutY, bottom, side, sideFull, maxSlope, cbCut,
+@@ -509,11 +513,11 @@
+       ],
+     },
+     notches: {
+-      back: armNotch(b.back.arm, NOTCH_BACK),
+-      front: armNotch(b.front.arm, NOTCH_FRONT),
++      back: armNotch(b.back.arm, notchB),
++      front: armNotch(b.front.arm, notchF),
+       sleeve: [
+-        ...capNotch(s.capB, NOTCH_BACK, false),
+-        ...capNotch(capFrev, NOTCH_FRONT, true),
++        ...capNotch(s.capB, notchB, false),
++        ...capNotch(capFrev, notchF, true),
+         { p: s.top, n: pt(0, -1) },
+       ],
+     },
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/fields.ts src/core/fields.ts
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/fields.ts	2026-12-27 12:21:34.702392370 +0000
++++ src/core/fields.ts	2026-12-27 12:54:17.894392370 +0000
+@@ -58,11 +58,11 @@
+   {
+     title: "قدها",
+     fields: [
+-      { key: "bl", label: "قد بالاتنه", hint: "پشت گردن تا کمر", min: 30, max: 60 },
++      { key: "bl", label: "قد بالاتنه", hint: "از کنار گردن روی سرشانه تا کمر", min: 30, max: 60 },
+       { key: "sbp", label: "سرشانه تا نوک سینه", hint: "از پای گردن تا نوک سینه", min: 18, max: 48 },
+-      { key: "wh", label: "کمر تا باسن", hint: "روی پهلو", min: 12, max: 36 },
+-      { key: "dress", label: "قد لباس", hint: "از پشت گردن", min: 40, max: 160 },
+-      { key: "shirt", label: "قد شومیز", hint: "از پشت گردن", min: 40, max: 160 },
++      { key: "wh", label: "کمر تا باسن", hint: "فاصلهٔ عمودی دو تراز", min: 12, max: 36 },
++      { key: "dress", label: "قد لباس", hint: "از کنار گردن روی سرشانه", min: 40, max: 160 },
++      { key: "shirt", label: "قد شومیز", hint: "از کنار گردن روی سرشانه", min: 40, max: 160 },
+       { key: "sl", label: "قد آستین", hint: "سرشانه تا مچ", min: 20, max: 80 },
+     ],
+   },
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/scene.ts src/core/scene.ts
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/scene.ts	2026-12-27 12:21:34.702392370 +0000
++++ src/core/scene.ts	2026-12-27 13:00:01.246392370 +0000
+@@ -6,7 +6,7 @@
+   type Box, type P, type Seg, add, emptyBox, grow, line, mapSeg, pathBox, pt, xAtY,
+ } from "./bezier";
+ import { type Draft, type WaistDart, cbGap, xOnLeg } from "./draft";
+-import { fa } from "./format";
++import { fa, faRaw } from "./format";
+ import { seamActive, seamPath } from "./seam";
+ 
+ export type Piece = "back" | "front" | "sleeve";
+@@ -131,8 +131,8 @@
+   /** x خط وسط هر قطعه در تراز y؛ پشت با درز وسط پشت از صفر فاصله می‌گیرد */
+   const x0 = (piece: Piece, y: number) => (piece === "back" ? cbGap(b, y) : 0);
+   const cbOn = b.cb > 0.01;
+-  const DRESS = `قد لباس ${fa(M.dress, 0)}`;
+-  const SHIRT = `قد شومیز ${fa(M.shirt, 0)}`;
++  const DRESS = `قد لباس ${faRaw(M.dress)}`;
++  const SHIRT = `قد شومیز ${faRaw(M.shirt)}`;
+ 
+   const waistDart = (piece: Piece, step: string, w: WaistDart) => {
+     if (w.w <= 0.01) return;
+@@ -236,7 +236,7 @@
+   lengths("back", "b8");
+   const gB = (B.dart.x + b.Wp.x) / 2 - 1.5;
+   const gBot = Math.min(d.cutY - 5, b.bl + b.hipY - b.bl - 6);
+-  ln("back", "grain", "b8", pt(gB, b.D + 4), pt(gB, Math.max(b.D + 14, b.bl - 4)), "grain");
++  ln("back", "grain", "b8", pt(gB, b.D + 4), pt(gB, Math.min(d.cutY - 1, Math.max(b.D + 14, b.bl - 4))), "grain");
+ 
+   // ————— جلو —————
+   const F = b.front;
+@@ -275,7 +275,7 @@
+   waistDart("front", "f7", F.dart);
+   lengths("front", "f8");
+   const gF = (F.dart.x + b.Wp.x) / 2 - 1;
+-  ln("front", "grain", "f8", pt(gF, b.D + 5), pt(gF, Math.max(b.D + 15, b.bl - 4)), "grain");
++  ln("front", "grain", "f8", pt(gF, b.D + 5), pt(gF, Math.min(d.cutY - 1, Math.max(b.D + 15, b.bl - 4))), "grain");
+ 
+   // ————— آستین —————
+   ln("sleeve", "guide", "s1", pt(0, s.h), pt(s.W, s.h), "guide");
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/seam.ts src/core/seam.ts
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/seam.ts	2026-12-27 12:21:34.702392370 +0000
++++ src/core/seam.ts	2026-12-27 12:54:25.950392370 +0000
+@@ -109,7 +109,20 @@
+     const x = meet(ea, a.t1, sb, b.t0);
+     if (!x) continue;
+     if (cross > 0) {
+-      if (dist(x, b.v) <= MITER * Math.max(a.d, b.d, 0.01)) join[i] = [x];
++      // در گوشهٔ لبه، امتدادِ رو به عقب زائدهٔ رفت‌وبرگشتی می‌سازد؛ دو ضلع را تا محل برخورد کوتاه کن.
++      const la = a.segs[a.segs.length - 1], lb = b.segs[0];
++      const back = (x.x - ea.x) * a.t1.x + (x.y - ea.y) * a.t1.y;
++      const ahead = (x.x - sb.x) * b.t0.x + (x.y - sb.y) * b.t0.y;
++      let trimmed = false;
++      if (back < -1e-9 && la.k === "L" && dist(la.a, ea) > -back) {
++        a.segs[a.segs.length - 1] = line(la.a, x);
++        trimmed = true;
++      }
++      if (ahead > 1e-9 && lb.k === "L" && dist(sb, lb.b) > ahead) {
++        b.segs[0] = line(x, lb.b);
++        trimmed = true;
++      }
++      if (!trimmed && dist(x, b.v) <= MITER * Math.max(a.d, b.d, 0.01)) join[i] = [x];
+       continue; // گوشهٔ خیلی تیز: پخ
+     }
+     // گوشهٔ تو رفته
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/steps.ts src/core/steps.ts
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/core/steps.ts	2026-12-27 12:21:34.702392370 +0000
++++ src/core/steps.ts	2026-12-27 12:56:52.954392370 +0000
+@@ -86,10 +86,10 @@
+     },
+     {
+       id: "b8", piece: "back", title: "قد و راه‌پارچهٔ پشت",
+-      body: "قد لباس و قد شومیز را از بالای خط وسط جدا کن. لبهٔ برش روی قدی است که در تنظیمات انتخاب کرده‌ای.",
++      body: "قد لباس و قد شومیز را از تراز کنار گردن روی سرشانه (بالای کادر) پایین بیاور. لبهٔ برش روی قدی است که در تنظیمات انتخاب کرده‌ای.",
+       rows: [
+-        { k: "قد لباس", f: "از بالای خط وسط", v: fa(M.dress, 1) },
+-        { k: "قد شومیز", f: "از بالای خط وسط", v: fa(M.shirt, 1) },
++        { k: "قد لباس", f: "از تراز کنار گردن", v: fa(M.dress, 1) },
++        { k: "قد شومیز", f: "از تراز کنار گردن", v: fa(M.shirt, 1) },
+         { k: "لبهٔ برش", f: "انتخاب فعلی", v: fa(d.cutY, 1) },
+       ],
+     },
+@@ -121,10 +121,10 @@
+     },
+     {
+       id: "f4", piece: "front", title: "کارور جلو",
+-      body: "کارور با پنس بسته اندازه گرفته می‌شود، پس دهانهٔ پنس در همان تراز به نصف کارور اضافه می‌شود.",
++      body: "کارور با پنس بسته اندازه گرفته می‌شود. جای نقطهٔ ۱۶ چرخش پنس حول نوک سینه را جبران می‌کند؛ فقط فاصلهٔ افقی دو ساق را اضافه نکن.",
+       rows: [
+-        { k: "دهانهٔ پنس در این تراز", f: "فاصلهٔ دو ساق", v: fa(b.chestGap, 2) },
+-        { k: "نقطهٔ ۱۶", f: `${faRaw(M.chest)} ÷ ۲ + ${fa(b.chestGap, 2)}`, v: fa(b.front.C.x, 2) },
++        { k: "فاصلهٔ افقی دو ساق", f: "در تراز کارور، پیش از چرخش", v: fa(b.chestGap, 2) },
++        { k: "نقطهٔ ۱۶", f: "نصف کارور با جبران چرخش پنس", v: fa(b.front.C.x, 2) },
+       ],
+     },
+     {
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/export/pdf.ts src/export/pdf.ts
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/export/pdf.ts	2026-12-27 12:21:34.706392370 +0000
++++ src/export/pdf.ts	2026-12-27 13:07:22.894392370 +0000
+@@ -162,7 +162,7 @@
+ /** محدودهٔ کاغذ دلخواه (mm): دست‌کم به اندازهٔ A5؛ سقف کمی زیر حد مجاز PDF */
+ export const CUSTOM_LIMIT = { short: 148, long: 210, max: 5000 };
+ export const validSize = (w: number, h: number) =>
+-  Math.min(w, h) >= CUSTOM_LIMIT.short && Math.max(w, h) >= CUSTOM_LIMIT.long && Math.max(w, h) <= CUSTOM_LIMIT.max;
++  Number.isFinite(w) && Number.isFinite(h) && Math.min(w, h) >= CUSTOM_LIMIT.short && Math.max(w, h) >= CUSTOM_LIMIT.long && Math.max(w, h) <= CUSTOM_LIMIT.max;
+ function paperSize(paper: Paper): [number, number] {
+   if (typeof paper === "string") return PAPER[paper];
+   if (!validSize(paper.w, paper.h)) throw new RangeError("اندازهٔ کاغذ نامعتبر است");
+@@ -223,6 +223,7 @@
+       box.x0 = Math.min(box.x0, p.x - 1); box.x1 = Math.max(box.x1, p.x + 1);
+       box.y0 = Math.min(box.y0, p.y - 1); box.y1 = Math.max(box.y1, p.y + 1);
+     }
++    if (!Number.isFinite(box.x0) || !Number.isFinite(box.y0)) throw new RangeError("هیچ خط قابل چاپی انتخاب نشده است");
+     const W = box.x1 - box.x0;
+     const H = box.y1 - box.y0;
+     const layout = (pw: number, ph: number) => {
+@@ -266,8 +267,10 @@
+   for (const it of items) {
+     if (it.t === "text") c.text(it.p.x, it.p.y, it.text, TEXT_MM[it.size], it.align, textColor(it), it.rot);
+     else if (it.t === "dot") {
+-      c.stroke(colorOf(it), 1.5);
+-      c.line(it.p.x, it.p.y, it.p.x, it.p.y); // خط به طول صفر با سر گرد = نقطه
++      // دایرهٔ توپر مستقل از رفتار خط طول صفر در موتورهای نمایش PDF
++      const { x, y } = it.p, r = 0.75, k = r * 0.55228475;
++      c.fill(colorOf(it));
++      c.raw(`${n(x + r)} ${n(y)} m ${n(x + r)} ${n(y + k)} ${n(x + k)} ${n(y + r)} ${n(x)} ${n(y + r)} c ${n(x - k)} ${n(y + r)} ${n(x - r)} ${n(y + k)} ${n(x - r)} ${n(y)} c ${n(x - r)} ${n(y - k)} ${n(x - k)} ${n(y - r)} ${n(x)} ${n(y - r)} c ${n(x + k)} ${n(y - r)} ${n(x + r)} ${n(y - k)} ${n(x + r)} ${n(y)} c h f`);
+     } else {
+       const st = STROKE_MM[it.stroke];
+       c.stroke(colorOf(it), st.w, st.dash);
+@@ -341,19 +344,24 @@
+   };
+   const { M, E, S } = o.draft;
+ 
++  const writeName = (c: Canvas, text: string, right: number, y: number, width: number, size: number) => {
++    let lines = wrap(text, size, width);
++    while (lines.length > 2 && size > 1) lines = wrap(text, size -= 0.2, width);
++    lines.forEach((line, i) => c.text(right, y + i * 4, line, size, "r", GREY));
++  };
+   const head = (c: Canvas, title: string, page: number) => {
+-    // نوار متر فقط روی برگ بزرگ: صفحهٔ کوچک‌شده نباید خط‌کشی داشته باشد که اندازه‌اش دروغ است
++    c.fill(TAPE);
++    c.rect(L, 12, 180, 6, "f");
++    // صفحهٔ کوچک‌شده نوار تزئینی دارد، نه خط‌کش میلی‌متریِ غیرواقعی
+     if (roomy) {
+-      c.fill(TAPE);
+-      c.rect(L, 12, 180, 6, "f");
+       c.stroke(INK, 0.2);
+       for (let i = 0; i <= 180; i++) c.line(L + i, 12, L + i, 12 + (i % 10 === 0 ? 4 : i % 5 === 0 ? 2.8 : 1.6));
+     }
+     c.text(R, 28, title, 6.2, "r", INK, 0, true);
+-    const who = [o.title, o.client].filter(Boolean).join("، ");
+-    c.text(R, 34.5, who, 3.6, "r", GREY);
++    const count = `برگ ${fa(page, 0)} از ${fa(total, 0)}`;
++    writeName(c, [o.title, o.client].filter(Boolean).join("، "), R, 34.5, 175 - textWidth(count, 3.6), 3.6);
+     c.text(L, 28, o.date, 3.6, "l", GREY);
+-    c.text(L, 34.5, `برگ ${fa(page, 0)} از ${fa(total, 0)}`, 3.6, "l", GREY);
++    c.text(L, 34.5, count, 3.6, "l", GREY);
+   };
+   const table = (c: Canvas, x: number, w: number, y: number, title: string, rows: [string, string][]) => {
+     c.text(x + w, y, title, 4.2, "r", INK, 0, true);
+@@ -424,8 +432,7 @@
+     const c = new Canvas();
+     c.text(pw - 10, 17, "کالیبراسیون چاپ", 5, "r", INK, 0, true);
+     c.text(10, 17, `برگ ${fa(1, 0)} از ${fa(total, 0)}`, 3.6, "l", GREY);
+-    const who = [o.title, o.client].filter(Boolean).join("، ");
+-    c.text(pw - 10, 24, who, Math.min(3.4, (pw - 20) / textWidth(who, 1)), "r", GREY); // نام بلند بریده نشود
++    writeName(c, [o.title, o.client].filter(Boolean).join("، "), pw - 10, 22, pw - 20, 3.4);
+     if (ph >= 210) {
+       const right = Math.min(pw - 10, (pw + 140) / 2);
+       drawCalibration(c, (pw - 100) / 2, 30, right, 140, right - Math.max(10, (pw - 140) / 2) - 5);
+@@ -477,8 +484,13 @@
+         const th = y0 + (t.row + 1) * sy + (t.row < p.rows - 1 ? ov : 2 * ov) - ty;
+         c.stroke(GREY, 0.2);
+         c.rect(tx, ty, tw, th);
+-        if (t.page) c.text(tx + tw - 1.2, ty + 4.6, fa(t.page, 0), 4, "r", INK, 0, true);
+-        else c.text(tx + tw / 2, ty + th / 2, "خالی", 2.8, "c", GREY);
++        if (t.page) {
++          const label = fa(t.page, 0), size = Math.min(4, (tw - 1) / textWidth(label, 1), th * 0.7);
++          c.text(tx + (size < 4 ? tw / 2 : tw - 1.2), ty + (size < 4 ? (th + size * 0.72) / 2 : 4.6), label, size, size < 4 ? "c" : "r", INK, 0, true);
++        } else {
++          const size = Math.min(2.8, (tw - 0.6) / textWidth("خالی", 1), th * 0.7);
++          c.text(tx + tw / 2, ty + th / 2, "خالی", size, "c", GREY);
++        }
+       }
+     });
+     let y = 150;
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/export/svg.ts src/export/svg.ts
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/export/svg.ts	2026-12-27 12:21:34.706392370 +0000
++++ src/export/svg.ts	2026-12-27 13:04:37.542392370 +0000
+@@ -76,6 +76,7 @@
+       }
+     }
+   }
++  if (!Number.isFinite(b.x0)) b.x0 = b.y0 = b.x1 = b.y1 = 0;
+   const pad = 10;
+   const w = b.x1 - b.x0 + pad * 2;
+   const h = b.y1 - b.y0 + pad * 2;
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/pages/AuthPage.tsx src/pages/AuthPage.tsx
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/pages/AuthPage.tsx	2026-12-27 12:21:34.706392370 +0000
++++ src/pages/AuthPage.tsx	2026-12-27 13:56:21.142392370 +0000
+@@ -45,7 +45,7 @@
+         <Logo />
+         <div className="my-auto w-full max-w-sm py-8 lg:py-12">
+           <h1 className="text-[28px] leading-[1.5] font-extrabold sm:text-[32px]">الگوی پایه را با اندازه‌های خودت بکش</h1>
+-          <p className="mt-2 text-ink-2">پشت، جلو و آستین، مرحله‌به‌مرحله. چاپ یک‌به‌یک روی A4 یا A3، بدون اینترنت.</p>
++          <p className="mt-2 text-ink-2">پشت، جلو و آستین، مرحله‌به‌مرحله. چاپ یک‌به‌یک روی A4، A3 یا کاغذ دلخواه، بدون اینترنت.</p>
+ 
+           <form onSubmit={submit} className="mt-7 space-y-4" noValidate>
+             {mode === "up" && (
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/studio/ExportDialog.tsx src/studio/ExportDialog.tsx
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/studio/ExportDialog.tsx	2026-12-27 12:21:34.706392370 +0000
++++ src/studio/ExportDialog.tsx	2026-12-27 13:02:29.142392370 +0000
+@@ -12,8 +12,8 @@
+ const PIECES: Piece[] = ["back", "front", "sleeve"];
+ const radio = "flex min-h-11 cursor-pointer items-center justify-center rounded-md border border-field px-3 py-1.5 text-center font-semibold transition-colors hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink";
+ 
+-export function ExportDialog({ draft, scene, audit, layers, title, client, onClose }: {
+-  draft: Draft; scene: Scene; audit: AuditRow[]; layers: Set<Layer>; title: string; client: string; onClose: () => void;
++export function ExportDialog({ draft, scene, audit, body, layers, title, client, onClose }: {
++  draft: Draft; scene: Scene; audit: AuditRow[]; body: { key: string; msg: string }[]; layers: Set<Layer>; title: string; client: string; onClose: () => void;
+ }) {
+   const [kind, setKind] = useState<"A4" | "A3" | "custom">("A4");
+   const [width, setWidth] = useState("");
+@@ -44,7 +44,7 @@
+   const warns = audit.filter((r) => r.level === "warn");
+ 
+   const pdf = async () => {
+-    if (!paper) return;
++    if (!paper || blockers.length || body.length) return;
+     setBusy(true);
+     setErr(null);
+     try {
+@@ -60,10 +60,11 @@
+ 
+   return (
+     <Dialog title="خروجی" onClose={onClose} wide>
+-      {(blockers.length > 0 || warns.length > 0) && (
+-        <p className={`mb-5 rounded-md px-4 py-3 ${blockers.length ? "bg-bad-bg text-bad" : "bg-warn-bg text-warn"}`}>
+-          {blockers.length ? `این الگو خطا دارد و نباید بریده شود: ${blockers.map((r) => r.label).join("، ")}.` : `کنترل نهایی ${fa(warns.length, 0)} هشدار دارد: ${warns.map((r) => r.label).join("، ")}.`}
+-        </p>
++      {(blockers.length > 0 || body.length > 0 || warns.length > 0) && (
++        <div role="alert" className={`mb-5 rounded-md px-4 py-3 ${blockers.length || body.length ? "bg-bad-bg text-bad" : "bg-warn-bg text-warn"}`}>
++          {blockers.length || body.length ? `خروجی بسته است؛ ابتدا خطاها را برطرف کن: ${blockers.map((r) => r.label).join("، ")}.` : `کنترل نهایی ${fa(warns.length, 0)} هشدار دارد: ${warns.map((r) => r.label).join("، ")}.`}
++          {body.length > 0 && <ul className="mt-1 list-disc ps-5">{body.map((w) => <li key={w.key}>{w.msg}</li>)}</ul>}
++        </div>
+       )}
+       <fieldset>
+         <legend className="mb-1.5 font-medium">قطعه‌ها</legend>
+@@ -128,7 +129,7 @@
+               <p className="num mt-2 text-ink-2">{fa(pages, 0)} برگ: {fa(summary, 0)} برگ خلاصه و {fa(pages - summary, 0)} برگ الگو</p>
+             </div>
+           )}
+-          <button type="button" className="btn btn-main mt-4 w-full" disabled={busy || !pieces.length || !paper} onClick={pdf}>
++          <button type="button" className="btn btn-main mt-4 w-full" disabled={busy || !pieces.length || !paper || blockers.length > 0 || body.length > 0} onClick={pdf}>
+             <Icon name="download" />{busy ? "در حال ساختن…" : "گرفتن PDF"}
+           </button>
+           {err && <p role="alert" className="mt-2 text-bad">{err}</p>}
+@@ -147,7 +148,7 @@
+           <p className="mt-3 text-[14px] leading-6 text-ink-2">
+             {text === "outline" ? "متن فارسی به مسیر تبدیل می‌شود و در ایلاستریتور و کورل به هم نمی‌ریزد." : text === "live" ? "متن قابل ویرایش می‌ماند. در ایلاستریتور موتور Middle Eastern را روشن کن." : "فقط خط‌ها؛ مناسب برش لیزری."}
+           </p>
+-          <button type="button" className="btn btn-line mt-4 w-full" disabled={!pieces.length} onClick={svg}><Icon name="download" />گرفتن SVG</button>
++          <button type="button" className="btn btn-line mt-4 w-full" disabled={!pieces.length || blockers.length > 0 || body.length > 0} onClick={svg}><Icon name="download" />گرفتن SVG</button>
+           <p className="mt-2 text-[13px] leading-6 text-muted">واحد فایل میلی‌متر است. اگر برنامه پرسید، ۹۶ DPI را انتخاب کن.</p>
+         </section>
+       </div>
+diff -ruN .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/studio/StudioPage.tsx src/studio/StudioPage.tsx
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/src/studio/StudioPage.tsx	2026-12-27 12:21:34.706392370 +0000
++++ src/studio/StudioPage.tsx	2026-12-27 13:00:03.742392370 +0000
+@@ -302,7 +302,7 @@
+         )}
+       </div>
+ 
+-      {exporting && <ExportDialog draft={draft} scene={scene} audit={audit} layers={shownLayers} title={doc.title} client={doc.client} onClose={() => setExporting(false)} />}
++      {exporting && <ExportDialog draft={draft} scene={scene} audit={audit} body={body} layers={shownLayers} title={doc.title} client={doc.client} onClose={() => setExporting(false)} />}
+     </div>
+   );
+ }
+--- .audit-source/olgoo/metric-pattern-maker-custom-print-new-v2/metric-pattern-maker-custom-print/index.html	2026-12-27 12:21:34.702392370 +0000
++++ index.html	2026-12-27 13:57:11.154392370 +0000
+@@ -4,9 +4,9 @@
+     <meta charset="UTF-8" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+     <meta name="theme-color" content="#17202E" />
+-    <meta name="description" content="الگوکش متریک: بالاتنهٔ جلو، پشت و آستین پایه با اندازه‌های خودت، چاپ یک به یک و کاملاً آفلاین." />
++    <meta name="description" content="الگوکش متریک: بالاتنهٔ جلو، پشت و آستین پایه با اندازه‌های خودت، چاپ یک‌به‌یک روی کاغذ دلخواه و کاملاً آفلاین." />
+     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%2317202E'/%3E%3Cpath d='M7 9h4c0 4 4 5 6 1h1l7 3c-3 4-2 8 1 11H7z' fill='%23FFCB2E'/%3E%3C/svg%3E" />
+-    <title>الگوکش متریک</title>
++    <title>الگوکش متریک | الگوی دقیق و چاپ یک‌به‌یک</title>
+   </head>
+   <body>
+     <div id="root"></div>

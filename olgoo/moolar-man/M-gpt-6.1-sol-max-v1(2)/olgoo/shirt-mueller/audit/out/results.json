@@ -1,0 +1,2526 @@
+{
+  "generated": "2027-01-01T21:05:53.530Z",
+  "assertions": 575340,
+  "standardCombinations": 66,
+  "seamModes": 2,
+  "geometryCases": 280,
+  "parameterEdges": [
+    {
+      "field": "height",
+      "value": 145,
+      "status": "measured-pass"
+    },
+    {
+      "field": "height",
+      "value": 210,
+      "status": "export-blocked",
+      "reason": "inputs,girth-hip,net-back,net-front_right,net-front_left"
+    },
+    {
+      "field": "chest",
+      "value": 72,
+      "status": "export-blocked",
+      "reason": "inputs"
+    },
+    {
+      "field": "chest",
+      "value": 160,
+      "status": "export-blocked",
+      "reason": "abdomen"
+    },
+    {
+      "field": "waist",
+      "value": 58,
+      "status": "export-blocked",
+      "reason": "abdomen"
+    },
+    {
+      "field": "waist",
+      "value": 170,
+      "status": "measured-pass"
+    },
+    {
+      "field": "hip",
+      "value": 76,
+      "status": "measured-pass"
+    },
+    {
+      "field": "hip",
+      "value": 170,
+      "status": "measured-pass"
+    },
+    {
+      "field": "neck_girth",
+      "value": 30,
+      "status": "measured-pass"
+    },
+    {
+      "field": "neck_girth",
+      "value": 56,
+      "status": "export-blocked",
+      "reason": "inputs"
+    },
+    {
+      "field": "sleeve_length",
+      "value": 45,
+      "status": "measured-pass"
+    },
+    {
+      "field": "sleeve_length",
+      "value": 85,
+      "status": "measured-pass"
+    },
+    {
+      "field": "wrist",
+      "value": 13,
+      "status": "measured-pass"
+    },
+    {
+      "field": "wrist",
+      "value": 28,
+      "status": "measured-pass"
+    },
+    {
+      "field": "upper_arm",
+      "value": 23,
+      "status": "measured-pass"
+    },
+    {
+      "field": "upper_arm",
+      "value": 58,
+      "status": "export-blocked",
+      "reason": "biceps"
+    },
+    {
+      "field": "back_waist",
+      "value": 32,
+      "status": "export-blocked",
+      "reason": "asymmetric"
+    },
+    {
+      "field": "back_waist",
+      "value": 58,
+      "status": "construction-blocked",
+      "reason": "حل هندسی در محدوده مجاز ممکن نیست؛ اندازه‌ها و تعادل یقه یا آستین را بازبینی کنید."
+    },
+    {
+      "field": "front_waist",
+      "value": 32,
+      "status": "construction-blocked",
+      "reason": "حل هندسی در محدوده مجاز ممکن نیست؛ اندازه‌ها و تعادل یقه یا آستین را بازبینی کنید."
+    },
+    {
+      "field": "front_waist",
+      "value": 62,
+      "status": "export-blocked",
+      "reason": "asymmetric"
+    },
+    {
+      "field": "scye_depth",
+      "value": 17,
+      "status": "measured-pass"
+    },
+    {
+      "field": "scye_depth",
+      "value": 34,
+      "status": "measured-pass"
+    },
+    {
+      "field": "back_width",
+      "value": 14,
+      "status": "measured-pass"
+    },
+    {
+      "field": "back_width",
+      "value": 31,
+      "status": "construction-blocked",
+      "reason": "عرض پشت، سینه یا شانه با اندازه‌ها سازگار نیست."
+    },
+    {
+      "field": "neckline_girth",
+      "value": 33,
+      "status": "export-blocked",
+      "reason": "inputs"
+    },
+    {
+      "field": "neckline_girth",
+      "value": 62,
+      "status": "measured-pass"
+    },
+    {
+      "field": "shirt_length",
+      "value": 60,
+      "status": "export-blocked",
+      "reason": "inputs,girth-hip,net-back,net-front_right,net-front_left"
+    },
+    {
+      "field": "shirt_length",
+      "value": 100,
+      "status": "measured-pass"
+    },
+    {
+      "field": "front_balance",
+      "value": -2,
+      "status": "measured-pass"
+    },
+    {
+      "field": "front_balance",
+      "value": 6,
+      "status": "measured-pass"
+    },
+    {
+      "field": "shoulder_length",
+      "value": 11,
+      "status": "measured-pass"
+    },
+    {
+      "field": "shoulder_length",
+      "value": 22,
+      "status": "measured-pass"
+    },
+    {
+      "field": "shoulder_drop",
+      "value": 1,
+      "status": "measured-pass"
+    },
+    {
+      "field": "shoulder_drop",
+      "value": 6,
+      "status": "measured-pass"
+    },
+    {
+      "field": "front_drop",
+      "value": 1,
+      "status": "measured-pass"
+    },
+    {
+      "field": "front_drop",
+      "value": 7,
+      "status": "measured-pass"
+    },
+    {
+      "field": "shoulder_shift",
+      "value": 0,
+      "status": "measured-pass"
+    },
+    {
+      "field": "shoulder_shift",
+      "value": 3,
+      "status": "measured-pass"
+    },
+    {
+      "field": "back_neck_rise",
+      "value": 1,
+      "status": "measured-pass"
+    },
+    {
+      "field": "back_neck_rise",
+      "value": 4,
+      "status": "measured-pass"
+    },
+    {
+      "field": "back_neck_extra",
+      "value": 0,
+      "status": "measured-pass"
+    },
+    {
+      "field": "back_neck_extra",
+      "value": 1.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "hip_depth",
+      "value": 16,
+      "status": "measured-pass"
+    },
+    {
+      "field": "hip_depth",
+      "value": 24,
+      "status": "measured-pass"
+    },
+    {
+      "field": "hem_rise",
+      "value": 0,
+      "status": "measured-pass"
+    },
+    {
+      "field": "hem_rise",
+      "value": 5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "neck_shape",
+      "value": 0.35,
+      "status": "export-blocked",
+      "reason": "cut-front_right,cut-front_left"
+    },
+    {
+      "field": "neck_shape",
+      "value": 0.75,
+      "status": "measured-pass"
+    },
+    {
+      "field": "armhole_shape",
+      "value": 0.75,
+      "status": "measured-pass"
+    },
+    {
+      "field": "armhole_shape",
+      "value": 1.2,
+      "status": "measured-pass"
+    },
+    {
+      "field": "half_chest_ease",
+      "value": 4,
+      "status": "export-blocked",
+      "reason": "fit-range"
+    },
+    {
+      "field": "half_chest_ease",
+      "value": 9,
+      "status": "export-blocked",
+      "reason": "fit-range"
+    },
+    {
+      "field": "waist_ease",
+      "value": 6,
+      "status": "measured-pass"
+    },
+    {
+      "field": "waist_ease",
+      "value": 26,
+      "status": "measured-pass"
+    },
+    {
+      "field": "half_hip_ease",
+      "value": 0,
+      "status": "export-blocked",
+      "reason": "hip-min"
+    },
+    {
+      "field": "half_hip_ease",
+      "value": 14,
+      "status": "measured-pass"
+    },
+    {
+      "field": "back_ease_share",
+      "value": 0.15,
+      "status": "measured-pass"
+    },
+    {
+      "field": "back_ease_share",
+      "value": 0.4,
+      "status": "export-blocked",
+      "reason": "inputs"
+    },
+    {
+      "field": "scye_ease_share",
+      "value": 0.4,
+      "status": "measured-pass"
+    },
+    {
+      "field": "scye_ease_share",
+      "value": 0.7,
+      "status": "measured-pass"
+    },
+    {
+      "field": "depth_ease",
+      "value": 1,
+      "status": "measured-pass"
+    },
+    {
+      "field": "depth_ease",
+      "value": 5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "arm_depth_deduction",
+      "value": 0,
+      "status": "measured-pass"
+    },
+    {
+      "field": "arm_depth_deduction",
+      "value": 1,
+      "status": "measured-pass"
+    },
+    {
+      "field": "back_length_ease",
+      "value": 0,
+      "status": "measured-pass"
+    },
+    {
+      "field": "back_length_ease",
+      "value": 3,
+      "status": "measured-pass"
+    },
+    {
+      "field": "cap_deduction",
+      "value": 3,
+      "status": "measured-pass"
+    },
+    {
+      "field": "cap_deduction",
+      "value": 8,
+      "status": "measured-pass"
+    },
+    {
+      "field": "cap_ease",
+      "value": 0,
+      "status": "measured-pass"
+    },
+    {
+      "field": "cap_ease",
+      "value": 1.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "upper_arm_ease",
+      "value": 3,
+      "status": "measured-pass"
+    },
+    {
+      "field": "upper_arm_ease",
+      "value": 10,
+      "status": "measured-pass"
+    },
+    {
+      "field": "yoke_depth",
+      "value": 7,
+      "status": "measured-pass"
+    },
+    {
+      "field": "yoke_depth",
+      "value": 14,
+      "status": "measured-pass"
+    },
+    {
+      "field": "yoke_grain_angle",
+      "value": 0,
+      "status": "measured-pass"
+    },
+    {
+      "field": "yoke_grain_angle",
+      "value": 90,
+      "status": "measured-pass"
+    },
+    {
+      "field": "cuff_grain_angle",
+      "value": 0,
+      "status": "measured-pass"
+    },
+    {
+      "field": "cuff_grain_angle",
+      "value": 90,
+      "status": "measured-pass"
+    },
+    {
+      "field": "collar_grain_angle",
+      "value": 0,
+      "status": "measured-pass"
+    },
+    {
+      "field": "collar_grain_angle",
+      "value": 90,
+      "status": "measured-pass"
+    },
+    {
+      "field": "placket_width",
+      "value": 2.4,
+      "status": "measured-pass"
+    },
+    {
+      "field": "placket_width",
+      "value": 4,
+      "status": "measured-pass"
+    },
+    {
+      "field": "first_button",
+      "value": 4,
+      "status": "measured-pass"
+    },
+    {
+      "field": "first_button",
+      "value": 9,
+      "status": "measured-pass"
+    },
+    {
+      "field": "button_spacing",
+      "value": 7,
+      "status": "measured-pass"
+    },
+    {
+      "field": "button_spacing",
+      "value": 11,
+      "status": "measured-pass"
+    },
+    {
+      "field": "cuff_height",
+      "value": 4,
+      "status": "measured-pass"
+    },
+    {
+      "field": "cuff_height",
+      "value": 9,
+      "status": "measured-pass"
+    },
+    {
+      "field": "button_diameter",
+      "value": 0.7,
+      "status": "measured-pass"
+    },
+    {
+      "field": "button_diameter",
+      "value": 1.4,
+      "status": "export-blocked",
+      "reason": "inputs"
+    },
+    {
+      "field": "buttonhole_length",
+      "value": 0.8,
+      "status": "export-blocked",
+      "reason": "inputs"
+    },
+    {
+      "field": "buttonhole_length",
+      "value": 1.8,
+      "status": "measured-pass"
+    },
+    {
+      "field": "last_button_margin",
+      "value": 3,
+      "status": "measured-pass"
+    },
+    {
+      "field": "last_button_margin",
+      "value": 10,
+      "status": "measured-pass"
+    },
+    {
+      "field": "wrist_ease",
+      "value": 3,
+      "status": "measured-pass"
+    },
+    {
+      "field": "wrist_ease",
+      "value": 7,
+      "status": "measured-pass"
+    },
+    {
+      "field": "cuff_overlap",
+      "value": 1.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "cuff_overlap",
+      "value": 3,
+      "status": "measured-pass"
+    },
+    {
+      "field": "pleat_intake",
+      "value": 1,
+      "status": "measured-pass"
+    },
+    {
+      "field": "pleat_intake",
+      "value": 3.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "slit_length",
+      "value": 9,
+      "status": "measured-pass"
+    },
+    {
+      "field": "slit_length",
+      "value": 17,
+      "status": "measured-pass"
+    },
+    {
+      "field": "tower_width",
+      "value": 1.8,
+      "status": "measured-pass"
+    },
+    {
+      "field": "tower_width",
+      "value": 3.5,
+      "status": "export-blocked",
+      "reason": "inputs"
+    },
+    {
+      "field": "slit_offset",
+      "value": 2,
+      "status": "measured-pass"
+    },
+    {
+      "field": "slit_offset",
+      "value": 6,
+      "status": "measured-pass"
+    },
+    {
+      "field": "tower_extension",
+      "value": 2,
+      "status": "export-blocked",
+      "reason": "inputs"
+    },
+    {
+      "field": "tower_extension",
+      "value": 4,
+      "status": "measured-pass"
+    },
+    {
+      "field": "underlap_width",
+      "value": 1,
+      "status": "measured-pass"
+    },
+    {
+      "field": "underlap_width",
+      "value": 2,
+      "status": "measured-pass"
+    },
+    {
+      "field": "stand_height",
+      "value": 2.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "stand_height",
+      "value": 4.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "stand_front_height",
+      "value": 2,
+      "status": "measured-pass"
+    },
+    {
+      "field": "stand_front_height",
+      "value": 3.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "collar_roll",
+      "value": 0.3,
+      "status": "measured-pass"
+    },
+    {
+      "field": "collar_roll",
+      "value": 1.2,
+      "status": "measured-pass"
+    },
+    {
+      "field": "collar_front_raise",
+      "value": 0.7,
+      "status": "measured-pass"
+    },
+    {
+      "field": "collar_front_raise",
+      "value": 2,
+      "status": "measured-pass"
+    },
+    {
+      "field": "collar_width",
+      "value": 3.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "collar_width",
+      "value": 6,
+      "status": "measured-pass"
+    },
+    {
+      "field": "collar_tip",
+      "value": 0.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "collar_tip",
+      "value": 3.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "stand_overlap",
+      "value": 1,
+      "status": "measured-pass"
+    },
+    {
+      "field": "stand_overlap",
+      "value": 2,
+      "status": "measured-pass"
+    },
+    {
+      "field": "pocket_width",
+      "value": 10,
+      "status": "measured-pass"
+    },
+    {
+      "field": "pocket_width",
+      "value": 16,
+      "status": "measured-pass"
+    },
+    {
+      "field": "pocket_height",
+      "value": 10,
+      "status": "measured-pass"
+    },
+    {
+      "field": "pocket_height",
+      "value": 17,
+      "status": "measured-pass"
+    },
+    {
+      "field": "pocket_offset",
+      "value": 5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "pocket_offset",
+      "value": 9,
+      "status": "measured-pass"
+    },
+    {
+      "field": "pocket_point",
+      "value": 0,
+      "status": "measured-pass"
+    },
+    {
+      "field": "pocket_point",
+      "value": 3,
+      "status": "measured-pass"
+    },
+    {
+      "field": "abdomen_deduction",
+      "value": 0.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "abdomen_deduction",
+      "value": 1,
+      "status": "measured-pass"
+    },
+    {
+      "field": "seam_main",
+      "value": 0.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "seam_main",
+      "value": 2,
+      "status": "measured-pass"
+    },
+    {
+      "field": "seam_curve",
+      "value": 0.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "seam_curve",
+      "value": 1.5,
+      "status": "measured-pass"
+    },
+    {
+      "field": "seam_hem",
+      "value": 1,
+      "status": "measured-pass"
+    },
+    {
+      "field": "seam_hem",
+      "value": 3.5,
+      "status": "measured-pass"
+    }
+  ],
+  "failed": 0,
+  "cases": [
+    {
+      "tag": "A-44-slim",
+      "bw": 18.085,
+      "sw": 14.100000000000001,
+      "cw": 17.314999999999998,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 98.9999999873637,
+        "waist": 88.00000002805083,
+        "hip": 106
+      },
+      "bodyNeck": 40.50000000005194,
+      "ac": 52.72723525245171,
+      "cap": 52.72723525289851,
+      "capHeight": 11.575745084119394,
+      "pieces": 13
+    },
+    {
+      "tag": "A-44-regular",
+      "bw": 18.625,
+      "sw": 15.3,
+      "cw": 17.575,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 102.9999999873637,
+        "waist": 92.00000002181731,
+        "hip": 106
+      },
+      "bodyNeck": 40.50000000005194,
+      "ac": 55.31916104306087,
+      "cap": 55.31916104347803,
+      "capHeight": 13.43972034763819,
+      "pieces": 13
+    },
+    {
+      "tag": "A-44-loose",
+      "bw": 19.03,
+      "sw": 16.2,
+      "cw": 17.77,
+      "halfEase": 9,
+      "girths": {
+        "chest": 105.99999998851244,
+        "waist": 96.0000000155838,
+        "hip": 106
+      },
+      "bodyNeck": 40.50000000005194,
+      "ac": 55.82460958571985,
+      "cap": 55.824609586135395,
+      "capHeight": 12.608203195188267,
+      "pieces": 13
+    },
+    {
+      "tag": "A-46-slim",
+      "bw": 18.885,
+      "sw": 14.500000000000004,
+      "cw": 18.114999999999995,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 102.99999998757379,
+        "waist": 92.00000002805083,
+        "hip": 110
+      },
+      "bodyNeck": 41.50000000005447,
+      "ac": 53.62171622553819,
+      "cap": 53.621716225972854,
+      "capHeight": 11.873905408474641,
+      "pieces": 13
+    },
+    {
+      "tag": "A-46-regular",
+      "bw": 19.425000000000004,
+      "sw": 15.700000000000003,
+      "cw": 18.374999999999993,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 106.99999998757379,
+        "waist": 96.00000002181731,
+        "hip": 110
+      },
+      "bodyNeck": 41.50000000005444,
+      "ac": 56.23731804980613,
+      "cap": 56.237318050215066,
+      "capHeight": 13.745772683214014,
+      "pieces": 13
+    },
+    {
+      "tag": "A-46-loose",
+      "bw": 19.830000000000002,
+      "sw": 16.599999999999998,
+      "cw": 18.57,
+      "halfEase": 9,
+      "girths": {
+        "chest": 109.99999998870345,
+        "waist": 100.0000000155838,
+        "hip": 110
+      },
+      "bodyNeck": 41.50000000005444,
+      "ac": 56.754182571858074,
+      "cap": 56.754182572280044,
+      "capHeight": 12.918060857233396,
+      "pieces": 13
+    },
+    {
+      "tag": "A-48-slim",
+      "bw": 19.685000000000002,
+      "sw": 14.900000000000002,
+      "cw": 18.914999999999996,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 106.99999998777703,
+        "waist": 96.00000002805083,
+        "hip": 114
+      },
+      "bodyNeck": 42.500000000056986,
+      "ac": 54.528062443283574,
+      "cap": 54.52806244370427,
+      "capHeight": 12.17602081438223,
+      "pieces": 13
+    },
+    {
+      "tag": "A-48-regular",
+      "bw": 20.225,
+      "sw": 16.1,
+      "cw": 19.174999999999997,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 110.99999998777703,
+        "waist": 100.00000002181731,
+        "hip": 114
+      },
+      "bodyNeck": 42.50000000005703,
+      "ac": 57.16623494096472,
+      "cap": 57.16623494136883,
+      "capHeight": 14.055411646928746,
+      "pieces": 13
+    },
+    {
+      "tag": "A-48-loose",
+      "bw": 20.630000000000003,
+      "sw": 17,
+      "cw": 19.369999999999997,
+      "halfEase": 9,
+      "girths": {
+        "chest": 113.9999999888882,
+        "waist": 104.0000000155838,
+        "hip": 114
+      },
+      "bodyNeck": 42.50000000005703,
+      "ac": 57.69432245918378,
+      "cap": 57.694322459617226,
+      "capHeight": 13.231440819676074,
+      "pieces": 13
+    },
+    {
+      "tag": "A-50-slim",
+      "bw": 20.485,
+      "sw": 15.3,
+      "cw": 19.715,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 110.99999998797372,
+        "waist": 100.00000002805083,
+        "hip": 118
+      },
+      "bodyNeck": 43.50000000005967,
+      "ac": 55.44585037632122,
+      "cap": 55.44585037672782,
+      "capHeight": 12.481950125387119,
+      "pieces": 13
+    },
+    {
+      "tag": "A-50-regular",
+      "bw": 21.025,
+      "sw": 16.5,
+      "cw": 19.975,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 114.99999998797372,
+        "waist": 104.00000002181731,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.105527828320675,
+      "cap": 58.10552782872494,
+      "capHeight": 14.368509276044044,
+      "pieces": 13
+    },
+    {
+      "tag": "A-50-loose",
+      "bw": 21.43,
+      "sw": 17.4,
+      "cw": 20.17,
+      "halfEase": 9,
+      "girths": {
+        "chest": 117.99999998906702,
+        "waist": 108.0000000155838,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.64463883103493,
+      "cap": 58.64463883148471,
+      "capHeight": 13.548212943628794,
+      "pieces": 13
+    },
+    {
+      "tag": "A-52-slim",
+      "bw": 21.285,
+      "sw": 15.699999999999996,
+      "cw": 20.515000000000004,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 114.99999998816418,
+        "waist": 104.00000002805083,
+        "hip": 122
+      },
+      "bodyNeck": 44.50000000006244,
+      "ac": 56.374659969366824,
+      "cap": 56.3746599697606,
+      "capHeight": 12.791553323061667,
+      "pieces": 13
+    },
+    {
+      "tag": "A-52-regular",
+      "bw": 21.825000000000003,
+      "sw": 16.9,
+      "cw": 20.775,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 118.99999998816418,
+        "waist": 108.00000002181731,
+        "hip": 122
+      },
+      "bodyNeck": 44.500000000062485,
+      "ac": 59.054816996068304,
+      "cap": 59.05481699647714,
+      "capHeight": 14.684938998624808,
+      "pieces": 13
+    },
+    {
+      "tag": "A-52-loose",
+      "bw": 22.23,
+      "sw": 17.800000000000004,
+      "cw": 20.969999999999995,
+      "halfEase": 9,
+      "girths": {
+        "chest": 121.99999998924017,
+        "waist": 112.0000000155838,
+        "hip": 122
+      },
+      "bodyNeck": 44.500000000062485,
+      "ac": 59.604746351260665,
+      "cap": 59.60474635173077,
+      "capHeight": 13.868248783707529,
+      "pieces": 13
+    },
+    {
+      "tag": "A-54-slim",
+      "bw": 22.085,
+      "sw": 16.1,
+      "cw": 21.314999999999998,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 118.9999999882175,
+        "waist": 108.00000002805083,
+        "hip": 126
+      },
+      "bodyNeck": 45.50000000006531,
+      "ac": 57.31407667593737,
+      "cap": 57.31407667632054,
+      "capHeight": 13.104692225245259,
+      "pieces": 13
+    },
+    {
+      "tag": "A-54-regular",
+      "bw": 22.625,
+      "sw": 17.3,
+      "cw": 21.575,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 122.9999999882175,
+        "waist": 112.00000002181731,
+        "hip": 126
+      },
+      "bodyNeck": 45.500000000065256,
+      "ac": 60.01372860310712,
+      "cap": 60.01372860352551,
+      "capHeight": 15.00457620097077,
+      "pieces": 13
+    },
+    {
+      "tag": "A-54-loose",
+      "bw": 23.03,
+      "sw": 18.2,
+      "cw": 21.77,
+      "halfEase": 9,
+      "girths": {
+        "chest": 125.99999998928863,
+        "waist": 116.0000000155838,
+        "hip": 126
+      },
+      "bodyNeck": 45.500000000065256,
+      "ac": 60.57426650010406,
+      "cap": 60.574266500595456,
+      "capHeight": 14.191422166659219,
+      "pieces": 13
+    },
+    {
+      "tag": "A-56-slim",
+      "bw": 22.885,
+      "sw": 16.500000000000004,
+      "cw": 22.114999999999995,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 122.999999990403,
+        "waist": 114.00000002805083,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006824,
+      "ac": 58.26369317603542,
+      "cap": 58.263693176411245,
+      "capHeight": 13.421231058605674,
+      "pieces": 13
+    },
+    {
+      "tag": "A-56-regular",
+      "bw": 23.425000000000004,
+      "sw": 17.700000000000003,
+      "cw": 22.374999999999993,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 126.999999990403,
+        "waist": 118.00000002181731,
+        "hip": 132
+      },
+      "bodyNeck": 46.500000000068184,
+      "ac": 60.98189609268235,
+      "cap": 60.98189609311349,
+      "capHeight": 15.327298697496705,
+      "pieces": 13
+    },
+    {
+      "tag": "A-56-loose",
+      "bw": 23.830000000000002,
+      "sw": 18.599999999999998,
+      "cw": 22.57,
+      "halfEase": 9,
+      "girths": {
+        "chest": 129.99999999146934,
+        "waist": 122.0000000155838,
+        "hip": 132
+      },
+      "bodyNeck": 46.500000000068184,
+      "ac": 61.55282898857769,
+      "cap": 61.55282898908908,
+      "capHeight": 14.517609662820401,
+      "pieces": 13
+    },
+    {
+      "tag": "A-58-slim",
+      "bw": 23.585,
+      "sw": 16.900000000000002,
+      "cw": 23.014999999999997,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 126.99999999256899,
+        "waist": 120.00000002493408,
+        "hip": 136
+      },
+      "bodyNeck": 47.50000000007131,
+      "ac": 59.21929408150646,
+      "cap": 59.21929408186987,
+      "capHeight": 13.73976469375543,
+      "pieces": 13
+    },
+    {
+      "tag": "A-58-regular",
+      "bw": 24.125,
+      "sw": 18.1,
+      "cw": 23.275,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 130.99999999256897,
+        "waist": 124.00000001870056,
+        "hip": 136
+      },
+      "bodyNeck": 47.50000000007125,
+      "ac": 61.9550617302052,
+      "cap": 61.95506173062778,
+      "capHeight": 15.65168724333132,
+      "pieces": 13
+    },
+    {
+      "tag": "A-58-loose",
+      "bw": 24.53,
+      "sw": 19,
+      "cw": 23.47,
+      "halfEase": 9,
+      "girths": {
+        "chest": 133.99999999363055,
+        "waist": 128.00000001246704,
+        "hip": 136
+      },
+      "bodyNeck": 47.50000000007125,
+      "ac": 62.536073175139194,
+      "cap": 62.53607317563171,
+      "capHeight": 14.845357724998077,
+      "pieces": 13
+    },
+    {
+      "tag": "A-60-slim",
+      "bw": 23.985,
+      "sw": 17.3,
+      "cw": 24.215,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 130.99999999471572,
+        "waist": 126.00000002181731,
+        "hip": 140
+      },
+      "bodyNeck": 48.5000000000745,
+      "ac": 60.19420031270289,
+      "cap": 60.19420031302491,
+      "capHeight": 14.064733437470846,
+      "pieces": 13
+    },
+    {
+      "tag": "A-60-regular",
+      "bw": 24.525,
+      "sw": 18.5,
+      "cw": 24.475,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 134.99999999471572,
+        "waist": 130.0000000155838,
+        "hip": 140
+      },
+      "bodyNeck": 48.50000000007445,
+      "ac": 62.94519573888545,
+      "cap": 62.945195739230215,
+      "capHeight": 15.981731912861964,
+      "pieces": 13
+    },
+    {
+      "tag": "A-60-loose",
+      "bw": 24.93,
+      "sw": 19.4,
+      "cw": 24.67,
+      "halfEase": 9,
+      "girths": {
+        "chest": 137.99999999577258,
+        "waist": 134.0000000093503,
+        "hip": 140
+      },
+      "bodyNeck": 48.50000000007445,
+      "ac": 63.53563773334823,
+      "cap": 63.53563773372622,
+      "capHeight": 15.178545911026458,
+      "pieces": 13
+    },
+    {
+      "tag": "A-62-slim",
+      "bw": 24.384999999999998,
+      "sw": 17.7,
+      "cw": 25.415000000000003,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 134.99999999684346,
+        "waist": 132.00000001870055,
+        "hip": 144
+      },
+      "bodyNeck": 49.5000000000777,
+      "ac": 61.21089970514812,
+      "cap": 61.21089970541838,
+      "capHeight": 14.403633234932144,
+      "pieces": 13
+    },
+    {
+      "tag": "A-62-regular",
+      "bw": 24.924999999999997,
+      "sw": 18.9,
+      "cw": 25.675000000000004,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 138.99999999684346,
+        "waist": 136.00000001246704,
+        "hip": 144
+      },
+      "bodyNeck": 49.500000000077804,
+      "ac": 63.9744143709781,
+      "cap": 63.97441437123749,
+      "capHeight": 16.32480479019398,
+      "pieces": 13
+    },
+    {
+      "tag": "A-62-loose",
+      "bw": 25.33,
+      "sw": 19.8,
+      "cw": 25.87,
+      "halfEase": 9,
+      "girths": {
+        "chest": 141.99999999789566,
+        "waist": 140.0000000062335,
+        "hip": 144
+      },
+      "bodyNeck": 49.500000000077804,
+      "ac": 64.57383747483611,
+      "cap": 64.57383747509405,
+      "capHeight": 15.52461249147905,
+      "pieces": 13
+    },
+    {
+      "tag": "A-64-slim",
+      "bw": 24.785,
+      "sw": 18.099999999999998,
+      "cw": 26.615000000000002,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 138.99999999685738,
+        "waist": 136.00000001870055,
+        "hip": 148
+      },
+      "bodyNeck": 50.500000000081144,
+      "ac": 62.26714559159396,
+      "cap": 62.26714559179099,
+      "capHeight": 14.75571519705288,
+      "pieces": 13
+    },
+    {
+      "tag": "A-64-regular",
+      "bw": 25.325000000000003,
+      "sw": 19.3,
+      "cw": 26.874999999999996,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 142.99999999685738,
+        "waist": 140.00000001246704,
+        "hip": 148
+      },
+      "bodyNeck": 50.500000000081144,
+      "ac": 65.04062195761038,
+      "cap": 65.04062195775641,
+      "capHeight": 16.680207319029574,
+      "pieces": 13
+    },
+    {
+      "tag": "A-64-loose",
+      "bw": 25.73,
+      "sw": 20.200000000000003,
+      "cw": 27.069999999999997,
+      "halfEase": 9,
+      "girths": {
+        "chest": 145.99999999790492,
+        "waist": 144.0000000062335,
+        "hip": 148
+      },
+      "bodyNeck": 50.500000000081144,
+      "ac": 65.64853727540248,
+      "cap": 65.64853727550478,
+      "capHeight": 15.88284575827899,
+      "pieces": 13
+    },
+    {
+      "tag": "B-44-slim",
+      "bw": 18.085,
+      "sw": 14.100000000000001,
+      "cw": 17.314999999999998,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 98.99999998847701,
+        "waist": 88.00000002805083,
+        "hip": 106
+      },
+      "bodyNeck": 40.50000000005194,
+      "ac": 52.72723525245171,
+      "cap": 52.72723525289851,
+      "capHeight": 11.575745084119394,
+      "pieces": 13
+    },
+    {
+      "tag": "B-44-regular",
+      "bw": 18.625,
+      "sw": 15.3,
+      "cw": 17.575,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 102.99999998847701,
+        "waist": 92.00000002181731,
+        "hip": 106
+      },
+      "bodyNeck": 40.50000000005194,
+      "ac": 55.31916104306087,
+      "cap": 55.31916104347803,
+      "capHeight": 13.43972034763819,
+      "pieces": 13
+    },
+    {
+      "tag": "B-44-loose",
+      "bw": 19.03,
+      "sw": 16.2,
+      "cw": 17.77,
+      "halfEase": 9,
+      "girths": {
+        "chest": 105.99999998952457,
+        "waist": 96.0000000155838,
+        "hip": 106
+      },
+      "bodyNeck": 40.50000000005194,
+      "ac": 55.82460958571985,
+      "cap": 55.824609586135395,
+      "capHeight": 12.608203195188267,
+      "pieces": 13
+    },
+    {
+      "tag": "B-46-slim",
+      "bw": 18.885,
+      "sw": 14.500000000000004,
+      "cw": 18.114999999999995,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 102.99999998840038,
+        "waist": 92.00000002805083,
+        "hip": 110
+      },
+      "bodyNeck": 41.50000000005447,
+      "ac": 53.62171622553819,
+      "cap": 53.621716225972854,
+      "capHeight": 11.873905408474641,
+      "pieces": 13
+    },
+    {
+      "tag": "B-46-regular",
+      "bw": 19.425000000000004,
+      "sw": 15.700000000000003,
+      "cw": 18.374999999999993,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 106.99999998840038,
+        "waist": 96.00000002181731,
+        "hip": 110
+      },
+      "bodyNeck": 41.50000000005444,
+      "ac": 56.23731804980613,
+      "cap": 56.237318050215066,
+      "capHeight": 13.745772683214014,
+      "pieces": 13
+    },
+    {
+      "tag": "B-46-loose",
+      "bw": 19.830000000000002,
+      "sw": 16.599999999999998,
+      "cw": 18.57,
+      "halfEase": 9,
+      "girths": {
+        "chest": 109.99999998945488,
+        "waist": 100.0000000155838,
+        "hip": 110
+      },
+      "bodyNeck": 41.50000000005444,
+      "ac": 56.754182571858074,
+      "cap": 56.754182572280044,
+      "capHeight": 12.918060857233396,
+      "pieces": 13
+    },
+    {
+      "tag": "B-48-slim",
+      "bw": 19.685000000000002,
+      "sw": 14.900000000000002,
+      "cw": 18.914999999999996,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 106.9999999883227,
+        "waist": 96.00000002805083,
+        "hip": 114
+      },
+      "bodyNeck": 42.500000000056986,
+      "ac": 54.528062443283574,
+      "cap": 54.52806244370427,
+      "capHeight": 12.17602081438223,
+      "pieces": 13
+    },
+    {
+      "tag": "B-48-regular",
+      "bw": 20.225,
+      "sw": 16.1,
+      "cw": 19.174999999999997,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 110.9999999883227,
+        "waist": 100.00000002181731,
+        "hip": 114
+      },
+      "bodyNeck": 42.50000000005703,
+      "ac": 57.16623494096472,
+      "cap": 57.16623494136883,
+      "capHeight": 14.055411646928746,
+      "pieces": 13
+    },
+    {
+      "tag": "B-48-loose",
+      "bw": 20.630000000000003,
+      "sw": 17,
+      "cw": 19.369999999999997,
+      "halfEase": 9,
+      "girths": {
+        "chest": 113.99999998938426,
+        "waist": 104.0000000155838,
+        "hip": 114
+      },
+      "bodyNeck": 42.50000000005703,
+      "ac": 57.69432245918378,
+      "cap": 57.694322459617226,
+      "capHeight": 13.231440819676074,
+      "pieces": 13
+    },
+    {
+      "tag": "B-50-slim",
+      "bw": 20.485,
+      "sw": 15.3,
+      "cw": 19.715,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 110.99999998824397,
+        "waist": 100.00000002805083,
+        "hip": 118
+      },
+      "bodyNeck": 43.50000000005967,
+      "ac": 55.44585037632122,
+      "cap": 55.44585037672782,
+      "capHeight": 12.481950125387119,
+      "pieces": 13
+    },
+    {
+      "tag": "B-50-regular",
+      "bw": 21.025,
+      "sw": 16.5,
+      "cw": 19.975,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 114.99999998824397,
+        "waist": 104.00000002181731,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.105527828320675,
+      "cap": 58.10552782872494,
+      "capHeight": 14.368509276044044,
+      "pieces": 13
+    },
+    {
+      "tag": "B-50-loose",
+      "bw": 21.43,
+      "sw": 17.4,
+      "cw": 20.17,
+      "halfEase": 9,
+      "girths": {
+        "chest": 117.9999999893127,
+        "waist": 108.0000000155838,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.64463883103493,
+      "cap": 58.64463883148471,
+      "capHeight": 13.548212943628794,
+      "pieces": 13
+    },
+    {
+      "tag": "B-52-slim",
+      "bw": 21.285,
+      "sw": 15.699999999999996,
+      "cw": 20.515000000000004,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 114.99999998924017,
+        "waist": 105.00000002493408,
+        "hip": 121
+      },
+      "bodyNeck": 44.50000000006244,
+      "ac": 56.374659969366824,
+      "cap": 56.3746599697606,
+      "capHeight": 12.791553323061667,
+      "pieces": 13
+    },
+    {
+      "tag": "B-52-regular",
+      "bw": 21.825000000000003,
+      "sw": 16.9,
+      "cw": 20.775,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 118.99999998924017,
+        "waist": 109.00000001870056,
+        "hip": 121
+      },
+      "bodyNeck": 44.500000000062485,
+      "ac": 59.054816996068304,
+      "cap": 59.05481699647714,
+      "capHeight": 14.684938998624808,
+      "pieces": 13
+    },
+    {
+      "tag": "B-52-loose",
+      "bw": 22.23,
+      "sw": 17.800000000000004,
+      "cw": 20.969999999999995,
+      "halfEase": 9,
+      "girths": {
+        "chest": 121.99999999031614,
+        "waist": 113.00000001246704,
+        "hip": 121
+      },
+      "bodyNeck": 44.500000000062485,
+      "ac": 59.604746351260665,
+      "cap": 59.60474635173077,
+      "capHeight": 13.868248783707529,
+      "pieces": 13
+    },
+    {
+      "tag": "B-54-slim",
+      "bw": 22.085,
+      "sw": 16.1,
+      "cw": 21.314999999999998,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 118.99999999024998,
+        "waist": 110.00000002181731,
+        "hip": 124
+      },
+      "bodyNeck": 45.50000000006531,
+      "ac": 57.31407667593737,
+      "cap": 57.31407667632054,
+      "capHeight": 13.104692225245259,
+      "pieces": 13
+    },
+    {
+      "tag": "B-54-regular",
+      "bw": 22.625,
+      "sw": 17.3,
+      "cw": 21.575,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 122.99999999024998,
+        "waist": 114.0000000155838,
+        "hip": 124
+      },
+      "bodyNeck": 45.500000000065256,
+      "ac": 60.01372860310712,
+      "cap": 60.01372860352551,
+      "capHeight": 15.00457620097077,
+      "pieces": 13
+    },
+    {
+      "tag": "B-54-loose",
+      "bw": 23.03,
+      "sw": 18.2,
+      "cw": 21.77,
+      "halfEase": 9,
+      "girths": {
+        "chest": 125.99999999133331,
+        "waist": 118.00000000935027,
+        "hip": 124
+      },
+      "bodyNeck": 45.500000000065256,
+      "ac": 60.57426650010406,
+      "cap": 60.574266500595456,
+      "capHeight": 14.191422166659219,
+      "pieces": 13
+    },
+    {
+      "tag": "B-56-slim",
+      "bw": 22.885,
+      "sw": 16.500000000000004,
+      "cw": 22.114999999999995,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 122.99999999127367,
+        "waist": 115.00000001870056,
+        "hip": 127
+      },
+      "bodyNeck": 46.50000000006824,
+      "ac": 58.26369317603542,
+      "cap": 58.263693176411245,
+      "capHeight": 13.421231058605674,
+      "pieces": 13
+    },
+    {
+      "tag": "B-56-regular",
+      "bw": 23.425000000000004,
+      "sw": 17.700000000000003,
+      "cw": 22.374999999999993,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 126.99999999127367,
+        "waist": 119.00000001246704,
+        "hip": 127
+      },
+      "bodyNeck": 46.500000000068184,
+      "ac": 60.98189609268235,
+      "cap": 60.98189609311349,
+      "capHeight": 15.327298697496705,
+      "pieces": 13
+    },
+    {
+      "tag": "B-56-loose",
+      "bw": 23.830000000000002,
+      "sw": 18.599999999999998,
+      "cw": 22.57,
+      "halfEase": 9,
+      "girths": {
+        "chest": 129.99999999236445,
+        "waist": 123.00000000623352,
+        "hip": 127
+      },
+      "bodyNeck": 46.500000000068184,
+      "ac": 61.55282898857769,
+      "cap": 61.55282898908908,
+      "capHeight": 14.517609662820401,
+      "pieces": 13
+    },
+    {
+      "tag": "B-58-slim",
+      "bw": 23.585,
+      "sw": 16.900000000000002,
+      "cw": 23.014999999999997,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 126.99999999231156,
+        "waist": 120.0000000155838,
+        "hip": 130
+      },
+      "bodyNeck": 47.50000000007131,
+      "ac": 59.21929408150646,
+      "cap": 59.21929408186987,
+      "capHeight": 13.73976469375543,
+      "pieces": 13
+    },
+    {
+      "tag": "B-58-regular",
+      "bw": 24.125,
+      "sw": 18.1,
+      "cw": 23.275,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 130.99999999231156,
+        "waist": 124.00000000935027,
+        "hip": 130
+      },
+      "bodyNeck": 47.50000000007125,
+      "ac": 61.9550617302052,
+      "cap": 61.95506173062778,
+      "capHeight": 15.65168724333132,
+      "pieces": 13
+    },
+    {
+      "tag": "B-58-loose",
+      "bw": 24.53,
+      "sw": 19,
+      "cw": 23.47,
+      "halfEase": 9,
+      "girths": {
+        "chest": 133.99999999340992,
+        "waist": 128.00000000311675,
+        "hip": 130
+      },
+      "bodyNeck": 47.50000000007125,
+      "ac": 62.536073175139194,
+      "cap": 62.53607317563171,
+      "capHeight": 14.845357724998077,
+      "pieces": 13
+    },
+    {
+      "tag": "B-60-slim",
+      "bw": 23.985,
+      "sw": 17.3,
+      "cw": 24.215,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 130.99999999336393,
+        "waist": 125.00000001246704,
+        "hip": 133
+      },
+      "bodyNeck": 48.5000000000745,
+      "ac": 60.19420031270289,
+      "cap": 60.19420031302491,
+      "capHeight": 14.064733437470846,
+      "pieces": 13
+    },
+    {
+      "tag": "B-60-regular",
+      "bw": 24.525,
+      "sw": 18.5,
+      "cw": 24.475,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 134.99999999336393,
+        "waist": 129.0000000062335,
+        "hip": 133
+      },
+      "bodyNeck": 48.50000000007445,
+      "ac": 62.94519573888545,
+      "cap": 62.945195739230215,
+      "capHeight": 15.981731912861964,
+      "pieces": 13
+    },
+    {
+      "tag": "B-60-loose",
+      "bw": 24.93,
+      "sw": 19.4,
+      "cw": 24.67,
+      "halfEase": 9,
+      "girths": {
+        "chest": 137.99999999446993,
+        "waist": 133,
+        "hip": 133
+      },
+      "bodyNeck": 48.50000000007445,
+      "ac": 63.53563773334823,
+      "cap": 63.53563773372622,
+      "capHeight": 15.178545911026458,
+      "pieces": 13
+    },
+    {
+      "tag": "B-62-slim",
+      "bw": 24.384999999999998,
+      "sw": 17.7,
+      "cw": 25.415000000000003,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 134.9999999943651,
+        "waist": 130.0000000093503,
+        "hip": 136
+      },
+      "bodyNeck": 49.5000000000777,
+      "ac": 61.21089970514812,
+      "cap": 61.21089970541838,
+      "capHeight": 14.403633234932144,
+      "pieces": 13
+    },
+    {
+      "tag": "B-62-regular",
+      "bw": 24.924999999999997,
+      "sw": 18.9,
+      "cw": 25.675000000000004,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 138.9999999943651,
+        "waist": 134.00000000311675,
+        "hip": 136
+      },
+      "bodyNeck": 49.500000000077804,
+      "ac": 63.9744143709781,
+      "cap": 63.97441437123749,
+      "capHeight": 16.32480479019398,
+      "pieces": 13
+    },
+    {
+      "tag": "B-62-loose",
+      "bw": 25.33,
+      "sw": 19.8,
+      "cw": 25.87,
+      "halfEase": 9,
+      "girths": {
+        "chest": 141.9999999954921,
+        "waist": 137.99999999688325,
+        "hip": 136
+      },
+      "bodyNeck": 49.500000000077804,
+      "ac": 64.57383747483611,
+      "cap": 64.57383747509405,
+      "capHeight": 15.52461249147905,
+      "pieces": 13
+    },
+    {
+      "tag": "B-64-slim",
+      "bw": 24.785,
+      "sw": 18.099999999999998,
+      "cw": 26.615000000000002,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 138.99999999540498,
+        "waist": 135.0000000062335,
+        "hip": 139
+      },
+      "bodyNeck": 50.500000000081144,
+      "ac": 62.26714559159396,
+      "cap": 62.26714559179099,
+      "capHeight": 14.75571519705288,
+      "pieces": 13
+    },
+    {
+      "tag": "B-64-regular",
+      "bw": 25.325000000000003,
+      "sw": 19.3,
+      "cw": 26.874999999999996,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 142.99999999540498,
+        "waist": 139,
+        "hip": 139
+      },
+      "bodyNeck": 50.500000000081144,
+      "ac": 65.04062195761038,
+      "cap": 65.04062195775641,
+      "capHeight": 16.680207319029574,
+      "pieces": 13
+    },
+    {
+      "tag": "B-64-loose",
+      "bw": 25.73,
+      "sw": 20.200000000000003,
+      "cw": 27.069999999999997,
+      "halfEase": 9,
+      "girths": {
+        "chest": 145.99999999655373,
+        "waist": 142.9999999937665,
+        "hip": 139
+      },
+      "bodyNeck": 50.500000000081144,
+      "ac": 65.64853727540248,
+      "cap": 65.64853727550478,
+      "capHeight": 15.88284575827899,
+      "pieces": 13
+    },
+    {
+      "tag": "belly-slim",
+      "bw": 20.485,
+      "sw": 15.3,
+      "cw": 19.715,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 111.00000001202628,
+        "waist": 121.99999999376648,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 56.923926101405,
+      "cap": 56.92392610182283,
+      "capHeight": 12.974642033746388,
+      "pieces": 13
+    },
+    {
+      "tag": "belly-regular",
+      "bw": 21.025,
+      "sw": 16.5,
+      "cw": 19.975,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 115.00000001202628,
+        "waist": 125.99999998753296,
+        "hip": 118
+      },
+      "bodyNeck": 43.50000000005966,
+      "ac": 59.58980201108654,
+      "cap": 59.58980201150389,
+      "capHeight": 14.863267336964476,
+      "pieces": 13
+    },
+    {
+      "tag": "belly-loose",
+      "bw": 21.43,
+      "sw": 17.4,
+      "cw": 20.17,
+      "halfEase": 9,
+      "girths": {
+        "chest": 118.00000001311957,
+        "waist": 129.99999998129945,
+        "hip": 118
+      },
+      "bodyNeck": 43.50000000005966,
+      "ac": 60.13135962543062,
+      "cap": 60.131359625894504,
+      "capHeight": 14.043786541759449,
+      "pieces": 13
+    },
+    {
+      "tag": "allowance-seam_main",
+      "bw": 21.025,
+      "sw": 16.5,
+      "cw": 19.975,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 114.99999998797372,
+        "waist": 104.00000002181731,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.105527828320675,
+      "cap": 58.10552782872494,
+      "capHeight": 14.368509276044044,
+      "pieces": 13
+    },
+    {
+      "tag": "allowance-seam_curve",
+      "bw": 21.025,
+      "sw": 16.5,
+      "cw": 19.975,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 114.99999998797372,
+        "waist": 104.00000002181731,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.105527828320675,
+      "cap": 58.10552782872494,
+      "capHeight": 14.368509276044044,
+      "pieces": 13
+    },
+    {
+      "tag": "allowance-seam_hem",
+      "bw": 21.025,
+      "sw": 16.5,
+      "cw": 19.975,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 114.99999998797372,
+        "waist": 104.00000002181731,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.105527828320675,
+      "cap": 58.10552782872494,
+      "capHeight": 14.368509276044044,
+      "pieces": 13
+    },
+    {
+      "tag": "cap-ease-slim-0.3",
+      "bw": 20.485,
+      "sw": 15.3,
+      "cw": 19.715,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 110.99999998797372,
+        "waist": 100.00000002805083,
+        "hip": 118
+      },
+      "bodyNeck": 43.50000000005967,
+      "ac": 55.44585037632122,
+      "cap": 55.74585037673121,
+      "capHeight": 12.481950125387119,
+      "pieces": 13
+    },
+    {
+      "tag": "cap-ease-slim-1.5",
+      "bw": 20.485,
+      "sw": 15.3,
+      "cw": 19.715,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 110.99999998797372,
+        "waist": 100.00000002805083,
+        "hip": 118
+      },
+      "bodyNeck": 43.50000000005967,
+      "ac": 55.44585037632122,
+      "cap": 56.94585037674527,
+      "capHeight": 12.481950125387119,
+      "pieces": 13
+    },
+    {
+      "tag": "cap-ease-regular-0.3",
+      "bw": 21.025,
+      "sw": 16.5,
+      "cw": 19.975,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 114.99999998797372,
+        "waist": 104.00000002181731,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.105527828320675,
+      "cap": 58.405527828727735,
+      "capHeight": 14.368509276044044,
+      "pieces": 13
+    },
+    {
+      "tag": "cap-ease-regular-1.5",
+      "bw": 21.025,
+      "sw": 16.5,
+      "cw": 19.975,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 114.99999998797372,
+        "waist": 104.00000002181731,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.105527828320675,
+      "cap": 59.60552782873896,
+      "capHeight": 14.368509276044044,
+      "pieces": 13
+    },
+    {
+      "tag": "cap-ease-loose-0.3",
+      "bw": 21.43,
+      "sw": 17.4,
+      "cw": 20.17,
+      "halfEase": 9,
+      "girths": {
+        "chest": 117.99999998906702,
+        "waist": 108.0000000155838,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.64463883103493,
+      "cap": 58.94463883148808,
+      "capHeight": 13.548212943628794,
+      "pieces": 13
+    },
+    {
+      "tag": "cap-ease-loose-1.5",
+      "bw": 21.43,
+      "sw": 17.4,
+      "cw": 20.17,
+      "halfEase": 9,
+      "girths": {
+        "chest": 117.99999998906702,
+        "waist": 108.0000000155838,
+        "hip": 118
+      },
+      "bodyNeck": 43.500000000059615,
+      "ac": 58.64463883103493,
+      "cap": 60.14463883150171,
+      "capHeight": 13.548212943628794,
+      "pieces": 13
+    }
+  ],
+  "boundary": [
+    {
+      "fit": "slim",
+      "chest": 111.9,
+      "tag": "boundary-slim-111.9",
+      "bw": 22.865000000000002,
+      "sw": 16.490000000000002,
+      "cw": 22.095,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 122.89999999051389,
+        "waist": 114.00000002805083,
+        "hip": 132
+      },
+      "bodyNeck": 46.500000000068255,
+      "ac": 58.244019800430195,
+      "cap": 58.244019800805944,
+      "capHeight": 13.414673266737282,
+      "pieces": 13
+    },
+    {
+      "fit": "slim",
+      "chest": 111.999,
+      "tag": "boundary-slim-111.999",
+      "bw": 22.8848,
+      "sw": 16.4999,
+      "cw": 22.1148,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 122.9989999904041,
+        "waist": 114.00000002805083,
+        "hip": 132
+      },
+      "bodyNeck": 46.5000000000683,
+      "ac": 58.263496147291974,
+      "cap": 58.26349614766774,
+      "capHeight": 13.421165382357866,
+      "pieces": 13
+    },
+    {
+      "fit": "slim",
+      "chest": 112,
+      "tag": "boundary-slim-112",
+      "bw": 22.885,
+      "sw": 16.500000000000004,
+      "cw": 22.114999999999995,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 122.999999990403,
+        "waist": 114.00000002805083,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006824,
+      "ac": 58.26369317603542,
+      "cap": 58.263693176411245,
+      "capHeight": 13.421231058605674,
+      "pieces": 13
+    },
+    {
+      "fit": "slim",
+      "chest": 112.001,
+      "tag": "boundary-slim-112.001",
+      "bw": 23.1851,
+      "sw": 16.5001,
+      "cw": 21.815300000000004,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 123.0009999904019,
+        "waist": 114.00000002805083,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006817,
+      "ac": 58.28858841701454,
+      "cap": 58.28858841741314,
+      "capHeight": 13.429529472272584,
+      "pieces": 13
+    },
+    {
+      "fit": "slim",
+      "chest": 112.1,
+      "tag": "boundary-slim-112.1",
+      "bw": 23.195,
+      "sw": 16.51,
+      "cw": 21.844999999999995,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 123.099999990292,
+        "waist": 114.00000002805083,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006816,
+      "ac": 58.30687419346635,
+      "cap": 58.3068741938648,
+      "capHeight": 13.435624731089678,
+      "pieces": 13
+    },
+    {
+      "fit": "slim",
+      "chest": 113,
+      "tag": "boundary-slim-113",
+      "bw": 23.285,
+      "sw": 16.599999999999998,
+      "cw": 22.115000000000002,
+      "halfEase": 5.5,
+      "girths": {
+        "chest": 123.99999998928863,
+        "waist": 114.00000002805083,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006817,
+      "ac": 58.47714512124576,
+      "cap": 58.47714512164008,
+      "capHeight": 13.492381707014385,
+      "pieces": 13
+    },
+    {
+      "fit": "regular",
+      "chest": 111.9,
+      "tag": "boundary-regular-111.9",
+      "bw": 23.405,
+      "sw": 17.69,
+      "cw": 22.355,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 126.89999999051389,
+        "waist": 118.00000002181731,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006816,
+      "ac": 60.96088217616486,
+      "cap": 60.96088217659543,
+      "capHeight": 15.320294058657336,
+      "pieces": 13
+    },
+    {
+      "fit": "regular",
+      "chest": 111.999,
+      "tag": "boundary-regular-111.999",
+      "bw": 23.424799999999998,
+      "sw": 17.6999,
+      "cw": 22.3748,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 126.9989999904041,
+        "waist": 118.00000002181731,
+        "hip": 132
+      },
+      "bodyNeck": 46.5000000000683,
+      "ac": 60.98168567355424,
+      "cap": 60.981685673985666,
+      "capHeight": 15.327228557787326,
+      "pieces": 13
+    },
+    {
+      "fit": "regular",
+      "chest": 112,
+      "tag": "boundary-regular-112",
+      "bw": 23.425000000000004,
+      "sw": 17.700000000000003,
+      "cw": 22.374999999999993,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 126.999999990403,
+        "waist": 118.00000002181731,
+        "hip": 132
+      },
+      "bodyNeck": 46.500000000068184,
+      "ac": 60.98189609268235,
+      "cap": 60.98189609311349,
+      "capHeight": 15.327298697496705,
+      "pieces": 13
+    },
+    {
+      "fit": "regular",
+      "chest": 112.001,
+      "tag": "boundary-regular-112.001",
+      "bw": 23.725099999999998,
+      "sw": 17.7001,
+      "cw": 22.075300000000006,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 127.0009999904019,
+        "waist": 118.00000002181731,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006817,
+      "ac": 61.00629631247836,
+      "cap": 61.0062963129819,
+      "capHeight": 15.335432104119175,
+      "pieces": 13
+    },
+    {
+      "fit": "regular",
+      "chest": 112.1,
+      "tag": "boundary-regular-112.1",
+      "bw": 23.735,
+      "sw": 17.71,
+      "cw": 22.104999999999997,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 127.099999990292,
+        "waist": 118.00000002181731,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006817,
+      "ac": 61.02594607590967,
+      "cap": 61.025946076411664,
+      "capHeight": 15.341982025262379,
+      "pieces": 13
+    },
+    {
+      "fit": "regular",
+      "chest": 113,
+      "tag": "boundary-regular-113",
+      "bw": 23.825000000000003,
+      "sw": 17.8,
+      "cw": 22.374999999999996,
+      "halfEase": 7.5,
+      "girths": {
+        "chest": 127.99999998928863,
+        "waist": 118.00000002181731,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006817,
+      "ac": 61.20840932927348,
+      "cap": 61.20840932976175,
+      "capHeight": 15.402803109711822,
+      "pieces": 13
+    },
+    {
+      "fit": "loose",
+      "chest": 111.9,
+      "tag": "boundary-loose-111.9",
+      "bw": 23.810000000000002,
+      "sw": 18.59,
+      "cw": 22.55,
+      "halfEase": 9,
+      "girths": {
+        "chest": 129.89999999157973,
+        "waist": 122.0000000155838,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006816,
+      "ac": 61.531049798421385,
+      "cap": 61.53104979893172,
+      "capHeight": 14.510349932768055,
+      "pieces": 13
+    },
+    {
+      "fit": "loose",
+      "chest": 111.999,
+      "tag": "boundary-loose-111.999",
+      "bw": 23.8298,
+      "sw": 18.599899999999998,
+      "cw": 22.5698,
+      "halfEase": 9,
+      "girths": {
+        "chest": 129.99899999147044,
+        "waist": 122.0000000155838,
+        "hip": 132
+      },
+      "bodyNeck": 46.5000000000683,
+      "ac": 61.55261091549623,
+      "cap": 61.552610916007424,
+      "capHeight": 14.517536971793245,
+      "pieces": 13
+    },
+    {
+      "fit": "loose",
+      "chest": 112,
+      "tag": "boundary-loose-112",
+      "bw": 23.830000000000002,
+      "sw": 18.599999999999998,
+      "cw": 22.57,
+      "halfEase": 9,
+      "girths": {
+        "chest": 129.99999999146934,
+        "waist": 122.0000000155838,
+        "hip": 132
+      },
+      "bodyNeck": 46.500000000068184,
+      "ac": 61.55282898857769,
+      "cap": 61.55282898908908,
+      "capHeight": 14.517609662820401,
+      "pieces": 13
+    },
+    {
+      "fit": "loose",
+      "chest": 112.001,
+      "tag": "boundary-loose-112.001",
+      "bw": 24.1301,
+      "sw": 18.6001,
+      "cw": 22.270300000000002,
+      "halfEase": 9,
+      "girths": {
+        "chest": 130.00099999146823,
+        "waist": 122.0000000155838,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006817,
+      "ac": 61.57746368928361,
+      "cap": 61.57746368990197,
+      "capHeight": 14.525821229757636,
+      "pieces": 13
+    },
+    {
+      "fit": "loose",
+      "chest": 112.1,
+      "tag": "boundary-loose-112.1",
+      "bw": 24.14,
+      "sw": 18.61,
+      "cw": 22.299999999999997,
+      "halfEase": 9,
+      "girths": {
+        "chest": 130.09999999135883,
+        "waist": 122.0000000155838,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006817,
+      "ac": 61.597860732488584,
+      "cap": 61.59786073310423,
+      "capHeight": 14.532620244158334,
+      "pieces": 13
+    },
+    {
+      "fit": "loose",
+      "chest": 113,
+      "tag": "boundary-loose-113",
+      "bw": 24.23,
+      "sw": 18.700000000000003,
+      "cw": 22.569999999999997,
+      "halfEase": 9,
+      "girths": {
+        "chest": 130.99999999035975,
+        "waist": 122.0000000155838,
+        "hip": 132
+      },
+      "bodyNeck": 46.50000000006817,
+      "ac": 61.787138135293844,
+      "cap": 61.78713813588442,
+      "capHeight": 14.595712711751226,
+      "pieces": 13
+    }
+  ],
+  "pdfs": [
+    {
+      "tag": "A4",
+      "pages": 50,
+      "width": 210,
+      "height": 297,
+      "pieces": 13,
+      "calibrationMm": 100,
+      "maxCoordinateErrorCm": 1.7631080595492676e-8
+    },
+    {
+      "tag": "A3",
+      "pages": 32,
+      "width": 420,
+      "height": 297,
+      "pieces": 13,
+      "calibrationMm": 100,
+      "maxCoordinateErrorCm": 1.7631080595492676e-8
+    },
+    {
+      "tag": "custom-350x500",
+      "pages": 23,
+      "width": 350,
+      "height": 500,
+      "pieces": 13,
+      "calibrationMm": 100,
+      "maxCoordinateErrorCm": 1.7615302994045123e-8
+    },
+    {
+      "tag": "custom-148x210",
+      "pages": 91,
+      "width": 148,
+      "height": 210,
+      "pieces": 13,
+      "calibrationMm": 100,
+      "maxCoordinateErrorCm": 1.7620653380845397e-8
+    },
+    {
+      "tag": "custom-210x148",
+      "pages": 99,
+      "width": 210,
+      "height": 148,
+      "pieces": 13,
+      "calibrationMm": 100,
+      "maxCoordinateErrorCm": 1.7634366855645567e-8
+    },
+    {
+      "tag": "large-B64-loose",
+      "pages": 15,
+      "width": 700,
+      "height": 1000,
+      "pieces": 13,
+      "calibrationMm": 100,
+      "maxCoordinateErrorCm": 1.7552411080146157e-8
+    },
+    {
+      "tag": "custom-148x210-margin20",
+      "pages": 133,
+      "width": 148,
+      "height": 210,
+      "pieces": 13,
+      "calibrationMm": 100,
+      "maxCoordinateErrorCm": 1.7637120208746637e-8
+    },
+    {
+      "tag": "custom-210x148-margin12",
+      "pages": 107,
+      "width": 210,
+      "height": 148,
+      "pieces": 13,
+      "calibrationMm": 100,
+      "maxCoordinateErrorCm": 1.7634583571179974e-8
+    }
+  ],
+  "negativeGuards": [
+    {
+      "id": "no-consent",
+      "pass": true
+    },
+    {
+      "id": "empty-selection",
+      "pass": true
+    },
+    {
+      "id": "unknown-selection",
+      "pass": true
+    },
+    {
+      "id": "invalid-hip-ease",
+      "pass": true
+    },
+    {
+      "id": "wrong-fit-ease",
+      "pass": true
+    },
+    {
+      "id": "tiny-paper",
+      "pass": true
+    },
+    {
+      "id": "overlap-invalid",
+      "pass": true
+    },
+    {
+      "id": "calibration-does-not-fit",
+      "pass": true
+    },
+    {
+      "id": "malformed-backup",
+      "pass": true
+    },
+    {
+      "id": "unsupported-backup",
+      "pass": true
+    }
+  ],
+  "limits": [
+    "No printed-book coordinate comparison",
+    "No fabric toile or wearer fitting",
+    "No physical printer measurement",
+    "Intersection checks are numerical sampling, not an analytic proof"
+  ]
+}

@@ -1,0 +1,19 @@
+<!doctype html><html><body><script>
+async function crop(b64, pn, x0, y0, w, h) {
+  const pdfjs = await import("/node_modules/pdfjs-dist/build/pdf.min.mjs");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/node_modules/pdfjs-dist/build/pdf.worker.min.mjs";
+  const bytes = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+  const doc = await pdfjs.getDocument({ data: bytes }).promise;
+  const pg = await doc.getPage(pn);
+  const vp = pg.getViewport({ scale: 4 });
+  const cv = document.createElement("canvas");
+  cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height);
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
+  await pg.render({ canvasContext: ctx, viewport: vp }).promise;
+  const out = document.createElement("canvas");
+  out.width = w; out.height = h;
+  out.getContext("2d").drawImage(cv, x0, y0, w, h, 0, 0, w, h);
+  return { url: out.toDataURL("image/png"), w: cv.width, h: cv.height };
+}
+</script></body></html>

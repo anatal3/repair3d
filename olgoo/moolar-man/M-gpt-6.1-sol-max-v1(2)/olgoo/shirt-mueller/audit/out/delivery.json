@@ -1,0 +1,33 @@
+{
+  "generated": "2027-01-01T21:59:12.428Z",
+  "artifact": "offline.html",
+  "artifactBytes": 1546721,
+  "rootBuild": "passed",
+  "standaloneBuild": "passed",
+  "typecheck": "passed",
+  "geometryCases": 280,
+  "assertions": 575340,
+  "parameterEdges": 140,
+  "edgeResults": {
+    "measured-pass": 118,
+    "export-blocked": 19,
+    "construction-blocked": 3
+  },
+  "pdfFiles": 8,
+  "pdfPages": 550,
+  "pdfLabelLines": 256,
+  "pdfLabelSamples": 26456,
+  "identifiedTilePages": 534,
+  "browserScenarios": 17,
+  "uncaughtBrowserErrors": 0,
+  "failed": 0,
+  "offline": "Chromium file://, network disabled, reload persistence and SVG download tested",
+  "unverified": [
+    "No printed-book coordinate comparison",
+    "No fabric toile or wearer fitting",
+    "No physical printer measurement",
+    "Intersection checks are numerical sampling, not an analytic proof"
+  ],
+  "startupScenarios": 15,
+  "whiteScreenFix": "white-screen-fix.json"
+}

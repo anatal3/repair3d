@@ -1,0 +1,11 @@
+import { firefox } from "playwright-core";
+import { readFileSync, writeFileSync } from "node:fs";
+const exe = process.env.HOME + "/.cache/ms-playwright/firefox-1589/firefox/firefox";
+const b64 = readFileSync("audit/out-base-a4.pdf").toString("base64");
+const browser = await firefox.launch({ executablePath: exe, headless: true });
+const page = await browser.newPage();
+await page.goto("http://127.0.0.1:8321/audit/ffcrop.html");
+const r = await page.evaluate((b) => window.crop(b, 10, 900, 300, 700, 700), b64);
+writeFileSync("audit/crop-p10.png", Buffer.from(r.url.split(",")[1], "base64"));
+console.log("page px size", r.w, r.h);
+await browser.close();

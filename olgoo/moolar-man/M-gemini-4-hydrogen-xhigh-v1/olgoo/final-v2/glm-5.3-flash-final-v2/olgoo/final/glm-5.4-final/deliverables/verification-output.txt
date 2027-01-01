@@ -1,0 +1,84 @@
+PASS pagesize: 474 pages in 25 PDFs (A4, A3, 23 custom sizes 148x210 to 5000x5000); largest deviation from the entered size 1.75e-5 mm; A4/A3 sheets turned for a piece 14, custom sheets turned 0
+PASS scale: 100x100 mm square on 16 first pages: largest error 2.5e-8 mm; 50 mm ruler on 300 pattern pages: largest error 1.2e-8 mm; pages with a missing square or ruler 0; scaled pattern or calibration pages 0
+PASS ink: 366 pages with a 160-character name and with a short name; farthest ink beyond a page edge -5.19 mm (negative means inside)
+PASS assemble: 14505 points of the cut lines compared with the assembled sheets over 991 sheets: 14505 points along the cut lines compared with the ink drawn on the assembled sheets: largest distance 0.0105 mm (limit 0.1); sheet placement error 0.0005 mm; marks shared by 590 neighbouring sheet pairs differ by at most 0.0000 mm
+PASS old-equal: 52 A4/A3 files against old-v1: 0 byte-identical, 52 different, of which 52 are patterns touched by a listed fix (grain line or length label 50, long name 2); unexplained differences 0; with the points layer on, 8 of 8 otherwise untouched files differ from old-v1 in the numbered points alone
+PASS robust: 2500 random bodies within ±15% and ±20% of the default (4 cut lines, seam allowance on and off, fit-arm and centre-back seam on and off): non-finite numbers 0; mismatched seams 0; cut lines doubling back 0; cut lines not closed 0; grain lines past the cut edge 0; back armholes inside the back-width line with the shoulder tip outside it 0; broken outlines 0 (all flagged red: true); bodies with a red row 941
+PASS hints: قد بالاتنه: "از کنار گردن روی سرشانه تا کمر" | قد لباس: "از کنار گردن روی سرشانه، رو به پایین" | قد شومیز: "از کنار گردن روی سرشانه، رو به پایین"
+PASS audit: red rows — bust 180 with extra depth 10: [gB, geom]; bust 60, waist 45, hip 200: [cap]; default body: []
+RESULT final: 8 passed, 0 failed
+
+===== BASE (before fixes)
+PASS pagesize: 474 pages in 25 PDFs (A4, A3, 23 custom sizes 148x210 to 5000x5000); largest deviation from the entered size 1.75e-5 mm; A4/A3 sheets turned for a piece 14, custom sheets turned 0
+PASS scale: 100x100 mm square on 16 first pages: largest error 2.5e-8 mm; 50 mm ruler on 300 pattern pages: largest error 1.2e-8 mm; pages with a missing square or ruler 0; scaled pattern or calibration pages 0
+FAIL ink: 366 pages with a 160-character name and with a short name; farthest ink beyond a page edge 70.24 mm (negative means inside)
+PASS assemble: 14505 points of the cut lines compared with the assembled sheets over 991 sheets: 14505 points along the cut lines compared with the ink drawn on the assembled sheets: largest distance 0.0105 mm (limit 0.1); sheet placement error 0.0005 mm; marks shared by 590 neighbouring sheet pairs differ by at most 0.0000 mm
+FAIL old-equal: 52 A4/A3 files against old-v1: 52 byte-identical, 0 different, of which 0 are patterns touched by a listed fix (); unexplained differences 0; with the points layer on, 0 of 8 otherwise untouched files differ from old-v1 in the numbered points alone; first other difference: object 10: old " 710 l
+S
+0.114 0.353 0.651 RG
+0.5 w [] 0 d
+0 20 m
+49.6 20 75.148 18.163 80 0 c
+S" | new " 710 l
+S
+0.114 0.353 0.651 RG
+1.5 w [] 0 d
+0 235 m 0 235 l S
+0.114 0.353 0.651 R" ; object 23: old "0 d
+765 710 m
+437.5 710 l
+S
+0.431 0.486 0.549 RG
+0.18 w [2 1.6] 0 d
+765 318.08 m" | new "0 d
+765 710 m
+437.5 710 l
+S
+0.737 0.184 0.29 RG
+1.5 w [] 0 d
+650 318.08 m 650 31"
+FAIL robust: 2500 random bodies within ±15% and ±20% of the default (4 cut lines, seam allowance on and off, fit-arm and centre-back seam on and off): non-finite numbers 0; mismatched seams 0; cut lines doubling back 698; cut lines not closed 0; grain lines past the cut edge 210; back armholes inside the back-width line with the shoulder tip outside it 206; broken outlines 0 (all flagged red: true); bodies with a red row 923
+FAIL hints: قد بالاتنه: "پشت گردن تا کمر" | قد لباس: "از پشت گردن" | قد شومیز: "از پشت گردن"
+FAIL audit: red rows — bust 180 with extra depth 10: [gB]; bust 60, waist 45, hip 200: [cap]; default body: []
+RESULT base: 3 passed, 5 failed
+
+===== BROWSER
+browser 161.0.8219.4
+signed up; the account was created in the browser's own storage
+PASS default pattern: the PDF button is on (three warnings, no red row)
+dialog says: ۲۶ برگ: ۳ برگ خلاصه و ۲۳ برگ الگو
+PASS A4 downloaded from the dialog ("الگوی آزمون.pdf"): 26 pages, 210.000x297.000 and 297.000x210.000 mm
+PASS A3 downloaded: 13 pages, 297.000x420.000 and 420.000x297.000 mm
+PASS custom 215.9 x 279.4 mm typed with a decimal point: 28 pages, 215.900x279.400 mm
+PASS custom 210 x 297 mm typed with Persian digits: 27 pages, 210.000x297.000 mm
+PASS custom 300 x 200 mm wider than tall: 32 pages, 300.000x200.000 mm
+PASS custom 148.5 x 210 mm smallest allowed, mixed digits: 59 pages, 148.500x210.000 mm
+PASS invalid custom size "100" x "50": the PDF button is off
+PASS invalid custom size "148" x "200": the PDF button is off
+PASS invalid custom size "abc" x "297": the PDF button is off
+PASS invalid custom size "" x "297": the PDF button is off
+PASS invalid custom size "5001" x "6000": the PDF button is off
+PASS invalid custom size "-210" x "297": the PDF button is off
+PASS swap button exchanges width and height
+PASS pattern with a red row: the PDF button is off
+PASS pattern with a red row: the SVG button is off
+PASS pattern with a red row: even with the button switched on by hand, no file is produced
+pdf.js 6.5.438 rendered 6 pattern pages of a4.pdf at 300 dpi (4295 sampled ink pixels): 13 numbered points in the file, 13 fully drawn, 0 missing or incomplete; smallest 294 px, largest 311 px (a filled 1.5 mm disc is about 247 px)
+PASS numbered points are drawn by pdf.js
+PASS no browser errors (none)
+RESULT browser: 0 failed
+
+===== DELIBERATE ERRORS
+PASS scale-plus-0.1-percent: caught by pagesize, scale
+PASS paper-2pt-wider: caught by pagesize
+PASS sheet-moved-0.15mm: caught by assemble
+PASS ruler-49mm: caught by scale
+PASS square-99mm: caught by scale
+PASS long-name-again: caught by ink
+PASS sleeve-ease-wrong: caught by robust
+PASS not-a-number: caught by robust
+PASS cut-line-spur-back: caught by robust
+PASS grain-past-edge: caught by robust
+PASS outline-check-off: caught by audit
+PASS old-hint: caught by hints
+RESULT mutations: 12 of 12 deliberate errors caught

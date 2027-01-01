@@ -1,0 +1,7 @@
+TAPE "A4" | p1: tape 180.00 mm, ticks 181 ; p2: tape 180.00 mm, ticks 181 ; p3: tape 180.00 mm, ticks 181
+TAPE "A3" | p1: tape 180.00 mm, ticks 181 ; p2: tape 180.00 mm, ticks 181 ; p3: tape 180.00 mm, ticks 181
+TAPE {"w":210,"h":297} | p1: tape 180.00 mm, ticks 181 ; p2: tape 180.00 mm, ticks 181 ; p3: tape 180.00 mm, ticks 181
+TAPE {"w":148,"h":210} | p1: no tape ; p2: tape 126.86 mm, ticks 181 ; p3: tape 126.86 mm, ticks 181 ; p4: tape 126.86 mm, ticks 181
+TAPE {"w":210,"h":148} | p1: no tape ; p2: tape 175.38 mm, ticks 181 ; p3: tape 116.74 mm, ticks 181 ; p4: tape 105.46 mm, ticks 181
+TAPE {"w":300,"h":200} | p1: no tape ; p2: tape 180.00 mm, ticks 181 ; p3: tape 157.76 mm, ticks 181 ; p4: tape 142.52 mm, ticks 181
+TAPE {"w":182,"h":257} | p1: no tape ; p2: tape 156.00 mm, ticks 181 ; p3: tape 156.00 mm, ticks 181 ; p4: tape 156.00 mm, ticks 181

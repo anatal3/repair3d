@@ -1,0 +1,367 @@
+--- ../orig/src/export/pdf.ts	2026-12-24 17:08:44.000000000 +0000
++++ src/export/pdf.ts	2026-12-27 07:48:40.000000000 +0000
+@@ -156,8 +156,18 @@
+ const utf16 = (s: string) => `<FEFF${[...Array(s.length).keys()].map((i) => s.charCodeAt(i).toString(16).padStart(4, "0")).join("").toUpperCase()}>`;
+ 
+ // ————————————————— نقشهٔ کاشی‌ها —————————————————
+-export type Paper = "A4" | "A3";
+-export const PAPER: Record<Paper, [number, number]> = { A4: [210, 297], A3: [297, 420] };
++/** A4 و A3، یا اندازهٔ دلخواه به میلی‌متر (w عرض، h ارتفاع) */
++export type Paper = "A4" | "A3" | { w: number; h: number };
++export const PAPER: Record<"A4" | "A3", [number, number]> = { A4: [210, 297], A3: [297, 420] };
++/** محدودهٔ کاغذ دلخواه (mm): دست‌کم به اندازهٔ A5؛ سقف کمی زیر حد مجاز PDF */
++export const CUSTOM_LIMIT = { short: 148, long: 210, max: 5000 };
++export const validSize = (w: number, h: number) =>
++  Math.min(w, h) >= CUSTOM_LIMIT.short && Math.max(w, h) >= CUSTOM_LIMIT.long && Math.max(w, h) <= CUSTOM_LIMIT.max;
++function paperSize(paper: Paper): [number, number] {
++  if (typeof paper === "string") return PAPER[paper];
++  if (!validSize(paper.w, paper.h)) throw new RangeError("اندازهٔ کاغذ نامعتبر است");
++  return [paper.w, paper.h];
++}
+ export const OVERLAP = 15;
+ const MARGIN = 10;
+ const STRIP = 9; // نوار شناسنامهٔ پایین هر برگ
+@@ -180,12 +190,16 @@
+   oy: number;
+   tiles: Tile[];
+ }
+-export const SUMMARY_PAGES = 3;
++const SUMMARY_PAGES = 3;
++/** آیا جدول‌ها و مربع ۱۰۰×۱۰۰ (در اندازهٔ واقعی) با هم روی برگ اول جا می‌شوند؟ */
++const oneFirstPage = (pw: number, ph: number) => pw >= 210 && ph >= 275;
++/** روی کاغذ کوچک، مربع کالیبراسیون یک برگ جدا می‌گیرد */
++export const summaryPages = (paper: Paper) => SUMMARY_PAGES + (oneFirstPage(...paperSize(paper)) ? 0 : 1);
+ 
+ const printable = (scene: Scene, piece: Piece, layers: Set<Layer>) => scene.items.filter((it) => it.piece === piece && layers.has(it.layer));
+ 
+ export function planTiles(scene: Scene, pieces: Piece[], layers: Set<Layer>, paper: Paper): Plan[] {
+-  let page = SUMMARY_PAGES;
++  let page = summaryPages(paper);
+   return pieces.map((piece) => {
+     const items = printable(scene, piece, layers);
+     const box: Box = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+@@ -220,9 +234,10 @@
+         rows: Math.max(1, Math.ceil((H - OVERLAP) / (h - OVERLAP))),
+       };
+     };
+-    const [a, b] = PAPER[paper];
++    const [a, b] = paperSize(paper);
+     const v = layout(a, b);
+-    const l = layout(b, a);
++    // کاغذ دلخواه دقیقاً با عرض و ارتفاع واردشده ساخته می‌شود و خودکار نمی‌چرخد
++    const l = typeof paper === "string" ? layout(b, a) : v;
+     const best = l.cols * l.rows < v.cols * v.rows ? l : v;
+     const sx = best.w - OVERLAP;
+     const sy = best.h - OVERLAP;
+@@ -243,7 +258,7 @@
+     return { piece, box, ...best, ox, oy, tiles };
+   });
+ }
+-export const pageCount = (plans: Plan[]) => SUMMARY_PAGES + plans.reduce((c, p) => c + p.tiles.filter((t) => t.page).length, 0);
++export const pageCount = (plans: Plan[], paper: Paper) => summaryPages(paper) + plans.reduce((c, p) => c + p.tiles.filter((t) => t.page).length, 0);
+ 
+ // ————————————————— رسم قطعه —————————————————
+ function drawItems(c: Canvas, items: Item[]) {
+@@ -288,7 +303,7 @@
+ 
+ export async function makePdf(o: PdfInput): Promise<Uint8Array> {
+   const plans = planTiles(o.scene, o.pieces, o.layers, o.paper);
+-  const total = pageCount(plans);
++  const total = pageCount(plans, o.paper);
+   const pdf = new PdfFile();
+   const root = pdf.reserve();
+   const pagesId = pdf.reserve();
+@@ -303,17 +318,37 @@
+     kids.push(page);
+   };
+ 
+-  const [pw, ph] = PAPER[o.paper];
+-  const X = (pw - 210) / 2; // صفحه‌های خلاصه در عرض A4 چیده می‌شوند
+-  const R = X + 195;
+-  const L = X + 15;
++  const [pw, ph] = paperSize(o.paper);
++  const summary = summaryPages(o.paper);
++  const split = !oneFirstPage(pw, ph);
++  // صفحه‌های خلاصه در عرض A4 چیده می‌شوند
++  let X = 0;
++  let R = 195;
++  let L = 15;
++  const origin = (x: number) => {
++    X = x;
++    R = X + 195;
++    L = X + 15;
++  };
++  // برگ کوچک‌تر از A4: صفحهٔ متنی روی A4 مجازی چیده و یکنواخت کوچک می‌شود (برگ الگو و مربع هرگز)
++  const roomy = pw >= 210 && ph >= 297;
++  const flowX = roomy ? (pw - 210) / 2 : 0;
++  const flowH = roomy ? ph : 297;
++  const addFlow = async (content: string, bottom: number) => {
++    if (roomy) return addPage(pw, ph, content);
++    const s = Math.min(1, pw / 210, ph / (bottom + 8));
++    await addPage(pw, ph, `q ${s.toFixed(6)} 0 0 ${s.toFixed(6)} ${n((pw - 210 * s) / 2)} 0 cm\n${content}\nQ`);
++  };
+   const { M, E, S } = o.draft;
+ 
+   const head = (c: Canvas, title: string, page: number) => {
+-    c.fill(TAPE);
+-    c.rect(L, 12, 180, 6, "f");
+-    c.stroke(INK, 0.2);
+-    for (let i = 0; i <= 180; i++) c.line(L + i, 12, L + i, 12 + (i % 10 === 0 ? 4 : i % 5 === 0 ? 2.8 : 1.6));
++    // نوار متر فقط روی برگ بزرگ: صفحهٔ کوچک‌شده نباید خط‌کشی داشته باشد که اندازه‌اش دروغ است
++    if (roomy) {
++      c.fill(TAPE);
++      c.rect(L, 12, 180, 6, "f");
++      c.stroke(INK, 0.2);
++      for (let i = 0; i <= 180; i++) c.line(L + i, 12, L + i, 12 + (i % 10 === 0 ? 4 : i % 5 === 0 ? 2.8 : 1.6));
++    }
+     c.text(R, 28, title, 6.2, "r", INK, 0, true);
+     const who = [o.title, o.client].filter(Boolean).join("، ");
+     c.text(R, 34.5, who, 3.6, "r", GREY);
+@@ -335,53 +370,79 @@
+   };
+ 
+   // ——— برگ ۱: اندازه‌ها، آزادی‌ها، مربع کالیبراسیون ———
+-  {
+-    const c = new Canvas();
+-    head(c, "خلاصهٔ الگو", 1);
++  const drawTables = (c: Canvas, page: number) => {
++    head(c, "خلاصهٔ الگو", page);
+     const m: [string, string][] = M_FIELDS.filter((f) => M[f.key] !== null).map((f) => [f.label, faRaw(M[f.key] as number)]);
+     const e: [string, string][] = E_FIELDS.map((f) => [f.label, faRaw(E[f.key])]);
+     const cutFa = { shirt: "قد شومیز", dress: "قد لباس", hip: "خط باسن", waist: "خط کمر" }[S.cut];
+     e.push(["گودی مؤثر حلقه", fa(o.draft.fit.ed, 2)], ["لبهٔ برش", `${cutFa} (${fa(o.draft.cutY, 1)})`]);
+     if (S.seam.on) e.push(["درزها / منحنی‌ها / زاپاس", `${faRaw(S.seam.main)} / ${faRaw(S.seam.curve)} / ${faRaw(S.seam.hem)}`]);
+     else e.push(["جای دوخت", "ندارد"]);
+-    table(c, X + 109, 86, 44, "اندازه‌های بدن (سانتی‌متر)", m);
+-    table(c, L, 86, 44, "آزادی‌ها و جزئیات (سانتی‌متر)", e);
+-    const qy = 164;
++    const y1 = table(c, X + 109, 86, 44, "اندازه‌های بدن (سانتی‌متر)", m);
++    const y2 = table(c, L, 86, 44, "آزادی‌ها و جزئیات (سانتی‌متر)", e);
++    return Math.max(y1, y2);
++  };
++  /** مربع ۱۰۰×۱۰۰ با گوشهٔ (qx, qy) و راهنمای چاپ با لبهٔ راست right */
++  const drawCalibration = (c: Canvas, qx: number, qy: number, right: number, ty: number, width: number) => {
+     c.stroke(INK, 0.35);
+-    c.rect(L, qy, 100, 100);
++    c.rect(qx, qy, 100, 100);
+     c.stroke(INK, 0.2);
+     for (let i = 10; i < 100; i += 10) {
+       const t = i === 50 ? 5 : 3;
+-      c.line(L + i, qy, L + i, qy + t);
+-      c.line(L + i, qy + 100, L + i, qy + 100 - t);
+-      c.line(L, qy + i, L + t, qy + i);
+-      c.line(L + 100, qy + i, L + 100 - t, qy + i);
++      c.line(qx + i, qy, qx + i, qy + t);
++      c.line(qx + i, qy + 100, qx + i, qy + 100 - t);
++      c.line(qx, qy + i, qx + t, qy + i);
++      c.line(qx + 100, qy + i, qx + 100 - t, qy + i);
+     }
+-    c.text(L + 50, qy + 48, "۱۰۰ × ۱۰۰ میلی‌متر", 5, "c", INK, 0, true);
+-    c.text(L + 50, qy + 55, "اول این مربع را اندازه بگیر", 3.6, "c", GREY);
+-    c.text(R, qy + 4, "پیش از چاپ همهٔ برگ‌ها", 4.2, "r", INK, 0, true);
+-    let y = qy + 11;
++    c.text(qx + 50, qy + 48, "۱۰۰ × ۱۰۰ میلی‌متر", 5, "c", INK, 0, true);
++    c.text(qx + 50, qy + 55, "اول این مربع را اندازه بگیر", 3.6, "c", GREY);
++    c.text(right, ty, "پیش از چاپ همهٔ برگ‌ها", 4.2, "r", INK, 0, true);
++    let y = ty + 7;
+     [
+       "در پنجرهٔ چاپ، مقیاس را «اندازهٔ واقعی» یا ۱۰۰٪ بگذار. گزینهٔ «جا دادن در صفحه» خاموش باشد.",
+       "اول فقط همین برگ را چاپ کن. هر دو ضلع مربع باید ۱۰۰ میلی‌متر باشد و خطای بیش از ۱ میلی‌متر پذیرفته نیست.",
+-      "بعد برگ‌ها را از روی نقشهٔ برگ ۲ کنار هم بچین. ضربدرهای برگ‌های همسایه باید روی هم بیفتند.",
++      `بعد برگ‌ها را از روی نقشهٔ برگ ${fa(summary - 1, 0)} کنار هم بچین. ضربدرهای برگ‌های همسایه باید روی هم بیفتند.`,
+       S.seam.on ? "خط پررنگ لبهٔ برش و خط‌چین خط دوخت است." : "این الگو جای دوخت ندارد. هنگام برش پارچه اضافه کن.",
+     ].forEach((t, i) => {
+-      const lines = wrap(t, 3.4, 66);
+-      c.text(R, y, fa(i + 1, 0), 3.4, "r", INK, 0, true);
++      const lines = wrap(t, 3.4, width);
++      c.text(right, y, fa(i + 1, 0), 3.4, "r", INK, 0, true);
+       lines.forEach((ln) => {
+-        c.text(R - 5, y, ln, 3.4, "r");
++        c.text(right - 5, y, ln, 3.4, "r");
+         y += 5.6;
+       });
+       y += 2;
+     });
++  };
++  if (!split) {
++    const c = new Canvas();
++    origin((pw - 210) / 2);
++    drawTables(c, 1);
++    drawCalibration(c, L, 164, R, 168, 66);
+     await addPage(pw, ph, c.toString());
++  } else {
++    // برگ ۱: فقط مربع و راهنما، بدون هیچ تغییر مقیاس
++    const c = new Canvas();
++    c.text(pw - 10, 17, "کالیبراسیون چاپ", 5, "r", INK, 0, true);
++    c.text(10, 17, `برگ ${fa(1, 0)} از ${fa(total, 0)}`, 3.6, "l", GREY);
++    const who = [o.title, o.client].filter(Boolean).join("، ");
++    c.text(pw - 10, 24, who, Math.min(3.4, (pw - 20) / textWidth(who, 1)), "r", GREY); // نام بلند بریده نشود
++    if (ph >= 210) {
++      const right = Math.min(pw - 10, (pw + 140) / 2);
++      drawCalibration(c, (pw - 100) / 2, 30, right, 140, right - Math.max(10, (pw - 140) / 2) - 5);
++    } else drawCalibration(c, 10, 30, pw - 10, 36, pw - 130); // برگ کوتاه و پهن: راهنما کنار مربع
++    await addPage(pw, ph, c.toString());
++    // برگ ۲: اندازه‌ها و آزادی‌ها
++    const t = new Canvas();
++    origin(flowX);
++    const bottom = drawTables(t, 2);
++    await addFlow(t.toString(), bottom);
+   }
+ 
+   // ——— برگ ۲: نقشهٔ چیدن و کنترل نهایی ———
+   {
+     const c = new Canvas();
+-    head(c, "نقشهٔ چیدن برگ‌ها و کنترل نهایی", 2);
++    origin(flowX);
++    head(c, "نقشهٔ چیدن برگ‌ها و کنترل نهایی", summary - 1);
+     const slot = 180 / plans.length;
+     const scale = Math.min(...plans.map((p) => {
+       const W = p.cols * (p.w - OVERLAP) + OVERLAP;
+@@ -436,13 +497,14 @@
+       y += 5.6;
+     }
+     c.line(L, y, R, y);
+-    await addPage(pw, ph, c.toString());
++    await addFlow(c.toString(), y);
+   }
+ 
+   // ——— برگ ۳: پروو روی متقال ———
+   {
+     const c = new Canvas();
+-    head(c, "پروو روی متقال", 3);
++    origin(flowX);
++    head(c, "پروو روی متقال", summary);
+     let y = 46;
+     for (const m of MUSLIN) {
+       c.stroke(INK, 0.35);
+@@ -462,14 +524,14 @@
+       y += 6.5;
+       for (const r of warns) {
+         for (const ln of wrap(`${r.label}: ${r.note}`, 3.4, 178)) {
+-          if (y > ph - 12) break;
++          if (y > flowH - 12) break;
+           c.text(R, y, ln, 3.4, "r");
+           y += 5.4;
+         }
+         y += 1.5;
+       }
+     }
+-    await addPage(pw, ph, c.toString());
++    await addFlow(c.toString(), y);
+   }
+ 
+   // ——— کاشی‌ها ———
+@@ -511,7 +573,10 @@
+       const by = p.ph - MARGIN - 2;
+       g.text(p.pw - MARGIN, by, `برگ ${fa(t.page, 0)}`, 4.4, "r", INK, 0, true);
+       const off = textWidth(`برگ ${fa(t.page, 0)}`, 4.4) + 5;
+-      g.text(p.pw - MARGIN - off, by, `${PIECE_FA[p.piece]}، ردیف ${fa(t.row + 1, 0)} از ${fa(p.rows, 0)}، ستون ${fa(t.col + 1, 0)} از ${fa(p.cols, 0)} از چپ`, 3.2, "r", GREY);
++      const where = `${PIECE_FA[p.piece]}، ردیف ${fa(t.row + 1, 0)} از ${fa(p.rows, 0)}، ستون ${fa(t.col + 1, 0)} از ${fa(p.cols, 0)} از چپ`;
++      // روی برگ باریک، نوشته کمی کوچک می‌شود تا روی خط‌کش ۵۰ میلی‌متری نیفتد
++      const size = Math.min(3.2, (p.pw - 2 * MARGIN - 53 - off) / textWidth(where, 1));
++      g.text(p.pw - MARGIN - off, by, where, size, "r", GREY);
+       g.stroke(INK, 0.25);
+       g.line(MARGIN, by, MARGIN + 50, by);
+       for (let i = 0; i <= 50; i += 10) g.line(MARGIN + i, by, MARGIN + i, by - (i % 50 === 0 ? 3 : 1.8));
+--- ../orig/src/studio/ExportDialog.tsx	2026-12-24 17:08:44.000000000 +0000
++++ src/studio/ExportDialog.tsx	2026-12-27 06:40:33.000000000 +0000
+@@ -1,10 +1,10 @@
+ import { useMemo, useState } from "react";
+ import type { AuditRow } from "../core/audit";
+ import type { Draft } from "../core/draft";
+-import { fa, faDate } from "../core/format";
++import { fa, faDate, faRaw, parseNum } from "../core/format";
+ import { type Layer, type Piece, type Scene, PIECE_FA } from "../core/scene";
+ import { fileName, saveFile } from "../export/file";
+-import { type Paper, SUMMARY_PAGES, makePdf, pageCount, planTiles } from "../export/pdf";
++import { CUSTOM_LIMIT, type Paper, makePdf, pageCount, planTiles, summaryPages, validSize } from "../export/pdf";
+ import { type TextMode, sceneToSvg } from "../export/svg";
+ import { Dialog } from "../ui/Dialog";
+ import { Icon } from "../ui/Icon";
+@@ -15,7 +15,16 @@
+ export function ExportDialog({ draft, scene, audit, layers, title, client, onClose }: {
+   draft: Draft; scene: Scene; audit: AuditRow[]; layers: Set<Layer>; title: string; client: string; onClose: () => void;
+ }) {
+-  const [paper, setPaper] = useState<Paper>("A4");
++  const [kind, setKind] = useState<"A4" | "A3" | "custom">("A4");
++  const [width, setWidth] = useState("");
++  const [height, setHeight] = useState("");
++  // null یعنی اندازهٔ دلخواه هنوز کامل یا معتبر نیست؛ در این حالت PDF ساخته نمی‌شود
++  const paper = useMemo<Paper | null>(() => {
++    if (kind !== "custom") return kind;
++    const w = parseNum(width);
++    const h = parseNum(height);
++    return w !== null && h !== null && validSize(w, h) ? { w, h } : null;
++  }, [kind, width, height]);
+   const [pieces, setPieces] = useState<Piece[]>(PIECES);
+   const [plain, setPlain] = useState(false);
+   const [text, setText] = useState<TextMode>("outline");
+@@ -28,12 +37,14 @@
+     if (layers.has("seam")) s.add("seam");
+     return s;
+   }, [plain, layers]);
+-  const plans = useMemo(() => planTiles(scene, pieces, used, paper), [scene, pieces, used, paper]);
+-  const pages = pageCount(plans);
++  const plans = useMemo(() => (paper ? planTiles(scene, pieces, used, paper) : []), [scene, pieces, used, paper]);
++  const summary = paper ? summaryPages(paper) : 0;
++  const pages = paper ? pageCount(plans, paper) : 0;
+   const blockers = audit.filter((r) => r.level === "bad");
+   const warns = audit.filter((r) => r.level === "warn");
+ 
+   const pdf = async () => {
++    if (!paper) return;
+     setBusy(true);
+     setErr(null);
+     try {
+@@ -73,12 +84,34 @@
+       <div className="mt-5 grid gap-5 border-t border-rule pt-5 sm:grid-cols-2">
+         <section>
+           <h3 className="text-lg font-bold">PDF یک‌به‌یک</h3>
+-          <div className="mt-3 grid grid-cols-2 gap-2">
+-            {(["A4", "A3"] as Paper[]).map((p) => (
+-              <label key={p} className={radio}><input type="radio" name="paper" className="sr-only" checked={paper === p} onChange={() => setPaper(p)} />{p}</label>
++          <div className="mt-3 grid grid-cols-3 gap-2">
++            {(["A4", "A3", "custom"] as const).map((p) => (
++              <label key={p} className={radio}><input type="radio" name="paper" className="sr-only" checked={kind === p} onChange={() => setKind(p)} />{p === "custom" ? "دلخواه" : p}</label>
+             ))}
+           </div>
+-          {pieces.length > 0 && (
++          {kind === "custom" && (
++            <div className="mt-3">
++              <div className="grid grid-cols-2 gap-2">
++                {([["عرض (میلی‌متر)", width, setWidth], ["ارتفاع (میلی‌متر)", height, setHeight]] as const).map(([label, value, set]) => (
++                  <label key={label} className="block text-[13px] font-medium">
++                    {label}
++                    <input type="text" inputMode="decimal" autoComplete="off" dir="ltr" className="input num mt-1 text-center font-semibold" value={value} aria-invalid={value !== "" && parseNum(value) === null} onChange={(e) => set(e.target.value)} />
++                  </label>
++                ))}
++              </div>
++              <button type="button" className="btn btn-line mt-2 w-full" onClick={() => { setWidth(height); setHeight(width); }}>جابه‌جایی عرض و ارتفاع</button>
++              {typeof paper === "object" && paper ? (
++                <p className="num mt-2 text-[13px] leading-6 text-ink-2">
++                  هر برگ PDF دقیقاً {faRaw(paper.w)} عرض × {faRaw(paper.h)} ارتفاع میلی‌متر است. در تنظیمات چاپگر هم کاغذ سفارشی با همین اندازه تعریف کن.
++                </p>
++              ) : (
++                <p role="status" className={`mt-2 text-[13px] leading-6 ${width && height ? "text-bad" : "text-muted"}`}>
++                  ضلع کوتاه دست‌کم {fa(CUSTOM_LIMIT.short, 0)}، ضلع بلند دست‌کم {fa(CUSTOM_LIMIT.long, 0)} و حداکثر {fa(CUSTOM_LIMIT.max, 0)} میلی‌متر.
++                </p>
++              )}
++            </div>
++          )}
++          {paper && pieces.length > 0 && (
+             <div className="mt-4">
+               <div className="flex items-end gap-4" dir="rtl">
+                 {plans.map((p) => (
+@@ -92,10 +125,10 @@
+                   </div>
+                 ))}
+               </div>
+-              <p className="num mt-2 text-ink-2">{fa(pages, 0)} برگ: {fa(SUMMARY_PAGES, 0)} برگ خلاصه و {fa(pages - SUMMARY_PAGES, 0)} برگ الگو</p>
++              <p className="num mt-2 text-ink-2">{fa(pages, 0)} برگ: {fa(summary, 0)} برگ خلاصه و {fa(pages - summary, 0)} برگ الگو</p>
+             </div>
+           )}
+-          <button type="button" className="btn btn-main mt-4 w-full" disabled={busy || !pieces.length} onClick={pdf}>
++          <button type="button" className="btn btn-main mt-4 w-full" disabled={busy || !pieces.length || !paper} onClick={pdf}>
+             <Icon name="download" />{busy ? "در حال ساختن…" : "گرفتن PDF"}
+           </button>
+           {err && <p role="alert" className="mt-2 text-bad">{err}</p>}

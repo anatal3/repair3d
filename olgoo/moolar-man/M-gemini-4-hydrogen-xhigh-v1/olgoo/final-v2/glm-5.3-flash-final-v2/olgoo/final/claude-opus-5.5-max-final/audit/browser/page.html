@@ -1,0 +1,18 @@
+<!doctype html><html><body><script type="module">
+import * as pdfjs from "/node_modules/pdfjs-dist/build/pdf.mjs";
+pdfjs.GlobalWorkerOptions.workerSrc = "/node_modules/pdfjs-dist/build/pdf.worker.mjs";
+window.render = async (url, pageNo, pxPerMm, probes) => {
+  const doc = await pdfjs.getDocument(url).promise; const page = await doc.getPage(pageNo);
+  const vp = page.getViewport({ scale: pxPerMm * 25.4 / 72 }); const cv = document.createElement("canvas");
+  cv.width = Math.ceil(vp.width); cv.height = Math.ceil(vp.height); const ctx = cv.getContext("2d");
+  await page.render({ canvasContext: ctx, viewport: vp }).promise;
+  const img = ctx.getImageData(0, 0, cv.width, cv.height).data; let blue = 0;
+  for (let i = 0; i < img.length; i += 4) if (img[i + 2] > 120 && img[i + 2] - img[i] > 60) blue++;
+  const at = (probes || []).map(([x, y]) => { const px = Math.round(x * pxPerMm), py = Math.round(cv.height - y * pxPerMm); const j = (py * cv.width + px) * 4; return [img[j], img[j + 1], img[j + 2]].join(","); });
+  return { blue, at, w: cv.width, h: cv.height };
+};
+window.canvasProbe = () => { const c = document.createElement("canvas"); c.width = c.height = 40; const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, 40, 40); x.strokeStyle = "#00f"; x.lineWidth = 10; x.lineCap = "round"; x.beginPath(); x.moveTo(20, 20); x.lineTo(20, 20); x.stroke();
+  const d = x.getImageData(20, 20, 1, 1).data; return [d[0], d[1], d[2]].join(","); };
+window.ready = true;
+</script></body></html>

@@ -1,0 +1,67 @@
+{
+  "generated": "2027-01-01T21:58:44.851Z",
+  "tests": 15,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Host development entry",
+      "pass": true
+    },
+    {
+      "name": "Nested development entry uses its own relative main",
+      "pass": true
+    },
+    {
+      "name": "Host source HTML opened directly from disk",
+      "pass": true
+    },
+    {
+      "name": "Standalone source HTML opened directly from disk",
+      "pass": true
+    },
+    {
+      "name": "Opaque sandbox preview renders the self-contained studio",
+      "pass": true
+    },
+    {
+      "name": "Published link recovers inside an opaque preview: /public/offline.html",
+      "pass": true
+    },
+    {
+      "name": "Published link recovers inside an opaque preview: /olgoo/shirt-mueller/offline.html",
+      "pass": true
+    },
+    {
+      "name": "Published link recovers inside an opaque preview: /olgoo/shirt-mueller/dist/index.html",
+      "pass": true
+    },
+    {
+      "name": "Module-load failure shows recovery instead of an empty root",
+      "pass": true
+    },
+    {
+      "name": "Canvas still starts when ResizeObserver is unavailable",
+      "pass": true
+    },
+    {
+      "name": "Paused entrance animations never hide the workspace or dialogs",
+      "pass": true
+    },
+    {
+      "name": "Unavailable browser storage does not blank the studio",
+      "pass": true
+    },
+    {
+      "name": "Durable offline artifact works with networking disabled",
+      "pass": true
+    },
+    {
+      "name": "Even before JavaScript starts the entry is not blank",
+      "pass": true
+    },
+    {
+      "name": "Published offline files contain no external script entry",
+      "pass": true
+    }
+  ]
+}
