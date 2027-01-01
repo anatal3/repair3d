@@ -1,0 +1,6 @@
+# name  sha256  address
+httpx.zip 04c90929d8b20afec1ba859036beb86277cefa91e48adeff770137c9b37a9866 https://github.com/projectdiscovery/httpx/releases/download/v1.13.1/httpx_1.13.1_linux_amd64.zip
+dnsx.zip 438b964653056dd51dcfe614b1a16f8bced3cc48a1d27bc07cc6fdf2ef2a9533 https://github.com/projectdiscovery/dnsx/releases/download/v1.3.1/dnsx_1.3.1_linux_amd64.zip
+katana.zip 143281b738bfc745469447930529c085ac84122cf5c94ed25ed54542f1a8f59f https://github.com/projectdiscovery/katana/releases/download/v1.9.0/katana_1.9.0_linux_amd64.zip
+python.tar.gz 482ab7e324d42b0701f9ae88a8a86e9591b84a9a89d69e91d760796474609aad https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz
+node.tar.xz 1805bcd35e6815559bd2eb97db438d3fdb0eb3a5e6a977b7c1badca76337e9ce https://nodejs.org/dist/v22.23.4/node-v22.23.4-linux-x64.tar.xz

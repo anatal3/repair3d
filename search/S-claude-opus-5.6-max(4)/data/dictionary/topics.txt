@@ -1,0 +1,220 @@
+# Hand-written topics. First item is the tag that is shown, the rest are spellings
+# that lead to the same tag. These get the highest weight in tagging.
+میرور | mirror | mirrors | میرور لینوکس | آینه مخازن | مخزن نرم‌افزار | مخزن بسته
+مخزن‌پکیج | package repository | package mirror | مخزن پکیج | مخازن پکیج | پکیج‌ها
+پایتون | python | python3 | pypi | پای پی آی
+pytorch | پایتورچ | پای‌تورچ | torch
+tensorflow | تنسورفلو | تنسورفلوو
+numpy | نام‌پای
+pandas | پانداس
+یادگیری‌ماشین | machine learning | یادگیری ماشین
+یادگیری‌عمیق | deep learning | یادگیری عمیق
+هوش‌مصنوعی | artificial intelligence | هوش مصنوعی
+چت‌بات | chatbot | چت بات
+مدل‌زبانی | llm | large language model | مدل زبانی
+docker | داکر | docker hub | docker registry | داکر هاب
+kubernetes | کوبرنتیز | k8s
+npm | npmjs | yarn | pnpm
+node.js | nodejs | node js | نود جی اس
+javascript | جاوااسکریپت | جاوا اسکریپت
+typescript | تایپ‌اسکریپت
+php | پی اچ پی
+laravel | لاراول
+composer | packagist
+java | جاوا
+maven | gradle
+golang | go module | زبان گو
+rust | cargo | crates io
+nuget | dotnet | دات‌نت | دات نت
+react | ری‌اکت | reactjs
+vue | vuejs | ویو جی اس
+android | اندروید | android sdk | google maven
+ios | آی‌او‌اس
+ubuntu | اوبونتو
+debian | دبیان
+centos | سنت‌او‌اس
+fedora | فدورا
+arch-linux | archlinux | آرچ لینوکس
+alpine | آلپاین لینوکس
+kali | کالی لینوکس
+لینوکس | linux
+ویندوز | windows | windows 10 | windows 11
+git | گیت | gitlab | گیت‌لب | github | گیت‌هاب
+devops | دواپس | ci cd
+سرور‌مجازی | vps | سرور مجازی
+هاست | hosting | هاستینگ | میزبانی وب
+دامنه | domain registration | ثبت دامنه
+سرور‌اختصاصی | dedicated server | سرور اختصاصی
+فضای‌ابری | object storage | cloud storage | فضای ابری | ذخیره‌سازی ابری
+رایانش‌ابری | cloud computing | رایانش ابری
+cdn | شبکه توزیع محتوا
+dns | دی‌ان‌اس | nameserver
+برنامه‌نویسی | programming | برنامه نویسی
+مستندات | documentation | docs | مستندات فنی
+متن‌باز | open source | متن باز | نرم‌افزار آزاد
+امنیت | cybersecurity | امنیت سایبری | امنیت شبکه
+پایگاه‌داده | database | پایگاه داده | دیتابیس
+postgresql | پستگرس
+mysql | mariadb | مای‌اس‌کیو‌ال
+mongodb | مونگو‌دی‌بی
+redis | ردیس
+nginx | انجین‌ایکس
+wordpress | وردپرس
+پیام‌رسان | messenger | پیام رسان
+بله | پیام‌رسان بله
+ایتا | eitaa
+روبیکا | rubika
+سروش | سروش‌پلاس
+ایمیل | email | پست الکترونیک
+دانلود | download | لینک مستقیم | دانلود رایگان
+نرم‌افزار | software | نرم افزار
+بازی | game | بازی آنلاین | گیم
+بازی‌موبایل | mobile game | بازی موبایل
+فیلم | movie | فیلم سینمایی | سینما
+سریال | tv series | سریال ایرانی | سریال خارجی
+انیمیشن | animation | کارتون | انیمه
+ویدیو | video | ویدئو
+پخش‌زنده | live stream | پخش زنده
+موسیقی | music | آهنگ | موزیک
+پادکست | podcast
+رادیو | radio
+تلویزیون | صدا و سیما | television
+خبر | news | اخبار | خبرگزاری
+خبرگزاری | news agency
+روزنامه | newspaper
+مجله | magazine
+سیاست | politics | سیاسی
+اقتصاد | economy | اقتصادی
+ورزش | sport | sports | ورزشی
+فوتبال | football | لیگ برتر
+بورس | stock exchange | بازار سرمایه | سهام
+طلا | قیمت طلا | سکه
+ارز | قیمت دلار | نرخ ارز | exchange rate
+رمز‌ارز | cryptocurrency | رمزارز | ارز دیجیتال | bitcoin | بیت‌کوین
+بانک | bank | بانکداری | اینترنت‌بانک
+بیمه | insurance
+پرداخت | payment | درگاه پرداخت | کارت به کارت
+وام | تسهیلات | loan
+مالیات | tax | سازمان امور مالیاتی
+فروشگاه | shop | online store | فروشگاه اینترنتی | خرید اینترنتی
+قیمت | price | مقایسه قیمت
+آگهی | classified ads | نیازمندی‌ها | آگهی رایگان
+خودرو | car | ماشین | اتومبیل
+موتورسیکلت | motorcycle
+لوازم‌یدکی | auto parts | قطعات خودرو
+املاک | real estate | خرید و فروش ملک | مشاور املاک
+رهن‌و‌اجاره | rent | رهن و اجاره
+ساختمان | construction | مصالح ساختمانی
+معماری | architecture
+دکوراسیون | interior design | طراحی داخلی
+مبلمان | furniture | مبل
+لوازم‌خانگی | home appliances | لوازم خانگی
+موبایل | mobile phone | گوشی موبایل
+لپ‌تاپ | laptop | لپ تاپ
+کامپیوتر | computer | رایانه
+سخت‌افزار | hardware | سخت افزار
+پوشاک | clothing | لباس | مد و پوشاک
+کفش | shoes
+زیورآلات | jewelry | جواهرات
+آرایشی | cosmetics | لوازم آرایشی | زیبایی
+عطر | perfume | ادکلن
+غذا | food | رستوران | سفارش غذا
+آشپزی | cooking | recipe | دستور پخت
+قهوه | coffee | کافه
+سوپرمارکت | grocery | خواربار
+کشاورزی | agriculture
+دامپزشکی | veterinary | حیوانات خانگی
+گل‌و‌گیاه | plants | گل و گیاه
+پزشکی | medical | medicine
+پزشک | doctor | نوبت‌دهی پزشک | نوبت دهی
+دندان‌پزشکی | dentistry | دندانپزشکی | دندانپزشک
+دارو | drug | داروخانه | pharmacy
+بیمارستان | hospital
+سلامت | health | تندرستی
+روان‌شناسی | psychology | روانشناسی | مشاوره
+تناسب‌اندام | fitness | بدنسازی
+تغذیه | nutrition | رژیم غذایی
+آموزش | education | tutorial | آموزش آنلاین
+مدرسه | school | دبیرستان
+دانشگاه | university | دانشگاه آزاد | دانشگاه پیام نور
+کنکور | entrance exam | آزمون سراسری
+مقاله | article | مقالات علمی | scientific paper
+کتاب | book | کتاب الکترونیکی | ebook
+کتابخانه | library
+زبان‌انگلیسی | english language | آموزش زبان انگلیسی
+ترجمه | translation | ترجمه تخصصی
+فرهنگ‌لغت | dictionary | لغت‌نامه | واژه‌نامه
+شعر | poem | اشعار | poetry
+تاریخ | history
+دانشنامه | encyclopedia | ویکی
+دین | religion | مذهبی | اسلام
+قرآن | quran
+اوقات‌شرعی | prayer times | اوقات شرعی
+تقویم | calendar
+آب‌و‌هوا | weather | هواشناسی | پیش‌بینی هوا
+نقشه | map | نقشه تهران | مسیریاب
+سفر | travel | گردشگری | tourism
+هتل | hotel | رزرو هتل
+بلیط | ticket | بلیت هواپیما | بلیط هواپیما | بلیط قطار | بلیط اتوبوس
+تاکسی‌اینترنتی | taxi | تاکسی اینترنتی
+حمل‌و‌نقل | transportation | باربری | حمل و نقل
+پست | post office | پیگیری مرسولات | مرسوله
+استخدام | job | jobs | کاریابی | فرصت شغلی
+فریلنسر | freelancer | دورکاری
+دولت | government | دولت الکترونیک | خدمات دولتی
+شهرداری | municipality
+سامانه | سامانه الکترونیک | درگاه ملی
+حقوقی | legal | وکیل | وکالت | lawyer
+ثبت‌شرکت | company registration | ثبت شرکت
+قوه‌قضاییه | عدلیه | دادگستری
+سربازی | نظام وظیفه
+یارانه | subsidy | کالابرگ
+برق | electricity | قطعی برق | قبض برق
+آب | قبض آب | آب و فاضلاب
+گاز | قبض گاز | شرکت ملی گاز
+مخابرات | telecom | تلفن ثابت
+اینترنت | internet | سرویس اینترنت | isp
+اینترنت‌ملی | national information network | شبکه ملی اطلاعات
+سرعت‌اینترنت | speed test | تست سرعت
+مانیتورینگ | monitoring | uptime | پایش شبکه
+مهندسی | engineering
+برق‌و‌الکترونیک | electronics | الکترونیک | آردوینو | arduino
+رباتیک | robotics
+مکانیک | mechanics | مهندسی مکانیک
+صنعت | industry | صنعتی
+ابزار | tools | ابزارآلات
+فولاد | steel | آهن‌آلات | قیمت آهن
+نفت | petroleum | پتروشیمی
+معدن | mining
+چاپ | printing | چاپخانه
+طراحی‌سایت | web design | طراحی سایت | طراحی وب
+سئو | seo | بهینه‌سازی سایت
+بازاریابی | marketing | دیجیتال مارکتینگ
+گرافیک | graphic design | طراحی گرافیک
+فونت | font | فونت فارسی
+عکاسی | photography | آتلیه
+عکس | photo | stock photo | تصاویر
+هنر | art | صنایع دستی | نقاشی
+تئاتر | theater | theatre
+کودک | kids | کودکان | سیسمونی
+ازدواج | wedding | تالار عروسی
+خیریه | charity | نیکوکاری
+انجمن | forum | تالار گفتگو
+وبلاگ | blog | وبلاگ‌نویسی
+جستجو | search engine | موتور جستجو | موتور جست‌وجو
+اشتراک‌ویدیو | video sharing | اشتراک ویدیو | آپارات | aparat
+آپلود | file upload | آپلود فایل | file sharing
+کوتاه‌کننده‌لینک | url shortener | کوتاه کننده لینک
+هوانوردی | aviation | فرودگاه | airport
+شطرنج | chess
+محیط‌زیست | environment | محیط زیست
+نجوم | astronomy
+ریاضی | mathematics | ریاضیات
+فیزیک | physics
+شیمی | chemistry
+زیست‌شناسی | biology | زیست شناسی
+آمار | statistics
+گیتار | guitar | آموزش گیتار
+دوربین‌مداربسته | cctv | دوربین مداربسته
+هوشمندسازی | smart home | خانه هوشمند
+انرژی‌خورشیدی | solar energy | پنل خورشیدی

@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { background: #f4f6f2; }
+body { margin: 0; min-width: 320px; }
+button, input, textarea, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+::selection { background: #d9efb5; color: #17351f; }
+
+.ltr {
+  direction: ltr;
+  unicode-bidi: embed;
+  text-align: left;
+}
+
+.soft-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgba(40, 78, 57, .09) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.sidebar-glow {
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(183, 222, 114, .13), transparent 42%),
+    linear-gradient(160deg, #193b2d 0%, #102a21 55%, #0d241d 100%);
+}
+
+.card-shadow { box-shadow: 0 8px 28px rgba(31, 55, 42, .045); }
+.search-shadow { box-shadow: 0 14px 40px rgba(31, 55, 42, .08); }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: #c7d3c9 transparent; }
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #c7d3c9; border-radius: 99px; }
+
+@keyframes jostar-pulse {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; }
+}
+@keyframes jostar-slide {
+  from { transform: translateX(14px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.animate-jostar-pulse { animation: jostar-pulse 1.8s ease-in-out infinite; }
+.animate-jostar-slide { animation: jostar-slide .25s ease-out both; }
+
+.input-reset:focus { outline: none; }
+.input-reset:focus-visible { outline: 2px solid #8ab661; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}

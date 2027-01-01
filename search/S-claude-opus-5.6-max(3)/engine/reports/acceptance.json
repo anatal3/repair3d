@@ -1,0 +1,1783 @@
+{
+ "ran_at": 1798761871,
+ "seconds": 148,
+ "passed": 62,
+ "failed": 0,
+ "isolated": true,
+ "system": "Linux x86_64, Python 3.12.16, SQLite 3.55.0",
+ "browser_sandbox": false,
+ "tests": [
+  {
+   "group": "نگهبان اتصال",
+   "title": "قطع بین‌الملل و وصل بودن شبکه‌ی داخلی",
+   "expected": "shutdown",
+   "got": "shutdown",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "سایتی که در نگاه اول باز نشد رد نمی‌شود، به صف تلاش طولانی می‌رود",
+   "expected": "unverified, 1",
+   "got": "unverified, 1",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "صفحه‌ی سالم",
+   "expected": "working",
+   "got": "working",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "صفحه‌ی خیلی کند (۱۲ ثانیه، سه برابر مهلت اول)",
+   "expected": "working+slow",
+   "got": "working+slow",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "صفحه با فایل‌های خراب",
+   "expected": "working+incomplete",
+   "got": "working+incomplete",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "صفحه‌ی کپچا",
+   "expected": "unknown",
+   "got": "unknown",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "صفحه‌ی فیلترینگ با HTTP 200",
+   "expected": "filtered",
+   "got": "filtered",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "DNS که به 10.10.34.34 اشاره می‌کند",
+   "expected": "filtered",
+   "got": "filtered",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "مقاله‌ای که درباره‌ی فیلترینگ است و فرم کپچادار دارد",
+   "expected": "working",
+   "got": "working",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "صفحه‌ی ورود",
+   "expected": "unknown",
+   "got": "unknown",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "پاسخ ۴۰۳",
+   "expected": "unknown",
+   "got": "unknown",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "پاسخ ۵۰۰",
+   "expected": "unknown",
+   "got": "unknown",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "سایتی که فقط با www باز می‌شود",
+   "expected": "working",
+   "got": "working",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "سایتی که فقط DNS دوم می‌شناسد",
+   "expected": "working",
+   "got": "working",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "سایتی که فقط با مرورگر دیده می‌شود",
+   "expected": "working",
+   "got": "working",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "سایت قدیمی با کدگذاری windows-1256",
+   "expected": "working",
+   "got": "working",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "سایت HTTPS با گواهی نامعتبر",
+   "expected": "working",
+   "got": "working",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "سایت خاموش",
+   "expected": "unreachable",
+   "got": "unreachable",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "سایت خاموش می‌ماند و نوبت بررسی بعدی دارد",
+   "expected": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "دلیل، زمان بارگذاری و زمان بررسی ثبت می‌شود",
+   "expected": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "«بررسی کن» سایت روشن‌شده را پیدا می‌کند",
+   "expected": "working",
+   "got": "working",
+   "ok": true
+  },
+  {
+   "group": "تأیید سایت‌ها",
+   "title": "علامت دستی «سالم» بر نظر موتور مقدم است",
+   "expected": "working / unknown",
+   "got": "working / unknown",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "جست‌وجو به پایان می‌رسد (تقویم بی‌پایان متوقفش نمی‌کند)",
+   "expected": "done",
+   "got": "done",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "pytorch در عمق چهار پیوند با نشانی دقیق",
+   "expected": "http://deep.mock.ir:18080/lang/python/packages/p-17/",
+   "got": "http://deep.mock.ir:18080/lang/python/packages/p-17/",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "عمق و بخش دقیق صفحه",
+   "expected": "4 #install",
+   "got": "4 #install",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "پوشه‌ی pytorch در مخزن، پیش از صفحه‌ی فهرست",
+   "expected": "http://repo.mock.ir:18080/simple/pytorch/",
+   "got": "http://repo.mock.ir:18080/simple/pytorch/",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "نتیجه‌ی برتینا (ساخته‌شده با اسکریپت) باز شد",
+   "expected": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "صفحه‌های داخلی سایت HTTPS با گواهی نامعتبر هم خوانده می‌شود",
+   "expected": "1",
+   "got": "1",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "صفحه‌ی ۲۴ ثانیه‌ای وسط جست‌وجو کنار گذاشته نمی‌شود",
+   "expected": "http://lazy.mock.ir:18080/report",
+   "got": "http://lazy.mock.ir:18080/report",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "سقف صفحه برای هر سایت رعایت می‌شود",
+   "expected": "<= 17",
+   "got": "10",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "فایل اجرایی هرگز درخواست نمی‌شود",
+   "expected": "0",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "پیوندهای مرتب‌سازی فهرست فایل دنبال نمی‌شود",
+   "expected": "0",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "robots.txt رعایت می‌شود",
+   "expected": "0",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "بعد از ۴۲۹ صبر می‌کند و دوباره می‌آید",
+   "expected": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "سقف ۴ درخواست در ثانیه برای هر سایت: میانگین و بیشترین",
+   "expected": "<= 4, <= 8",
+   "got": "0.3, 3",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "عبارت دیگری که سر راه دیده شده، فوری و بدون شبکه پیدا می‌شود",
+   "expected": "found, 0 requests",
+   "got": "found, 0 requests",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "زمان پاسخ از بایگانی (میلی‌ثانیه)",
+   "expected": "< 200",
+   "got": "0.3",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "«پیدا نشد» همراه تعداد صفحه‌های بررسی‌شده",
+   "expected": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "سایت‌های یک صفحه‌ی فهرست به‌صورت «بررسی‌نشده» اضافه می‌شوند",
+   "expected": "first.listed.ir=unverified, second.listed.ir=unverified",
+   "got": "first.listed.ir=unverified, second.listed.ir=unverified",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "نشانی دقیق داخل فهرست هم نگه داشته می‌شود",
+   "expected": "1",
+   "got": "1",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "مکث: هیچ درخواست تازه‌ای فرستاده نمی‌شود",
+   "expected": "paused, 0",
+   "got": "paused, 0",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "جست‌وجوی تازه‌تر فوری اجرا می‌شود و قبلی مکث می‌کند",
+   "expected": "paused preempt, done",
+   "got": "paused preempt, done",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "ادامه: از همان جا تا پایان",
+   "expected": "done",
+   "got": "done",
+   "ok": true
+  },
+  {
+   "group": "جست‌وجوی عمیق",
+   "title": "ادامه صفحه‌ای را دو بار نمی‌گیرد (به‌جز صفحه‌ی نیمه‌کاره‌ی لحظه‌ی مکث)",
+   "expected": "<= 8",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "برچسب و تغییرات کاربر",
+   "title": "برچسب خودکار از واژه‌نامه",
+   "expected": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "برچسب و تغییرات کاربر",
+   "title": "برچسب اشتباه بعد از خواندن دوباره برنمی‌گردد",
+   "expected": "False",
+   "got": "False",
+   "ok": true
+  },
+  {
+   "group": "برچسب و تغییرات کاربر",
+   "title": "ي و ك عربی با ی و ک فارسی یکی است",
+   "expected": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "برچسب و تغییرات کاربر",
+   "title": "نیم‌فاصله، فاصله و چسبیده یکی است",
+   "expected": "1 1 1",
+   "got": "1 1 1",
+   "ok": true
+  },
+  {
+   "group": "برچسب و تغییرات کاربر",
+   "title": "سایت حذف‌شده با پیوند سایت دیگر برنمی‌گردد",
+   "expected": "None",
+   "got": "None",
+   "ok": true
+  },
+  {
+   "group": "برچسب و تغییرات کاربر",
+   "title": "سایت حذف‌شده با افزودن دستی هم برنمی‌گردد",
+   "expected": "1",
+   "got": "1",
+   "ok": true
+  },
+  {
+   "group": "برچسب و تغییرات کاربر",
+   "title": "بعد از راه‌اندازی دوباره، نتیجه‌ها و حذف‌ها سر جایشان است",
+   "expected": "True",
+   "got": "True",
+   "ok": true
+  },
+  {
+   "group": "نگهبان اتصال",
+   "title": "سرور خارجی با گواهی معتبر پاسخ داد",
+   "expected": "international",
+   "got": "international",
+   "ok": true
+  },
+  {
+   "group": "نگهبان اتصال",
+   "title": "وصل بودن بین‌الملل: هیچ چیز ثبت نمی‌شود",
+   "expected": "4 blocked, rows 0",
+   "got": "4 blocked, rows 0",
+   "ok": true
+  },
+  {
+   "group": "نگهبان اتصال",
+   "title": "وصل بودن بین‌الملل: دروازه بسته است",
+   "expected": "0",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "نگهبان اتصال",
+   "title": "گواهی جعلی تجهیزات فیلترینگ، اینترنت حساب نمی‌شود",
+   "expected": "shutdown",
+   "got": "shutdown",
+   "ok": true
+  },
+  {
+   "group": "نگهبان اتصال",
+   "title": "لپ‌تاپ بدون شبکه: هیچ سایتی مرده ثبت نمی‌شود",
+   "expected": "no_network, rows 0",
+   "got": "no_network, rows 0",
+   "ok": true
+  },
+  {
+   "group": "نگهبان اتصال",
+   "title": "وصل شدن اینترنت وسط جست‌وجو: ثبت همان لحظه می‌ایستد",
+   "expected": "[26, 60, 33, 4]",
+   "got": "[26, 60, 33, 4]",
+   "ok": true
+  },
+  {
+   "group": "نگهبان اتصال",
+   "title": "با قطع دوباره، جست‌وجو ادامه پیدا می‌کند",
+   "expected": "done",
+   "got": "done",
+   "ok": true
+  },
+  {
+   "group": "اتصال‌ها",
+   "title": "همه‌ی اتصال‌ها فقط به شبکه‌ی آزمایشی بود (192.0.2.1 نشانی ناموجود نگهبان است)",
+   "expected": "127.0.0.1, 127.0.0.77, 192.0.2.1",
+   "got": "127.0.0.1, 127.0.0.77, 192.0.2.1",
+   "ok": true
+  },
+  {
+   "group": "اتصال‌ها",
+   "title": "هیچ اتصالی به گوگل برقرار نشد",
+   "expected": "0",
+   "got": "0",
+   "ok": true
+  },
+  {
+   "group": "اتصال‌ها",
+   "title": "خطای داخلی در موتور",
+   "expected": "[]",
+   "got": "[]",
+   "ok": true
+  },
+  {
+   "group": "جدا بودن داده‌ها",
+   "title": "پایگاه واقعی پیش و پس از آزمون یکی است",
+   "expected": "absent",
+   "got": "absent",
+   "ok": true
+  }
+ ],
+ "outgoing": [
+  {
+   "tool": "browser",
+   "host": "forbidden.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "browser",
+   "host": "search.bertina-mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "closed-international",
+   "hits": 1
+  },
+  {
+   "tool": "browser",
+   "host": "search.bertina-mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 6
+  },
+  {
+   "tool": "browser",
+   "host": "spa.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "article.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "article.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "broken.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "burpsuite",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 29
+  },
+  {
+   "tool": "dns",
+   "host": "burpsuite",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 29
+  },
+  {
+   "tool": "dns",
+   "host": "busy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "busy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "captcha.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 5
+  },
+  {
+   "tool": "dns",
+   "host": "captcha.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 5
+  },
+  {
+   "tool": "dns",
+   "host": "dead.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 3
+  },
+  {
+   "tool": "dns",
+   "host": "dead.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "deep.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "deep.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "directory.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "dnsfilter.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "dnsfilter.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "error.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 4
+  },
+  {
+   "tool": "dns",
+   "host": "error.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 3
+  },
+  {
+   "tool": "dns",
+   "host": "filtered.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "filtered.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "first.listed.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 6
+  },
+  {
+   "tool": "dns",
+   "host": "first.listed.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 6
+  },
+  {
+   "tool": "dns",
+   "host": "forbidden.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 4
+  },
+  {
+   "tool": "dns",
+   "host": "forbidden.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 4
+  },
+  {
+   "tool": "dns",
+   "host": "healthy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "healthy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "irnic.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 8
+  },
+  {
+   "tool": "dns",
+   "host": "irnic.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 6
+  },
+  {
+   "tool": "dns",
+   "host": "lazy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "linked.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "linked.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "login.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 4
+  },
+  {
+   "tool": "dns",
+   "host": "login.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 4
+  },
+  {
+   "tool": "dns",
+   "host": "old.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "old.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "repo.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "repo.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "robots.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "robots.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "search.bertina-mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "search.bertina-mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "second.listed.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 6
+  },
+  {
+   "tool": "dns",
+   "host": "second.listed.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 6
+  },
+  {
+   "tool": "dns",
+   "host": "seconddns.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "seconddns.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "secure.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "secure.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "slow.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "slow.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "spa.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "spa.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "trap.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "trap.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "viabertina.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.captcha.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "www.captcha.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 2
+  },
+  {
+   "tool": "dns",
+   "host": "www.dead.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.dead.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.dnsfilter.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.dnsfilter.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.error.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.error.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.filtered.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.filtered.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.forbidden.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.forbidden.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.login.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.login.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.slow.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.slow.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.spa.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.spa.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 1
+  },
+  {
+   "tool": "dns",
+   "host": "www.wwwonly.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 3
+  },
+  {
+   "tool": "dns",
+   "host": "www.wwwonly.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 3
+  },
+  {
+   "tool": "dns",
+   "host": "wwwonly.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15353,
+   "outcome": "answered",
+   "hits": 10
+  },
+  {
+   "tool": "dns",
+   "host": "wwwonly.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 15354,
+   "outcome": "answered",
+   "hits": 10
+  },
+  {
+   "tool": "guard",
+   "host": "TEST-NET",
+   "ip": "192.0.2.1",
+   "port": 443,
+   "outcome": "timeout",
+   "hits": 9
+  },
+  {
+   "tool": "guard",
+   "host": "anchor.mock.test",
+   "ip": "127.0.0.1",
+   "port": 1,
+   "outcome": "unreachable",
+   "hits": 8
+  },
+  {
+   "tool": "guard",
+   "host": "anchor.mock.test",
+   "ip": "127.0.0.1",
+   "port": 18443,
+   "outcome": "verified",
+   "hits": 1
+  },
+  {
+   "tool": "httpx",
+   "host": "article.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 3
+  },
+  {
+   "tool": "httpx",
+   "host": "broken.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 5
+  },
+  {
+   "tool": "httpx",
+   "host": "busy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 3
+  },
+  {
+   "tool": "httpx",
+   "host": "captcha.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 11
+  },
+  {
+   "tool": "httpx",
+   "host": "dead.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "httpx",
+   "host": "deep.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "httpx",
+   "host": "directory.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 4
+  },
+  {
+   "tool": "httpx",
+   "host": "error.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 6
+  },
+  {
+   "tool": "httpx",
+   "host": "filtered.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 5
+  },
+  {
+   "tool": "httpx",
+   "host": "first.listed.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "httpx",
+   "host": "forbidden.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 6
+  },
+  {
+   "tool": "httpx",
+   "host": "healthy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 7
+  },
+  {
+   "tool": "httpx",
+   "host": "lazy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 3
+  },
+  {
+   "tool": "httpx",
+   "host": "linked.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 5
+  },
+  {
+   "tool": "httpx",
+   "host": "login.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 6
+  },
+  {
+   "tool": "httpx",
+   "host": "old.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "httpx",
+   "host": "repo.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "httpx",
+   "host": "robots.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 3
+  },
+  {
+   "tool": "httpx",
+   "host": "search.bertina-mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 3
+  },
+  {
+   "tool": "httpx",
+   "host": "second.listed.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "httpx",
+   "host": "seconddns.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "httpx",
+   "host": "secure.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18443,
+   "outcome": "connected",
+   "hits": 3
+  },
+  {
+   "tool": "httpx",
+   "host": "slow.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 5
+  },
+  {
+   "tool": "httpx",
+   "host": "spa.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 5
+  },
+  {
+   "tool": "httpx",
+   "host": "trap.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 3
+  },
+  {
+   "tool": "httpx",
+   "host": "viabertina.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 3
+  },
+  {
+   "tool": "httpx",
+   "host": "www.wwwonly.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 3
+  },
+  {
+   "tool": "httpx",
+   "host": "wwwonly.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "katana",
+   "host": "article.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 28
+  },
+  {
+   "tool": "katana",
+   "host": "burpsuite",
+   "ip": "",
+   "port": 80,
+   "outcome": "dns-nxdomain",
+   "hits": 103
+  },
+  {
+   "tool": "katana",
+   "host": "busy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 5
+  },
+  {
+   "tool": "katana",
+   "host": "captcha.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 4
+  },
+  {
+   "tool": "katana",
+   "host": "deep.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 8
+  },
+  {
+   "tool": "katana",
+   "host": "directory.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "katana",
+   "host": "error.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 4
+  },
+  {
+   "tool": "katana",
+   "host": "first.listed.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 11
+  },
+  {
+   "tool": "katana",
+   "host": "forbidden.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 4
+  },
+  {
+   "tool": "katana",
+   "host": "healthy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "katana",
+   "host": "lazy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "katana",
+   "host": "linked.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "katana",
+   "host": "login.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 4
+  },
+  {
+   "tool": "katana",
+   "host": "repo.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 8
+  },
+  {
+   "tool": "katana",
+   "host": "robots.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 3
+  },
+  {
+   "tool": "katana",
+   "host": "second.listed.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 11
+  },
+  {
+   "tool": "katana",
+   "host": "secure.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18443,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "katana",
+   "host": "trap.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 9
+  },
+  {
+   "tool": "katana",
+   "host": "viabertina.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "katana",
+   "host": "wwwonly.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 13
+  },
+  {
+   "tool": "probe",
+   "host": "article.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "broken.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "busy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "captcha.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 4
+  },
+  {
+   "tool": "probe",
+   "host": "dead.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "dead.mock.ir",
+   "ip": "127.0.0.77",
+   "port": 18080,
+   "outcome": "connect-refused",
+   "hits": 3
+  },
+  {
+   "tool": "probe",
+   "host": "directory.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "dnsfilter.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-filtered",
+   "hits": 2
+  },
+  {
+   "tool": "probe",
+   "host": "error.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "probe",
+   "host": "filtered.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "probe",
+   "host": "first.listed.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "forbidden.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "probe",
+   "host": "healthy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "probe",
+   "host": "lazy.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "linked.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "probe",
+   "host": "login.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "probe",
+   "host": "old.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "robots.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "second.listed.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "seconddns.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "secure.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18443,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "slow.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "probe",
+   "host": "spa.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 2
+  },
+  {
+   "tool": "probe",
+   "host": "trap.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "viabertina.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "www.captcha.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 2
+  },
+  {
+   "tool": "probe",
+   "host": "www.dead.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "www.dnsfilter.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-filtered",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "www.error.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "www.filtered.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "www.forbidden.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "www.login.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "www.slow.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "www.spa.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "www.wwwonly.mock.ir",
+   "ip": "127.0.0.1",
+   "port": 18080,
+   "outcome": "connected",
+   "hits": 1
+  },
+  {
+   "tool": "probe",
+   "host": "wwwonly.mock.ir",
+   "ip": "",
+   "port": 18080,
+   "outcome": "dns-nxdomain",
+   "hits": 2
+  }
+ ]
+}

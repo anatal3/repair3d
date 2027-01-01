@@ -1,0 +1,23 @@
+{
+  "bundle_version": "1.0.0",
+  "target": "Ubuntu Linux x86_64 / CPython 3.11 / HP ZBook 15 G3",
+  "runtime_network_install": false,
+  "tools": {
+    "httpx": "1.12.0",
+    "dnsx": "1.3.1",
+    "katana": "1.9.0",
+    "python_httpx": "0.28.1",
+    "dnspython": "2.7.0",
+    "pyahocorasick": "2.2.0",
+    "trafilatura": "2.0.0",
+    "playwright": "1.52.0"
+  },
+  "headless_browser": "not provisioned in this sandbox; set JOSTAR_BROWSER_PATH to a trusted offline Chromium",
+  "initial_snapshots": {
+    "bootmortis": "offline_bundle/initial/iran-hosted-domains.txt",
+    "mirava": "offline_bundle/initial/mirava-mirrors.yaml",
+    "chocolate4u": "offline_bundle/initial/iran-v2ray-geosite.dat (reviewed parser required)"
+  },
+  "update_checks": "disabled with -duc and DISABLE_UPDATE_CHECK=1",
+  "foreign_runtime_services": "none"
+}

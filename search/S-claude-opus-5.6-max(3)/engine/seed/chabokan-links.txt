@@ -1,0 +1,26 @@
+# Links on https://iran.chabokan.net/, captured while building the bundle.
+# build_seed.py uses this list when the page itself cannot be reached.
+https://radar.chabokan.net
+https://gitlab.chabokan.net
+https://mirror2.chabokan.net/npm/
+https://mirror2.chabokan.net/pypi/simple/
+https://mirror2.chabokan.net/composer/
+https://docs.chabokan.net
+https://chabokan.net
+https://hub.chabokan.net/
+https://shecan.ir
+https://radar.arvancloud.ir
+https://mirror.aminidc.com/
+https://liara.ir/mirrors/
+https://thealibigdeli.ir/official-docs/
+https://dev-docs.ir/
+https://sentry.hamravesh.com
+https://netnegar.io
+https://soft98.ir
+https://vscode.devneeds.ir/
+https://hamravesh.com/blog/container-registry-mirroring-and-caching/
+https://repo.iut.ac.ir/
+https://repo.ito.gov.ir/
+https://mirror.shatel.ir/
+https://cloud.ir/weblog/asiatech/how-to-setup-mirror-repository-for-open-source-software/
+https://mvnhub.ir/

@@ -1,0 +1,11 @@
+node_modules
+.next
+.runtime
+.data
+offline-bundle
+.shots
+__pycache__
+*.pyc
+next-env.d.ts
+*.tsbuildinfo
+data/seed/my-sources.txt

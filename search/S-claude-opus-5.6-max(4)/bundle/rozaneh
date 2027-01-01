@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# rozaneh open|start|stop|status|log
+set -euo pipefail
+base=${XDG_DATA_HOME:-$HOME/.local/share}/rozaneh
+port=${ROZANEH_PORT:-7171}
+address=http://127.0.0.1:$port
+pid=$base/rozaneh.pid
+
+running() { [ -f "$pid" ] && kill -0 "$(cat "$pid")" 2>/dev/null; }
+
+start() {
+  running && return 0
+  cd "$base/app"
+  # Only this computer can reach it. Proxies are dropped on purpose: checks must
+  # see the national network itself, not a tunnel.
+  env -u DATABASE_URL -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY -u http_proxy -u https_proxy -u all_proxy \
+    ROZANEH_HOME="$base/app" ROZANEH_DATA="$base/data" HOSTNAME=127.0.0.1 PORT="$port" \
+    NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 \
+    setsid nohup "$base/app/.runtime/node/bin/node" server.js >"$base/rozaneh.log" 2>&1 </dev/null &
+  echo $! >"$pid"
+  for _ in $(seq 1 60); do
+    if (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then return 0; fi
+    running || { echo "Did not start. See $base/rozaneh.log" >&2; exit 1; }
+    sleep 0.5
+  done
+}
+
+case "${1:-open}" in
+  open) start; xdg-open "$address" >/dev/null 2>&1 || echo "Open $address in your browser" ;;
+  start) start; echo "$address" ;;
+  stop) if running; then kill "$(cat "$pid")"; rm -f "$pid"; echo "Stopped"; else echo "Not running"; fi ;;
+  status) if running; then echo "Running: $address"; else echo "Not running"; fi ;;
+  log) tail -n "${2:-60}" "$base/rozaneh.log" ;;
+  *) echo "usage: rozaneh open|start|stop|status|log" >&2; exit 2 ;;
+esac

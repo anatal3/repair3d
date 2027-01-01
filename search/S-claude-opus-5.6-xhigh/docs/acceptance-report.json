@@ -1,0 +1,164 @@
+{
+ "ok": true,
+ "passed": 31,
+ "total": 31,
+ "finishedAt": 1798797595.9045348,
+ "tests": [
+  {
+   "name": "test_01_healthy_working",
+   "ok": true,
+   "seconds": 2.6
+  },
+  {
+   "name": "test_02_very_slow_working",
+   "ok": true,
+   "seconds": 12.1
+  },
+  {
+   "name": "test_03_broken_assets_working",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_04_captcha_unknown",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_05_filter_page_http200",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_06_pytorch_four_links_deep",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_07_test_data_not_in_real_database",
+   "ok": true,
+   "seconds": 0.0
+  },
+  {
+   "name": "test_10_recaptcha_widget_on_healthy_page",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_11_article_about_filtering",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_12_bad_certificate",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_13_wrong_scheme_listed",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_14_only_www_exists",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_15_connection_cut_midway",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_16_javascript_only_site_in_chromium",
+   "ok": true,
+   "seconds": 1.4
+  },
+  {
+   "name": "test_17_dead_resolver_then_good_one",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_18_unknown_cases",
+   "ok": true,
+   "seconds": 3.0
+  },
+  {
+   "name": "test_19_dns_filter_address",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_20_silent_site_kept_and_rechecked",
+   "ok": true,
+   "seconds": 1.6
+  },
+  {
+   "name": "test_21_batch_with_real_dnsx_and_httpx",
+   "ok": true,
+   "seconds": 1.0
+  },
+  {
+   "name": "test_22_link_created_by_script_is_followed",
+   "ok": true,
+   "seconds": 1.1
+  },
+  {
+   "name": "test_30_package_folder_and_file",
+   "ok": true,
+   "seconds": 0.8
+  },
+  {
+   "name": "test_31_endless_site_terminates",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "name": "test_32_pause_restart_resume",
+   "ok": true,
+   "seconds": 5.7
+  },
+  {
+   "name": "test_33_bertina_links_used_but_not_its_own_page",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_34_robots_respected",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_35_search_more_continues",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_40_persian_forms_match",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_41_tags_whole_words_only",
+   "ok": true,
+   "seconds": 0.0
+  },
+  {
+   "name": "test_42_overrides_are_permanent",
+   "ok": true,
+   "seconds": 0.2
+  },
+  {
+   "name": "test_43_gate",
+   "ok": true,
+   "seconds": 0.1
+  },
+  {
+   "name": "test_44_policy_blocks_foreign_and_private",
+   "ok": true,
+   "seconds": 0.1
+  }
+ ],
+ "scope": "loopback mock sites and DNS only; the real Iranian network was not available to these tests"
+}

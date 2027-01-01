@@ -1,0 +1,9 @@
+# Installed only from offline_bundle/wheels (pip --no-index). CPython 3.10 - 3.14, Linux x86_64.
+httpx==0.28.1
+httpcore==1.0.9
+dnspython==2.7.0
+pyahocorasick==2.2.0; python_version < "3.14"
+pyahocorasick==2.3.1; python_version >= "3.14"
+lxml==6.2.1
+trafilatura==2.0.0
+playwright==1.52.0

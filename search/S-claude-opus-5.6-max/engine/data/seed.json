@@ -1,0 +1,46 @@
+{
+ "built_at": 1798762164,
+ "sites": 127324,
+ "entries": 47,
+ "listed_by_source": {
+  "mirava": 83,
+  "awesome-iran": 556,
+  "chabokan": 31,
+  "radio9craft": 2,
+  "iran-hosted-domains": 127068,
+  "iran-v2ray-rules": 57556
+ },
+ "ir_ranges": 989,
+ "origins": {
+  "iran-hosted-domains": {
+   "url": "https://github.com/bootmortis/iran-hosted-domains/releases/latest/download/domains.txt",
+   "license": "MIT"
+  },
+  "iran-v2ray-rules": {
+   "url": "https://raw.githubusercontent.com/chocolate4u/Iran-v2ray-rules/release/ir.txt",
+   "license": "GPL-3.0"
+  },
+  "mirava": {
+   "url": "https://raw.githubusercontent.com/MiravaOrg/Mirava/main/mirrors_list.yaml",
+   "license": "Apache-2.0"
+  },
+  "awesome-iran": {
+   "url": "https://raw.githubusercontent.com/Ali-F-Harandi/awesome-iran/main/data/sites.json",
+   "license": "free to adapt and share (README)"
+  },
+  "awesome-iran-tags": {
+   "url": "https://raw.githubusercontent.com/Ali-F-Harandi/awesome-iran/main/data/tags.json",
+   "license": "free to adapt and share (README)"
+  },
+  "ir-ranges": {
+   "url": "https://raw.githubusercontent.com/Danialsamadi/iran-internet-monitor/main/ir.csv",
+   "license": "MIT"
+  },
+  "chabokan": {
+   "url": "https://iran.chabokan.net/"
+  },
+  "radio9craft": {
+   "url": "https://radio.9craft.ir/"
+  }
+ }
+}

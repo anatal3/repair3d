@@ -1,0 +1,5 @@
+# Your own addresses, one per line. Read when the program is installed.
+# Put "dir " in front of a page whose links should be extracted as well.
+#
+# https://example.ir
+# dir https://another.ir/useful-links

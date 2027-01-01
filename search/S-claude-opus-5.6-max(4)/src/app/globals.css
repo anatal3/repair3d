@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #12161c;
+  --color-soft: #4d5866;
+  --color-line: #d5dbe1;
+  --color-paper: #f4f6f7;
+  --color-card: #ffffff;
+  --color-lapis: #1f45b8;
+  --color-lapis-deep: #17348c;
+  --color-lapis-tint: #e9eefb;
+  --color-ok: #0a6637;
+  --color-ok-tint: #e2f3e9;
+  --color-warn: #7d4a00;
+  --color-warn-tint: #fcf0d9;
+  --color-bad: #9f1a1a;
+  --color-bad-tint: #fbe7e5;
+  --color-mute-tint: #e8ecef;
+  /* Persian letters carry dots above and below, so small text needs taller lines. */
+  --text-sm: 0.9rem;
+  --text-sm--line-height: 1.75;
+  --text-lg--line-height: 1.7;
+  --font-sans: var(--font-vazirmatn), Tahoma, sans-serif;
+  --font-mono: "Ubuntu Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+button,
+summary,
+label:has(input) {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lapis);
+  outline-offset: 2px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #667180;
+  opacity: 1;
+}
+
+mark {
+  background: #ffe48a;
+  color: inherit;
+  padding: 0 0.15em;
+  border-radius: 0.2em;
+}
+
+/* Addresses are always read left to right, also inside Persian sentences. */
+.url {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+@keyframes working-dot {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.pulse {
+  animation: working-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

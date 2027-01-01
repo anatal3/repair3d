@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+/* No web fonts: system/local fonts only (Vazirmatn if installed on the ZBook). */
+html {
+  font-family: Vazirmatn, "Vazir", "IRANSans", "Noto Sans Arabic", "DejaVu Sans", Tahoma, system-ui, sans-serif;
+}
+.ltr { direction: ltr; unicode-bidi: isolate; text-align: left; }

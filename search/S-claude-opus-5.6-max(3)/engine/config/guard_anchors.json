@@ -1,0 +1,10 @@
+[
+  { "name": "دانشگاه ارلانگن، آلمان", "host": "ftp.fau.de", "ip": "131.188.12.211" },
+  { "name": "دانشگاه آخن، آلمان", "host": "ftp.halifax.rwth-aachen.de", "ip": "137.226.34.46" },
+  { "name": "انجمن یونیکس هلند", "host": "ftp.nluug.nl", "ip": "145.220.21.40" },
+  { "name": "پروژه گنو، آمریکا", "host": "www.gnu.org", "ip": "209.51.188.116" },
+  { "name": "شبکه دانشگاهی سوئد", "host": "ftp.sunet.se", "ip": "194.71.11.163" },
+  { "name": "مؤسسه JAIST، ژاپن", "host": "ftp.jaist.ac.jp", "ip": "150.65.7.130" },
+  { "name": "پروژه OpenBSD، کانادا", "host": "www.openbsd.org", "ip": "199.185.178.80" },
+  { "name": "شبکه دانشگاهی بلژیک", "host": "ftp.belnet.be", "ip": "193.190.198.27" }
+]

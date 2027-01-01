@@ -1,0 +1,3 @@
+# Addresses you want in the initial database, one per line.
+# Fill this in before the shutdown, then run bundle/make-bundle.sh.
+# After installation use the "افزودن" form on the database page instead.

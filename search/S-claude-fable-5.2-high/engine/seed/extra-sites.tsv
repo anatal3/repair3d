@@ -1,0 +1,30 @@
+# Sites read by hand from the two pages named for the initial database, on the
+# day the seed was built. During a shutdown both pages are read again
+# automatically (they are also registered as directory sources).
+# address	title	tags (|)	source
+https://iran.chabokan.net/	ابزارهای چابکان برای توسعه‌دهندگان	مخزن|برنامه نویسی	chabokan
+https://mirror2.chabokan.net/pypi/simple/	میرور چابکان	مخزن|پایتون	chabokan
+https://mirror2.chabokan.net/npm/	میرور چابکان	مخزن|جاوااسکریپت	chabokan
+https://mirror2.chabokan.net/composer/	میرور چابکان	مخزن|پی اچ پی	chabokan
+https://gitlab.chabokan.net/	گیت‌لب چابکان	برنامه نویسی	chabokan
+https://radar.chabokan.net/	رادار چابکان	اینترنت	chabokan
+https://docs.chabokan.net/	مستندات چابکان	برنامه نویسی	chabokan
+https://shecan.ir/	شکن	اینترنت	chabokan
+https://radar.arvancloud.ir/	رادار آروان	اینترنت	chabokan
+https://mirror.aminidc.com/	میرور امین	مخزن|لینوکس	chabokan
+https://liara.ir/mirrors/	میرورهای لیارا	مخزن	chabokan
+https://thealibigdeli.ir/official-docs/	مستندات رسمی زبان‌ها و فریم‌ورک‌ها	برنامه نویسی	chabokan
+https://dev-docs.ir/	مستندات توسعه‌دهندگان	برنامه نویسی	chabokan
+https://sentry.hamravesh.com/	Sentry همروش	برنامه نویسی	chabokan
+https://netnegar.io/	نت‌نگار	اینترنت	chabokan
+https://soft98.ir/	سافت۹۸	نرم افزار|دانلود	chabokan
+https://vscode.devneeds.ir/	VS Code در مرورگر	برنامه نویسی	chabokan
+https://hamravesh.com/blog/container-registry-mirroring-and-caching/	راهنمای میرور همروش	مخزن|داکر	chabokan
+https://repo.iut.ac.ir/	مخزن دانشگاه صنعتی اصفهان	مخزن|لینوکس	chabokan
+https://repo.ito.gov.ir/	مخزن سازمان فناوری اطلاعات	مخزن	chabokan
+https://mirror.shatel.ir/	میرور شاتل	مخزن|لینوکس	chabokan
+https://cloud.ir/weblog/asiatech/how-to-setup-mirror-repository-for-open-source-software/	راهنمای مخازن آسیاتک	مخزن	chabokan
+https://mvnhub.ir/	پروکسی Maven	مخزن|جاوا	chabokan
+https://radio.9craft.ir/	رادیو ناین‌کرفت	رادیو و پادکست|موسیقی	9craft
+https://9craft.ir/	ناین‌کرفت	بازی	9craft
+https://search.bertina.ir/	برتینا	جستجو	bertina

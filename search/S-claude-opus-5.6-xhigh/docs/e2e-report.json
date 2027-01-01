@@ -1,0 +1,93 @@
+{
+ "finishedAt": 1798797816.7144427,
+ "install": {
+  "ok": true,
+  "seconds": 18.2
+ },
+ "app ports": [
+  "127.0.0.1:3000",
+  "127.0.0.1:8799"
+ ],
+ "pytorch found after (s)": 12.4,
+ "second search (s)": 0.13,
+ "divar.ir": "نامشخص",
+ "snapp.ir": "فیلترشده",
+ "digikala.com": "فعال",
+ "deleted from UI": true,
+ "sideways scroll on phone width": false,
+ "browser console errors": [],
+ "foreign requests from the page": [],
+ "statuses": {
+  "filtered": 1,
+  "unknown": 1,
+  "unreachable": 39,
+  "unverified": 136072,
+  "working": 532
+ },
+ "pages": 842,
+ "job": [
+  [
+   "pytorch",
+   "running",
+   466,
+   139,
+   151,
+   3,
+   "برتینا: 1 پیوند"
+  ]
+ ],
+ "digikala.com in results after delete": 0,
+ "tags sample": [
+  [
+   "programming",
+   837
+  ],
+  [
+   "education",
+   837
+  ],
+  [
+   "Python",
+   837
+  ],
+  [
+   "mirror",
+   43
+  ],
+  [
+   "Ubuntu",
+   24
+  ],
+  [
+   "cloud",
+   12
+  ],
+  [
+   "Docker",
+   12
+  ],
+  [
+   "archive",
+   8
+  ]
+ ],
+ "unreachable sample": [
+  [
+   "jamko.ir",
+   "پس از 10 تلاش پاسخی نیامد: DNS: NXDOMAIN"
+  ],
+  [
+   "maven.myket.ir",
+   "پس از 10 تلاش پاسخی نیامد: DNS: NXDOMAIN"
+  ]
+ ],
+ "engine errors": [],
+ "tools": {
+  "dnsx": true,
+  "httpx": true,
+  "chromium": true,
+  "sandbox": null,
+  "browserError": ""
+ },
+ "unexpected connections": []
+}

@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+/* Each colour has one job. Turquoise: it opens. Saffron: look here (your term, or
+   the warning that nothing is recorded). Pomegranate: blocked or destructive.
+   Slate: we cannot tell. */
+@theme {
+  --color-ink: #14262b;
+  --color-ink-2: #4a5c61;
+  --color-ground: #edf1f0;
+  --color-sheet: #ffffff;
+  --color-line: #c8d3d1;
+  --color-firuze: #00737a;
+  --color-firuze-deep: #00565c;
+  --color-firuze-pale: #d9ebea;
+  --color-saffron: #f4b93e;
+  --color-saffron-pale: #fcebc4;
+  --color-anar: #a62c48;
+  --color-anar-pale: #f6dfe3;
+  --color-slate: #5b6b6f;
+  --font-sans: var(--font-vazirmatn), "Noto Sans Arabic", Tahoma, sans-serif;
+  --font-display: var(--font-lalezar), var(--font-vazirmatn), Tahoma, sans-serif;
+  --font-mono: "Ubuntu Mono", "DejaVu Sans Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    accent-color: var(--color-firuze);
+    scrollbar-color: var(--color-line) transparent;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+  button,
+  select,
+  summary,
+  [type="checkbox"],
+  [type="radio"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: var(--color-saffron);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-firuze);
+    outline-offset: 2px;
+    border-radius: 3px;
+  }
+  mark {
+    background: var(--color-saffron);
+    color: var(--color-ink);
+    border-radius: 2px;
+    padding-inline: 2px;
+  }
+}
+
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.9rem;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    background: var(--color-sheet);
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+  .btn:hover:not(:disabled) {
+    border-color: var(--color-ink-2);
+  }
+  .btn:active:not(:disabled) {
+    background: var(--color-ground);
+  }
+  .btn:disabled {
+    color: var(--color-slate);
+    background: var(--color-ground);
+  }
+  .btn-main {
+    border-color: var(--color-firuze);
+    background: var(--color-firuze);
+    color: #fff;
+  }
+  .btn-main:hover:not(:disabled) {
+    border-color: var(--color-firuze-deep);
+    background: var(--color-firuze-deep);
+  }
+  .btn-main:active:not(:disabled) {
+    background: var(--color-ink);
+  }
+  .btn-stop {
+    color: var(--color-anar);
+  }
+  .btn-stop:hover:not(:disabled) {
+    border-color: var(--color-anar);
+    background: var(--color-anar-pale);
+  }
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--color-slate);
+    border-radius: 6px;
+    background: var(--color-sheet);
+  }
+  .field::placeholder {
+    color: var(--color-slate);
+  }
+  .ltr {
+    direction: ltr;
+    text-align: right; /* a Latin address stays beside the Persian title it belongs to */
+    unicode-bidi: isolate;
+    font-family: var(--font-mono);
+  }
+}
+
+@keyframes reading {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(-350%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

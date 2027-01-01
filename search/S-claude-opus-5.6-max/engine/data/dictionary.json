@@ -1,0 +1,28 @@
+{
+ "built_at": 1798760407,
+ "phrases": 103075,
+ "added_by_source": {
+  "core": 948,
+  "programming languages": 625,
+  "python packages": 14316,
+  "javascript packages": 9452,
+  "linux software": 6188,
+  "named entities (arman)": 4950,
+  "named entities (parstwiner)": 4278,
+  "Persian Wikipedia titles seen in news": 62318
+ },
+ "origins": {
+  "fawiki-titles.gz": "https://dumps.wikimedia.org/fawiki/latest/fawiki-latest-all-titles-in-ns0.gz",
+  "pn_summary.zip": "https://huggingface.co/datasets/HooshvareLab/pn_summary/resolve/main/data/pn_summary.zip",
+  "arman.parquet": "https://huggingface.co/datasets/hezarai/arman-ner/resolve/main/data/train-00000-of-00001.parquet",
+  "parstwiner.parquet": "https://huggingface.co/datasets/hezarai/parstwiner/resolve/main/data/train-00000-of-00001.parquet",
+  "pypi.json": "https://raw.githubusercontent.com/hugovk/top-pypi-packages/main/top-pypi-packages.min.json",
+  "linguist.yml": "https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml",
+  "debian.xz": "https://deb.debian.org/debian/dists/stable/main/binary-amd64/Packages.xz",
+  "hazm-words.dat": "https://raw.githubusercontent.com/roshan-research/hazm/master/hazm/data/words.dat",
+  "hazm-stop.dat": "https://raw.githubusercontent.com/roshan-research/hazm/master/hazm/data/stopwords.dat",
+  "npm.js": "https://raw.githubusercontent.com/wooorm/npm-high-impact/main/lib/top-download.js",
+  "en_50k.txt": "https://raw.githubusercontent.com/hermitdave/FrequencyWords/master/content/2018/en/en_50k.txt"
+ },
+ "licenses": "Wikipedia titles CC BY-SA 4.0; pn_summary MIT; ARMAN CC BY 4.0; hazm MIT; linguist MIT; ParsTwiNER, top-pypi-packages and Debian metadata: names only"
+}

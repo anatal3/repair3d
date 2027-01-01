@@ -1,0 +1,309 @@
+# Persian dictionary: term<TAB>tag  (tag optional). Enrich before bundling with scripts/enrich-dictionary.mjs
+# --- فناوری و برنامه‌نویسی
+برنامه نویسی	برنامه‌نویسی
+برنامه‌نویسی	برنامه‌نویسی
+هوش مصنوعی	هوش_مصنوعی
+یادگیری ماشین	یادگیری_ماشین
+یادگیری عمیق	یادگیری_عمیق
+شبکه عصبی	شبکه_عصبی
+داده کاوی	داده_کاوی
+علم داده	علم_داده
+پایتون	python
+جاوا	java
+جاوااسکریپت	javascript
+پی اچ پی	php
+لاراول	laravel
+جنگو	django
+ری اکت	react
+اندروید	android
+آی او اس	ios
+لینوکس	linux
+اوبونتو	ubuntu
+ویندوز	windows
+داکر	docker
+کوبرنتیز	kubernetes
+مخزن	مخزن
+میرور	mirror
+آینه	mirror
+بسته	package
+پکیج	package
+کتابخانه	library
+سورس کد	source_code
+متن باز	open_source
+متن‌باز	open_source
+گیت	git
+گیت لب	gitlab
+گیتلب	gitlab
+گیت هاب	github
+پایگاه داده	database
+دیتابیس	database
+سرور	server
+هاست	hosting
+هاستینگ	hosting
+میزبانی وب	hosting
+دامنه	domain
+ثبت دامنه	domain
+ابری	cloud
+سرور مجازی	vps
+شبکه	network
+امنیت	security
+امنیت سایبری	security
+رمزنگاری	cryptography
+دی ان اس	dns
+وی پی ان	vpn
+فیلترینگ	filtering
+اینترنت	internet
+اینترنت ملی	intranet
+شبکه ملی اطلاعات	intranet
+اینترانت	intranet
+مانیتورینگ	monitoring
+وضعیت	status
+رادار	radar
+دانلود	download
+نرم افزار	software
+نرم‌افزار	software
+اپلیکیشن	app
+برنامه	app
+بازی	game
+بازی آنلاین	game
+موبایل	mobile
+گوشی	mobile
+لپ تاپ	laptop
+سخت افزار	hardware
+سخت‌افزار	hardware
+آموزش	education
+آموزشی	education
+دوره آموزشی	course
+دوره	course
+دانشگاه	university
+دانشکده	university
+مدرسه	school
+کنکور	konkur
+دانشجو	university
+استاد	university
+مقاله	article
+مقالات	article
+کتاب	book
+کتابخانه دیجیتال	library
+پایان نامه	thesis
+پژوهش	research
+تحقیق	research
+علمی	science
+# --- اخبار و رسانه
+خبر	news
+اخبار	news
+خبرگزاری	news
+روزنامه	newspaper
+رسانه	media
+سیاسی	politics
+سیاست	politics
+اقتصاد	economy
+اقتصادی	economy
+بورس	stock_market
+سهام	stock_market
+طلا	gold
+سکه	gold
+دلار	currency
+ارز	currency
+قیمت ارز	currency
+قیمت	price
+بانک	bank
+بانکداری	bank
+بانکداری اینترنتی	bank
+اینترنت بانک	bank
+کارت بانکی	bank
+پرداخت	payment
+درگاه پرداخت	payment
+کیف پول	wallet
+بیمه	insurance
+وام	loan
+مالیات	tax
+حسابداری	accounting
+رمز ارز	crypto
+رمزارز	crypto
+بیت کوین	crypto
+# --- خرید و خدمات
+فروشگاه	shop
+فروشگاه اینترنتی	shop
+خرید	shop
+خرید آنلاین	shop
+سبد خرید	shop
+تخفیف	discount
+حراج	discount
+سفارش	order
+ارسال رایگان	shipping
+دیجی کالا	digikala
+کالا	product
+محصول	product
+محصولات	product
+لوازم خانگی	appliances
+پوشاک	clothing
+لباس	clothing
+کفش	clothing
+آرایشی	cosmetics
+بهداشتی	health
+سوپرمارکت	grocery
+مواد غذایی	food
+غذا	food
+رستوران	restaurant
+کافه	cafe
+سفارش غذا	food
+اسنپ	snapp
+تپسی	tapsi
+تاکسی	taxi
+تاکسی اینترنتی	taxi
+# --- سفر
+سفر	travel
+گردشگری	travel
+تور	travel
+بلیط	ticket
+بلیط هواپیما	flight
+پرواز	flight
+هواپیما	flight
+قطار	train
+بلیط قطار	train
+اتوبوس	bus
+هتل	hotel
+رزرو هتل	hotel
+اقامتگاه	hotel
+نقشه	map
+مسیریاب	map
+آب و هوا	weather
+هواشناسی	weather
+# --- سلامت
+سلامت	health
+پزشک	doctor
+پزشکی	medical
+دکتر	doctor
+بیمارستان	hospital
+درمانگاه	clinic
+کلینیک	clinic
+دارو	pharmacy
+داروخانه	pharmacy
+نوبت دهی	appointment
+نوبت‌دهی	appointment
+روانشناسی	psychology
+تغذیه	nutrition
+ورزش	sports
+ورزشی	sports
+فوتبال	football
+والیبال	volleyball
+بسکتبال	basketball
+کشتی	wrestling
+باشگاه	sports
+# --- دولت و خدمات عمومی
+دولت	government
+دولتی	government
+وزارت	government
+سازمان	organization
+اداره	government
+شهرداری	municipality
+استانداری	government
+قوه قضاییه	judiciary
+دادگستری	judiciary
+ثبت احوال	civil_registry
+ثبت نام	registration
+ثبت‌نام	registration
+سامانه	portal
+سامانه جامع	portal
+پورتال	portal
+پنجره واحد	portal
+خدمات الکترونیک	egov
+دولت الکترونیک	egov
+یارانه	subsidy
+کارت سوخت	fuel
+بنزین	fuel
+برق	electricity
+آب	water
+گاز	gas
+قبض	bill
+پرداخت قبض	bill
+پلیس	police
+راهنمایی و رانندگی	traffic
+خلافی	traffic
+گواهینامه	license
+پاسپورت	passport
+گذرنامه	passport
+بیمه تامین اجتماعی	social_security
+تامین اجتماعی	social_security
+بازنشستگی	pension
+استخدام	jobs
+استخدامی	jobs
+کاریابی	jobs
+شغل	jobs
+آگهی استخدام	jobs
+# --- فرهنگ و سرگرمی
+فیلم	movie
+سینما	cinema
+سریال	series
+انیمیشن	animation
+موسیقی	music
+آهنگ	music
+رادیو	radio
+رادیو آنلاین	radio
+پخش زنده	live
+تلویزیون	tv
+شبکه نمایش خانگی	vod
+فیلیمو	filimo
+نماوا	namava
+آپارات	aparat
+ویدیو	video
+ویدئو	video
+پادکست	podcast
+عکس	photo
+هنر	art
+نقاشی	art
+ادبیات	literature
+شعر	poetry
+رمان	novel
+داستان	story
+تاریخ	history
+مذهبی	religion
+قرآن	quran
+نماز	religion
+دعا	religion
+# --- ارتباطات
+پیام رسان	messenger
+پیام‌رسان	messenger
+بله	bale
+ایتا	eitaa
+روبیکا	rubika
+سروش	soroush
+ایمیل	email
+پست الکترونیک	email
+چت	chat
+انجمن	forum
+تالار گفتگو	forum
+وبلاگ	blog
+شبکه اجتماعی	social
+# --- مسکن و خودرو
+خودرو	car
+ماشین	car
+قیمت خودرو	car
+خرید خودرو	car
+ایران خودرو	car
+سایپا	car
+موتور سیکلت	motorcycle
+املاک	real_estate
+مسکن	real_estate
+آپارتمان	real_estate
+اجاره	rent
+رهن	rent
+خرید خانه	real_estate
+دیوار	divar
+شیپور	sheypoor
+آگهی	classifieds
+نیازمندی	classifieds
+# --- عمومی
+تماس با ما	contact
+درباره ما	about
+ورود	login
+عضویت	signup
+پشتیبانی	support
+راهنما	help
+سوالات متداول	faq
+قوانین	rules
+حریم خصوصی	privacy
+جستجو	search
+دانلود رایگان	download
+رایگان	free

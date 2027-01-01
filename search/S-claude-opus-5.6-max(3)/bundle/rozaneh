@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# rozaneh [start|stop|status|doctor|test|log]
+set -euo pipefail
+
+home="$HOME/.local/share/rozaneh"
+port="${ROZANEH_PORT:-3311}"
+address="http://127.0.0.1:$port"
+log="$home/rozaneh.log"
+pidfile="$home/rozaneh.pid"
+
+export ROZANEH_APP="$home/app" ROZANEH_RUNTIME="$home/runtime" ROZANEH_DATA="$home/data"
+export PYTHONDONTWRITEBYTECODE=1
+python="$home/runtime/python/bin/python3"
+
+running() { [ -f "$pidfile" ] && kill -0 "$(cat "$pidfile")" 2>/dev/null; }
+# Python instead of curl: a fresh Ubuntu desktop does not include curl.
+health() {
+  "$python" -c 'import sys, urllib.request as u
+print(u.build_opener(u.ProxyHandler({})).open(sys.argv[1], timeout=3).read().decode())' "$address/api/health" 2>/dev/null
+}
+healthy() { health >/dev/null; }
+
+case "${1:-start}" in
+  start)
+    if ! running; then
+      # Only this computer can open the page: the server listens on 127.0.0.1.
+      HOSTNAME=127.0.0.1 PORT="$port" NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 \
+        nohup setsid "$home/runtime/node/bin/node" "$home/app/web/server.js" >"$log" 2>&1 &
+      echo $! > "$pidfile"
+    fi
+    for _ in $(seq 60); do healthy && break; sleep 0.5; done
+    if ! healthy; then echo "Rozaneh did not start. See $log" >&2; exit 1; fi
+    echo "$address"
+    if command -v xdg-open >/dev/null && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+      xdg-open "$address" >/dev/null 2>&1 || true
+    fi
+    ;;
+  stop)
+    if running; then kill "$(cat "$pidfile")"; fi
+    rm -f "$pidfile"
+    ;;
+  status)
+    health || echo "stopped"
+    ;;
+  doctor) cd "$home/app/engine" && exec "$python" -W ignore -m rozaneh doctor ;;
+  test) exec "$home/app/engine/tests/run.sh" ;;
+  log) exec tail -n 100 "$log" ;;
+  *) echo "usage: rozaneh [start|stop|status|doctor|test|log]" >&2; exit 2 ;;
+esac

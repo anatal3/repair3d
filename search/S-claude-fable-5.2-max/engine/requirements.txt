@@ -1,0 +1,7 @@
+# Installed ONLY from the offline wheelhouse:
+#   python3 -m pip install --no-index --find-links=offline_bundle/wheels --target var/python -r engine/requirements.txt
+# Wheels for CPython 3.10, 3.11, 3.12 and 3.13 (Linux x86_64) are bundled.
+dnspython==2.7.0
+pyahocorasick==2.2.0
+trafilatura==2.0.0
+playwright==1.52.0

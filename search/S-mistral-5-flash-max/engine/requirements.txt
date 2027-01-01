@@ -1,0 +1,8 @@
+# Install exclusively from the prebuilt offline wheelhouse:
+# python3 -m pip install --no-index --find-links=offline_bundle/wheels -r engine/requirements.txt
+httpx==0.28.1
+dnspython==2.7.0
+pyahocorasick==2.2.0
+beautifulsoup4==4.13.4
+trafilatura==2.0.0
+playwright==1.52.0

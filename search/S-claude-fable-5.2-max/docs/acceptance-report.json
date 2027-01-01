@@ -1,0 +1,329 @@
+{
+  "ok": true,
+  "generatedAt": "2027-01-01T10:25:12Z",
+  "required": {
+    "passed": 6,
+    "total": 6
+  },
+  "requiredFallback": {
+    "passed": 6,
+    "total": 6
+  },
+  "additional": {
+    "passed": 17,
+    "total": 17
+  },
+  "additionalFallback": {
+    "passed": 17,
+    "total": 17
+  },
+  "tests": [
+    {
+      "name": "test_01_healthy_page_is_working",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_02_very_slow_page_is_working_and_tagged_slow",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_03_broken_assets_page_is_working_and_tagged_incomplete",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_04_captcha_page_is_unknown",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_05_filtering_page_with_http_200_is_filtered",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_06_pytorch_four_links_deep_is_returned_by_exact_url",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_07_dns_answer_in_filtering_range_is_filtered",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_08_second_domestic_resolver_rescues_the_site",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_09_unreachable_only_after_every_variant_and_resolver",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_10_readable_article_mentioning_captcha_and_filtering_is_working",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_11_redirect_is_followed",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_12_international_connectivity_blocks_and_records_nothing",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_13_no_domestic_answer_is_inconclusive_and_locked",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_14_mock_mode_cannot_reach_real_hosts",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_15_deleted_site_never_returns",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_16_manual_working_wins_over_the_engine",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_17_tags_are_whole_words_and_wrong_tag_is_permanent",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_18_automaton_is_persisted_and_reloaded",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_19_persian_normalization_in_search",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_20_loops_end_and_negative_answer_is_bounded",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_21_page_limit_is_respected",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_22_pause_and_resume",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_23_source_policy_and_resolver_rules",
+      "mode": "bundled-tools",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_01_healthy_page_is_working",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_02_very_slow_page_is_working_and_tagged_slow",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_03_broken_assets_page_is_working_and_tagged_incomplete",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_04_captcha_page_is_unknown",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_05_filtering_page_with_http_200_is_filtered",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_06_pytorch_four_links_deep_is_returned_by_exact_url",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": true
+    },
+    {
+      "name": "test_07_dns_answer_in_filtering_range_is_filtered",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_08_second_domestic_resolver_rescues_the_site",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_09_unreachable_only_after_every_variant_and_resolver",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_10_readable_article_mentioning_captcha_and_filtering_is_working",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_11_redirect_is_followed",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_12_international_connectivity_blocks_and_records_nothing",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_13_no_domestic_answer_is_inconclusive_and_locked",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_14_mock_mode_cannot_reach_real_hosts",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_15_deleted_site_never_returns",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_16_manual_working_wins_over_the_engine",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_17_tags_are_whole_words_and_wrong_tag_is_permanent",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_18_automaton_is_persisted_and_reloaded",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_19_persian_normalization_in_search",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_20_loops_end_and_negative_answer_is_bounded",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_21_page_limit_is_respected",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_22_pause_and_resume",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    },
+    {
+      "name": "test_23_source_policy_and_resolver_rules",
+      "mode": "fallback",
+      "outcome": "pass",
+      "required": false
+    }
+  ],
+  "outgoing": {
+    "total": 266,
+    "byKind": {
+      "http": 146,
+      "gate-control": 42,
+      "gate-canary": 46,
+      "katana": 8,
+      "dns": 22,
+      "blocked": 2
+    },
+    "nonLoopbackTargets": [],
+    "httpTransports": [
+      "projectdiscovery-httpx",
+      "projectdiscovery-katana",
+      "stdlib-pinned (fallback: httpx binary missing)"
+    ]
+  },
+  "mockResolverQueries": {
+    "60473": 21,
+    "36521": 16
+  },
+  "realDatabase": {
+    "path": "/app/var/jostar.sqlite3",
+    "present": true,
+    "mockRows": 0
+  },
+  "notes": [
+    "Mock-only mode: the policy refuses every non-loopback host and the resolvers are loopback mocks.",
+    "The headless-browser step is not covered: the build sandbox lacks Chromium's system libraries.",
+    "search.bertina.ir was unreachable from the build sandbox; its result-page parsing is untested against the real site."
+  ]
+}

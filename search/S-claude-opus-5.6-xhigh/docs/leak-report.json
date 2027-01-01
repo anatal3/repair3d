@@ -1,0 +1,63 @@
+{
+ "ok": true,
+ "finishedAt": 1798797634.9893637,
+ "steps": {
+  "dnsx": {
+   "contacted": [
+    "dns 178.22.122.100",
+    "dns 185.51.200.2"
+   ],
+   "unexpected": []
+  },
+  "httpx": {
+   "contacted": [
+    "dns 178.22.122.100",
+    "dns 185.51.200.2",
+    "tcp 2.144.0.10"
+   ],
+   "unexpected": []
+  },
+  "python-httpx": {
+   "contacted": [
+    "dns 178.22.122.100",
+    "dns 185.51.200.2",
+    "tcp 2.144.0.10"
+   ],
+   "unexpected": []
+  },
+  "chromium": {
+   "contacted": [
+    "tcp 2.144.0.10"
+   ],
+   "unexpected": [],
+   "sandbox": false,
+   "error": ""
+  },
+  "gate": {
+   "contacted": [
+    "dns 178.22.122.100",
+    "dns 185.51.200.2",
+    "tcp 128.31.0.62",
+    "tcp 130.89.148.77",
+    "tcp 185.15.59.224",
+    "tcp 188.184.76.40",
+    "tcp 199.185.178.80",
+    "tcp 2.144.0.10",
+    "tcp 207.241.224.2",
+    "tcp 208.80.154.224",
+    "tcp 217.196.149.50",
+    "tcp 72.32.157.230",
+    "tcp 87.238.57.232"
+   ],
+   "unexpected": []
+  },
+  "whole acceptance suite": {
+   "result": [
+    "{\"ok\": true, \"passed\": 31, \"total\": 31}"
+   ],
+   "contacted": [],
+   "unexpected": []
+  }
+ },
+ "note": "ports watched: UDP 53; TCP 80, 443, 853, 5353, 8080; IPv4"
+}

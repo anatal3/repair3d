@@ -1,0 +1,9 @@
+# Lets the bundled Chromium use its own sandbox on Ubuntu 23.10 and later.
+# install.sh prints the command that fills in @HOME@ and loads this file.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile rozaneh-chromium @HOME@/.local/share/rozaneh/runtime/chromium/chrome-headless-shell flags=(unconfined) {
+  userns,
+  include if exists <local/rozaneh>
+}

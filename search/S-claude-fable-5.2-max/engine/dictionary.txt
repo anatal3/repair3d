@@ -1,0 +1,548 @@
+# Offline seed dictionary: term|display tag. Enrich before bundling with
+# engine/enrich_dictionary.py; no runtime download is permitted.
+pytorch|PyTorch
+python|Python
+pip|pip
+numpy|NumPy
+pandas|pandas
+tensorflow|TensorFlow
+keras|Keras
+django|Django
+flask|Flask
+fastapi|FastAPI
+javascript|JavaScript
+typescript|TypeScript
+react|React
+nextjs|Next.js
+nodejs|Node.js
+npm|npm
+ubuntu|Ubuntu
+debian|Debian
+linux|Linux
+docker|Docker
+kubernetes|Kubernetes
+git|Git
+github|GitHub
+gitlab|GitLab
+api|API
+database|database
+sqlite|SQLite
+postgresql|PostgreSQL
+mysql|MySQL
+redis|Redis
+nginx|Nginx
+apache|Apache
+security|security
+privacy|privacy
+news|news
+education|education
+science|science
+technology|technology
+programming|programming
+developer|developer
+software|software
+hardware|hardware
+mirror|mirror
+repository|repository
+package|package
+archive|archive
+download|download
+documentation|documentation
+tutorial|tutorial
+blog|blog
+shop|shop
+store|store
+music|music
+video|video
+radio|radio
+movie|movie
+game|game
+sport|sport
+health|health
+travel|travel
+job|job
+university|university
+library|library
+government|government
+bank|bank
+payment|payment
+mail|mail
+message|message
+social|social
+search|search
+map|map
+weather|weather
+transport|transport
+food|food
+book|book
+film|film
+series|series
+photo|photo
+cloud|cloud
+server|server
+network|network
+internet|internet
+website|website
+domain|domain
+hosting|hosting
+ssl|SSL
+dns|DNS
+http|HTTP
+https|HTTPS
+json|JSON
+xml|XML
+html|HTML
+css|CSS
+sql|SQL
+ai|AI
+machine learning|machine learning
+deep learning|deep learning
+data|data
+analytics|analytics
+automation|automation
+robotics|robotics
+iot|IoT
+blockchain|blockchain
+fintech|fintech
+startup|startup
+business|business
+market|market
+price|price
+discount|discount
+service|service
+support|support
+contact|contact
+about|about
+help|help
+faq|FAQ
+terms|terms
+persian|Persian
+iran|Iran
+iranian|Iranian
+تهران|Tehran
+ایران|Iran
+فارسی|Persian
+خبر|news
+اخبار|news
+آموزش|education
+دانشگاه|university
+کتاب|book
+کتابخانه|library
+موسیقی|music
+رادیو|radio
+فیلم|film
+سریال|series
+بازی|game
+ورزش|sport
+سلامت|health
+سفر|travel
+شغل|job
+کار|work
+بانک|bank
+پرداخت|payment
+نامه|mail
+پیام|message
+شبکه|network
+اینترنت|internet
+سایت|website
+دامنه|domain
+هاست|hosting
+ابری|cloud
+سرور|server
+امنیت|security
+حریم خصوصی|privacy
+جستجو|search
+نقشه|map
+هوا|weather
+حمل و نقل|transport
+غذا|food
+عکس|photo
+دولت|government
+خدمات|service
+پشتیبانی|support
+تماس|contact
+درباره ما|about
+راهنما|help
+سوالات متداول|FAQ
+فروشگاه|shop
+خرید|shopping
+تخفیف|discount
+قیمت|price
+بازار|market
+کسب و کار|business
+استارتاپ|startup
+فناوری|technology
+علم|science
+برنامه نویسی|programming
+توسعه دهنده|developer
+نرم افزار|software
+سخت افزار|hardware
+آینه|mirror
+مخزن|repository
+بسته|package
+آرشیو|archive
+دانلود|download
+مستندات|documentation
+آموزش برنامه نویسی|programming
+وبلاگ|blog
+اپلیکیشن|application
+موبایل|mobile
+اندروید|Android
+آی او اس|iOS
+ویندوز|Windows
+مک|macOS
+لینوکس|Linux
+اوبونتو|Ubuntu
+پایتون|Python
+پای‌تورچ|PyTorch
+تنسورفلو|TensorFlow
+جاوااسکریپت|JavaScript
+ری‌اکت|React
+نودجی‌اس|Node.js
+دیتابیس|database
+اس کیو ال|SQL
+هوش مصنوعی|AI
+یادگیری ماشین|machine learning
+یادگیری عمیق|deep learning
+داده|data
+تحلیل داده|analytics
+اتوماسیون|automation
+رباتیک|robotics
+اینترنت اشیا|IoT
+بلاکچین|blockchain
+فین‌تک|fintech
+ارز دیجیتال|cryptocurrency
+بورس|stock market
+بیمه|insurance
+ملک|real estate
+خودرو|automotive
+پزشکی|medical
+دارو|pharmacy
+آشپزی|cooking
+رستوران|restaurant
+هتل|hotel
+بلیط|ticket
+تاکسی|taxi
+مترو|metro
+اتوبوس|bus
+دانشجو|student
+استاد|professor
+مدرسه|school
+کودک|children
+والدین|parents
+ازدواج|marriage
+خانواده|family
+فرهنگ|culture
+هنر|art
+تاریخ|history
+جغرافیا|geography
+فلسفه|philosophy
+مذهب|religion
+ورزشی|sport
+فوتبال|football
+والیبال|volleyball
+بسکتبال|basketball
+شطرنج|chess
+تناسب اندام|fitness
+رژیم|nutrition
+زیبایی|beauty
+مد|fashion
+لباس|clothing
+کفش|shoes
+موبایل و تبلت|mobile
+لپ‌تاپ|laptop
+کامپیوتر|computer
+تلویزیون|television
+دوربین|camera
+گوشی|phone
+تبلت|tablet
+ساعت|watch
+طلا|gold
+سکه|coin
+مسکن|housing
+اجاره|rent
+خرید و فروش|marketplace
+آگهی|classifieds
+استخدام|jobs
+رزومه|resume
+مهاجرت|immigration
+ویزا|visa
+پاسپورت|passport
+بیمه خودرو|insurance
+قوانین|law
+مالیات|tax
+آموزش آنلاین|online education
+دوره آموزشی|course
+آزمون|exam
+کنکور|entrance exam
+مدرک|certificate
+زبان انگلیسی|English language
+ترجمه|translation
+ديکشنری|dictionary
+شعر|poetry
+داستان|story
+رمان|novel
+طنز|humor
+آشپزی ایرانی|Persian cooking
+موسیقی ایرانی|Persian music
+سینما|cinema
+تئاتر|theater
+تلویزیون اینترنتی|iptv
+پادکست|podcast
+رادیو اینترنتی|internet radio
+اپارات|Aparat
+نماشا|Namasha
+تلوبیون|Telewebion
+دیجی‌کالا|Digikala
+دیوار|Divar
+اسنپ|Snapp
+تپسی|Tapsi
+بله|Bale
+روبیکا|Rubika
+ایتا|Eitaa
+سروش|Sorush
+کافه‌بازار|CafeBazaar
+مایکت|Myket
+ایرانسل|Irancell
+همراه اول|Hamrah Aval
+رایتل|Rightel
+شاتل|Shatel
+آسیاتک|Asiatech
+پارس آنلاین|Pars Online
+ های وب|HiWeb
+# --- curated additions (technology) ---
+Rust
+golang|Go
+Java
+Kotlin
+Swift
+PHP
+Laravel
+Symfony
+WordPress
+Joomla
+Drupal
+Ruby
+Rails
+Perl
+Scala
+Haskell
+Elixir
+Erlang
+Dart
+Flutter
+Vue
+Angular
+Svelte
+jQuery
+Bootstrap
+Tailwind
+Webpack
+Vite
+Selenium
+Playwright
+Puppeteer
+Scrapy
+Jupyter
+Anaconda
+conda
+SciPy
+Matplotlib
+scikit-learn
+OpenCV
+transformers
+LLM
+GPU
+CUDA
+NVIDIA
+Ollama
+ONNX
+Spark
+Hadoop
+Kafka
+RabbitMQ
+Elasticsearch
+Kibana
+Grafana
+Prometheus
+Zabbix
+Ansible
+Terraform
+Jenkins
+Helm
+Podman
+Proxmox
+VMware
+VirtualBox
+KVM
+QEMU
+OpenStack
+Ceph
+MinIO
+MongoDB
+MariaDB
+Cassandra
+ClickHouse
+InfluxDB
+Memcached
+HAProxy
+Traefik
+OpenSSL
+WireGuard
+OpenVPN
+SSH
+FTP
+rsync
+systemd
+Bash
+PowerShell
+Vim
+Emacs
+vscode|VS Code
+IntelliJ
+PyCharm
+Android Studio
+Gradle
+Maven
+NuGet
+Composer
+Packagist
+Yarn
+pnpm
+PyPI
+CRAN
+CPAN
+RubyGems
+Cargo
+Homebrew
+APT
+YUM
+DNF
+Pacman
+Flatpak
+Arch Linux
+Manjaro
+Fedora
+CentOS
+Rocky Linux
+AlmaLinux
+openSUSE
+Alpine
+Kali
+Linux Mint
+FreeBSD
+OpenBSD
+Raspberry Pi
+Arduino
+ESP32
+FPGA
+MATLAB
+LaTeX
+Markdown
+YAML
+GraphQL
+REST API
+gRPC
+WebSocket
+OAuth
+JWT
+LDAP
+TLS
+VPN
+CDN
+firewall
+proxy
+backup
+monitoring
+DevOps
+microservices
+frontend
+backend
+SEO
+CMS
+CRM
+ERP
+firmware
+BIOS
+UEFI
+kernel
+driver
+torch|PyTorch
+torchvision|PyTorch
+wheel
+container registry
+docker registry|Docker
+npm registry|npm
+go proxy|Go
+# --- curated additions (Persian) ---
+جاوا|Java
+لاراول|Laravel
+وردپرس|WordPress
+جنگو|Django
+فلاتر|Flutter
+گیت هاب|GitHub
+داکر|Docker
+کوبرنتیز|Kubernetes
+دبیان|Debian
+مخزن بسته|repository
+سرور مجازی|VPS
+هاستینگ|hosting
+پایگاه داده|database
+شبکه عصبی|neural network
+پردازش تصویر|image processing
+پردازش زبان طبیعی|NLP
+امنیت سایبری|security
+رمزنگاری|cryptography
+بلاک چین|blockchain
+شبکه ملی اطلاعات|national network
+اینترنت ملی|national network
+پیام رسان|messenger
+ایمیل|mail
+خبرگزاری|news
+روزنامه|news
+مجله|magazine
+دانشنامه|encyclopedia
+ویکی|wiki
+انجمن|forum
+پرسش و پاسخ|Q&A
+آموزش مجازی|online education
+کتاب الکترونیک|ebook
+مقاله|article
+پایان نامه|thesis
+بانکداری اینترنتی|bank
+درگاه پرداخت|payment
+کیف پول|wallet
+صرافی|exchange
+قیمت ارز|currency
+قیمت طلا|gold
+آب و هوا|weather
+ترافیک|traffic
+مسیریابی|map
+تاکسی اینترنتی|taxi
+سفارش غذا|food
+بلیط هواپیما|ticket
+بلیط قطار|ticket
+رزرو هتل|hotel
+نوبت دهی|appointment
+پزشک|medical
+داروخانه|pharmacy
+آزمایشگاه|laboratory
+بیمارستان|hospital
+دولت الکترونیک|government
+گمرک|customs
+آموزش و پرورش|education
+نتایج کنکور|entrance exam
+آگهی استخدام|jobs
+فریلنسر|freelance
+دورکاری|remote work
+پخش زنده|live stream
+بازی آنلاین|game
+دانلود نرم افزار|software
+دانلود فیلم|film
+درایور|driver
+آنتی ویروس|antivirus
+آینه اوبونتو|Ubuntu
+مخزن اوبونتو|Ubuntu
+مخزن پایتون|Python
+مخزن داکر|Docker
+تورچ|PyTorch

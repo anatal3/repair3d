@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# peyda            start, and open the interface
+# peyda stop       stop it
+# peyda net        show what the connectivity check sees right now
+# peyda test       run the acceptance tests on local mock pages (never touches your data)
+set -euo pipefail
+
+SELF="$(readlink -f "$0")"
+export PEYDA_HOME="${PEYDA_HOME:-$(dirname "$SELF")}"
+export PEYDA_ENGINE_DIR="$PEYDA_HOME/engine"
+export PLAYWRIGHT_BROWSERS_PATH="$PEYDA_HOME/runtime/browsers"
+export NEXT_TELEMETRY_DISABLED=1 PEYDA_LOCAL_ONLY=1 NODE_ENV=production
+PORT="${PORT:-7716}"
+PY="$PEYDA_HOME/runtime/python/bin/python3"
+PID="$PEYDA_HOME/web.pid"
+engine() { (cd "$PEYDA_ENGINE_DIR" && PYTHONPATH="$PEYDA_ENGINE_DIR" "$PY" -W ignore -m "$@"); }
+answers() { # the bundled Python, because a fresh Ubuntu has no curl
+  "$PY" -c 'import sys, urllib.request as u; u.build_opener(u.ProxyHandler({})).open(sys.argv[1], timeout=5).read()' "$1" >/dev/null 2>&1
+}
+running() { [ -f "$PID" ] && kill -0 "$(cat "$PID")" 2>/dev/null; }
+
+case "${1:-start}" in
+  start)
+    url="http://127.0.0.1:$PORT"
+    if running; then
+      echo "Already running: $url"
+      xdg-open "$url" >/dev/null 2>&1 || true
+      exit 0
+    fi
+    cd "$PEYDA_HOME/web"
+    HOSTNAME=127.0.0.1 PORT="$PORT" "$PEYDA_HOME/runtime/bin/node" server.js >>"$PEYDA_HOME/web.log" 2>&1 &
+    echo $! >"$PID"
+    trap 'kill "$(cat "$PID")" 2>/dev/null; rm -f "$PID"' EXIT INT TERM
+    for _ in $(seq 60); do
+      if answers "$url/api/engine/status"; then break; fi
+      sleep 0.5
+    done
+    if ! answers "$url/api/engine/status"; then echo "The engine does not answer; see $PEYDA_HOME/engine.log" >&2; fi
+    echo "Peyda: $url   (Ctrl+C to stop)"
+    if [ -z "${PEYDA_NO_OPEN:-}" ]; then xdg-open "$url" >/dev/null 2>&1 || true; fi
+    wait "$(cat "$PID")"
+    ;;
+  stop) if running; then kill "$(cat "$PID")" && rm -f "$PID" && sleep 1; fi ;;
+  init) engine peyda init ;;
+  net) engine peyda net ;;
+  browser-check) engine peyda browser-check ;;
+  start-check) # start once, make sure both halves talk to each other, stop
+    PEYDA_NO_OPEN=1 PORT=7719 "$SELF" >/dev/null 2>&1 &
+    for _ in $(seq 60); do
+      if answers "http://127.0.0.1:7719/api/engine/status"; then "$SELF" stop; exit 0; fi
+      sleep 0.5
+    done
+    "$SELF" stop
+    exit 1
+    ;;
+  test) engine unittest -v tests.test_acceptance ;;
+  *) sed -n '2,5p' "$SELF" | cut -c3-; exit 2 ;;
+esac

@@ -1,0 +1,10 @@
+# Runtime dependencies of the engine. Versions are pinned so that the offline
+# bundle is reproducible; make-bundle.sh downloads them as wheels.
+certifi
+courlan==1.5.0
+dnspython==2.9.2
+lxml==6.2.1
+playwright==1.66.1
+Protego==0.7.0
+pyahocorasick==2.3.1
+trafilatura==2.4.0

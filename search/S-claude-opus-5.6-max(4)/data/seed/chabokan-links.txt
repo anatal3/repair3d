@@ -1,0 +1,28 @@
+# Links published on https://iran.chabokan.net/ (read on 31 Dec 2026).
+# The app reads the live page again by itself during a shutdown.
+https://radar.chabokan.net/ رادار چابکان، مانیتورینگ وضعیت دیتاسنترها
+https://gitlab.chabokan.net/ گیت‌لب داخلی چابکان، میزبانی کد و CI/CD
+https://mirror2.chabokan.net/ میرور چابکان: npm yarn pypi composer docker nuget ubuntu debian
+https://mirror2.chabokan.net/npm/ میرور npm چابکان
+https://mirror2.chabokan.net/pypi/simple/ میرور pypi چابکان، بسته‌های پایتون
+https://mirror2.chabokan.net/composer/ میرور composer چابکان
+https://mirror2.chabokan.net/nuget/v3/index.json میرور nuget چابکان
+https://docs.chabokan.net/ مستندات چابکان
+https://hub.chabokan.net/ پنل چابکان
+https://chabokan.net/ پلتفرم ابری چابکان، هاست ابری و سرور مجازی
+https://shecan.ir/ شکن، DNS رایگان
+https://radar.arvancloud.ir/ رادار آروان‌کلاد، وضعیت اینترنت
+https://mirror.aminidc.com/ میرور لینوکس: ubuntu debian centos
+https://liara.ir/mirrors/ میرورهای لیارا، پکیج‌ها و نرم‌افزارهای متن‌باز
+https://thealibigdeli.ir/official-docs/ مستندات رسمی زبان‌ها و فریم‌ورک‌ها
+https://dev-docs.ir/ مستندات و منابع آموزشی توسعه‌دهندگان
+https://sentry.hamravesh.com/ سرویس Sentry داخلی
+https://netnegar.io/ مانیتورینگ وضعیت اینترنت و شبکه
+https://soft98.ir/ دانلود نرم‌افزار
+https://vscode.devneeds.ir/ VS Code در مرورگر
+https://hamravesh.com/blog/container-registry-mirroring-and-caching/ راهنمای میرور داکر همروش
+https://repo.iut.ac.ir/ مخزن لینوکس دانشگاه صنعتی اصفهان
+https://repo.ito.gov.ir/ مخزن نرم‌افزار سازمان فناوری اطلاعات
+https://mirror.shatel.ir/ میرور لینوکس شاتل: ubuntu debian kali
+https://cloud.ir/weblog/asiatech/how-to-setup-mirror-repository-for-open-source-software/ راهنمای مخازن داخلی آسیاتک
+https://mvnhub.ir/ پروکسی داخلی Maven Central

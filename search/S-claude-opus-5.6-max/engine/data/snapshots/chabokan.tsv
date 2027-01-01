@@ -1,0 +1,31 @@
+# Links on https://iran.chabokan.net/ as read while building. Used only when the page cannot be fetched.
+https://chabokan.net/	چابکان
+https://radar.chabokan.net/	رادار چابکان
+https://gitlab.chabokan.net/	گیت‌لب چابکان
+https://mirror2.chabokan.net/	میرور چابکان
+https://mirror2.chabokan.net/npm/	میرور npm چابکان
+https://mirror2.chabokan.net/pypi/simple/	میرور PyPI چابکان
+https://mirror2.chabokan.net/composer/	میرور Composer چابکان
+https://mirror2.chabokan.net/nuget/v3/index.json	میرور NuGet چابکان
+https://mirror2.chabokan.net/ubuntu	میرور Ubuntu چابکان
+https://mirror2.chabokan.net/debian	میرور Debian چابکان
+https://whois.chabokan.net/	ابزار Whois چابکان
+https://status.chabokan.net/	وضعیت سرویس‌های چابکان
+https://docs.chabokan.net/	مستندات چابکان
+https://hub.chabokan.net/	پنل چابکان
+https://shecan.ir/	شکن، سرویس DNS
+https://radar.arvancloud.ir/	رادار ابر آروان
+https://mirror.aminidc.com/	میرور لینوکس امین‌آی‌دی‌سی
+https://liara.ir/mirrors/	میرور پکیج‌های لیارا
+https://thealibigdeli.ir/official-docs/	مستندات رسمی زبان‌ها و فریم‌ورک‌ها
+https://dev-docs.ir/	مستندات و منابع آموزشی توسعه‌دهندگان
+https://sentry.hamravesh.com/	Sentry داخلی همروش
+https://netnegar.io/	پایش وضعیت اینترنت و شبکه
+https://soft98.ir/	دانلود نرم‌افزار سافت۹۸
+https://vscode.devneeds.ir/	VS Code در مرورگر
+https://hamravesh.com/blog/container-registry-mirroring-and-caching/	راهنمای میرور Container Registry همروش
+https://repo.iut.ac.ir/	مخزن دانشگاه صنعتی اصفهان
+https://repo.ito.gov.ir/	مخزن سازمان فناوری اطلاعات
+https://mirror.shatel.ir/	میرور شاتل
+https://cloud.ir/weblog/asiatech/how-to-setup-mirror-repository-for-open-source-software/	راهنمای مخازن داخلی آسیاتک
+https://mvnhub.ir/	پروکسی داخلی Maven Central

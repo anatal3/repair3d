@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Offline-only: system fonts, no webfonts, no CDN. */
+:root {
+  --font-fa: Tahoma, "Noto Sans Arabic", "Segoe UI", "Vazirmatn", sans-serif;
+}
+
+html {
+  font-family: var(--font-fa);
+}
+
+body {
+  background-color: #0c0d10;
+  color: #e4e4e7;
+}
+
+::selection {
+  background: #f59e0b;
+  color: #111;
+}
+
+/* Slim scrollbars for tables */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #3f3f46 transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #3f3f46;
+  border-radius: 3px;
+}
+
+input, select, textarea {
+  font-family: var(--font-fa);
+}
